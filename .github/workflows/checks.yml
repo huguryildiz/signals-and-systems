@@ -8,7 +8,8 @@ on:
 
 jobs:
   checks:
-    runs-on: ubuntu-latest
+    # pinned: the ubuntu-26.04 image has no Ubuntu archive in its apt sources, so poppler-utils cannot be installed
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
