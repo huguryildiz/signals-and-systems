@@ -1051,6 +1051,28 @@ def _ss_figs():
       }
       if(need() > room() + 1) eq.classList.add('pans');
     });
+    /* a $$…$$ display written in prose (a worked solution, a note card) has no
+       .eq box around it. The same rule applies with the display as its own box:
+       set smaller down to the floor, then pan inside its own line */
+    root.querySelectorAll('.katex-display').forEach(k=>{
+      if(k.closest('.eq')) return;                 /* handled above */
+      k.style.fontSize = '';
+      k.classList.remove('pans');
+      const room = () => k.clientWidth;            /* the display is a block: its width is the column's */
+      const need = () => { let l = Infinity, r = -Infinity;
+        k.querySelectorAll('.katex-html > .base').forEach(b => { const q = b.getBoundingClientRect();
+          if(q.width){ l = Math.min(l, q.left); r = Math.max(r, q.right); } });
+        return r > l ? r - l : 0; };
+      let f = 1;
+      for(let pass=0; pass<4; pass++){
+        if(!room() || need() <= room()) break;
+        const next = Math.max(0.70, f * room() / need());
+        const settled = next >= f - 0.005;
+        f = next; k.style.fontSize = f.toFixed(3) + 'em';
+        if(settled) break;
+      }
+      if(need() > room() + 1) k.classList.add('pans');
+    });
   }
 
   /* An svg in a column is width:100% and height:auto, so its height follows its

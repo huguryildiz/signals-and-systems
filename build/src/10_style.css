@@ -1637,7 +1637,8 @@ body[data-layout=phone] .katex-display{ overflow:visible; }
 /* the one formula in a hundred that is still wider than the column at the
    smallest size it may be set scrolls inside its own line, with its right edge
    faded, so that the reader can see there is more of it and push it across */
-body[data-layout=phone] .eq.pans .katex-display{
+body[data-layout=phone] .eq.pans .katex-display,
+body[data-layout=phone] .katex-display.pans{
   overflow-x:auto; overflow-y:hidden;
   -webkit-mask-image:linear-gradient(90deg,#000 90%,rgba(0,0,0,.28) 100%);
           mask-image:linear-gradient(90deg,#000 90%,rgba(0,0,0,.28) 100%);
