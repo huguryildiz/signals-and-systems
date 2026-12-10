@@ -22,6 +22,13 @@
 html,body{ margin:0; padding:0; background:#fff; color:var(--body);
   font-family:var(--sans); font-size:10.6pt; line-height:1.52; }
 .page{ break-after:page; }
+/* KaTeX ends a subscript with a 2px strut pulled back by a -2px margin, so a
+   subscript that closes a line sticks out of the column by a fraction of a
+   pixel. Chromium answers any such overflow by shrinking every page of the PDF,
+   which leaves a white strip down the right and bottom of the cover. Clipping
+   keeps the print at scale 1; a real overflow is then cut, not shrunk, and
+   shows on the rendered page. */
+@media print{ .page{ overflow-x:clip; } }
 .nobreak{ break-inside:avoid; }
 
 h1.doc{ font-family:var(--serif); font-weight:400; font-size:31pt; line-height:1.1;
