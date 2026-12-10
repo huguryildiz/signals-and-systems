@@ -197,21 +197,21 @@ const note = m => console.log('  ' + m);
          + (bg.w ? ' · canvas ' + bg.w + '×' + bg.h : ''));
     if (!bg.ok) problems.push('the backdrop shader is not running: ' + bg.why);
 
-    /* The three document photographs loaded, and each card downloads a PDF
-       the site publishes. The course itself is opened on the site, never
-       offered as a download, and no card may point at the instructor edition. */
+    /* The three document photographs loaded, and each card opens a PDF
+       the site publishes in a new tab. The course itself is opened on the site, never
+       offered as a PDF, and no card may point at the instructor edition. */
     const cards = await page.evaluate(() => [...document.querySelectorAll('.doc')].map(a => ({
       href: a.getAttribute('href'),
-      download: a.hasAttribute('download'),
+      newTab: a.target === '_blank' && !a.hasAttribute('download'),
       img: (() => { const i = a.querySelector('img'); return i && i.complete ? i.naturalWidth : 0; })()
     })));
     note('cover cards ' + cards.length + ' · photographs loaded '
-         + cards.filter(c => c.img > 0).length + ' · download links '
-         + cards.filter(c => c.download).length);
+         + cards.filter(c => c.img > 0).length + ' · new-tab links '
+         + cards.filter(c => c.newTab).length);
     if (cards.length !== 3) problems.push('the cover shows ' + cards.length + ' document cards, not 3');
     for (const c of cards) {
       if (!c.img) problems.push('the photograph on the ' + c.href + ' card did not load');
-      if (!c.download) problems.push('the ' + c.href + ' card is not a download link');
+      if (!c.newTab) problems.push('the ' + c.href + ' card does not open in a new tab');
       if (/instructor/i.test(c.href)) problems.push('a cover card links the instructor edition');
       if (!/\.pdf$/i.test(c.href)) problems.push('the ' + c.href + ' card offers a file that is not a PDF');
     }

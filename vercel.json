@@ -22,6 +22,20 @@
       ]
     },
     {
+      "source": "/Student_Workbook.pdf",
+      "headers": [
+        { "key": "Content-Type", "value": "application/pdf" },
+        { "key": "Content-Disposition", "value": "inline; filename=\"Student_Workbook.pdf\"" }
+      ]
+    },
+    {
+      "source": "/Formula_Reference.pdf",
+      "headers": [
+        { "key": "Content-Type", "value": "application/pdf" },
+        { "key": "Content-Disposition", "value": "inline; filename=\"Formula_Reference.pdf\"" }
+      ]
+    },
+    {
       "source": "/pyodide/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
