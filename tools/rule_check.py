@@ -22,6 +22,9 @@ BANNED = [
 EXEMPT_MARKERS = ['data-instr', "t:'instr'", 'instr-panel', 'INSTRUCTOR-ONLY']
 
 SRC_FIELD = re.compile(r"""\bsrc\s*:\s*('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")""")
+# A link target is an address, not text a reader sees: a page that links to
+# the course's own PDFs by file name is not a sentence naming a file.
+HREF = re.compile(r"""\bhref\s*=\s*("[^"]*"|'[^']*')""")
 
 def strip_exempt(line, in_block):
     """Blank out what R3 puts outside the student view, so the sweep reads only
@@ -55,7 +58,7 @@ def strip_exempt(line, in_block):
 def scan(path):
     hits, in_block = [], False
     for i, raw in enumerate(open(path, encoding='utf-8'), 1):
-        line, in_block = strip_exempt(SRC_FIELD.sub('src:', raw), in_block)
+        line, in_block = strip_exempt(HREF.sub('href=', SRC_FIELD.sub('src:', raw)), in_block)
         if any(m in line for m in EXEMPT_MARKERS): continue
         for b in BANNED:
             if re.search(b, line, re.I):
