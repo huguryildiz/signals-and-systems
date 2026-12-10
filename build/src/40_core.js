@@ -76,7 +76,12 @@ const APP = (() => {
 
   /* ---------- initialisation ---------- */
   function init({scenes, modules, chapters, render}){
-    SCENES = scenes; MODULES = modules; CHAPTERS = chapters || []; onRender = render;
+    SCENES = scenes; MODULES = modules; CHAPTERS = chapters || [];
+    /* every render is followed by the writing that belongs to the scene shown */
+    onRender = () => { render(); board.turn(); };
+    /* a practice question's pager and its solution redraw the scene by themselves */
+    const host = document.getElementById('scene-host');
+    if(host && window.MutationObserver) new MutationObserver(()=>board.turn()).observe(host, { childList:true });
     const saved = store.read();
     Object.assign(state, {
       mode: 'lecture',
@@ -377,7 +382,18 @@ const APP = (() => {
      ink, not the colour, so the board redraws in the other theme's inks.
      Points are carried into the canvas through its own box, as the laser's
      are, and the canvas takes every touch, so the page under it never scrolls
-     and the browser never reads a pencil's tap or stroke as a gesture. */
+     and the browser never reads a pencil's tap or stroke as a gesture.
+     The same glass also lies over the slide itself, opened with A or the Pen
+     button. Then it is clear, so the slide shows through, and the paper is
+     fixed to the stage: strokes are kept in the stage's own 1920-wide units,
+     follow it when the window is resized, and have no paper of their own to
+     drag or zoom. Each scene keeps its own writing and its own Undo. The keys
+     and the arrows in the tool row that move the slides still move them while
+     it is open, and the writing of the scene arrived at comes up. Closed, the
+     writing stays on its slide, drawn on a canvas inside the stage that takes
+     no clicks, until it is cleared or the page is reloaded. A finger writes
+     only until a pen has touched the glass, and then rests. What Copy keeps is
+     shared with the board, so strokes can be carried between the two. */
   const board = (() => {
     const INKS = [['ink','--ink','Black'],['red','--sig-err','Red'],['blue','--slate','Blue'],['green','--sig-out','Green']];
     const WIDTHS = [[2,'Fine'],[3.4,'Medium'],[6.5,'Bold']];
@@ -401,6 +417,27 @@ const APP = (() => {
     const ZMIN = 0.25, ZMAX = 4;
     let ox=0, oy=0, zm=1, pox=0, poy=0, pzm=1, gest=null;
     const fing = new Map();
+    /* writing on the slide: whether the glass lies over the slide, the scene it
+       is on, each scene's strokes and Undo, the board's own, the board's view
+       while the slide has the glass, and the canvas in the stage that shows a
+       scene's writing while the glass is closed */
+    let glass=false, sid=null, bview={ ox:0, oy:0, zm:1 }, sk=null, skx=null;
+    const pages = new Map(), paper = { s:[], u:[] };
+    /* the page the writing belongs to: the scene, and on a practice page the question shown */
+    const here = () => { const s = SCENES[state.i]; if(!s) return '';
+      return document.querySelector('#scene-host .dr-page') ? s.id+'#'+(state.drillPage[s.module]|0) : s.id; };
+    function page(){ if(!glass) return paper; if(!pages.has(sid)) pages.set(sid, { s:[], u:[] }); return pages.get(sid); }
+    function stash(){ const p = page(); p.s = strokes; p.u = past; }
+    function load(){ const p = page(); strokes = p.s; past = p.u; }
+    /* A practice question scrolls inside its own page, so the writing on it is
+       kept in the page's scrolled units and moves with the question */
+    const scrolled = st => { const d = st.querySelector('.dr-page'); return d ? d.scrollTop : 0; };
+    /* over the slide the paper is the stage: one stage unit is zm glass pixels */
+    function onStage(){
+      const st = document.getElementById('stage'); if(!st || !cv) return;
+      const r = st.getBoundingClientRect(), c = cv.getBoundingClientRect(), f = c.width ? W/c.width : 1;
+      zm = (r.width/(st.offsetWidth||1920))*f || 1; ox = -(r.left-c.left)*f/zm; oy = -(r.top-c.top)*f/zm + scrolled(st);
+    }
     function size(){
       const de = document.documentElement, w = de.clientWidth, h = de.clientHeight;
       const k = Math.min(window.devicePixelRatio||1, 3);
@@ -428,23 +465,49 @@ const APP = (() => {
       raf = 0;
       cx.setTransform(1,0,0,1,0,0); cx.clearRect(0,0,cv.width,cv.height);
       cx.setTransform(dpr*zm,0,0,dpr*zm,-ox*dpr*zm,-oy*dpr*zm);
-      cx.lineCap='round'; cx.lineJoin='round';
-      const css = getComputedStyle(el), col = {};
-      INKS.forEach(([k,v])=>{ col[k] = css.getPropertyValue(v).trim(); });
-      for(const s of strokes){
-        const p = s.p;
-        cx.strokeStyle = cx.fillStyle = col[s.c]; cx.lineWidth = s.w;
-        if(p.length===1){ cx.beginPath(); cx.arc(p[0].x,p[0].y,s.w/2,0,Math.PI*2); cx.fill(); continue; }
-        cx.beginPath(); cx.moveTo(p[0].x,p[0].y);
-        for(let k=1;k<p.length-1;k++) cx.quadraticCurveTo(p[k].x,p[k].y,(p[k].x+p[k+1].x)/2,(p[k].y+p[k+1].y)/2);
-        cx.lineTo(p[p.length-1].x,p[p.length-1].y); cx.stroke();
-      }
+      const css = getComputedStyle(el);
+      strokeAll(cx, strokes, css);
       cx.strokeStyle = css.getPropertyValue('--graphite').trim(); cx.lineWidth = 1.2/zm; cx.setLineDash([5/zm,4/zm]);
       if(lasso){ cx.beginPath(); lasso.forEach((q,k)=>k ? cx.lineTo(q.x,q.y) : cx.moveTo(q.x,q.y)); if(lasso.length>2) cx.closePath(); cx.stroke(); }
       if(sel.length){ const b = box(sel); cx.strokeRect(b.x0,b.y0,b.x1-b.x0,b.y1-b.y0); }
       cx.setLineDash([]);
       menu();
     }
+    /* strokes drawn into a context already set to paper units, in the theme's inks */
+    function strokeAll(c, ss, css){
+      const col = {};
+      INKS.forEach(([k,v])=>{ col[k] = css.getPropertyValue(v).trim(); });
+      c.lineCap='round'; c.lineJoin='round';
+      for(const s of ss){
+        const p = s.p;
+        c.strokeStyle = c.fillStyle = col[s.c]; c.lineWidth = s.w;
+        if(p.length===1){ c.beginPath(); c.arc(p[0].x,p[0].y,s.w/2,0,Math.PI*2); c.fill(); continue; }
+        c.beginPath(); c.moveTo(p[0].x,p[0].y);
+        for(let k=1;k<p.length-1;k++) c.quadraticCurveTo(p[k].x,p[k].y,(p[k].x+p[k+1].x)/2,(p[k].y+p[k+1].y)/2);
+        c.lineTo(p[p.length-1].x,p[p.length-1].y); c.stroke();
+      }
+    }
+    /* a scene's writing on the stage while the glass is closed, sharp at the
+       size the stage is shown; nothing is drawn, and nothing kept, for an empty page */
+    function paint(){
+      const st = document.getElementById('stage'); if(!st) return;
+      const p = pages.get(here()), ss = (p && !(open && glass) && state.layout!=='phone') ? p.s : [];
+      if(!ss.length){ if(sk) sk.style.display = 'none'; return; }
+      if(!sk){ sk = document.createElement('canvas'); sk.id = 'slide-ink'; sk.setAttribute('aria-hidden','true'); skx = sk.getContext('2d'); }
+      if(sk.parentNode!==st) st.appendChild(sk);
+      const w = st.offsetWidth||1920, h = st.offsetHeight||1080;
+      const k = Math.min(3, Math.max(1, (parseFloat(st.dataset.k)||1)*(window.devicePixelRatio||1)));
+      sk.style.display = 'block'; sk.style.width = w+'px'; sk.style.height = h+'px';
+      /* the backing store is reallocated only when its size changes, so a scroll just redraws */
+      if(sk.width!==Math.round(w*k) || sk.height!==Math.round(h*k)){ sk.width = Math.round(w*k); sk.height = Math.round(h*k); }
+      skx.setTransform(1,0,0,1,0,0); skx.clearRect(0,0,sk.width,sk.height);
+      skx.setTransform(k,0,0,k,0,-scrolled(st)*k); strokeAll(skx, ss, getComputedStyle(sk));
+    }
+    let sraf = 0;
+    document.addEventListener('scroll', e=>{
+      if(sraf || !(e.target.classList && e.target.classList.contains('dr-page'))) return;
+      sraf = requestAnimationFrame(()=>{ sraf = 0; paint(); });
+    }, true);
     /* the box round some strokes, with a margin, and whether q lies in it or in the loop */
     function box(ss){
       let x0=Infinity, y0=Infinity, x1=-Infinity, y1=-Infinity;
@@ -525,7 +588,9 @@ const APP = (() => {
     function down(e){
       if(e.pointerType==='touch'){
         if(id!==null && kind!=='touch') return;               /* a palm beside the writing pen */
-        if(pen || tool==='laser' || tool==='select' || fing.size || id!==null){
+        /* over the slide there is no paper to drag: a finger after a pen is a palm, and a second finger rests */
+        if(glass){ if(pen || tool==='laser' || id!==null){ e.preventDefault(); return; } }
+        else if(pen || tool==='laser' || tool==='select' || fing.size || id!==null){
           e.preventDefault();
           /* a second finger turns the first one's stroke into a drag */
           if(id!==null){ fing.set(id, null); strokes = past.pop(); id = null; cur = null; erasing = false; ring.style.display = 'none'; tick(); }
@@ -556,7 +621,8 @@ const APP = (() => {
       }
       save();
       if(tool==='erase' || e.button===5){ erasing = true; cut = false; rub(at(e)); }
-      else { cur = { c:ink, w:width, p:[at(e)] }; strokes = strokes.concat([cur]); tick(); }
+      /* over the slide a line is as wide on the glass as on the board, and then grows and shrinks with the stage */
+      else { cur = { c:ink, w:glass ? width/zm : width, p:[at(e)] }; strokes = strokes.concat([cur]); tick(); }
     }
     function move(e){
       if(fing.has(e.pointerId)){
@@ -649,10 +715,13 @@ const APP = (() => {
         + RUBS.map(([r,n])=>'<button data-rub="'+r+'" title="'+n+' eraser: removes whole strokes" aria-label="'+n+' eraser"><u style="width:'+(8+r*0.35)+'px;height:'+(8+r*0.35)+'px"></u></button>').join('')
         + sep
         + PAPERS.map(([k,n,d])=>'<button data-paper="'+k+'" title="'+n+'" aria-label="'+n+'">'+svg(d)+'</button>').join('')
-        + sep
+        + '<span class="bd-sep bd-paper"></span>'
+        + '<button data-bd="prev" title="Previous (←)" aria-label="Previous">'+svg('<path d="M15 5l-7 7 7 7"/>')+'</button>'
+        + '<button data-bd="next" title="Next (→)" aria-label="Next">'+svg('<path d="M9 5l7 7-7 7"/>')+'</button>'
+        + '<span class="bd-sep bd-nav"></span>'
         + '<button data-bd="undo" title="Undo (Z)">Undo</button>'
-        + '<button data-bd="clear" title="Clear the board (C)">Clear</button>'
-        + '<button data-act="board" title="Close the board (W or Esc)">Close</button></div>'
+        + '<button data-bd="clear" title="Clear (C)">Clear</button>'
+        + '<button data-bd="close" title="Close (Esc)">Close</button></div>'
         + '<div class="bd-menu"><button data-sel="cut" title="Cut (Ctrl or Cmd X)">Cut</button><button data-sel="copy" title="Copy (Ctrl or Cmd C)">Copy</button>'
         + '<button data-sel="paste" title="Paste (Ctrl or Cmd V)">Paste</button><button data-sel="del" title="Delete (Delete)">Delete</button></div>';
       document.body.appendChild(el);
@@ -669,6 +738,7 @@ const APP = (() => {
       cv.addEventListener('touchmove',hold,{passive:false});
       cv.addEventListener('wheel', e=>{
         e.preventDefault();
+        if(glass) return;                                     /* the slide's paper does not move */
         const k = e.deltaMode===1 ? 32 : 1;
         if(e.ctrlKey){ const q = scr(e); zoomAt(Math.exp(-e.deltaY*k*0.01), q.x, q.y); return; }   /* a trackpad pinch */
         ox += e.deltaX*k/zm; oy += e.deltaY*k/zm; place();
@@ -682,32 +752,67 @@ const APP = (() => {
         else if(b.dataset.paper){ state.paper = b.dataset.paper; persist(); mark(); }
         else if(b.dataset.bd==='undo') undo();
         else if(b.dataset.bd==='clear') clear();
+        else if(b.dataset.bd==='close') hide();
+        else if(b.dataset.bd==='prev') prev();
+        else if(b.dataset.bd==='next') next();
         else if(b.dataset.sel) ({ cut:cutSel, copy:copySel, paste:pasteSel, del:delSel })[b.dataset.sel]();
       });
     }
-    function refit(){ if(open){ size(); tick(); } }
-    function show(){
+    function refit(){ if(open){ size(); if(glass) onStage(); tick(); } }
+    /* the glass goes over the slide (g) or becomes the board; each keeps its own
+       strokes and Undo, and the board its own view of the paper */
+    function setGlass(g){
+      stash();
+      if(!glass) bview = { ox, oy, zm };
+      glass = g; sid = g ? here() : null;
+      load();
+      if(glass) onStage(); else ({ ox, oy, zm } = bview);
+      id = null; cur = null; erasing = false; fing.clear(); gest = null;
+      mode = ''; lasso = null; moved = false; sel = []; spot = null;
+      el.toggleAttribute('data-glass', glass);
+      cv.setAttribute('aria-label', glass ? 'Writing on the slide' : 'Board');
+      if(!glass) place();
+      mark(); paint(); tick();
+    }
+    function show(g){
       if(!el) build();
+      if(open){ if(glass===g) hide(); else setGlass(g); return; }
       open = true;
       el.style.display = 'block';
       if(TOP){ try{ el.showPopover(); }catch(_){} }
+      size(); setGlass(g);
       use(tool);
-      size(); draw();
+      draw();
       window.addEventListener('resize',refit);
     }
     function hide(){
+      stash();
       open = false; id = null; cur = null; erasing = false; fing.clear(); gest = null;
       mode = ''; lasso = null; moved = false; sel = []; spot = null;
       window.removeEventListener('resize',refit);
       if(TOP){ try{ el.hidePopover(); }catch(_){} }
       el.style.display = 'none';
       laser.clear(); laser.sync();
+      paint();
+    }
+    /* after every render: a new scene brings its own writing to the glass, and
+       the stage shows the writing of the scene now on it */
+    function turn(){
+      if(open && glass && here()!==sid){
+        stash(); sid = here(); load();
+        id = null; cur = null; erasing = false; mode = ''; lasso = null; moved = false; sel = []; spot = null;
+      }
+      requestAnimationFrame(()=>{ if(open && glass){ onStage(); tick(); } paint(); });
     }
     function undo(){ if(past.length){ strokes = past.pop(); sel = []; spot = null; tick(); } }
     function clear(){ if(strokes.length){ save(); strokes = []; sel = []; spot = null; tick(); } }
     function deselect(){ if(!sel.length && !spot) return false; sel = []; spot = null; tick(); return true; }
     return { isOpen:()=>open, lasering:()=>open && tool==='laser',
-             toggle(){ open ? hide() : show(); }, close(){ if(open) hide(); }, undo, clear,
+             onSlide:()=>open && glass,
+             toggle(){ show(false); },
+             /* a phone has no stage to write on: there the key only closes the glass */
+             slide(){ if(state.layout!=='phone') show(true); else if(open && glass) hide(); },
+             close(){ if(open) hide(); }, turn, undo, clear,
              cut:cutSel, copy:copySel, paste:pasteSel, del:delSel, deselect };
   })();
 
@@ -755,7 +860,8 @@ const APP = (() => {
     const onLayout = () => {
       const L = layoutNow();
       if(L === state.layout) return;
-      if(L === 'phone'){ if(railRoom()) state.rail = state.sidebar; state.sidebar = 'off'; }
+      /* the glass over the slide has no stage to lie on in the column */
+      if(L === 'phone'){ if(railRoom()) state.rail = state.sidebar; state.sidebar = 'off'; if(board.onSlide()) board.close(); }
       else state.sidebar = railRoom() ? (state.rail || 'on') : 'off';
       state.layout = L;
       applyBodyFlags(); relayoutChrome();
@@ -838,8 +944,10 @@ const APP = (() => {
     document.addEventListener('keydown', e=>{
       const tag=(e.target.tagName||'').toLowerCase();
       const typing = tag==='input'||tag==='textarea';
-      /* the board takes the keyboard while it is open: the slides under it stay put */
-      if(board.isOpen()){
+      /* the board takes the keyboard while it is open: the slides under it stay
+         put, except that writing on the slide lets the keys that move them through */
+      const NAV = ['ArrowRight','ArrowLeft','ArrowUp','ArrowDown','PageUp','PageDown',' ','Home','End'];
+      if(board.isOpen() && !(board.onSlide() && NAV.includes(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey)){
         if(e.metaKey||e.ctrlKey||e.altKey){
           const k = e.key.toLowerCase(), f = { x:board.cut, c:board.copy, v:board.paste }[k];
           if(k==='z' && !e.shiftKey){ e.preventDefault(); board.undo(); }
@@ -847,7 +955,8 @@ const APP = (() => {
           return;
         }
         if(e.key==='Escape'){ if(!board.deselect()) board.close(); }
-        else if(e.key==='w'||e.key==='W') board.close();
+        else if(e.key==='w'||e.key==='W') board.toggle();
+        else if(e.key==='a'||e.key==='A') board.slide();
         else if(e.key==='Delete'||e.key==='Backspace') board.del();
         else if(e.key==='c'||e.key==='C') board.clear();
         else if(e.key==='z'||e.key==='Z') board.undo();
@@ -874,6 +983,7 @@ const APP = (() => {
         case 't': case 'T': toggleTrail(); break;
         case 'c': case 'C': laser.clear(); break;
         case 'w': case 'W': e.preventDefault(); closeAll(); board.toggle(); break;
+        case 'a': case 'A': e.preventDefault(); closeAll(); board.slide(); break;
       }
     });
   }
@@ -1009,6 +1119,7 @@ const APP = (() => {
       else if(a==='pointer') togglePointer();
       else if(a==='trail') toggleTrail();
       else if(a==='board') board.toggle();
+      else if(a==='slide-ink'){ closeAll(); board.slide(); }
       else if(a==='goto'){ goId(t.dataset.id, parseInt(t.dataset.step||'0',10));
         /* a drawer has done its job once a scene is chosen */
         if(state.layout==='phone' && state.sidebar==='on') toggleSidebar(); }

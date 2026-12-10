@@ -178,6 +178,15 @@ body[data-pointer=laser] textarea{ user-select:text; -webkit-user-select:text; }
   border:1px solid var(--rule); border-radius:8px; background:var(--paper-2);
 }
 #board[data-over] canvas{ cursor:move !important; }
+/* the same glass over the slide: clear, with no paper to choose, and arrows to
+   move the slides. Closed, the writing is drawn in the stage and takes no clicks;
+   a phone has no stage to write on, and a printed page carries none of it */
+#board[data-glass]{ background:transparent !important; background-image:none !important; }
+#board[data-glass] [data-paper], #board[data-glass] .bd-paper,
+#board:not([data-glass]) [data-bd=prev], #board:not([data-glass]) [data-bd=next], #board:not([data-glass]) .bd-nav{ display:none; }
+#slide-ink{ position:absolute; left:0; top:0; display:none; pointer-events:none; z-index:30; }
+body[data-layout=phone] #slide-ink{ display:none !important; }
+@media print{ #slide-ink{ display:none !important; } }
 
 /* the teaching tools: the laser, its ink and the board. They need a mouse or a
    pen and a screen the class can see, so a phone drops them altogether. */
@@ -261,7 +270,7 @@ body[data-sidebar=off] #viewport{ --sbw:0px; }
 #appheader button:disabled:hover{ color:var(--muted); background:transparent; }
 #appheader button:has(svg){ display:inline-flex; align-items:center; gap:6px; }
 #appheader button svg{ display:block; width:16px; height:16px; flex:none; }
-/* the laser and the board add two tools to the bar; below this width their words would wrap */
+/* the laser, the pen and the board add three tools to the bar; below this width their words would wrap */
 @media (max-width:1340px){ #appheader button:has(svg) span{ display:none; } }
 #sbtoggle{ font-size:15px !important; line-height:1; padding:5px 9px !important; }
 

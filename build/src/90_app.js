@@ -1183,6 +1183,7 @@ def _ss_figs():
     arrow:    '<path d="M5 3l14 7.5-6.2 1.7L10 18.5z"/>',
     laserdot: '<circle cx="12" cy="12" r="2.4" fill="currentColor"/><circle cx="12" cy="12" r="6.5"/>',
     laserink: '<path d="M3 20c3-1 4-5 7-5s3 3 6 2" stroke-dasharray="2 2.5"/><circle cx="17" cy="7" r="2.2" fill="currentColor"/><circle cx="17" cy="7" r="6"/>',
+    pen:      '<path d="M4 20l1.2-4.4L15.6 5.2a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.4 18.8z"/><path d="M13.5 7.3l3.2 3.2"/>',
     board:    '<rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M8 21l4-4 4 4M7 11c1.5-2 3 2 4.5 0s3-2 4.5 0"/>',
     sun:      '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
     moon:     '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
@@ -1219,6 +1220,7 @@ def _ss_figs():
     const tl=document.getElementById('trail-sec'); if(tl){ tl.value=S.trailSec;
       tl.disabled = !ink || S.trail!=='fade';
       tl.nextElementSibling.textContent = S.trailSec+' s'; }
+    const bw=document.getElementById('btn-pen'); if(bw) tb(bw, false, 'pen', 'Pen');
     const bb=document.getElementById('btn-board'); if(bb) tb(bb, false, 'board', 'Board');
     APP.buildMap();
     APP.buildSidebar();
