@@ -250,9 +250,29 @@ log('Assembling site/');
 fs.writeFileSync(path.join(SITE, 'Signals_and_Systems.html'), art);
 log('  · Signals_and_Systems.html  ' + (art.length / 1048576).toFixed(2) + ' MB  (sanitised)');
 
+/* The workbook, the formula reference and the laboratory sheets embed the
+   question files as they are, so each inline script of theirs gets the same
+   three transforms as the artifact's content modules. KaTeX's own `src:h` is
+   not a field of ours: a script is touched only when it carries a question file. */
+const SCRIPT_RE = /(<script>)([\s\S]*?)(<\/script>)/g;
+const sanitiseEdition = name => {
+  let hits = 0;
+  const html = fs.readFileSync(path.join(DIST, name), 'utf8').replace(SCRIPT_RE, (whole, open, body, close) => {
+    /* a question file, or the content core that the formula pages read */
+    if (!/\bDRILL_M\d+\b|CONTENT\.DRILL\s*=|^const CONTENT\s*=/m.test(body)) return whole;
+    let r = stripInstrBlocks(body); hits += r.hits; body = r.code;
+    r = stripField(body, 'src');    hits += r.hits; body = r.code;
+    r = stripField(body, 'teach');  hits += r.hits; body = r.code;
+    return open + body + close;
+  });
+  if (!hits) fail(name + ': the edition transforms removed nothing; its question scripts were not found');
+  fs.writeFileSync(path.join(SITE, name), html);
+  log('  · ' + name + '  ' + (html.length / 1048576).toFixed(2) + ' MB  (sanitised: ' + hits + ' removed)');
+};
+
 copy(path.join(DIST, 'Lecture_Notes.html'), 'Lecture_Notes.html');
-copy(path.join(DIST, 'Student_Workbook.html'), 'Student_Workbook.html');
-copy(path.join(DIST, 'Formula_Reference.html'), 'Formula_Reference.html');
+sanitiseEdition('Student_Workbook.html');
+sanitiseEdition('Formula_Reference.html');
 
 /* The lecture notes, student workbook and formula reference PDFs are published
    as tracked deliverables. The instructor edition remains local. */
@@ -301,5 +321,31 @@ if (forbidden.length) fail('instructor material reached the site: ' + forbidden.
 const workbook = fs.readFileSync(path.join(SITE, 'Student_Workbook.html'), 'utf8');
 if (/Teaching note|Not for distribution/i.test(workbook))
   fail('the student workbook carries instructor material');
+
+/* A scan that does not depend on how a field was written: every published
+   HTML and JS file is read as text, and a string-valued src or teach field in
+   any spelling (spaced, quoted key), an instr block in any key order, or a
+   reference in the form the private records use, stops the build. */
+const LEAK = [
+  [/(?:^|[{,\s])['"]?(?:src|teach)['"]?\s*:\s*['"`]/, 'a string-valued src or teach field'],
+  [/['"]?\bt['"]?\s*:\s*['"]instr['"]/, 'an instructor block'],
+  [/\b(?:MT\d?|Final|Midterm)\s*Q\d/, 'an examination reference'],
+  [/\bpp\.\s*\d+\s*[–-]\s*\d+/, 'a textbook page reference'],
+];
+for (const f of published.filter(f => /\.(html|js)$/.test(f))) {
+  let skipped = 0;
+  /* KaTeX ships `src:h` and font `src:` rules that are not ours: drop its script and style bodies first */
+  const text = fs.readFileSync(path.join(SITE, f), 'utf8')
+    .replace(/<style>[\s\S]*?<\/style>/g, st => /\.katex\b/.test(st) && /@font-face/.test(st) ? '' : st)   /* only KaTeX's own stylesheet */
+    .replace(/<script>[\s\S]*?<\/script>/g, s => {
+      /* only the KaTeX library itself is skipped, recognised by its UMD header */
+      if (/^<script>\s*!function\(e,t\)\{"object"==typeof exports&&"object"==typeof module\?module\.exports=t\(\)/.test(s)) { skipped++; return ''; }
+      return s; });
+  log('  · leak scan: ' + f + ', ' + skipped + ' KaTeX script(s) skipped');
+  for (const [re, what] of LEAK) {
+    const m = re.exec(text);
+    if (m) fail(f + ' carries ' + what + ': ' + text.slice(Math.max(0, m.index - 40), m.index + 60).replace(/\s+/g, ' '));
+  }
+}
 
 log('site/ holds ' + published.length + ' files: ' + published.join(', '));
