@@ -876,8 +876,8 @@ codeScene({ id:'m6-code-transform', nav:'Building the transform', title:'The DTF
       {t:'eq', tex:'X(e^{j\\omega})=\\sum_{n=0}^{\\infty}a^{n}e^{-j\\omega n}=\\sum_{n=0}^{\\infty}\\bigl(\\underbrace{ae^{-j\\omega}}_{r}\\bigr)^{n}', label:'The sum',
         note:'$|r|=|a|$, and an infinite geometric series converges only for $|r|<1$.'}]},
     {t:'reveal', at:3, items:[
-      {t:'eq', key:true, tex:'a^{n}u[n]\\;\\longleftrightarrow\\;\\frac{1}{1-ae^{-j\\omega}},\\qquad |a|<1', label:'Solution',
-        note:'The sum of $r^{n}$ from $n=0$ is $1/(1-r)$.'}]}
+      {t:'eq', key:true, tex:'\\begin{aligned}X(e^{j\\omega})&=\\frac{1}{1-r}=\\frac{1}{1-ae^{-j\\omega}},\\qquad |r|=|a|<1\\\\a^{n}u[n]&\\;\\longleftrightarrow\\;\\frac{1}{1-ae^{-j\\omega}},\\qquad |a|<1\\end{aligned}', label:'Solution',
+        note:'The infinite geometric sum $\\sum_{n=0}^{\\infty}r^{n}=1/(1-r)$ holds for $|r|<1$. Put back $r=ae^{-j\\omega}$.'}]}
   ]}
 ]},
 

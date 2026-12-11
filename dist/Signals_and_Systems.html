@@ -21926,9 +21926,9 @@ REAL_CONVSUM,
     {t:'reveal', at:1, items:[
       {t:'eq', tex:'y(t)=\\int_{0}^{t}\\tau\\,\\d\\tau=\\Bigl[\\tfrac12\\tau^{2}\\Bigr]_{0}^{t}=\\tfrac12t^{2}', label:'Case II · $0<t<1$'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', tex:'\\begin{aligned}y(t)&=\\int_{t-1}^{t}\\tau\\,\\d\\tau=\\tfrac12t^{2}-\\tfrac12(t-1)^{2}\\\\&=t-\\tfrac12\\end{aligned}', label:'Case III · $1<t<2$'}]},
+      {t:'eq', tex:'\\begin{aligned}y(t)&=\\int_{t-1}^{t}\\tau\\,\\d\\tau=\\Bigl[\\tfrac12\\tau^{2}\\Bigr]_{t-1}^{t}=\\tfrac12t^{2}-\\tfrac12(t-1)^{2}\\\\&=\\tfrac12t^{2}-\\tfrac12\\bigl(t^{2}-2t+1\\bigr)=t-\\tfrac12\\end{aligned}', label:'Case III · $1<t<2$'}]},
     {t:'reveal', at:3, items:[
-      {t:'eq', tex:'\\begin{aligned}y(t)&=\\int_{t-1}^{2}\\tau\\,\\d\\tau=2-\\tfrac12(t-1)^{2}\\\\&=-\\tfrac12t^{2}+t+\\tfrac32\\end{aligned}', label:'Case IV · $2<t<3$'}]}
+      {t:'eq', tex:'\\begin{aligned}y(t)&=\\int_{t-1}^{2}\\tau\\,\\d\\tau=\\Bigl[\\tfrac12\\tau^{2}\\Bigr]_{t-1}^{2}=\\tfrac12\\cdot2^{2}-\\tfrac12(t-1)^{2}\\\\&=2-\\tfrac12\\bigl(t^{2}-2t+1\\bigr)=-\\tfrac12t^{2}+t+\\tfrac32\\end{aligned}', label:'Case IV · $2<t<3$'}]}
   ]}
 ]},
 
@@ -24368,8 +24368,8 @@ codeScene({ id:'m4-code-props', nav:'Properties', title:'Properties in Code', sr
       return a.svg(); },
       caption:'The dashed trace is $x(t)$. Sketch the output: the average stays at $1$ and the fast wiggles shrink.'}
   ], right:[
-    {t:'eq', tex:'b_0=1,\\quad b_1=0.1517e^{-j1.263},\\quad b_2=0.0786e^{-j2.984},\\quad b_3=0.0528e^{-j0.418}', label:'One product per harmonic',
-      note:'$b_1=\\tfrac12\\cdot\\tfrac{1}{1+j\\pi}$, $b_2=\\tfrac{1}{2j}\\cdot\\tfrac{1}{1+j2\\pi}$, $b_3=\\tfrac12e^{j\\pi/3}\\cdot\\tfrac{1}{1+j3\\pi}$.'},
+    {t:'eq', tex:'\\begin{aligned}b_0&=1\\cdot H(0)=1\\\\b_1&=\\tfrac12\\cdot\\tfrac{1}{1+j\\pi}=\\tfrac{0.5}{\\sqrt{1+\\pi^{2}}}\\,e^{-j\\tan^{-1}\\pi}=0.1517e^{-j1.263}\\\\b_2&=\\tfrac{1}{2j}\\cdot\\tfrac{1}{1+j2\\pi}=\\tfrac{0.5}{\\sqrt{1+4\\pi^{2}}}\\,e^{-j(\\pi/2+\\tan^{-1}2\\pi)}=0.0786e^{-j2.984}\\\\b_3&=\\tfrac12e^{j\\pi/3}\\cdot\\tfrac{1}{1+j3\\pi}=\\tfrac{0.5}{\\sqrt{1+9\\pi^{2}}}\\,e^{j(\\pi/3-\\tan^{-1}3\\pi)}=0.0528e^{-j0.418}\\end{aligned}', label:'One product per harmonic',
+      note:'Each $b_k=a_kH(jk\\pi)$. The magnitudes divide; the angles subtract $\\tan^{-1}k\\pi$, and $\\tfrac{1}{2j}$ adds $-\\pi/2$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', key:true, tex:'y(t)=1+0.303\\cos(\\pi t-1.263)+0.157\\cos(2\\pi t-2.984)+0.106\\cos(3\\pi t-0.418)', label:'Solution'}]},
     {t:'reveal', at:2, items:[
@@ -26023,10 +26023,10 @@ codeScene({ id:'m5-code-periodic', nav:'Periodic signals', title:'Line Spectra i
     {t:'note', kind:'def', head:'Given', html:'$x_1(t)=1$ on $|t|<2$ and $x_2(t)=1$ on $|t|<1$, both zero elsewhere. $x_3(t)=2x_1(t-4)+x_2(t-3)$.<div class="nsep"></div>What is $X_3(j0)$?',
       ask:{key:'m5-props-shift-ex', choices:['$10$','$6$','$3$'], answer:0}},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'def', head:'Method', html:'<ol class="steps"><li>Transform each pulse with the pair $2\\sin(\\omega T_1)/\\omega$.</li><li>Shift each one, then add with linearity.</li></ol>'}]},
+      {t:'note', kind:'def', head:'Method', html:'<ol class="steps"><li>Transform each pulse with the pair $2\\sin(\\omega T_1)/\\omega$.</li><li>Shift each transform with the time-shift property.</li><li>Add the two with linearity.</li></ol>'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', key:true, tex:'X_3(j\\omega)=2e^{-j4\\omega}\\,\\frac{2\\sin(2\\omega)}{\\omega}+e^{-j3\\omega}\\,\\frac{2\\sin\\omega}{\\omega}', label:'Solution',
-        note:'$X_1(j\\omega)=2\\sin(2\\omega)/\\omega$ and $X_2(j\\omega)=2\\sin\\omega/\\omega$.'}]},
+      {t:'eq', key:true, tex:'\\begin{aligned}x_1(t)&\\leftrightarrow\\frac{2\\sin(2\\omega)}{\\omega},\\qquad x_2(t)\\leftrightarrow\\frac{2\\sin\\omega}{\\omega}\\\\x_1(t-4)&\\leftrightarrow e^{-j4\\omega}\\,\\frac{2\\sin(2\\omega)}{\\omega},\\qquad x_2(t-3)\\leftrightarrow e^{-j3\\omega}\\,\\frac{2\\sin\\omega}{\\omega}\\\\X_3(j\\omega)&=2e^{-j4\\omega}\\,\\frac{2\\sin(2\\omega)}{\\omega}+e^{-j3\\omega}\\,\\frac{2\\sin\\omega}{\\omega}\\end{aligned}', label:'Solution',
+        note:'Line 1 uses $T_1=2$ and $T_1=1$. Line 2: a delay by $t_0$ multiplies by $e^{-j\\omega t_0}$. Line 3: linearity keeps the weights $2$ and $1$.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Check', html:'$X(j0)=\\int x(t)\\,\\d t$, the area. $X_3(j0)=2\\cdot4+2=10$. From the graph, $3\\cdot2+2\\cdot2=10$.'}]}
   ]}
@@ -26239,11 +26239,11 @@ codeScene({ id:'m5-code-periodic', nav:'Periodic signals', title:'Line Spectra i
   ]}
 ]},
 
-{ id:'m5-props-deriv-ex', module:'M5', nav:'Worked example · transform by differentiation', title:'Transform by Differentiation', src:'p. 53',
-  objective:'Find the transform of a trapezoid by differentiating it into two pulses.',
-  keywords:'worked example trapezoid differentiate pulses integration property G(0) area 3 piecewise linear', slide:true, steps:3, blocks:[
+{ id:'m5-props-deriv-ex', module:'M5', nav:'Worked example · transform by differentiation (1/2)', title:'Transform by Differentiation (1/2)', src:'p. 53',
+  objective:'Differentiate a trapezoid into two pulses and transform them with the pulse pair and the time shift.',
+  keywords:'worked example differentiation trapezoid two pulses time shift pulse pair', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 5 · Worked example', src:'p. 53'},
-  {t:'title', text:'Transform by Differentiation'},
+  {t:'title', text:'Transform by Differentiation (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$x(t)$: a trapezoid','$g(t)=\\d x/\\d t$: two pulses']},
@@ -26261,11 +26261,33 @@ codeScene({ id:'m5-code-periodic', nav:'Periodic signals', title:'Line Spectra i
     {t:'note', kind:'def', head:'Given', html:'$x(t)=1$ for $|t|\\le1$, $2-|t|$ for $1<|t|<2$, $0$ elsewhere. Find $X(j\\omega)$.<div class="nsep"></div>What is $G(j0)$, the area of $g$?',
       ask:{key:'m5-props-deriv-ex', choices:['$0$','$3$','$2$'], answer:0}},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'def', head:'Method', html:'<ol class="steps"><li>Differentiate: $g=1$ on $(-2,-1)$ and $-1$ on $(1,2)$.</li><li>Transform $g$ with the unit-width pulse $\\leftrightarrow2\\sin(\\omega/2)/\\omega$ and the time shift.</li><li>Integrate back: $X=G/(j\\omega)+\\pi G(0)\\delta(\\omega)$, and $G(0)=0$.</li></ol>'}]},
+      {t:'note', kind:'def', head:'Method', html:'<ol class="steps"><li>Differentiate $x$: the ramps become pulses.</li><li>Transform the pulses with the pulse pair and the time shift.</li><li>Integrate back with the integration property.</li></ol>'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', key:true, tex:'\\begin{aligned}G(j\\omega)&=\\bigl(e^{j1.5\\omega}-e^{-j1.5\\omega}\\bigr)\\frac{2\\sin(\\omega/2)}{\\omega}=\\frac{4j\\sin(1.5\\omega)\\sin(\\omega/2)}{\\omega}\\\\X(j\\omega)&=\\frac{G(j\\omega)}{j\\omega}=\\frac{4\\sin(1.5\\omega)\\sin(\\omega/2)}{\\omega^{2}}\\end{aligned}', label:'Solution',
-        note:'The pulse centred at $-1.5$ carries $e^{j1.5\\omega}$, the one at $1.5$ carries $-e^{-j1.5\\omega}$, and $e^{j\\theta}-e^{-j\\theta}=2j\\sin\\theta$.'}]},
+      {t:'eq', label:'Step 1 · Differentiate', tex:'\\begin{aligned}g(t)=\\frac{\\d x}{\\d t}&=\\begin{cases}1,&-2<t<-1\\\\-1,&1<t<2\\\\0,&\\text{elsewhere}\\end{cases}\\\\&=p(t+1.5)-p(t-1.5)\\end{aligned}',
+        note:'The left ramp rises with slope $1$ and the right ramp falls with slope $-1$. Here $p(t)=1$ on $|t|<\\tfrac12$, so each pulse has width $1$ and centre $\\mp1.5$.'}]},
     {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 2 · Transform the pulses', tex:'\\begin{aligned}G(j\\omega)&=e^{j1.5\\omega}P(j\\omega)-e^{-j1.5\\omega}P(j\\omega)\\\\&=2j\\sin(1.5\\omega)\\cdot\\frac{2\\sin(\\omega/2)}{\\omega}=\\frac{4j\\sin(1.5\\omega)\\sin(\\omega/2)}{\\omega}\\end{aligned}',
+        note:'A shift by $t_0$ multiplies by $e^{-j\\omega t_0}$, so $t_0=-1.5$ gives $e^{j1.5\\omega}$. $P(j\\omega)=2\\sin(\\omega/2)/\\omega$ is the pulse pair with $T_1=\\tfrac12$, and $e^{j\\theta}-e^{-j\\theta}=2j\\sin\\theta$.'}]}
+  ]}
+]},
+
+{ id:'m5-props-deriv-ex-x', module:'M5', nav:'Worked example · transform by differentiation (2/2)', title:'Transform by Differentiation (2/2)', src:'p. 53',
+  objective:'Integrate the transform of the derivative back to X and check it against the area of the trapezoid.',
+  keywords:'worked example integration property G over j omega area check real even trapezoid spectrum', slide:true, steps:1, blocks:[
+  {t:'eyebrow', text:'Module 5 · Worked example', src:'p. 53'},
+  {t:'title', text:'Transform by Differentiation (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>{
+      const X=w=>Math.abs(w)<1e-9?3:4*Math.sin(1.5*w)*Math.sin(w/2)/(w*w);
+      const a=AX({xr:[-13,13],yr:[-0.6,3.4],xlabel:'\\omega\\;(\\text{rad/s})',xpi:PI,ylabel:'X(j\\omega)',yticksOverride:[1,2,3]});
+      a.curve(X,{color:C.in,n:2400});
+      a.point(0,3,{color:C.coral,r:4.2});
+      return a.svg(); },
+      caption:'The transform of the trapezoid is real and even. Its value at $\\omega=0$ is $3$, the area of $x(t)$.'}
+  ], right:[
+    {t:'eq', key:true, label:'Step 3 · Integrate back', tex:'\\begin{aligned}X(j\\omega)&=\\frac{G(j\\omega)}{j\\omega}+\\pi G(j0)\\,\\delta(\\omega)\\\\&=\\frac{4j\\sin(1.5\\omega)\\sin(\\omega/2)}{j\\omega\\cdot\\omega}+0\\\\&=\\frac{4\\sin(1.5\\omega)\\sin(\\omega/2)}{\\omega^{2}}\\end{aligned}',
+      note:'$x$ is the running integral of $g$. $G(j0)=\\int g\\,\\d t=1\\cdot1-1\\cdot1=0$, so the impulse term drops out. The $j$ cancels.'},
+    {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Check', html:'For small $\\omega$, $\\sin(1.5\\omega)\\approx1.5\\omega$ and $\\sin(\\omega/2)\\approx\\omega/2$, so $X(j0)=4\\cdot1.5\\cdot0.5=3$. The trapezoid has area $\\tfrac12(2+4)\\cdot1=3$. $X$ is real and even, as $x$ is.'}]}
   ]}
 ]},
@@ -26600,35 +26622,55 @@ codeScene({ id:'m5-code-props', nav:'Properties', title:'Properties in Code', sr
   ]}
 ]},
 
-{ id:'m5-conv-ex', module:'M5', nav:'Worked example · two exponentials', title:'Convolution of Two Exponentials', src:'p. 57',
-  objective:'Solve an LTI problem by transform and partial fractions, and check the peak.',
-  keywords:'worked example LTI two exponentials partial fractions cover-up peak log 2 quarter', slide:true, steps:3, blocks:[
+{ id:'m5-conv-ex', module:'M5', nav:'Worked example · two exponentials (1/2)', title:'Convolution of Two Exponentials (1/2)', src:'p. 57',
+  objective:'Multiply the two transforms and find the partial-fraction coefficients by the cover-up rule.',
+  keywords:'worked example LTI two exponentials product of transforms partial fractions cover-up coefficients', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 5 · Worked example', src:'p. 57'},
-  {t:'title', text:'Convolution of Two Exponentials'},
+  {t:'title', text:'Convolution of Two Exponentials (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
-    {t:'fig', frame:true, grow:true,
-      frames:{labels:['$x(t)$ and $h(t)$','$y(t)=x(t)*h(t)$']},
-      svg:v=>{
-      const f=cl(v?v.frame:0);
-      const a=AX({xr:[-0.9,6],yr:[-0.1,1.2],xlabel:'t\\;(\\text{s})',ylabel:'\\text{amplitude}',yticksOverride:[0,0.25,0.5,1],ytickfmt:v=>String(v)});
-      fade(a,1-f,()=>{ a.curve(t=>t<0?0:Math.exp(-t),{color:C.in,n:2000});
-        a.curve(t=>t<0?0:Math.exp(-2*t),{color:C.h,n:2000}); });
-      fade(a,f,()=>{ a.curve(t=>t<0?0:Math.exp(-t),{color:C.in,dash:'9 6',n:2000});
-        a.curve(t=>t<0?0:Math.exp(-t)-Math.exp(-2*t),{color:C.out,n:2000});
-        a.point(Math.log(2),0.25,{color:C.coral,r:4.2}); });
+    {t:'fig', frame:true, grow:true, svg:()=>{
+      const a=AX({xr:[-0.9,6],yr:[-0.1,1.2],xlabel:'t\\;(\\text{s})',ylabel:'\\text{amplitude}',yticksOverride:[0,0.5,1],ytickfmt:v=>String(v)});
+      a.curve(t=>t<0?0:Math.exp(-t),{color:C.in,n:2000});
+      a.curve(t=>t<0?0:Math.exp(-2*t),{color:C.h,n:2000});
       return a.svg(); },
-      caption:'For $a=1$, $b=2$. The output starts at $0$ and peaks at $0.25$ when $t=\\ln2\\approx0.693$ s.'},
-    {t:'legend', items:[['in','$x(t)$'],['h','$h(t)$'],['out','$y(t)$']]}
+      caption:'The input and the impulse response for $a=1$, $b=2$. Both start at $1$ at $t=0$ and decay.'},
+    {t:'legend', items:[['in','$x(t)$'],['h','$h(t)$']]}
   ], right:[
-    {t:'note', kind:'def', head:'Given', html:'$x(t)=e^{-at}u(t)$ and $h(t)=e^{-bt}u(t)$, with $a,b>0$ and $a\\neq b$.<div class="nsep"></div>What is $y(0)$?',
+    {t:'note', kind:'def', head:'Given', html:'$x(t)=e^{-at}u(t)$ and $h(t)=e^{-bt}u(t)$, with $a,b>0$ and $a\\neq b$. Find $y(t)=x(t)*h(t)$.<div class="nsep"></div>What is $y(0)$?',
       ask:{key:'m5-conv-ex', choices:['$0$','$1$','$1/(a+b)$'], answer:0}},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'def', head:'Method', html:'<ol class="steps"><li>Multiply: $Y=\\dfrac{1}{(a+j\\omega)(b+j\\omega)}=\\dfrac{A}{a+j\\omega}+\\dfrac{B}{b+j\\omega}$.</li><li>Cover-up: multiply by $(a+j\\omega)$ and put $j\\omega=-a$. So $A=\\dfrac{1}{b-a}$ and $B=-A$.</li></ol>'}]},
+      {t:'note', kind:'def', head:'Method', html:'<ol class="steps"><li>Transform both signals and multiply them.</li><li>Split the product into partial fractions.</li><li>Invert each fraction with a known pair.</li></ol>'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', key:true, tex:'y(t)=\\frac{e^{-at}-e^{-bt}}{b-a}\\,u(t)', label:'Solution',
-        note:'Each term inverts with $e^{-ct}u(t)\\leftrightarrow1/(c+j\\omega)$.'}]},
+      {t:'eq', label:'Step 1 · Multiply the transforms', tex:'\\begin{aligned}Y(j\\omega)&=X(j\\omega)\\,H(j\\omega)=\\frac{1}{a+j\\omega}\\cdot\\frac{1}{b+j\\omega}\\\\&=\\frac{A}{a+j\\omega}+\\frac{B}{b+j\\omega}\\end{aligned}',
+        note:'Each factor is the pair $e^{-ct}u(t)\\leftrightarrow1/(c+j\\omega)$, $c>0$. The poles differ, since $a\\neq b$.'}]},
     {t:'reveal', at:3, items:[
-      {t:'note', kind:'def', head:'Check', html:'$y(0)=0$: two causal signals do not overlap at $t=0$. For $a=1$, $b=2$, $y\'(t)=0$ at $t=\\ln2$, where $y=\\tfrac12-\\tfrac14=0.25$.'}]}
+      {t:'eq', label:'Step 2 · Cover-up', tex:'\\begin{aligned}A&=\\Bigl[(a+j\\omega)\\,Y(j\\omega)\\Bigr]_{j\\omega=-a}=\\frac{1}{b-a}\\\\B&=\\Bigl[(b+j\\omega)\\,Y(j\\omega)\\Bigr]_{j\\omega=-b}=\\frac{1}{a-b}=-A\\end{aligned}',
+        note:'Multiply by $a+j\\omega$ and set $j\\omega=-a$: the $B$ term vanishes. The same move gives $B$.'}]}
+  ]}
+]},
+
+{ id:'m5-conv-ex-y', module:'M5', nav:'Worked example · two exponentials (2/2)', title:'Convolution of Two Exponentials (2/2)', src:'p. 57',
+  objective:'Invert the partial fractions, then check the start value and the peak of the output.',
+  keywords:'worked example inverse transform two exponentials output peak log 2 quarter check', slide:true, steps:2, blocks:[
+  {t:'eyebrow', text:'Module 5 · Worked example', src:'p. 57'},
+  {t:'title', text:'Convolution of Two Exponentials (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>{
+      const a=AX({xr:[-0.9,6],yr:[-0.1,1.2],xlabel:'t\\;(\\text{s})',ylabel:'\\text{amplitude}',yticksOverride:[0,0.25,0.5,1],ytickfmt:v=>String(v)});
+      a.curve(t=>t<0?0:Math.exp(-t),{color:C.in,dash:'9 6',n:2000});
+      a.curve(t=>t<0?0:Math.exp(-t)-Math.exp(-2*t),{color:C.out,n:2000});
+      a.point(Math.log(2),0.25,{color:C.coral,r:4.2});
+      return a.svg(); },
+      caption:'For $a=1$, $b=2$. The output starts at $0$ and peaks at $0.25$ when $t=\\ln2\\approx0.693$ s.'},
+    {t:'legend', items:[['in','$x(t)$'],['out','$y(t)$']]}
+  ], right:[
+    {t:'eq', label:'Step 3 · Invert each fraction', tex:'\\begin{aligned}y(t)&=A\\,e^{-at}u(t)+B\\,e^{-bt}u(t)\\\\&=\\frac{1}{b-a}\\,e^{-at}u(t)-\\frac{1}{b-a}\\,e^{-bt}u(t)\\\\&=\\frac{e^{-at}-e^{-bt}}{b-a}\\,u(t)\\end{aligned}',
+      note:'Use $1/(c+j\\omega)\\leftrightarrow e^{-ct}u(t)$ once with $c=a$ and once with $c=b$, then put in $A$ and $B=-A$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 4 · Locate the peak, $a=1$, $b=2$', tex:'\\begin{aligned}y(t)&=e^{-t}-e^{-2t},\\qquad t\\ge0\\\\y\'(t)&=-e^{-t}+2e^{-2t}=e^{-t}\\bigl(2e^{-t}-1\\bigr)=0\\\\e^{-t}&=\\tfrac12\\;\\Longrightarrow\\;t=\\ln2\\approx0.693\\ \\text{s}\\\\y\'\'(\\ln2)&=e^{-t}-4e^{-2t}=\\tfrac12-1=-\\tfrac12<0\\\\y(\\ln2)&=\\tfrac12-\\tfrac14=0.25\\end{aligned}',
+        note:'$e^{-t}>0$, so only $2e^{-t}-1$ can vanish. $y\'\'<0$ there, so the point is a maximum. At $t=\\ln2$, $e^{-t}=\\tfrac12$ and $e^{-2t}=\\tfrac14$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'note', kind:'def', head:'Check', html:'$y(0)=\\dfrac{1-1}{b-a}=0$: two causal signals do not overlap at $t=0$. Directly, $y(t)=\\int_0^t e^{-a\\tau}e^{-b(t-\\tau)}\\,\\d\\tau$ gives the same formula.'}]}
   ]}
 ]},
 
@@ -26680,9 +26722,10 @@ codeScene({ id:'m5-code-props', nav:'Properties', title:'Properties in Code', sr
     {t:'note', kind:'def', head:'Given', html:'$X(j\\omega)=2$ on $|\\omega|\\le4\\pi$ and $H(j\\omega)=3$ on $|\\omega|\\le2\\pi$, both zero beyond.<div class="nsep"></div>What height does $Y(j\\omega)$ have?',
       ask:{key:'m5-conv-lpf', choices:['$6$','$5$','$3$'], answer:0}},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'def', head:'Method', html:'Multiply the spectra frequency by frequency, then invert with the pair $A$ on $|\\omega|<W$ $\\leftrightarrow A\\sin(Wt)/(\\pi t)$.'}]},
+      {t:'note', kind:'def', head:'Method', html:'<ol class="steps"><li>Multiply the spectra frequency by frequency.</li><li>Invert the product with the synthesis integral.</li></ol>'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', key:true, tex:'Y(j\\omega)=\\begin{cases}6,&|\\omega|\\le2\\pi\\\\0,&|\\omega|>2\\pi\\end{cases}\\qquad y(t)=\\frac{6\\sin(2\\pi t)}{\\pi t}', label:'Solution'}]},
+      {t:'eq', key:true, tex:'\\begin{aligned}Y(j\\omega)&=X(j\\omega)H(j\\omega)=\\begin{cases}2\\cdot3=6,&|\\omega|\\le2\\pi\\\\0,&|\\omega|>2\\pi\\end{cases}\\\\y(t)&=\\frac{1}{2\\pi}\\int_{-2\\pi}^{2\\pi}6\\,e^{j\\omega t}\\,\\d\\omega=\\frac{6}{2\\pi}\\Bigl[\\frac{e^{j\\omega t}}{jt}\\Bigr]_{-2\\pi}^{2\\pi}\\\\&=\\frac{6}{2\\pi}\\cdot\\frac{e^{j2\\pi t}-e^{-j2\\pi t}}{jt}=\\frac{6\\sin(2\\pi t)}{\\pi t},\\qquad t\\neq0\\end{aligned}', label:'Solution',
+        note:'$H=0$ beyond $2\\pi$, so the product is zero there even where $X=2$. In line 2, $e^{j\\theta}-e^{-j\\theta}=2j\\sin\\theta$ with $\\theta=2\\pi t$.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Check', html:'Each peak is its band area over $2\\pi$: $x(0)=2\\cdot8\\pi/2\\pi=8$, $h(0)=6$, $y(0)=6\\cdot4\\pi/2\\pi=12$. The output is the tallest signal, because the peak counts area, not height.'}]}
   ]}
@@ -26808,10 +26851,10 @@ codeScene({ id:'m5-code-props', nav:'Properties', title:'Properties in Code', sr
     {t:'note', kind:'def', head:'Given', html:'$x(t)=\\dfrac{\\sin(2\\pi t)}{\\pi t}$, so $X(j\\omega)=1$ on $|\\omega|<2\\pi$, and $z(t)=x(t)\\cos(4\\pi t)$.<div class="nsep"></div>Where is the upper band of $Z(j\\omega)$?',
       ask:{key:'m5-am-sinc', choices:['$2\\pi\\le\\omega\\le6\\pi$','$4\\pi\\le\\omega\\le6\\pi$','$|\\omega|\\le6\\pi$'], answer:0}},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'def', head:'Method', html:'Two half-height copies of $X$, centred at $+4\\pi$ and $-4\\pi$. The upper one runs from $4\\pi-2\\pi$ to $4\\pi+2\\pi$.'}]},
+      {t:'note', kind:'def', head:'Method', html:'<ol class="steps"><li>Write the carrier as two exponentials.</li><li>Shift $X$ with the frequency-shift property.</li><li>Find where each copy is nonzero.</li></ol>'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', key:true, tex:'Z(j\\omega)=0.5\\quad\\text{on}\\quad 2\\pi\\le|\\omega|\\le6\\pi,\\qquad 0\\ \\text{elsewhere}', label:'Solution',
-        note:'Each copy is $4\\pi$ wide, as wide as $X$. Together they occupy $8\\pi$.'}]},
+      {t:'eq', key:true, tex:'\\begin{aligned}z(t)&=\\tfrac12x(t)\\,e^{j4\\pi t}+\\tfrac12x(t)\\,e^{-j4\\pi t}\\\\Z(j\\omega)&=\\tfrac12X\\bigl(j(\\omega-4\\pi)\\bigr)+\\tfrac12X\\bigl(j(\\omega+4\\pi)\\bigr)\\\\|\\omega-4\\pi|<2\\pi&\\iff2\\pi<\\omega<6\\pi\\\\Z(j\\omega)&=0.5\\quad\\text{on}\\quad 2\\pi\\le|\\omega|\\le6\\pi,\\qquad 0\\ \\text{elsewhere}\\end{aligned}', label:'Solution',
+        note:'Euler gives line 1, and $e^{j\\omega_0t}x(t)\\leftrightarrow X(j(\\omega-\\omega_0))$ gives line 2. The lower copy is the mirror image, on $-6\\pi<\\omega<-2\\pi$.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Check', html:'Multiply $z$ by the carrier again: one pair of copies returns to the origin and adds to $X/2$. A low-pass filter on $|\\omega|<2\\pi$ recovers $x$, up to the factor $\\tfrac12$.'}]}
   ]}
@@ -26840,9 +26883,10 @@ codeScene({ id:'m5-code-props', nav:'Properties', title:'Properties in Code', sr
     {t:'note', kind:'def', head:'Given', html:'$X(j\\omega)=1$ on $\\pi\\le|\\omega|\\le3\\pi$, and $z(t)=x(t)\\cos(2\\pi t)$.<div class="nsep"></div>What is $Z(j0)$?',
       ask:{key:'m5-am-overlap', choices:['$1$','$0.5$','$0$'], answer:0}},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'def', head:'Method', html:'<ol class="steps"><li>Shift $X$ up by $2\\pi$: material on $-\\pi\\le\\omega\\le\\pi$ and $3\\pi\\le\\omega\\le5\\pi$.</li><li>Shift it down by $2\\pi$: $-5\\pi\\le\\omega\\le-3\\pi$ and again $-\\pi\\le\\omega\\le\\pi$. Halve both.</li></ol>'}]},
+      {t:'note', kind:'def', head:'Method', html:'<ol class="steps"><li>Write the carrier as two exponentials, so $Z$ is two half-height shifted copies of $X$.</li><li>Find the support of each copy.</li><li>Add the copies where they meet.</li></ol>'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', key:true, tex:'Z(j\\omega)=\\begin{cases}1,&|\\omega|\\le\\pi\\\\0.5,&3\\pi\\le|\\omega|\\le5\\pi\\\\0,&\\text{elsewhere}\\end{cases}', label:'Solution'}]},
+      {t:'eq', key:true, tex:'\\begin{aligned}Z(j\\omega)&=\\tfrac12X\\bigl(j(\\omega-2\\pi)\\bigr)+\\tfrac12X\\bigl(j(\\omega+2\\pi)\\bigr)\\\\\\text{up by }2\\pi&:\\ -\\pi\\le\\omega\\le\\pi\\ \\text{and}\\ 3\\pi\\le\\omega\\le5\\pi\\\\\\text{down by }2\\pi&:\\ -5\\pi\\le\\omega\\le-3\\pi\\ \\text{and}\\ -\\pi\\le\\omega\\le\\pi\\\\Z(j\\omega)&=\\begin{cases}\\tfrac12+\\tfrac12=1,&|\\omega|\\le\\pi\\\\0.5,&3\\pi\\le|\\omega|\\le5\\pi\\\\0,&\\text{elsewhere}\\end{cases}\\end{aligned}', label:'Solution',
+        note:'Each band of $X$, $\\pi\\le|\\omega|\\le3\\pi$, moves by $\\pm2\\pi$. On $|\\omega|\\le\\pi$ both copies are present and their heights add.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'warn', head:'Copies and overlap are different events', html:'Copies appear at every carrier and do no harm. Overlap happens only when the carrier is low enough for the copies to meet; once added, they cannot be separated. Sampling raises the same question.'}]}
   ]}
@@ -26923,35 +26967,50 @@ codeScene({ id:'m5-code-props', nav:'Properties', title:'Properties in Code', sr
   ]}
 ]},
 
-{ id:'m5-sinc2', module:'M5', nav:'Products of sincs', title:'Square of a Sinc', src:'p. 61',
-  objective:'Convolve a band with itself and read the triangle and its peak.',
-  keywords:'sinc squared triangle convolution of rectangles apex 2 peak 4 bandwidth doubles', slide:true, steps:3, blocks:[
+{ id:'m5-sinc2', module:'M5', nav:'Products of sincs (1/2)', title:'Square of a Sinc (1/2)', src:'p. 61',
+  objective:'Write the spectrum of a squared signal as a convolution and find the overlap of the two bands.',
+  keywords:'sinc squared multiplication property convolution of rectangles overlap length', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 5 · Worked example', src:'p. 61'},
-  {t:'title', text:'Square of a Sinc'},
+  {t:'title', text:'Square of a Sinc (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
-    {t:'fig', frame:true, grow:true,
-      frames:{labels:['$x(t)$ and $x^{2}(t)$','$Z(j\\omega)$: apex $2$ on $|\\omega|\\le4\\pi$']},
-      svg:v=>{
-      const f=cl(v?v.frame:0);
-      if(f<0.5){
-        const a=AX({xr:[-1.6,1.6],yr:[-0.8,4.6],xlabel:'t\\;(\\text{s})',ylabel:'\\text{amplitude}',yticksOverride:[2,4]});
-        fade(a,1-2*f,()=>{ a.curve(t=>lpfTime(t,2*PI),{color:C.in,dash:'9 6',n:2400});
-          a.curve(t=>Math.pow(lpfTime(t,2*PI),2),{color:C.out,n:2400}); });
-        return a.svg(); }
-      const a=AX({xr:[-16,16],yr:[-0.2,2.5],xlabel:'\\omega\\;(\\text{rad/s})',xpi:PI,ylabel:'Z(j\\omega)',yticksOverride:[1,2]});
-      fade(a,2*f-1,()=>{ const tri=w=>Math.abs(w)<4*PI?2*(1-Math.abs(w)/(4*PI)):0;
-        a.area(tri,-16,16,{color:C.out+'29',n:900}); a.curve(tri,{color:C.out,n:2400}); });
+    {t:'fig', frame:true, grow:true, svg:()=>{
+      const a=AX({xr:[-1.6,1.6],yr:[-0.8,4.6],xlabel:'t\\;(\\text{s})',ylabel:'\\text{amplitude}',yticksOverride:[2,4]});
+      a.curve(t=>lpfTime(t,2*PI),{color:C.in,dash:'9 6',n:2400});
+      a.curve(t=>Math.pow(lpfTime(t,2*PI),2),{color:C.out,n:2400});
       return a.svg(); },
-      caption:'The signal peaks at $2$ and its square at $4$. The spectrum of the square is a triangle twice as wide as $X$.'}
+      caption:'The signal peaks at $2$ and its square at $4$. The square is never negative.'},
+    {t:'legend', items:[['in','$x(t)$'],['out','$z(t)=x^{2}(t)$']]}
   ], right:[
-    {t:'note', kind:'def', head:'Given', html:'$x(t)=\\dfrac{\\sin(2\\pi t)}{\\pi t}$, so $X(j\\omega)=1$ on $|\\omega|<2\\pi$, and $z(t)=x^{2}(t)$.<div class="nsep"></div>What is $Z(j0)$?',
+    {t:'note', kind:'def', head:'Given', html:'$x(t)=\\dfrac{\\sin(2\\pi t)}{\\pi t}$, so $X(j\\omega)=1$ on $|\\omega|<2\\pi$, and $z(t)=x^{2}(t)$. Find $Z(j\\omega)$.<div class="nsep"></div>What is $Z(j0)$?',
       ask:{key:'m5-sinc2', choices:['$2$','$4\\pi$','$1$'], answer:0}},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'def', head:'Method', html:'Multiplication in time is convolution in frequency, with $\\tfrac{1}{2\\pi}$. A band convolved with itself is a triangle of apex $2A^{2}\\omega_0=4\\pi$ on $|\\omega|\\le4\\pi$.'}]},
+      {t:'note', kind:'def', head:'Method', html:'<ol class="steps"><li>Multiplication in time is convolution in frequency, with the factor $\\tfrac{1}{2\\pi}$.</li><li>The integrand is $1$ where the two bands overlap, so the integral is the overlap length.</li><li>Scale by $\\tfrac{1}{2\\pi}$.</li></ol>'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', key:true, tex:'Z(j\\omega)=\\frac{1}{2\\pi}\\,(X*X)(j\\omega)=2\\left(1-\\frac{|\\omega|}{4\\pi}\\right),\\quad |\\omega|\\le4\\pi', label:'Solution'}]},
+      {t:'eq', label:'Step 1 · Multiplication property', tex:'Z(j\\omega)=\\frac{1}{2\\pi}\\int_{-\\infty}^{\\infty}X(j\\theta)\\,X\\bigl(j(\\omega-\\theta)\\bigr)\\,\\d\\theta',
+        note:'$X(j\\theta)=1$ for $-2\\pi<\\theta<2\\pi$. $X\\bigl(j(\\omega-\\theta)\\bigr)=1$ for $\\omega-2\\pi<\\theta<\\omega+2\\pi$.'}]},
     {t:'reveal', at:3, items:[
-      {t:'note', kind:'def', head:'Check', html:'$z(0)=x(0)^{2}=4$. Through the transform, $\\tfrac{1}{2\\pi}\\int Z\\,\\d\\omega=\\tfrac{1}{2\\pi}\\cdot\\tfrac12\\cdot8\\pi\\cdot2=4$.'}]}
+      {t:'eq', label:'Step 2 · Overlap length, $0\\le\\omega\\le4\\pi$', tex:'\\begin{aligned}\\int_{-\\infty}^{\\infty}X(j\\theta)\\,X\\bigl(j(\\omega-\\theta)\\bigr)\\,\\d\\theta&=\\int_{\\omega-2\\pi}^{2\\pi}1\\,\\d\\theta\\\\&=\\bigl[\\theta\\bigr]_{\\omega-2\\pi}^{2\\pi}=2\\pi-(\\omega-2\\pi)=4\\pi-\\omega\\end{aligned}',
+        note:'For $\\omega\\ge0$ the overlap runs from the larger lower edge, $\\omega-2\\pi$, to the smaller upper edge, $2\\pi$. For $\\omega>4\\pi$ the bands do not meet and the integral is $0$.'}]}
+  ]}
+]},
+
+{ id:'m5-sinc2-z', module:'M5', nav:'Products of sincs (2/2)', title:'Square of a Sinc (2/2)', src:'p. 61',
+  objective:'Scale the overlap into the triangle spectrum and check its area against the peak of the square.',
+  keywords:'sinc squared triangle apex 2 bandwidth doubles area check peak 4', slide:true, steps:1, blocks:[
+  {t:'eyebrow', text:'Module 5 · Worked example', src:'p. 61'},
+  {t:'title', text:'Square of a Sinc (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>{
+      const a=AX({xr:[-16,16],yr:[-0.2,2.5],xlabel:'\\omega\\;(\\text{rad/s})',xpi:PI,ylabel:'Z(j\\omega)',yticksOverride:[1,2]});
+      const tri=w=>Math.abs(w)<4*PI?2*(1-Math.abs(w)/(4*PI)):0;
+      a.area(tri,-16,16,{color:C.out+'29',n:900}); a.curve(tri,{color:C.out,n:2400});
+      return a.svg(); },
+      caption:'The spectrum of the square is a triangle of apex $2$, twice as wide as $X$.'}
+  ], right:[
+    {t:'eq', key:true, label:'Step 3 · Scale, and use symmetry', tex:'Z(j\\omega)=\\frac{4\\pi-|\\omega|}{2\\pi}=2\\left(1-\\frac{|\\omega|}{4\\pi}\\right),\\quad |\\omega|\\le4\\pi,\\qquad 0\\ \\text{beyond}',
+      note:'The overlap for $\\omega<0$ is the mirror image, so $\\omega$ becomes $|\\omega|$. At $\\omega=0$ the apex is $4\\pi/2\\pi=2$.'},
+    {t:'reveal', at:1, items:[
+      {t:'note', kind:'def', head:'Check', html:'$z(0)=x(0)^{2}=2^{2}=4$. Through the transform, $z(0)=\\tfrac{1}{2\\pi}\\int Z\\,\\d\\omega=\\tfrac{1}{2\\pi}\\cdot\\tfrac12\\cdot8\\pi\\cdot2=4$. The two agree.'}]}
   ]}
 ]},
 
@@ -27062,11 +27121,11 @@ codeScene({ id:'m5-code-conv', nav:'Convolution and multiplication', title:'Conv
   ]}
 ]},
 
-{ id:'m5-diffeq-ex', module:'M5', nav:'Worked example · simple poles', title:'Partial Fractions with Distinct Poles', src:'p. 63',
-  objective:'Invert a rational H with distinct poles and check the result.',
-  keywords:'worked example partial fractions simple poles cover-up impulse response half half', slide:true, steps:3, blocks:[
+{ id:'m5-diffeq-ex', module:'M5', nav:'Worked example · simple poles (1/2)', title:'Partial Fractions with Distinct Poles (1/2)', src:'p. 63',
+  objective:'Read the frequency response off the equation, factor it, and find the partial-fraction coefficients.',
+  keywords:'worked example partial fractions simple poles factor denominator cover-up coefficients half half', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 5 · Worked example', src:'p. 63'},
-  {t:'title', text:'Partial Fractions with Distinct Poles'},
+  {t:'title', text:'Partial Fractions with Distinct Poles (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const h=t=>t<0?0:0.5*Math.exp(-t)+0.5*Math.exp(-3*t);
@@ -27077,15 +27136,38 @@ codeScene({ id:'m5-code-conv', nav:'Convolution and multiplication', title:'Conv
       return a.svg(); },
       caption:'The impulse response. It starts at $1$ and its area is $2/3$.'}
   ], right:[
-    {t:'note', kind:'def', head:'Given', html:'$H(j\\omega)=\\dfrac{j\\omega+2}{(j\\omega+1)(j\\omega+3)}$, from the equation on the previous slide.<div class="nsep"></div>What is $h(0^{+})$?',
+    {t:'note', kind:'def', head:'Given', html:'$y\'\'+4y\'+3y=x\'+2x$, the equation on the previous slide. Find $h(t)$.<div class="nsep"></div>What is $h(0^{+})$?',
       ask:{key:'m5-diffeq-ex', choices:['$1$','$2/3$','$0$'], answer:0}},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'def', head:'Method', html:'<ol class="steps"><li>Write $s=j\\omega$ for the algebra: $\\dfrac{s+2}{(s+1)(s+3)}=\\dfrac{A}{s+1}+\\dfrac{B}{s+3}$.</li><li>Cover-up: $A=\\dfrac{s+2}{s+3}\\Big|_{s=-1}=\\dfrac12$ and $B=\\dfrac{s+2}{s+1}\\Big|_{s=-3}=\\dfrac12$.</li></ol>'}]},
+      {t:'note', kind:'def', head:'Method', html:'<ol class="steps"><li>Read $H(j\\omega)$ off the coefficients and factor it.</li><li>Split it by the cover-up rule.</li><li>Invert each fraction.</li></ol>'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', key:true, tex:'h(t)=\\left[\\tfrac12e^{-t}+\\tfrac12e^{-3t}\\right]u(t)', label:'Solution',
-        note:'Each fraction inverts with $e^{-ct}u(t)\\leftrightarrow1/(c+j\\omega)$.'}]},
+      {t:'eq', label:'Step 1 · Read and factor', tex:'\\begin{aligned}H(j\\omega)&=\\frac{j\\omega+2}{(j\\omega)^{2}+4(j\\omega)+3}\\\\&=\\frac{j\\omega+2}{(j\\omega+1)(j\\omega+3)}\\end{aligned}',
+        note:'Each derivative becomes a factor $j\\omega$. The roots of $s^{2}+4s+3$ are $-1$ and $-3$.'}]},
     {t:'reveal', at:3, items:[
-      {t:'note', kind:'def', head:'Check', html:'$H(j0)=2/3$, and $\\int_0^\\infty h\\,\\d t=\\tfrac12+\\tfrac16=\\tfrac23$. $h(0^{+})=\\tfrac12+\\tfrac12=1$. $h$ is absolutely integrable, so the system is stable.'}]}
+      {t:'eq', label:'Step 2 · Cover-up, with $s=j\\omega$', tex:'\\begin{aligned}\\frac{s+2}{(s+1)(s+3)}&=\\frac{A}{s+1}+\\frac{B}{s+3}\\\\A=\\frac{s+2}{s+3}\\Big|_{s=-1}&=\\frac{1}{2},\\qquad B=\\frac{s+2}{s+1}\\Big|_{s=-3}=\\frac{-1}{-2}=\\frac{1}{2}\\end{aligned}',
+        note:'Cover the factor of each pole, then set $s$ where that factor is zero.'}]}
+  ]}
+]},
+
+{ id:'m5-diffeq-ex-h', module:'M5', nav:'Worked example · simple poles (2/2)', title:'Partial Fractions with Distinct Poles (2/2)', src:'p. 63',
+  objective:'Invert the two fractions and check the impulse response three ways.',
+  keywords:'worked example inverse transform impulse response check DC gain area initial value stability', slide:true, steps:1, blocks:[
+  {t:'eyebrow', text:'Module 5 · Worked example', src:'p. 63'},
+  {t:'title', text:'Partial Fractions with Distinct Poles (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>{
+      const h=t=>t<0?0:0.5*Math.exp(-t)+0.5*Math.exp(-3*t);
+      const a=AX({xr:[-0.5,6],yr:[-0.1,1.2],xlabel:'t\\;(\\text{s})',ylabel:'h(t)',yticksOverride:[0,0.5,1]});
+      a.area(h,0,6,{color:C.h+'29',n:900});
+      a.curve(h,{color:C.h,n:2400});
+      a.point(0,1,{color:C.coral,r:4.2});
+      return a.svg(); },
+      caption:'The impulse response. It starts at $1$ and its area is $2/3$.'}
+  ], right:[
+    {t:'eq', key:true, label:'Step 3 · Invert each fraction', tex:'\\begin{aligned}H(j\\omega)&=\\frac{1/2}{j\\omega+1}+\\frac{1/2}{j\\omega+3}\\\\h(t)&=\\left[\\tfrac12e^{-t}+\\tfrac12e^{-3t}\\right]u(t)\\end{aligned}',
+      note:'Each fraction inverts with $e^{-ct}u(t)\\leftrightarrow1/(c+j\\omega)$, once with $c=1$ and once with $c=3$.'},
+    {t:'reveal', at:1, items:[
+      {t:'note', kind:'def', head:'Check', html:'<ol class="steps"><li>Start: $h(0^{+})=\\tfrac12+\\tfrac12=1$.</li><li>Area: $\\int_0^\\infty h\\,\\d t=\\tfrac12\\cdot1+\\tfrac12\\cdot\\tfrac13=\\tfrac23$, and $H(j0)=\\tfrac{2}{1\\cdot3}=\\tfrac23$. They agree, since $H(j0)=\\int h\\,\\d t$.</li><li>Both terms decay, so $h$ is absolutely integrable and the system is stable.</li></ol>'}]}
   ]}
 ]},
 
@@ -28332,8 +28414,8 @@ codeScene({ id:'m6-code-transform', nav:'Building the transform', title:'The DTF
       {t:'eq', tex:'X(e^{j\\omega})=\\sum_{n=0}^{\\infty}a^{n}e^{-j\\omega n}=\\sum_{n=0}^{\\infty}\\bigl(\\underbrace{ae^{-j\\omega}}_{r}\\bigr)^{n}', label:'The sum',
         note:'$|r|=|a|$, and an infinite geometric series converges only for $|r|<1$.'}]},
     {t:'reveal', at:3, items:[
-      {t:'eq', key:true, tex:'a^{n}u[n]\\;\\longleftrightarrow\\;\\frac{1}{1-ae^{-j\\omega}},\\qquad |a|<1', label:'Solution',
-        note:'The sum of $r^{n}$ from $n=0$ is $1/(1-r)$.'}]}
+      {t:'eq', key:true, tex:'\\begin{aligned}X(e^{j\\omega})&=\\frac{1}{1-r}=\\frac{1}{1-ae^{-j\\omega}},\\qquad |r|=|a|<1\\\\a^{n}u[n]&\\;\\longleftrightarrow\\;\\frac{1}{1-ae^{-j\\omega}},\\qquad |a|<1\\end{aligned}', label:'Solution',
+        note:'The infinite geometric sum $\\sum_{n=0}^{\\infty}r^{n}=1/(1-r)$ holds for $|r|<1$. Put back $r=ae^{-j\\omega}$.'}]}
   ]}
 ]},
 
@@ -31771,7 +31853,7 @@ codeScene({ id:'m7-code-sampler', nav:'The sampler', title:'The Sampler in Code'
     {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Method', html:'<ol class="steps"><li>Rate: $\\omega_s=2\\pi/T$.</li><li>Guard band: $\\omega_s-2\\omega_M$, which must be positive.</li><li>Copy height: $1/T$ times the peak of $X$.</li></ol>'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', key:true, tex:'\\begin{aligned}T_1&:\\ \\omega_s=5\\pi,\\ \\text{guard}=+\\pi,\\ 1/T_1=2.5\\\\T_2&:\\ \\omega_s=4\\pi,\\ \\text{guard}=0,\\ 1/T_2=2\\\\T_3&:\\ \\omega_s=3\\pi,\\ \\text{guard}=-\\pi,\\ 1/T_3=1.5\\end{aligned}', label:'Solution',
+      {t:'eq', key:true, tex:'\\begin{aligned}T_1&:\\ \\omega_s=\\tfrac{2\\pi}{0.40}=5\\pi,\\ \\ \\text{guard}=5\\pi-4\\pi=+\\pi,\\ \\ \\tfrac{1}{T_1}=2.5\\\\T_2&:\\ \\omega_s=\\tfrac{2\\pi}{0.50}=4\\pi,\\ \\ \\text{guard}=4\\pi-4\\pi=0,\\ \\ \\tfrac{1}{T_2}=2\\\\T_3&:\\ \\omega_s=\\tfrac{2\\pi}{2/3}=3\\pi,\\ \\ \\text{guard}=3\\pi-4\\pi=-\\pi,\\ \\ \\tfrac{1}{T_3}=1.5\\end{aligned}', label:'Solution',
         note:'Only $T_1$ is safe. $T_2$ sits on the boundary, and at $T_3$ the copies overlap by $\\pi$ rad/s.'}]}
   ]}
 ]},
@@ -32700,12 +32782,12 @@ codeScene({ id:'m7-code-recon', nav:'Reconstruction', title:'Reconstruction in C
 ]},
 
 /* ------------------------------------------------------ the p.87 style example */
-{ id:'m7-ex-alias', module:'M7', nav:'Worked example · three periods', title:'Aliasing at Three Sampling Periods', src:'p. 87',
+{ id:'m7-ex-alias', module:'M7', nav:'Worked example · three periods (1/2)', title:'Aliasing at Three Sampling Periods (1/2)', src:'p. 87',
   objective:'Test three sampling periods against the Nyquist rate of the signal actually being sampled.',
   keywords:'worked example cos(2 pi t) three periods verdict comparison bandwidth nyquist rate 4 pi alias cos(pi t)',
   slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 7 · Worked example', src:'p. 87'},
-  {t:'title', text:'Aliasing at Three Sampling Periods'},
+  {t:'title', text:'Aliasing at Three Sampling Periods (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$T_1=1/4$ s: $\\omega_s=8\\pi$ rad/s','$T_2=1/3$ s: $\\omega_s=6\\pi$ rad/s','$T_3=2/3$ s: $\\omega_s=3\\pi$ rad/s']},
@@ -32728,18 +32810,20 @@ codeScene({ id:'m7-code-recon', nav:'Reconstruction', title:'Reconstruction in C
     {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Method', html:'<ol class="steps"><li>Compute $\\omega_s=2\\pi/T$.</li><li>Compare it with the Nyquist rate $2\\omega_M=4\\pi$ rad/s.</li><li>If it fails, find the line inside $|\\omega|<\\omega_s/2$.</li></ol>'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'\\begin{aligned}T_1=\\tfrac14:&\\;\\;\\omega_s=8\\pi>4\\pi\\;\\checkmark,&&\\omega_c=4\\pi,&&x_r(t)=\\cos(2\\pi t)\\\\T_2=\\tfrac13:&\\;\\;\\omega_s=6\\pi>4\\pi\\;\\checkmark,&&\\omega_c=3\\pi,&&x_r(t)=\\cos(2\\pi t)\\\\T_3=\\tfrac23:&\\;\\;\\omega_s=3\\pi<4\\pi\\;\\times,&&\\omega_c=1.5\\pi,&&x_r(t)=\\cos(\\pi t)\\end{aligned}'}]},
+      {t:'eq', label:'Step 1 · Rate and Nyquist test', tex:'\\begin{aligned}T_1=\\tfrac14:&\\quad\\omega_s=\\frac{2\\pi}{1/4}=8\\pi>4\\pi\\\\T_2=\\tfrac13:&\\quad\\omega_s=\\frac{2\\pi}{1/3}=6\\pi>4\\pi\\\\T_3=\\tfrac23:&\\quad\\omega_s=\\frac{2\\pi}{2/3}=3\\pi<4\\pi\\end{aligned}',
+        note:'The test uses the Nyquist rate of this signal, $2\\omega_M=4\\pi$ rad/s. $T_1$ and $T_2$ pass; $T_3$ fails, so it aliases.'}]},
     {t:'reveal', at:3, items:[
-      {t:'note', kind:'err', head:'Common error', html:'Using another signal’s Nyquist rate. Against $6\\pi$, row two becomes the boundary $6\\pi\\ge6\\pi$, which the theorem excludes.'}]}
+      {t:'eq', label:'Step 2 · Filter output for $T_1$ and $T_2$', tex:'\\begin{aligned}T_1:&\\quad\\omega_c=\\tfrac{8\\pi}{2}=4\\pi>2\\pi\\;\\Rightarrow\\;x_r(t)=\\cos(2\\pi t)\\\\T_2:&\\quad\\omega_c=\\tfrac{6\\pi}{2}=3\\pi>2\\pi\\;\\Rightarrow\\;x_r(t)=\\cos(2\\pi t)\\end{aligned}',
+        note:'The lines at $\\pm2\\pi$ lie inside the cutoff, and the nearest copy line, $\\omega_s-2\\pi$, lies outside it. The filter returns $x(t)$. The next slide treats $T_3$.'}]}
   ]}
 ]},
 
-{ id:'m7-ex-alias-b', module:'M7', nav:'Three periods · the alias', title:'The Alias at $T_3=2/3$ s', src:'p. 87',
+{ id:'m7-ex-alias-b', module:'M7', nav:'Worked example · three periods (2/2)', title:'Aliasing at Three Sampling Periods (2/2)', src:'p. 87',
   objective:'Locate the surviving line at the undersampled period and check it against the samples.',
   keywords:'alias line omega_s minus omega_0 pi inside cutoff 1.5 pi check samples cos(4 pi n/3) cos(2 pi n/3) same numbers',
   slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 7 · Worked example', src:'p. 87'},
-  {t:'title', text:'The Alias at $T_3=2/3$ s'},
+  {t:'title', text:'Aliasing at Three Sampling Periods (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const span=5.5*PI;
@@ -32764,12 +32848,12 @@ codeScene({ id:'m7-code-recon', nav:'Reconstruction', title:'Reconstruction in C
 ]},
 
 /* ------------------------------------------------------------ two components */
-{ id:'m7-hw-alias', module:'M7', nav:'Worked example · partial aliasing', title:'Partial Aliasing of Two Cosines', src:'p. 87',
+{ id:'m7-hw-alias', module:'M7', nav:'Worked example · partial aliasing (1/2)', title:'Partial Aliasing of Two Cosines (1/2)', src:'p. 87',
   objective:'Sample a two-component signal below its Nyquist rate and identify both surviving lines.',
   keywords:'two components cos(pi t) cos(3 pi t) T = 2/5 omega_s 5 pi cutoff 2.5 pi baseband copy lines alias 2 pi frames',
   slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 7 · Worked example', src:'p. 87'},
-  {t:'title', text:'Partial Aliasing of Two Cosines'},
+  {t:'title', text:'Partial Aliasing of Two Cosines (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$X(j\\omega)$: lines at $\\pm\\pi$ and $\\pm3\\pi$','sampling at $\\omega_s=5\\pi$ adds the copies','the filter keeps $|\\omega|<2.5\\pi$']},
@@ -32785,20 +32869,21 @@ codeScene({ id:'m7-code-recon', nav:'Reconstruction', title:'Reconstruction in C
     {t:'note', kind:'def', head:'Given', html:'$x(t)=\\cos(\\pi t)+\\cos(3\\pi t)$, so $\\omega_M=3\\pi$ and the Nyquist rate is $6\\pi$ rad/s. It is sampled at $T=2/5$ s.<div class="nsep"></div>Which frequencies does $x_r(t)$ contain?',
       ask:{key:'m7-hw-alias', choices:['$\\pi$ and $3\\pi$','$\\pi$ and $2\\pi$','$\\pi$ only'], answer:1}},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'def', head:'Method', html:'<ol class="steps"><li>$\\omega_s=2\\pi/T=5\\pi<6\\pi$, so aliasing occurs.</li><li>The cutoff is $\\omega_c=\\omega_s/2=2.5\\pi$.</li><li>List the lines inside $|\\omega|<2.5\\pi$.</li></ol>'}]},
+      {t:'note', kind:'def', head:'Method', html:'<ol class="steps"><li>Compute $\\omega_s$ and the cutoff $\\omega_c=\\omega_s/2$.</li><li>List every line of the sampled spectrum near the band.</li><li>Keep the lines inside $|\\omega|<\\omega_c$.</li></ol>'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'warn', head:'Which lines survive', html:'<div class="cmp"><div><span class="cmp-h">Baseband</span>$\\pi$ is inside and kept. $3\\pi$ is outside and removed.</div><div><span class="cmp-h">Copies</span>$\\omega_s-3\\pi=2\\pi$ is inside and kept. $\\omega_s-\\pi=4\\pi$ is removed.</div></div>'}]},
+      {t:'eq', label:'Step 1 · Rate, cutoff and lines', tex:'\\begin{aligned}\\omega_s&=\\frac{2\\pi}{2/5}=5\\pi<6\\pi,\\qquad\\omega_c=\\frac{5\\pi}{2}=2.5\\pi\\\\k=0&:\\ \\pm\\pi,\\ \\pm3\\pi\\\\k=\\pm1&:\\ \\pm(5\\pi-\\pi)=\\pm4\\pi,\\ \\pm(5\\pi-3\\pi)=\\pm2\\pi\\\\\\text{kept}&:\\ \\pm\\pi,\\ \\pm2\\pi\\end{aligned}',
+        note:'Each copy $k$ moves every line by $k\\omega_s$. Lines further out, such as $5\\pi+\\pi$ and $5\\pi+3\\pi$, lie beyond $2.5\\pi$. So do $3\\pi$ and $4\\pi$.'}]},
     {t:'reveal', at:3, items:[
       {t:'eq', label:'Solution · recovered spectrum', tex:'\\begin{aligned}X_r(j\\omega)={}&\\pi\\bigl[\\delta(\\omega-\\pi)+\\delta(\\omega+\\pi)\\bigr]\\\\&+\\pi\\bigl[\\delta(\\omega-2\\pi)+\\delta(\\omega+2\\pi)\\bigr]\\end{aligned}'}]}
   ]}
 ]},
 
-{ id:'m7-hw-alias-b', module:'M7', nav:'Partial aliasing · the recovered signal', title:'Recovered Signal of Two Cosines', src:'p. 87',
+{ id:'m7-hw-alias-b', module:'M7', nav:'Worked example · partial aliasing (2/2)', title:'Partial Aliasing of Two Cosines (2/2)', src:'p. 87',
   objective:'Invert the recovered spectrum, check it against the samples, and name which component moved.',
   keywords:'inverse transform x_r(t) cos(pi t) + cos(2 pi t) check samples cos(6 pi n/5) cos(4 pi n/5) identify each component',
   slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 7 · Worked example', src:'p. 87'},
-  {t:'title', text:'Recovered Signal of Two Cosines'},
+  {t:'title', text:'Partial Aliasing of Two Cosines (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$x(t)$ and its samples, $T=2/5$ s','$x_r(t)$ through the same samples']},
@@ -33356,7 +33441,8 @@ codeScene({ id:'m7-code-alias', nav:'Aliasing in practice', title:'Aliasing in C
     {t:'eq', label:'The cutoff in rad/s and in Hz', tex:'\\omega_c=\\frac{\\Omega_c}{T}=\\Omega_c\\,f_s,\\qquad f_c=\\frac{\\omega_c}{2\\pi}=\\frac{\\Omega_c}{2\\pi}\\,f_s',
       note:'The filter stores only $\\Omega_c$. The sampling rate decides where it acts.'},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'ok', head:'Solution · $\\Omega_c=\\pi/4$', html:'At $f_s=8$ kHz, $\\omega_c=\\tfrac{\\pi}{4}\\cdot8000=2000\\pi$ rad/s and $f_c=1$ kHz. At $44.1$ kHz the same filter cuts at $5.5125$ kHz.<span class="val"><b>$f_c=f_s/8$</b><small>for $\\Omega_c=\\pi/4$</small></span>'}]},
+      {t:'eq', label:'Solution · $\\Omega_c=\\pi/4$', tex:'\\begin{aligned}f_s=8\\ \\text{kHz}:&\\quad\\omega_c=\\tfrac{\\pi}{4}\\cdot8000=2000\\pi\\ \\text{rad/s},\\qquad f_c=\\frac{2000\\pi}{2\\pi}=1\\ \\text{kHz}\\\\f_s=44.1\\ \\text{kHz}:&\\quad f_c=\\frac{\\pi/4}{2\\pi}\\cdot44.1=\\frac{44.1}{8}=5.5125\\ \\text{kHz}\\end{aligned}',
+        note:'With $\\Omega_c=\\pi/4$ the factor $\\Omega_c/2\\pi$ is $1/8$, so $f_c=f_s/8$ at every rate.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'warn', head:'Same numbers, another filter', html:'A sound card that changes its rate moves every cutoff with it. A digital filter is designed for the rate it runs at.'}]},
     {t:'reveal', at:3, items:[
@@ -34486,13 +34572,13 @@ CONTENT.SECTIONS = {
         'm5-real-periodic','m5-lab-v','m5-code-periodic'] },
     { n:'5.4', title:'Properties',                               ids:[
         'm5-props-1','m5-props-shift-ex','m5-props-freq','m5-props-conj','m5-props-evenodd','m5-props-dfreq','m5-props-diff',
-        'm5-step','m5-props-int','m5-props-deriv-ex','m5-props-scale','m5-props-scale-b','m5-props-scale-ex','m5-duality','m5-duality-ex',
+        'm5-step','m5-props-int','m5-props-deriv-ex','m5-props-deriv-ex-x','m5-props-scale','m5-props-scale-b','m5-props-scale-ex','m5-duality','m5-duality-ex',
         'm5-parseval','m5-parseval-b','m5-parseval-ex','m5-real-props','m5-lab-w','m5-code-props'] },
     { n:'5.5', title:'Convolution and multiplication',           ids:[
-        'm5-conv','m5-systems','m5-conv-ex','m5-conv-ex-b','m5-conv-lpf','m5-mult','m5-am','m5-am-b','m5-am-sinc',
-        'm5-am-overlap','m5-demod','m5-tune','m5-sinc2','m5-sinc2-b','m5-real-conv','m5-lab-x','m5-code-conv'] },
+        'm5-conv','m5-systems','m5-conv-ex','m5-conv-ex-y','m5-conv-ex-b','m5-conv-lpf','m5-mult','m5-am','m5-am-b','m5-am-sinc',
+        'm5-am-overlap','m5-demod','m5-tune','m5-sinc2','m5-sinc2-z','m5-sinc2-b','m5-real-conv','m5-lab-x','m5-code-conv'] },
     { n:'5.6', title:'Systems from a differential equation',     ids:[
-        'm5-diffeq','m5-diffeq-ex','m5-diffeq-ex-b','m5-partial','m5-diffeq-b','m5-diffeq-b2',
+        'm5-diffeq','m5-diffeq-ex','m5-diffeq-ex-h','m5-diffeq-ex-b','m5-partial','m5-diffeq-b','m5-diffeq-b2',
         'm5-real-diffeq','m5-lab-y','m5-code-diffeq'] },
     { n:'5.7', title:'Summary',                                  ids:[
         'm5-tables','m5-pairs','m5-quick','m5-synth','m5-projects'] }
@@ -34678,16 +34764,16 @@ CONTENT.BOOK = {
   'm5-ex-sinus-b':'4.2', 'm5-ex-imptrain':'4.2',
   'm5-props-1':'4.3.1, 4.3.2', 'm5-props-shift-ex':'4.3.2', 'm5-props-freq':'4.3.2',
   'm5-props-conj':'4.3.3', 'm5-props-evenodd':'4.3.3', 'm5-props-int':'4.3.4',
-  'm5-props-diff':'4.3.4', 'm5-step':'4.3.4', 'm5-props-deriv-ex':'4.3.4', 'm5-props-scale':'4.3.5',
+  'm5-props-diff':'4.3.4', 'm5-step':'4.3.4', 'm5-props-deriv-ex':'4.3.4', 'm5-props-deriv-ex-x':'4.3.4', 'm5-props-scale':'4.3.5',
   'm5-props-scale-ex':'4.3.5', 'm5-duality':'4.3.6', 'm5-duality-ex':'4.3.6',
   'm5-parseval':'4.3.7', 'm5-parseval-ex':'4.3.7', 'm5-parseval-b':'4.3.7',
   'm5-props-dfreq':'4.3.4', 'm5-props-scale-b':'4.3.5', 'm5-real-props':'4.3',
   'm5-conv':'4.4', 'm5-systems':'4.4.1', 'm5-conv-ex':'4.4.1', 'm5-conv-lpf':'4.4.1', 'm5-mult':'4.5',
   'm5-am':'4.5.1', 'm5-am-sinc':'4.5.1', 'm5-am-overlap':'4.5.1', 'm5-demod':'4.5', 'm5-tune':'4.5.1', 'm5-sinc2':'4.4.1',
-  'm5-conv-ex-b':'4.4.1', 'm5-am-b':'4.5.1', 'm5-sinc2-b':'4.4.1', 'm5-real-conv':'4.4, 4.5',
+  'm5-conv-ex-b':'4.4.1', 'm5-conv-ex-y':'4.4.1', 'm5-sinc2-z':'4.4.1', 'm5-am-b':'4.5.1', 'm5-sinc2-b':'4.4.1', 'm5-real-conv':'4.4, 4.5',
   'm5-tables':'4.6', 'm5-pairs':'4.6',
   'm5-diffeq':'4.7', 'm5-diffeq-ex':'4.7', 'm5-partial':'4.7',
-  'm5-diffeq-ex-b':'4.7', 'm5-real-diffeq':'4.7', 'm5-quick':'4.8', 'm5-synth':'4.8', 'm5-projects':'4.8',
+  'm5-diffeq-ex-b':'4.7', 'm5-diffeq-ex-h':'4.7', 'm5-real-diffeq':'4.7', 'm5-quick':'4.8', 'm5-synth':'4.8', 'm5-projects':'4.8',
   'm5-diffeq-b':'4.7', 'm5-diffeq-b2':'4.7', 'm5-lab-h':'4.2',
   'm5-real-transform':'4.1', 'm5-ex-sinus-c':'4.2', 'm5-real-periodic':'4.2', 'm5-ex-exp-b':'4.1.3', 'm5-rect-sinc-b':'4.1.3', 'm5-real-pairs':'4.1.3', 'm5-lab-u':'4.1.1', 'm5-code-transform':'4.1', 'm5-code-pairs':'4.2',
   'm5-lab-v':'4.2', 'm5-code-periodic':'4.2', 'm5-lab-w':'4.3', 'm5-code-props':'4.3',

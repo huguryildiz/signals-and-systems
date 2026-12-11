@@ -836,9 +836,9 @@ REAL_CONVSUM,
     {t:'reveal', at:1, items:[
       {t:'eq', tex:'y(t)=\\int_{0}^{t}\\tau\\,\\d\\tau=\\Bigl[\\tfrac12\\tau^{2}\\Bigr]_{0}^{t}=\\tfrac12t^{2}', label:'Case II · $0<t<1$'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', tex:'\\begin{aligned}y(t)&=\\int_{t-1}^{t}\\tau\\,\\d\\tau=\\tfrac12t^{2}-\\tfrac12(t-1)^{2}\\\\&=t-\\tfrac12\\end{aligned}', label:'Case III · $1<t<2$'}]},
+      {t:'eq', tex:'\\begin{aligned}y(t)&=\\int_{t-1}^{t}\\tau\\,\\d\\tau=\\Bigl[\\tfrac12\\tau^{2}\\Bigr]_{t-1}^{t}=\\tfrac12t^{2}-\\tfrac12(t-1)^{2}\\\\&=\\tfrac12t^{2}-\\tfrac12\\bigl(t^{2}-2t+1\\bigr)=t-\\tfrac12\\end{aligned}', label:'Case III · $1<t<2$'}]},
     {t:'reveal', at:3, items:[
-      {t:'eq', tex:'\\begin{aligned}y(t)&=\\int_{t-1}^{2}\\tau\\,\\d\\tau=2-\\tfrac12(t-1)^{2}\\\\&=-\\tfrac12t^{2}+t+\\tfrac32\\end{aligned}', label:'Case IV · $2<t<3$'}]}
+      {t:'eq', tex:'\\begin{aligned}y(t)&=\\int_{t-1}^{2}\\tau\\,\\d\\tau=\\Bigl[\\tfrac12\\tau^{2}\\Bigr]_{t-1}^{2}=\\tfrac12\\cdot2^{2}-\\tfrac12(t-1)^{2}\\\\&=2-\\tfrac12\\bigl(t^{2}-2t+1\\bigr)=-\\tfrac12t^{2}+t+\\tfrac32\\end{aligned}', label:'Case IV · $2<t<3$'}]}
   ]}
 ]},
 

@@ -468,6 +468,10 @@ chk("M5 y(t) = [e^{-at} - e^{-bt}]/(b-a) u(t)",
     abs(sp.integrate(sp.exp(-1 * tau) * sp.exp(-2 * (0.8 - tau)), (tau, 0, 0.8))
         - (sp.exp(-1 * 0.8) - sp.exp(-2 * 0.8)) / (2 - 1)) < 1e-12)
 tpk = np.log(2)
+chk("M5 y'(t) = -e^{-t} + 2 e^{-2t} vanishes at t = ln 2 (a = 1, b = 2)",
+    abs(-np.exp(-tpk) + 2 * np.exp(-2 * tpk)) < 1e-15)
+chk("M5 y''(ln 2) = e^{-t} - 4 e^{-2t} = -1/2 < 0, so t = ln 2 is a maximum",
+    abs((np.exp(-tpk) - 4 * np.exp(-2 * tpk)) + 0.5) < 1e-15)
 chk("M5 for a = 1, b = 2 the peak is at t = log 2 = 0.693147 with value exactly 1/4",
     abs(tpk - 0.693147) < 5e-7
     and abs((np.exp(-tpk) - np.exp(-2 * tpk)) - 0.25) < 1e-12,
@@ -537,6 +541,13 @@ chk("M5 [sin(2pi t)/(pi t)]^2 has a triangular transform of apex 2 on |w| <= 4 p
     abs((1 / (2 * np.pi)) * 4 * np.pi - 2) < 1e-12)
 chk("M5 the triangle base is |w| <= 2 w_0 = 4 pi",
     abs(2 * 2 * np.pi - 4 * np.pi) < 1e-12)
+# overlap length of two bands of half-width 2pi, for 0 <= w <= 4pi, is 4pi - w
+_th = np.linspace(-8 * np.pi, 8 * np.pi, 1600001)
+_ov = [np.trapezoid(((np.abs(_th) < 2 * np.pi) & (np.abs(wv - _th) < 2 * np.pi)).astype(float), _th)
+       for wv in (0.0, np.pi, 3 * np.pi, 5 * np.pi)]
+chk("M5 the band overlap is 4pi - w on 0 <= w <= 4pi and 0 beyond",
+    max(abs(_ov[0] - 4 * np.pi), abs(_ov[1] - 3 * np.pi), abs(_ov[2] - np.pi), abs(_ov[3])) < 1e-4,
+    ", ".join(f"{v:.5f}" for v in _ov))
 chk("M5 unequal bandwidths give a trapezoid of height 2, flat on |w| <= 2pi, zero beyond 6pi",
     abs((1 / (2 * np.pi)) * 2 * 1 * 1 * min(2 * np.pi, 4 * np.pi) - 2) < 1e-12
     and abs(abs(4 * np.pi - 2 * np.pi) - 2 * np.pi) < 1e-12

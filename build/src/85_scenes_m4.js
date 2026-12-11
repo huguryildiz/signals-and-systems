@@ -1925,8 +1925,8 @@ codeScene({ id:'m4-code-props', nav:'Properties', title:'Properties in Code', sr
       return a.svg(); },
       caption:'The dashed trace is $x(t)$. Sketch the output: the average stays at $1$ and the fast wiggles shrink.'}
   ], right:[
-    {t:'eq', tex:'b_0=1,\\quad b_1=0.1517e^{-j1.263},\\quad b_2=0.0786e^{-j2.984},\\quad b_3=0.0528e^{-j0.418}', label:'One product per harmonic',
-      note:'$b_1=\\tfrac12\\cdot\\tfrac{1}{1+j\\pi}$, $b_2=\\tfrac{1}{2j}\\cdot\\tfrac{1}{1+j2\\pi}$, $b_3=\\tfrac12e^{j\\pi/3}\\cdot\\tfrac{1}{1+j3\\pi}$.'},
+    {t:'eq', tex:'\\begin{aligned}b_0&=1\\cdot H(0)=1\\\\b_1&=\\tfrac12\\cdot\\tfrac{1}{1+j\\pi}=\\tfrac{0.5}{\\sqrt{1+\\pi^{2}}}\\,e^{-j\\tan^{-1}\\pi}=0.1517e^{-j1.263}\\\\b_2&=\\tfrac{1}{2j}\\cdot\\tfrac{1}{1+j2\\pi}=\\tfrac{0.5}{\\sqrt{1+4\\pi^{2}}}\\,e^{-j(\\pi/2+\\tan^{-1}2\\pi)}=0.0786e^{-j2.984}\\\\b_3&=\\tfrac12e^{j\\pi/3}\\cdot\\tfrac{1}{1+j3\\pi}=\\tfrac{0.5}{\\sqrt{1+9\\pi^{2}}}\\,e^{j(\\pi/3-\\tan^{-1}3\\pi)}=0.0528e^{-j0.418}\\end{aligned}', label:'One product per harmonic',
+      note:'Each $b_k=a_kH(jk\\pi)$. The magnitudes divide; the angles subtract $\\tan^{-1}k\\pi$, and $\\tfrac{1}{2j}$ adds $-\\pi/2$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', key:true, tex:'y(t)=1+0.303\\cos(\\pi t-1.263)+0.157\\cos(2\\pi t-2.984)+0.106\\cos(3\\pi t-0.418)', label:'Solution'}]},
     {t:'reveal', at:2, items:[

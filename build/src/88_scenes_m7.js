@@ -1091,7 +1091,7 @@ codeScene({ id:'m7-code-sampler', nav:'The sampler', title:'The Sampler in Code'
     {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Method', html:'<ol class="steps"><li>Rate: $\\omega_s=2\\pi/T$.</li><li>Guard band: $\\omega_s-2\\omega_M$, which must be positive.</li><li>Copy height: $1/T$ times the peak of $X$.</li></ol>'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', key:true, tex:'\\begin{aligned}T_1&:\\ \\omega_s=5\\pi,\\ \\text{guard}=+\\pi,\\ 1/T_1=2.5\\\\T_2&:\\ \\omega_s=4\\pi,\\ \\text{guard}=0,\\ 1/T_2=2\\\\T_3&:\\ \\omega_s=3\\pi,\\ \\text{guard}=-\\pi,\\ 1/T_3=1.5\\end{aligned}', label:'Solution',
+      {t:'eq', key:true, tex:'\\begin{aligned}T_1&:\\ \\omega_s=\\tfrac{2\\pi}{0.40}=5\\pi,\\ \\ \\text{guard}=5\\pi-4\\pi=+\\pi,\\ \\ \\tfrac{1}{T_1}=2.5\\\\T_2&:\\ \\omega_s=\\tfrac{2\\pi}{0.50}=4\\pi,\\ \\ \\text{guard}=4\\pi-4\\pi=0,\\ \\ \\tfrac{1}{T_2}=2\\\\T_3&:\\ \\omega_s=\\tfrac{2\\pi}{2/3}=3\\pi,\\ \\ \\text{guard}=3\\pi-4\\pi=-\\pi,\\ \\ \\tfrac{1}{T_3}=1.5\\end{aligned}', label:'Solution',
         note:'Only $T_1$ is safe. $T_2$ sits on the boundary, and at $T_3$ the copies overlap by $\\pi$ rad/s.'}]}
   ]}
 ]},
@@ -2020,12 +2020,12 @@ codeScene({ id:'m7-code-recon', nav:'Reconstruction', title:'Reconstruction in C
 ]},
 
 /* ------------------------------------------------------ the p.87 style example */
-{ id:'m7-ex-alias', module:'M7', nav:'Worked example · three periods', title:'Aliasing at Three Sampling Periods', src:'p. 87',
+{ id:'m7-ex-alias', module:'M7', nav:'Worked example · three periods (1/2)', title:'Aliasing at Three Sampling Periods (1/2)', src:'p. 87',
   objective:'Test three sampling periods against the Nyquist rate of the signal actually being sampled.',
   keywords:'worked example cos(2 pi t) three periods verdict comparison bandwidth nyquist rate 4 pi alias cos(pi t)',
   slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 7 · Worked example', src:'p. 87'},
-  {t:'title', text:'Aliasing at Three Sampling Periods'},
+  {t:'title', text:'Aliasing at Three Sampling Periods (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$T_1=1/4$ s: $\\omega_s=8\\pi$ rad/s','$T_2=1/3$ s: $\\omega_s=6\\pi$ rad/s','$T_3=2/3$ s: $\\omega_s=3\\pi$ rad/s']},
@@ -2048,18 +2048,20 @@ codeScene({ id:'m7-code-recon', nav:'Reconstruction', title:'Reconstruction in C
     {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Method', html:'<ol class="steps"><li>Compute $\\omega_s=2\\pi/T$.</li><li>Compare it with the Nyquist rate $2\\omega_M=4\\pi$ rad/s.</li><li>If it fails, find the line inside $|\\omega|<\\omega_s/2$.</li></ol>'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'\\begin{aligned}T_1=\\tfrac14:&\\;\\;\\omega_s=8\\pi>4\\pi\\;\\checkmark,&&\\omega_c=4\\pi,&&x_r(t)=\\cos(2\\pi t)\\\\T_2=\\tfrac13:&\\;\\;\\omega_s=6\\pi>4\\pi\\;\\checkmark,&&\\omega_c=3\\pi,&&x_r(t)=\\cos(2\\pi t)\\\\T_3=\\tfrac23:&\\;\\;\\omega_s=3\\pi<4\\pi\\;\\times,&&\\omega_c=1.5\\pi,&&x_r(t)=\\cos(\\pi t)\\end{aligned}'}]},
+      {t:'eq', label:'Step 1 · Rate and Nyquist test', tex:'\\begin{aligned}T_1=\\tfrac14:&\\quad\\omega_s=\\frac{2\\pi}{1/4}=8\\pi>4\\pi\\\\T_2=\\tfrac13:&\\quad\\omega_s=\\frac{2\\pi}{1/3}=6\\pi>4\\pi\\\\T_3=\\tfrac23:&\\quad\\omega_s=\\frac{2\\pi}{2/3}=3\\pi<4\\pi\\end{aligned}',
+        note:'The test uses the Nyquist rate of this signal, $2\\omega_M=4\\pi$ rad/s. $T_1$ and $T_2$ pass; $T_3$ fails, so it aliases.'}]},
     {t:'reveal', at:3, items:[
-      {t:'note', kind:'err', head:'Common error', html:'Using another signal’s Nyquist rate. Against $6\\pi$, row two becomes the boundary $6\\pi\\ge6\\pi$, which the theorem excludes.'}]}
+      {t:'eq', label:'Step 2 · Filter output for $T_1$ and $T_2$', tex:'\\begin{aligned}T_1:&\\quad\\omega_c=\\tfrac{8\\pi}{2}=4\\pi>2\\pi\\;\\Rightarrow\\;x_r(t)=\\cos(2\\pi t)\\\\T_2:&\\quad\\omega_c=\\tfrac{6\\pi}{2}=3\\pi>2\\pi\\;\\Rightarrow\\;x_r(t)=\\cos(2\\pi t)\\end{aligned}',
+        note:'The lines at $\\pm2\\pi$ lie inside the cutoff, and the nearest copy line, $\\omega_s-2\\pi$, lies outside it. The filter returns $x(t)$. The next slide treats $T_3$.'}]}
   ]}
 ]},
 
-{ id:'m7-ex-alias-b', module:'M7', nav:'Three periods · the alias', title:'The Alias at $T_3=2/3$ s', src:'p. 87',
+{ id:'m7-ex-alias-b', module:'M7', nav:'Worked example · three periods (2/2)', title:'Aliasing at Three Sampling Periods (2/2)', src:'p. 87',
   objective:'Locate the surviving line at the undersampled period and check it against the samples.',
   keywords:'alias line omega_s minus omega_0 pi inside cutoff 1.5 pi check samples cos(4 pi n/3) cos(2 pi n/3) same numbers',
   slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 7 · Worked example', src:'p. 87'},
-  {t:'title', text:'The Alias at $T_3=2/3$ s'},
+  {t:'title', text:'Aliasing at Three Sampling Periods (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const span=5.5*PI;
@@ -2084,12 +2086,12 @@ codeScene({ id:'m7-code-recon', nav:'Reconstruction', title:'Reconstruction in C
 ]},
 
 /* ------------------------------------------------------------ two components */
-{ id:'m7-hw-alias', module:'M7', nav:'Worked example · partial aliasing', title:'Partial Aliasing of Two Cosines', src:'p. 87',
+{ id:'m7-hw-alias', module:'M7', nav:'Worked example · partial aliasing (1/2)', title:'Partial Aliasing of Two Cosines (1/2)', src:'p. 87',
   objective:'Sample a two-component signal below its Nyquist rate and identify both surviving lines.',
   keywords:'two components cos(pi t) cos(3 pi t) T = 2/5 omega_s 5 pi cutoff 2.5 pi baseband copy lines alias 2 pi frames',
   slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 7 · Worked example', src:'p. 87'},
-  {t:'title', text:'Partial Aliasing of Two Cosines'},
+  {t:'title', text:'Partial Aliasing of Two Cosines (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$X(j\\omega)$: lines at $\\pm\\pi$ and $\\pm3\\pi$','sampling at $\\omega_s=5\\pi$ adds the copies','the filter keeps $|\\omega|<2.5\\pi$']},
@@ -2105,20 +2107,21 @@ codeScene({ id:'m7-code-recon', nav:'Reconstruction', title:'Reconstruction in C
     {t:'note', kind:'def', head:'Given', html:'$x(t)=\\cos(\\pi t)+\\cos(3\\pi t)$, so $\\omega_M=3\\pi$ and the Nyquist rate is $6\\pi$ rad/s. It is sampled at $T=2/5$ s.<div class="nsep"></div>Which frequencies does $x_r(t)$ contain?',
       ask:{key:'m7-hw-alias', choices:['$\\pi$ and $3\\pi$','$\\pi$ and $2\\pi$','$\\pi$ only'], answer:1}},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'def', head:'Method', html:'<ol class="steps"><li>$\\omega_s=2\\pi/T=5\\pi<6\\pi$, so aliasing occurs.</li><li>The cutoff is $\\omega_c=\\omega_s/2=2.5\\pi$.</li><li>List the lines inside $|\\omega|<2.5\\pi$.</li></ol>'}]},
+      {t:'note', kind:'def', head:'Method', html:'<ol class="steps"><li>Compute $\\omega_s$ and the cutoff $\\omega_c=\\omega_s/2$.</li><li>List every line of the sampled spectrum near the band.</li><li>Keep the lines inside $|\\omega|<\\omega_c$.</li></ol>'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'warn', head:'Which lines survive', html:'<div class="cmp"><div><span class="cmp-h">Baseband</span>$\\pi$ is inside and kept. $3\\pi$ is outside and removed.</div><div><span class="cmp-h">Copies</span>$\\omega_s-3\\pi=2\\pi$ is inside and kept. $\\omega_s-\\pi=4\\pi$ is removed.</div></div>'}]},
+      {t:'eq', label:'Step 1 · Rate, cutoff and lines', tex:'\\begin{aligned}\\omega_s&=\\frac{2\\pi}{2/5}=5\\pi<6\\pi,\\qquad\\omega_c=\\frac{5\\pi}{2}=2.5\\pi\\\\k=0&:\\ \\pm\\pi,\\ \\pm3\\pi\\\\k=\\pm1&:\\ \\pm(5\\pi-\\pi)=\\pm4\\pi,\\ \\pm(5\\pi-3\\pi)=\\pm2\\pi\\\\\\text{kept}&:\\ \\pm\\pi,\\ \\pm2\\pi\\end{aligned}',
+        note:'Each copy $k$ moves every line by $k\\omega_s$. Lines further out, such as $5\\pi+\\pi$ and $5\\pi+3\\pi$, lie beyond $2.5\\pi$. So do $3\\pi$ and $4\\pi$.'}]},
     {t:'reveal', at:3, items:[
       {t:'eq', label:'Solution · recovered spectrum', tex:'\\begin{aligned}X_r(j\\omega)={}&\\pi\\bigl[\\delta(\\omega-\\pi)+\\delta(\\omega+\\pi)\\bigr]\\\\&+\\pi\\bigl[\\delta(\\omega-2\\pi)+\\delta(\\omega+2\\pi)\\bigr]\\end{aligned}'}]}
   ]}
 ]},
 
-{ id:'m7-hw-alias-b', module:'M7', nav:'Partial aliasing · the recovered signal', title:'Recovered Signal of Two Cosines', src:'p. 87',
+{ id:'m7-hw-alias-b', module:'M7', nav:'Worked example · partial aliasing (2/2)', title:'Partial Aliasing of Two Cosines (2/2)', src:'p. 87',
   objective:'Invert the recovered spectrum, check it against the samples, and name which component moved.',
   keywords:'inverse transform x_r(t) cos(pi t) + cos(2 pi t) check samples cos(6 pi n/5) cos(4 pi n/5) identify each component',
   slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 7 · Worked example', src:'p. 87'},
-  {t:'title', text:'Recovered Signal of Two Cosines'},
+  {t:'title', text:'Partial Aliasing of Two Cosines (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$x(t)$ and its samples, $T=2/5$ s','$x_r(t)$ through the same samples']},
@@ -2676,7 +2679,8 @@ codeScene({ id:'m7-code-alias', nav:'Aliasing in practice', title:'Aliasing in C
     {t:'eq', label:'The cutoff in rad/s and in Hz', tex:'\\omega_c=\\frac{\\Omega_c}{T}=\\Omega_c\\,f_s,\\qquad f_c=\\frac{\\omega_c}{2\\pi}=\\frac{\\Omega_c}{2\\pi}\\,f_s',
       note:'The filter stores only $\\Omega_c$. The sampling rate decides where it acts.'},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'ok', head:'Solution · $\\Omega_c=\\pi/4$', html:'At $f_s=8$ kHz, $\\omega_c=\\tfrac{\\pi}{4}\\cdot8000=2000\\pi$ rad/s and $f_c=1$ kHz. At $44.1$ kHz the same filter cuts at $5.5125$ kHz.<span class="val"><b>$f_c=f_s/8$</b><small>for $\\Omega_c=\\pi/4$</small></span>'}]},
+      {t:'eq', label:'Solution · $\\Omega_c=\\pi/4$', tex:'\\begin{aligned}f_s=8\\ \\text{kHz}:&\\quad\\omega_c=\\tfrac{\\pi}{4}\\cdot8000=2000\\pi\\ \\text{rad/s},\\qquad f_c=\\frac{2000\\pi}{2\\pi}=1\\ \\text{kHz}\\\\f_s=44.1\\ \\text{kHz}:&\\quad f_c=\\frac{\\pi/4}{2\\pi}\\cdot44.1=\\frac{44.1}{8}=5.5125\\ \\text{kHz}\\end{aligned}',
+        note:'With $\\Omega_c=\\pi/4$ the factor $\\Omega_c/2\\pi$ is $1/8$, so $f_c=f_s/8$ at every rate.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'warn', head:'Same numbers, another filter', html:'A sound card that changes its rate moves every cutoff with it. A digital filter is designed for the rate it runs at.'}]},
     {t:'reveal', at:3, items:[
