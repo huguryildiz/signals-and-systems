@@ -195,6 +195,31 @@ chk("M1 dt-sampled: T0 = 17/3 and N0 = 3 T0", 2*sp.pi/(6*sp.pi/17) == sp.Rationa
 chk("M1 dt-sampled frames: 17/3 and 34/3 are not integers, 3*17/3 = 17 is",
     [(sp.Rational(17,3)*m).is_integer for m in (1, 2, 3)] == [False, False, True])
 chk("M1 dt-sampled: fundamental frequency 2pi/17 = w0/3", sp.simplify(2*sp.pi/17 - (6*sp.pi/17)/3) == 0)
+# stepped derivations added to M1 slides
+chk("M1 dt-period-b: N = 10k/3 gives 10/3, 20/3, 10 for k = 1, 2, 3; only k = 3 is an integer",
+    [sp.Rational(10,3)*m for m in (1, 2, 3)] == [sp.Rational(10,3), sp.Rational(20,3), 10]
+    and [(sp.Rational(10,3)*m).is_integer for m in (1, 2, 3)] == [False, False, True])
+chk("M1 periodic-sum: 16 = 2^4, 15 = 3*5, lcm(16,15) = 2^4*3*5 = 240",
+    sp.factorint(16) == {2: 4} and sp.factorint(15) == {3: 1, 5: 1} and sp.ilcm(16, 15) == 2**4*3*5 == 240)
+kk_ = sp.symbols('k', positive=True, integer=True)
+chk("M1 avgpower: with E_T = 2k+1 at T = 2k+1/2, P_T = (2k+1)/(2(2k+1/2)) = (2k+1)/(4k+1) -> 1/2",
+    sp.simplify((2*kk_+1)/(2*(2*kk_+sp.Rational(1,2))) - (2*kk_+1)/(4*kk_+1)) == 0
+    and sp.limit((2*kk_+1)/(4*kk_+1), kk_, sp.oo) == sp.Rational(1,2))
+TT_ = sp.symbols('T', positive=True)
+chk("M1 energy-div: [t/2 + sin(4t)/8]_{-T}^{T} = T + sin(4T)/4",
+    sp.simplify((TT_/2 + sp.sin(4*TT_)/8) - (-TT_/2 + sp.sin(-4*TT_)/8) - (TT_ + sp.sin(4*TT_)/4)) == 0)
+chk("M1 ex-energy: (1/2T)[-e^{-4t}/4]_0^T = (1 - e^{-4T})/(8T) -> 0, and E = 1/4",
+    sp.simplify((1/(2*TT_))*((-sp.exp(-4*TT_)/4) - (-sp.Rational(1,4))) - (1 - sp.exp(-4*TT_))/(8*TT_)) == 0
+    and sp.limit((1 - sp.exp(-4*TT_))/(8*TT_), TT_, sp.oo) == 0
+    and sp.integrate(sp.exp(-4*t), (t, 0, sp.oo)) == sp.Rational(1,4))
+chk("M1 classify-c: (T^3/3)/(2T) = T^2/6", sp.simplify((TT_**3/3)/(2*TT_) - TT_**2/6) == 0)
+chk("M1 dt-sift-b: 1*0 + 2*0 + 3*1 = 3", 1*0 + 2*0 + 3*1 == 3)
+_nn = np.arange(-5, 6); _u = (_nn >= 0).astype(int); _u1 = (_nn >= 1).astype(int)
+chk("M1 dt-impulse-b: u[n] - u[n-1] is 1 at n = 0 and 0 elsewhere", np.array_equal(_u - _u1, (_nn == 0).astype(int)))
+_pul = lambda tt: ((tt > 0) & (tt < 1)).astype(float)
+_tt = np.array([-0.5, 0.5, 1.5, -1.5])
+chk("M1 evenodd-b: unit pulse even part 1/2, 1/2, 0; odd part -1/2, 1/2, 0",
+    np.allclose(0.5*(_pul(_tt) + _pul(-_tt)), [0.5, 0.5, 0, 0]) and np.allclose(0.5*(_pul(_tt) - _pul(-_tt)), [-0.5, 0.5, 0, 0]))
 chk("M1 dt-sampled: no period of cos(6 pi n/17) below 17",
     all(not np.allclose(np.cos(6*np.pi*(nn+m)/17), np.cos(6*np.pi*nn/17)) for m in range(1, 17)))
 chk("M1 predict cos(4 pi n/9) has N0 = 9", N0_of(4, 9) == (9, 2), str(N0_of(4, 9)))

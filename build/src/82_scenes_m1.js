@@ -610,8 +610,8 @@ const SC = [
     {t:'note', kind:'err', head:'Check convergence',
       html:'The integral or the sum may not converge. Calculate the finite-window energy before taking its limit.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', tex:'\\begin{aligned}E_T&=\\int_{-T}^{T}\\cos^{2}(2t)\\,\\d t\\\\&=\\int_{-T}^{T}\\dfrac{1+\\cos(4t)}{2}\\,\\d t\\\\&=T+\\dfrac{\\sin(4T)}{4}\\;\\longrightarrow\\;\\infty\\end{aligned}',
-        label:'Energy over the window', note:'The sine term stays bounded while $T$ grows.'}]},
+      {t:'eq', tex:'\\begin{aligned}E_T&=\\int_{-T}^{T}\\cos^{2}(2t)\\,\\d t\\\\&=\\int_{-T}^{T}\\dfrac{1+\\cos(4t)}{2}\\,\\d t\\\\&=\\Bigl[\\dfrac{t}{2}+\\dfrac{\\sin(4t)}{8}\\Bigr]_{-T}^{T}\\\\&=T+\\dfrac{\\sin(4T)}{4}\\;\\longrightarrow\\;\\infty\\end{aligned}',
+        label:'Energy over the window', note:'Line 2 uses $\\cos^{2}\\theta=\\tfrac12(1+\\cos2\\theta)$. At $-T$, $\\sin(-4T)=-\\sin(4T)$, so the two limits add. The sine term stays bounded while $T$ grows.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'$x(t)=2$ for every $t$.<div class="nsep"></div>What is $E_T$ over $[-T,T]$?',
         ask:{key:'m1-energy-div', choices:['$2T$','$4T$','$8T$'], answer:2,
@@ -649,7 +649,7 @@ const SC = [
       a.note(19.5,0.62,'\\text{square wave}:\\;P_\\infty=1/2',{anchor:'end',color:C.in,fs:14,tex:true});
       a.note(19.5,0.12,'\\text{single pulse}:\\;P_\\infty=0',{anchor:'end',color:C.out,fs:14,tex:true});
       return a.svg(); },
-      caption:'The single pulse is the shaded pulse at $t=0$, with energy $1$. Both averages agree until $T=3/2$. The square wave keeps adding energy, so its average approaches $1/2$. The pulse adds none, so $1/(2T)\\to0$.'}
+      caption:'The single pulse is the shaded pulse at $t=0$, with energy $1$. Both averages agree until $T=3/2$. The square wave keeps adding energy: at $T=2k+\\tfrac12$ the window holds $2k+1$ pulses, so its average is $\\tfrac{2k+1}{4k+1}\\to\\tfrac12$. The pulse adds none, so $1/(2T)\\to0$.'}
   ], right:[
     {t:'eq', tex:'P=\\dfrac{1}{t_2-t_1}\\int_{t_1}^{t_2}p(t)\\,\\d t', label:'Average over a window',
       note:'Divide the energy by the length of the window.'},
@@ -744,7 +744,7 @@ const SC = [
     {t:'eq', tex:'E_T=\\int_{0}^{T}t^{2}\\,\\d t=\\left.\\dfrac{t^{3}}{3}\\right|_{0}^{T}=\\dfrac{T^{3}}{3}\\;\\to\\;\\infty',
       label:'Energy in the window', note:'The lower limit is $0$ because $x(t)=0$ for $t<0$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', key:true, tex:'P_\\infty=\\lim_{T\\to\\infty}\\dfrac{E_T}{2T}=\\lim_{T\\to\\infty}\\dfrac{T^{2}}{6}\\to\\infty',
+      {t:'eq', key:true, tex:'\\begin{aligned}P_\\infty&=\\lim_{T\\to\\infty}\\dfrac{E_T}{2T}=\\lim_{T\\to\\infty}\\dfrac{T^{3}/3}{2T}\\\\&=\\lim_{T\\to\\infty}\\dfrac{T^{2}}{6}\\to\\infty\\end{aligned}',
         label:'Average power', note:'Both quantities diverge, so the ramp is in neither class.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'$x(t)=e^{t}$ for every $t$.<div class="nsep"></div>Which class is it in?',
@@ -770,15 +770,15 @@ const SC = [
       return a.svg(); },
       caption:'The solid curve is $x(t)$. The dashed curve is $|x(t)|^{2}=e^{-4t}$. The shaded area under it is the energy, and it is finite.'},
     {t:'reveal', at:3, items:[
-      {t:'note', kind:'def', head:'Check', html:'Doubling the decay rate halves the energy. For $e^{-at}u(t)$, $E_\\infty=1/(2a)$, so $a=2$ gives $1/4$.'}]}
+      {t:'note', kind:'def', head:'Check', html:'With $e^{-2at}$ in place of $e^{-4t}$, the same steps give $E_\\infty=1/(2a)$ for $e^{-at}u(t)$ with $a>0$, so $a=2$ gives $1/4$.'}]}
   ], right:[
     {t:'note', kind:'def', head:'Given', html:'$x(t)=e^{-2t}$ for $t\\ge 0$, and $0$ for $t<0$.<div class="nsep"></div>Is $x(t)$ an energy signal or a power signal?',
       ask:{key:'m1-ex-energy', choices:['Energy signal','Power signal','Neither'], answer:0}},
     {t:'reveal', at:1, items:[
       {t:'eq', tex:'\\begin{aligned}E_\\infty&=\\int_{-\\infty}^{\\infty}|x(t)|^{2}\\,\\d t\\\\&=\\int_{0}^{\\infty}e^{-4t}\\,\\d t\\\\&=\\left.-\\dfrac{e^{-4t}}{4}\\right|_{0}^{\\infty}=0+\\dfrac{1}{4}=\\dfrac{1}{4}\\end{aligned}', label:'Total energy'},
-      {t:'eq', tex:'\\begin{aligned}P_\\infty&=\\lim_{T\\to\\infty}\\dfrac{1}{2T}\\int_{-T}^{T}|x(t)|^{2}\\,\\d t\\\\&=\\lim_{T\\to\\infty}\\dfrac{1}{2T}\\int_{0}^{T}e^{-4t}\\,\\d t\\\\&=\\lim_{T\\to\\infty}\\dfrac{1-e^{-4T}}{8T}=0\\end{aligned}', label:'Average power'}]},
+      {t:'eq', tex:'\\begin{aligned}P_\\infty&=\\lim_{T\\to\\infty}\\dfrac{1}{2T}\\int_{-T}^{T}|x(t)|^{2}\\,\\d t\\\\&=\\lim_{T\\to\\infty}\\dfrac{1}{2T}\\int_{0}^{T}e^{-4t}\\,\\d t\\\\&=\\lim_{T\\to\\infty}\\dfrac{1}{2T}\\Bigl[-\\dfrac{e^{-4t}}{4}\\Bigr]_{0}^{T}=\\lim_{T\\to\\infty}\\dfrac{1-e^{-4T}}{8T}=0\\end{aligned}', label:'Average power'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'ok', head:'Solution', html:'$E_\\infty=1/4$ J and $P_\\infty=0$ W.<span class="chips"><span class="chip yes">Energy signal</span><span class="chip no">Power signal</span></span>'}]}
+      {t:'note', kind:'ok', head:'Solution', html:'$E_\\infty=1/4$ J. $P_\\infty=0$ W, since $1-e^{-4T}<1$ and $8T\\to\\infty$.<span class="chips"><span class="chip yes">Energy signal</span><span class="chip no">Power signal</span></span>'}]}
   ]},
   {t:'instr', head:'Presenter cue', html:'Ask the class to predict $P_\\infty$ for $x[n]=4$ <em>before</em> revealing step 3. The common guesses are 4 and ∞. Both are worth discussing.'}
 ]},
@@ -1108,7 +1108,7 @@ REAL_ENERGY,
     {t:'eq', key:true, tex:'\\text{(1)}\\quad v(t)=x(t-b)\\qquad\\text{(2)}\\quad y(t)=v(at)=x(at-b)',
       label:'Shift, then scale', note:'Shift by $b$ first. Then scale the result by $a$.'},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'err', head:'The other order', html:'Scaling first, then shifting by $b$, gives $x(at-ab)$. Unless $a=1$, that is a different signal.'}]},
+      {t:'note', kind:'err', head:'The other order', html:'Scaling first gives $w(t)=x(at)$. Shifting $w$ by $b$ gives $w(t-b)=x\\bigl(a(t-b)\\bigr)=x(at-ab)$. Unless $a=1$, that is a different signal.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'$x(t)$ is the signal drawn here.<div class="nsep"></div>Plot $x(3t-5)$.',
         ask:{key:'m1-combined', q:'Predict first: at what time does $y(t)$ take the value $x(0)$?',
@@ -1147,7 +1147,8 @@ REAL_ENERGY,
   ], right:[
     {t:'note', kind:'def', head:'Method', html:'Each original corner $c$ moves to the time that satisfies $3t-5=c$.<ol class="steps"><li>Read the corners of $x(t)$: $c=-2,0,2,4$.</li><li>Solve $3t-5=c$ for $t$ at each corner.</li><li>Carry each height to its new time and join the points.</li></ol>'},
     {t:'reveal', at:1, items:[
-      {t:'eq', tex:'\\begin{aligned}3t-5&=c\\\\t&=\\dfrac{c+5}{3}\\\\c=-2,0,2,4&\\;\\Longrightarrow\\;t=1,\\dfrac53,\\dfrac73,3\\end{aligned}', label:'Map every corner'}]},
+      {t:'eq', tex:'\\begin{aligned}3t-5&=c\\\\3t&=c+5\\\\t&=\\dfrac{c+5}{3}\\\\c=-2,0,2,4&\\;\\Longrightarrow\\;t=\\dfrac33,\\dfrac53,\\dfrac73,\\dfrac93=1,\\dfrac53,\\dfrac73,3\\end{aligned}', label:'Map every corner',
+        note:'Add $5$ to both sides, then divide by $3$. Each height stays with its corner.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'ok', head:'Solution and check', html:'The support is $[1,3]$, so its width is $2=6/3$. At $t=5/3$, $3t-5=0$, so $y(5/3)=x(0)=2$.'}]}
   ]}
@@ -1325,8 +1326,8 @@ REAL_TRANSFORM,
       caption:'$x(t)=\\cos\\bigl(\\tfrac{2\\pi t}{3}\\bigr)+\\sin\\bigl(\\tfrac{\\pi t}{2}\\bigr)$. Drag $T$: the dashed copy $x(t+T)$ lies on $x(t)$ only when $T$ is a multiple of $12$.'},
     {t:'legend', items:[['in','$x(t)$'],['mid','$x(t+T)$',true]]}
   ], right:[
-    {t:'eq', tex:'\\begin{gathered}T=k\\,T_1=m\\,T_2\\quad\\Rightarrow\\quad\\frac{T_1}{T_2}=\\frac{m}{k}\\\\[6pt]\\operatorname{lcm}\\Bigl(\\frac45,\\frac34\\Bigr)=\\operatorname{lcm}\\Bigl(\\frac{16}{20},\\frac{15}{20}\\Bigr)=\\frac{\\operatorname{lcm}(16,15)}{20}=\\frac{240}{20}=12\\end{gathered}', label:'A common period',
-      note:'The sum repeats when both parts repeat together, with integers $k,m\\ge1$, so $T_1/T_2$ must be rational and $T_0=\\operatorname{lcm}(T_1,T_2)$ when no terms cancel. For fractional periods, write both over a common denominator first, as in the second line.'},
+    {t:'eq', tex:'\\begin{gathered}T=k\\,T_1=m\\,T_2\\quad\\Rightarrow\\quad\\frac{T_1}{T_2}=\\frac{m}{k}\\\\[6pt]\\operatorname{lcm}\\Bigl(\\frac45,\\frac34\\Bigr)=\\operatorname{lcm}\\Bigl(\\frac{16}{20},\\frac{15}{20}\\Bigr)=\\frac{\\operatorname{lcm}(16,15)}{20}=\\frac{2^{4}\\cdot3\\cdot5}{20}=\\frac{240}{20}=12\\end{gathered}', label:'A common period',
+      note:'The sum repeats when both parts repeat together, with integers $k,m\\ge1$, so $T_1/T_2$ must be rational and $T_0=\\operatorname{lcm}(T_1,T_2)$ when no terms cancel. For fractional periods, use a common denominator first; in line 2, $16=2^{4}$ and $15=3\\cdot5$ share no prime.'},
     {t:'reveal', at:1, items:[
       {t:'eq', tex:'\\begin{aligned}T_1&=\\frac{2\\pi}{2\\pi/3}=3,\\qquad T_2=\\frac{2\\pi}{\\pi/2}=4\\\\T_0&=\\operatorname{lcm}(3,4)=3\\cdot4=12\\end{aligned}', label:'For the signal on the left',
         note:'$3$ and $4=2^2$ share no prime factor, so the lcm is their product: four periods of the cosine and three of the sine.'}]},
@@ -1440,8 +1441,9 @@ REAL_TRANSFORM,
       caption:'A unit pulse on $0<t<1$ and its mirror $x(-t)$ (dashed). The shaded blocks are the two halves: $\\tfrac12 x(t)$ on the right and $\\tfrac12 x(-t)$ on the left. The even part adds them; the odd part subtracts the mirror, so the left block flips below the axis. Adding the second and third rows gives back the first at every $t$.'},
     {t:'legend', items:[['h','$x(t)$'],['in','$\\Ev\\{x(t)\\}$'],['mid','$\\Od\\{x(t)\\}$']]}
   ], right:[
-    {t:'eq', tex:'\\Ev\\{x(t)\\}=\\tfrac12 x(t)+\\tfrac12 x(-t)', label:'Even part'},
-    {t:'eq', tex:'\\Od\\{x(t)\\}=\\tfrac12 x(t)-\\tfrac12 x(-t)', label:'Odd part'},
+    {t:'eq', tex:'\\Ev\\{x(t)\\}=\\tfrac12 x(t)+\\tfrac12 x(-t)=\\begin{cases}\\tfrac12(0+1)=\\tfrac12,&-1<t<0\\\\\\tfrac12(1+0)=\\tfrac12,&0<t<1\\\\0,&\\text{otherwise}\\end{cases}', label:'Even part'},
+    {t:'eq', tex:'\\Od\\{x(t)\\}=\\tfrac12 x(t)-\\tfrac12 x(-t)=\\begin{cases}\\tfrac12(0-1)=-\\tfrac12,&-1<t<0\\\\\\tfrac12(1-0)=\\tfrac12,&0<t<1\\\\0,&\\text{otherwise}\\end{cases}', label:'Odd part',
+      note:'$x(-t)=1$ on $-1<t<0$. The two pulses do not overlap, so on each interval only one of them is non-zero.'},
     {t:'reveal', at:1, items:[
       {t:'eq', key:true, tex:'\\begin{aligned}\\Ev\\{x(t)\\}+\\Od\\{x(t)\\}&=\\tfrac12[x(t)+x(-t)]+\\tfrac12[x(t)-x(-t)]\\\\&=\\tfrac12[2x(t)]\\\\&=x(t)\\end{aligned}', label:'Decomposition',
         note:'The $x(-t)$ terms cancel. The same construction works for $x[n]$.'}]},
@@ -1571,9 +1573,10 @@ REAL_PERIODIC,
     {t:'legend', items:[['h','$u[n]$'],['mid','$-u[n-1]$']], at:'tl'}
   ], right:[
     {t:'eq', key:true, side:true, tex:'\\delta[n]=u[n]-u[n-1]', label:'First difference',
-      note:'The delay cancels the flat part of the step and leaves one sample.'},
+      note:'For $n\\ge1$, $1-1=0$. At $n=0$, $1-0=1$. For $n<0$, $0-0=0$. One sample is left.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', key:true, tex:'u[n]=\\sum_{k=0}^{\\infty}\\delta[n-k]', label:'Running sum'}]},
+      {t:'eq', key:true, tex:'\\begin{aligned}u[n]&=\\sum_{k=0}^{\\infty}\\delta[n-k]\\\\u[n]-u[n-1]&=\\sum_{k=0}^{\\infty}\\delta[n-k]-\\sum_{k=1}^{\\infty}\\delta[n-k]=\\delta[n]\\end{aligned}', label:'Running sum',
+        note:'$\\delta[n-k]$ is $1$ only at $n=k$, so for $n\\ge0$ exactly one term is $1$, and for $n<0$ none is. In line 2, $u[n-1]=\\sum_{r=0}^{\\infty}\\delta[n-1-r]$; put $k=r+1$ and it is the same sum with $k\\ge1$, so only the $k=0$ term is left.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'The two operations invert each other', html:'A first difference reverses a running sum. A running sum reverses a first difference. They are the discrete-time forms of differentiation and integration.'}]},
     {t:'reveal', at:3, items:[
@@ -1690,7 +1693,8 @@ REAL_PERIODIC,
     {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Method', html:'Multiply by $\\delta[n-2]$ to keep the sample at $n=2$. Then sum that sequence.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', tex:'\\begin{aligned}x[n]\\delta[n-2]&=x[2]\\delta[n-2]=3\\delta[n-2]\\\\\\sum_{n=-\\infty}^{\\infty}x[n]\\delta[n-2]&=x[0](0)+x[1](0)+x[2](1)\\\\&=3\\end{aligned}', label:'Solution'}]},
+      {t:'eq', tex:'\\begin{aligned}x[n]\\delta[n-2]&=x[2]\\delta[n-2]=3\\delta[n-2]\\\\\\sum_{n=-\\infty}^{\\infty}x[n]\\delta[n-2]&=x[0](0)+x[1](0)+x[2](1)\\\\&=1\\cdot0+2\\cdot0+3\\cdot1=3\\end{aligned}', label:'Solution',
+        note:'$\\delta[n-2]$ is $1$ at $n=2$ and $0$ at every other $n$.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Check', html:'The sampled result is a sequence. The sifted result is the number 3.'}]}
   ]}
@@ -2173,7 +2177,8 @@ REAL_IMPULSE,
     {t:'note', kind:'def', head:'Given', html:'$x[n]=e^{j(3\\pi/5)n}$.<div class="nsep"></div>Find $N_0$. Take the smallest positive integer $k$ that makes $N$ an integer.',
       ask:{key:'m1-dt-period-b', choices:['$N_0=10/3$','$N_0=5$','$N_0=10$','Not periodic'], answer:2}},
     {t:'reveal', at:1, items:[
-      {t:'eq', tex:'\\begin{aligned}N&=\\dfrac{2\\pi k}{\\omega_0}\\\\&=\\dfrac{2\\pi k}{3\\pi/5}\\\\&=\\dfrac{10}{3}k\\end{aligned}', label:'Substitute the frequency'}]},
+      {t:'eq', tex:'\\begin{aligned}N&=\\dfrac{2\\pi k}{\\omega_0}\\\\&=\\dfrac{2\\pi k}{3\\pi/5}\\\\&=\\dfrac{10}{3}k\\\\k=1,2,3&:\\quad N=\\dfrac{10}{3},\\;\\dfrac{20}{3},\\;10\\end{aligned}', label:'Substitute the frequency',
+        note:'$10/3$ and $20/3$ are not integers. $k=3$ is the first value that gives an integer.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'ok', head:'Solution', html:'The smallest such $k$ is 3, so<span class="val"><b>$N_0=10$</b><small>fundamental period</small></span>'}]},
     {t:'reveal', at:3, items:[
@@ -2210,8 +2215,8 @@ REAL_IMPULSE,
       caption:'Step through the frames. The dashed line marks the end of one, two and three cycles of $\\cos(6\\pi t/17)$. Only after three cycles does it fall on a sample, so $N_0=17$.'}
   ], right:[
     {t:'note', kind:'def', head:'Samples of a curve', html:'$x[n]$ takes the values of $\\cos(6\\pi t/17)$ at integer $t$. The curve repeats every $T_0=17/3$ units of time, and no sample falls at the end of that first cycle.'},
-    {t:'eq', tex:'\\begin{aligned}N&=\\dfrac{2\\pi k}{\\omega_0}=\\dfrac{2\\pi k}{6\\pi/17}=\\dfrac{17}{3}k\\\\k&=3\\;\\Longrightarrow\\;N_0=17=3T_0\\end{aligned}', label:'The first period that is an integer',
-      note:'The sequence repeats after the curve has made 3 full cycles.'},
+    {t:'eq', tex:'\\begin{aligned}T_0&=\\dfrac{2\\pi}{6\\pi/17}=\\dfrac{17}{3}\\\\N&=\\dfrac{2\\pi k}{\\omega_0}=\\dfrac{2\\pi k}{6\\pi/17}=\\dfrac{17}{3}k\\\\k=1,2,3&:\\quad N=\\dfrac{17}{3},\\;\\dfrac{34}{3},\\;17\\\\k&=3\\;\\Longrightarrow\\;N_0=17=3T_0\\end{aligned}', label:'The first period that is an integer',
+      note:'$17/3$ and $34/3$ are not integers. The sequence repeats after the curve has made 3 full cycles.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'warn', head:'Fundamental frequency', html:'The fundamental frequency is $2\\pi/N_0=2\\pi/17$. It equals $\\omega_0/3$, not $\\omega_0=6\\pi/17$, because one period of the sequence holds 3 cycles.'}]},
     {t:'reveal', at:2, items:[

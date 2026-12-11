@@ -59,7 +59,12 @@ ET_exp = sp.integrate(sp.exp(2*t), (t, -T, T))
 check("e^t: E_T = (e^{2T}-e^{-2T})/2", sp.simplify(ET_exp - (sp.exp(2*T) - sp.exp(-2*T))/2) == 0)
 check("e^t: E and P diverge", sp.limit(ET_exp, T, sp.oo) == sp.oo and sp.limit(ET_exp/(2*T), T, sp.oo) == sp.oo)
 check("Example 1.1: E=1, halved amplitude 1/4", sp.integrate(1, (t, 0, 1)) == 1 and sp.integrate(sp.Rational(1, 4), (t, 0, 1)) == sp.Rational(1, 4))
-check("Example 1.2: P of x[n]=4 is 16", all(sum(16 for _ in range(-M, M+1))/(2*M+1) == 16 for M in range(1, 10)))
+check("Example 1.2: e^{-2t}u(t) has E = 1/4 and P = (1-e^{-4T})/(8T) -> 0; e^{-at}u(t) has E = 1/(2a)",
+      sp.integrate(sp.exp(-4*t), (t, 0, sp.oo)) == sp.Rational(1, 4)
+      and sp.simplify(sp.integrate(sp.exp(-4*sp.Symbol('s')), (sp.Symbol('s'), 0, t))/(2*t) - (1 - sp.exp(-4*t))/(8*t)) == 0
+      and sp.limit((1 - sp.exp(-4*t))/(8*t), t, sp.oo) == 0
+      and sp.simplify(sp.integrate(sp.exp(-2*sp.Symbol('a', positive=True)*t), (t, 0, sp.oo)) - 1/(2*sp.Symbol('a', positive=True))) == 0)
+check("Example 1.3: P of x[n]=4 is 16", all(sum(16 for _ in range(-M, M+1))/(2*M+1) == 16 for M in range(1, 10)))
 check("capacitor energy 25 tau/2", sp.simplify(sp.integrate(25*sp.exp(-2*t/tau), (t, 0, sp.oo)) - 25*tau/2) == 0)
 
 # ---------- 1.3 operations ----------
@@ -70,7 +75,7 @@ check("scaling support [2,6] with a=2 -> [1,3]", (2/2, 6/2) == (1.0, 3.0))
 check("melody at a: starts 0.4k/a, length 2/a (a=2: 0,0.2,0.4,0.6; 1 s)",
       np.allclose([0.4*kk/2 for kk in range(4)], [0.0, 0.2, 0.4, 0.6]) and 2/2 == 1)
 check("440 Hz at a=1/2 -> 220 Hz", 0.5*440 == 220)
-check("Example 1.3 corners -> 1, 5/3, 7/3, 3",
+check("Example 1.4 corners -> 1, 5/3, 7/3, 3",
       [sp.Rational(c + 5, 3) for c in (-2, 0, 2, 4)] == [1, sp.Rational(5, 3), sp.Rational(7, 3), 3])
 xp = lambda u: 0 if u < -2 else 1 if u < 0 else 2 if u < 2 else (4 - u) if u < 4 else 0
 check("y(5/3)=x(0)=2", xp(3*(5/3) - 5 + 1e-12) == 2)
@@ -83,7 +88,7 @@ xpw = lambda u: math.sin(math.pi*u) if u < 0 else math.cos(math.pi*u)
 check("piecewise sin/cos: x(-0.5+2m)=0 but x(-0.5)=-1",
       all(abs(xpw(-0.5 + 2*m)) < 1e-12 for m in range(1, 10)) and close(xpw(-0.5), -1))
 check("cos(pi t)u(t): y(0)=1", close(math.cos(0), 1))
-check("Example 1.4: T1=3, T2=4, T0=12",
+check("Example 1.5: T1=3, T2=4, T0=12",
       close(2*math.pi/(2*math.pi/3), 3) and close(2*math.pi/(math.pi/2), 4) and math.lcm(3, 4) == 12)
 
 
@@ -96,7 +101,7 @@ def smallest_period(f, candidates, span=60.0):
 
 
 f14 = lambda u: np.cos(2*np.pi*u/3) + np.sin(np.pi*u/2)
-check("Example 1.4 numerically: smallest period 12", smallest_period(f14, np.arange(0.5, 24.01, 0.5)) == 12)
+check("Example 1.5 numerically: smallest period 12", smallest_period(f14, np.arange(0.5, 24.01, 0.5)) == 12)
 f46 = lambda u: np.cos(4*u) + np.cos(6*u)
 cands = [m*np.pi/12 for m in range(1, 48)]
 p46 = smallest_period(f46, cands)
@@ -123,7 +128,7 @@ check("u[n]-u[n-3] has samples at n=0,1,2",
       [n for n in range(-5, 10) if u(n) - u(n-3) != 0] == [0, 1, 2])
 check("x[n]=2delta[n]+delta[n-1]: x[1]=1", 2*d(1) + d(0) == 1)
 xs = {0: 1, 1: 2, 2: 3}
-check("Example 1.6: sifted value 3", sum(xs.get(n, 0)*d(n-2) for n in range(-5, 6)) == 3)
+check("Example 1.7: sifted value 3", sum(xs.get(n, 0)*d(n-2) for n in range(-5, 6)) == 3)
 check("sum n^2 delta[n+1] = 1", sum(n**2 * d(n+1) for n in range(-5, 6)) == 1)
 check("rectangle eps=0.1 has height 10", close(1/0.1, 10))
 
@@ -134,7 +139,7 @@ def sift_eps(f, t0, eps, n=20001):
 
 
 check("narrow-rectangle sift -> cos(pi) = -1", abs(sift_eps(np.cos, np.pi, 1e-3) + 1) < 1e-6)
-check("Example 1.7: int cos t delta(t-pi) = -1", close(math.cos(math.pi), -1))
+check("Example 1.8: int cos t delta(t-pi) = -1", close(math.cos(math.pi), -1))
 
 
 def scaled_rect_int(f, aa, eps=1e-4, n=200001):
@@ -144,7 +149,7 @@ def scaled_rect_int(f, aa, eps=1e-4, n=200001):
     return np.trapezoid(f(tt), tt)/eps
 
 
-check("Example 1.8: int cos t delta(2t) -> 1/2", abs(scaled_rect_int(np.cos, 2) - 0.5) < 1e-6)
+check("Impulse scaling: int cos t delta(2t) -> 1/2", abs(scaled_rect_int(np.cos, 2) - 0.5) < 1e-6)
 check("delta(at) weight 1/|a| for a=-3", abs(scaled_rect_int(lambda q: np.ones_like(q), -3) - 1/3) < 1e-6)
 check("delta(at) area via substitution: 1/a (a>0) and -1/a (a<0)", close(1/2, 0.5) and close(-1/(-4), 0.25))
 
@@ -156,10 +161,10 @@ def xder_integral(tq):
 
 
 xj = lambda q: 0 if q < 0 else q if q <= 2 else 1 if q < 3 else 0
-check("Example 1.9: running integral returns x(t)",
+check("Running integral: running integral returns x(t)",
       all(abs(xder_integral(q) - xj(q)) < 1e-12 for q in (-0.5, 0.5, 1.5, 2.5, 2.9, 3.5, 4)))
 jump = lambda q: xj(q + 1e-9) - xj(q - 1e-9)
-check("Example 1.9: jumps 0, -1, -1 at t=0,2,3",
+check("Running integral: jumps 0, -1, -1 at t=0,2,3",
       abs(jump(0)) < 1e-6 and abs(jump(2) + 1) < 1e-6 and abs(jump(3) + 1) < 1e-6)
 
 # ---------- 1.6 complex exponentials ----------
@@ -171,11 +176,11 @@ check("-1-j = sqrt2 e^{-j 3pi/4}", close(cmath.phase(-1-1j), -3*math.pi/4))
 check("e^{-2t} reaches e^-1 at t=1/2", close(math.exp(-2*0.5), math.exp(-1)))
 check("doubling: a = ln 2 ~ 0.69", close(math.exp(math.log(2)), 2) and round(math.log(2), 2) == 0.69)
 check("-3 = 3 e^{j pi}", close(3*cmath.exp(1j*math.pi), -3))
-check("Example 1.10: T0 = 4", close(2*math.pi/(0.5*math.pi), 4))
+check("Example 1.9: T0 = 4", close(2*math.pi/(0.5*math.pi), 4))
 tt = np.linspace(0, 10, 1001)
 lhs = np.exp(3j*tt) + np.exp(5j*tt)
-check("Example 1.11: e^{j3t}+e^{j5t} = 2 e^{j4t} cos t", np.max(np.abs(lhs - 2*np.exp(4j*tt)*np.cos(tt))) < 1e-12)
-check("Example 1.11: |x| = 2|cos t|, x(pi/2)=0", np.max(np.abs(np.abs(lhs) - 2*np.abs(np.cos(tt)))) < 1e-12
+check("Example 1.10: e^{j3t}+e^{j5t} = 2 e^{j4t} cos t", np.max(np.abs(lhs - 2*np.exp(4j*tt)*np.cos(tt))) < 1e-12)
+check("Example 1.10: |x| = 2|cos t|, x(pi/2)=0", np.max(np.abs(np.abs(lhs) - 2*np.abs(np.cos(tt)))) < 1e-12
       and abs(cmath.exp(1.5j*math.pi) + cmath.exp(2.5j*math.pi)) < 1e-12)
 lhs2 = np.exp(2j*tt) + np.exp(8j*tt)
 check("e^{j2t}+e^{j8t} = 2 e^{j5t} cos 3t", np.max(np.abs(lhs2 - 2*np.exp(5j*tt)*np.cos(3*tt))) < 1e-12)
@@ -203,10 +208,10 @@ def dt_period(w_over_pi):
     return None
 
 
-check("Example 1.12: N0 = 10 for 3pi/5", dt_period(sp.Rational(3, 5)) == 10)
-check("Example 1.12: 3pi/5 * 10 = 6 pi", sp.Rational(3, 5)*10 == 6)
-check("Example 1.13: T0 = 17/3, N0 = 17", sp.Rational(2, 1)/sp.Rational(6, 17) == sp.Rational(17, 3) and dt_period(sp.Rational(6, 17)) == 17)
-check("Example 1.13: fundamental frequency 2pi/17 = w0/3", sp.Rational(2, 17) == sp.Rational(6, 17)/3)
+check("Example 1.11: N0 = 10 for 3pi/5", dt_period(sp.Rational(3, 5)) == 10)
+check("Example 1.11: 3pi/5 * 10 = 6 pi", sp.Rational(3, 5)*10 == 6)
+check("Example 1.12: T0 = 17/3, N0 = 17", sp.Rational(2, 1)/sp.Rational(6, 17) == sp.Rational(17, 3) and dt_period(sp.Rational(6, 17)) == 17)
+check("Example 1.12: fundamental frequency 2pi/17 = w0/3", sp.Rational(2, 17) == sp.Rational(6, 17)/3)
 check("cos(4 pi n/9): N0 = 9", dt_period(sp.Rational(4, 9)) == 9)
 check("Exercise 1.4: cos(4 pi n/7): N0 = 7", dt_period(sp.Rational(4, 7)) == 7)
 check("sampled cos(6 pi n/17) numerically repeats at 17, not before",

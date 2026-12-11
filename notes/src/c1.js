@@ -179,9 +179,17 @@ window.C1 = [
 ]},
 
 {t:'ex', hd:'Example 1.2', rows:[
+ ['Given','$x(t)=e^{-2t}$ for $t\\ge0$, and $x(t)=0$ for $t<0$.'],
+ ['Find','Is this an energy signal or a power signal?'],
+ ['Method','Calculate $E_\\infty$ from the definition. Then calculate $P_\\infty$ over the window $[-T,T]$ and take the limit. Both are needed to name the class with its two values.'],
+ ['Solution','The signal is zero for $t<0$, so both integrals start at $0$, and $|e^{-2t}|^{2}=e^{-4t}$: $$\\begin{aligned}E_\\infty&=\\int_{-\\infty}^{\\infty}|x(t)|^{2}\\,\\d t\\\\&=\\int_{0}^{\\infty}e^{-4t}\\,\\d t\\\\&=\\left.-\\frac{e^{-4t}}{4}\\right|_{0}^{\\infty}=0+\\frac14=\\frac14.\\end{aligned}$$ At $\\infty$ the exponential is $0$. For the average power, use the same antiderivative on $[0,T]$: $$\\begin{aligned}P_\\infty&=\\lim_{T\\to\\infty}\\frac{1}{2T}\\int_{-T}^{T}|x(t)|^{2}\\,\\d t\\\\&=\\lim_{T\\to\\infty}\\frac{1}{2T}\\int_{0}^{T}e^{-4t}\\,\\d t\\\\&=\\lim_{T\\to\\infty}\\frac{1}{2T}\\Bigl[-\\frac{e^{-4t}}{4}\\Bigr]_{0}^{T}\\\\&=\\lim_{T\\to\\infty}\\frac{1}{2T}\\Bigl(-\\frac{e^{-4T}}{4}+\\frac14\\Bigr)\\\\&=\\lim_{T\\to\\infty}\\frac{1-e^{-4T}}{8T}=0.\\end{aligned}$$ The limit is $0$ because $1-e^{-4T}<1$ while $8T\\to\\infty$. So $E_\\infty=1/4$ J and $P_\\infty=0$ W: an energy signal.'],
+ ['Check','Replace $e^{-4t}$ by $e^{-2at}$ for $x(t)=e^{-at}u(t)$ with $a>0$. The same steps give $$E_\\infty=\\int_{0}^{\\infty}e^{-2at}\\,\\d t=\\Bigl[-\\frac{e^{-2at}}{2a}\\Bigr]_{0}^{\\infty}=\\frac{1}{2a}.$$ With $a=2$ this is $1/4$, as above. Doubling the decay rate halves the energy.']
+]},
+
+{t:'ex', hd:'Example 1.3', rows:[
  ['Given','$x[n]=4$ for every integer $n$.'],
  ['Find','Is this an energy signal or a power signal?'],
- ['Method','Each sample contributes the same positive energy, so $E_\\infty$ diverges. Infinite energy does not decide the class. Calculate $P_\\infty$ next and use the exact count $2N+1$.'],
+ ['Method','Calculate $E_\\infty$ first. Calculate $P_\\infty$ next, with the exact sample count $2N+1$. Both are needed because infinite energy alone does not decide the class.'],
  ['Solution','Each sample contributes $|4|^{2}=16$, so $$\\begin{aligned}E_\\infty&=\\sum_{n=-\\infty}^{\\infty}|x[n]|^{2}\\\\&=\\sum_{n=-\\infty}^{\\infty}|4|^{2}\\\\&=\\sum_{n=-\\infty}^{\\infty}16\\to\\infty.\\end{aligned}$$ The finite window from $-N$ to $N$ contains $2N+1$ samples. Hence $$\\begin{aligned}P_\\infty&=\\lim_{N\\to\\infty}\\frac{1}{2N+1}\\sum_{n=-N}^{N}|x[n]|^{2}\\\\&=\\lim_{N\\to\\infty}\\frac{1}{2N+1}\\sum_{n=-N}^{N}16\\\\&=\\lim_{N\\to\\infty}\\frac{(2N+1)16}{2N+1}\\\\&=\\lim_{N\\to\\infty}16=16.\\end{aligned}$$ So $x[n]$ is a <b>power signal</b>, with $P_\\infty=16$.'],
  ['Check','A constant of amplitude $A$ must have $P_\\infty=A^{2}$, and here $4^{2}=16$. The factor $2N+1$ cancels exactly, which confirms the sample count was right.']
 ]},
@@ -269,7 +277,7 @@ window.C1 = [
  after:'Shift by $b$ first. Then scale the result by $a$.'},
 {t:'p', text:'Step (2) replaces $t$ by $at$ in $v(t)=x(t-b)$, which gives $v(at)=x(at-b)$. For example, to get $x(2t-4)$, shift $x(t)$ right by 4 and then compress by 2. Shifting by 2 first would give $v(t)=x(t-2)$ and then $v(2t)=x(2t-2)$, which is a different signal.'},
 {t:'box', kind:'err', html:'<span class="t">Why the order matters</span>Scaling first gives $w(t)=x(at)$. Shifting that by $b$ gives $w(t-b)=x\\bigl(a(t-b)\\bigr)=x(at-ab)$. Unless $a=1$ this is a different signal: it is shifted by $b$ instead of by $b/a$.'},
-{t:'ex', hd:'Example 1.3', rows:[
+{t:'ex', hd:'Example 1.4', rows:[
  ['Given','$x(t)$ is zero for $t<-2$, equal to $1$ on $[-2,0]$, equal to $2$ on $[0,2]$, and falls linearly from $2$ to $0$ on $[2,4]$.'],
  ['Find','Plot $y(t)=x(3t-5)$.'],
  ['Method','Here $a=3$ and $b=5$. Shift right by 5, then compress by 3. Each corner $c$ of $x(t)$ moves to the time $t$ that satisfies $3t-5=c$, and keeps its height.'],
@@ -338,7 +346,7 @@ window.C1 = [
 {t:'eq', tex:'\\begin{aligned}x(t+T)&=x_1(t+kT_1)+x_2(t+mT_2)\\\\&=x_1(t)+x_2(t)=x(t).\\end{aligned}'},
 {t:'eqbox', cap:'A common period', tex:'T=k\\,T_1=m\\,T_2\\quad\\Longrightarrow\\quad\\frac{T_1}{T_2}=\\frac{m}{k}',
  after:'A common period exists only if $T_1/T_2$ is rational. The smallest one is the least common multiple of $T_1$ and $T_2$. It is the fundamental period of the sum unless terms cancel, which does not happen for a sum of sinusoids at different frequencies.'},
-{t:'ex', hd:'Example 1.4', rows:[
+{t:'ex', hd:'Example 1.5', rows:[
  ['Given','$x(t)=\\cos\\bigl(\\tfrac{2\\pi t}{3}\\bigr)+\\sin\\bigl(\\tfrac{\\pi t}{2}\\bigr)$.'],
  ['Find','The fundamental period $T_0$.'],
  ['Method','Find the period of each part from $T=2\\pi/\\omega$. Then take the least common multiple from the prime factorisations.'],
@@ -387,11 +395,11 @@ window.C1 = [
 {t:'eq', tex:'\\begin{aligned}\\Ev\\{x(t)\\}+\\Od\\{x(t)\\}&=\\tfrac12[x(t)+x(-t)]+\\tfrac12[x(t)-x(-t)]\\\\&=\\tfrac12[2x(t)]\\\\&=x(t).\\end{aligned}'},
 {t:'p', text:'The split is unique. Suppose $x(t)=e(t)+o(t)$ with $e$ even and $o$ odd. Replacing $t$ by $-t$ gives $x(-t)=e(t)-o(t)$. Adding and subtracting the two equations gives $e(t)=\\tfrac12[x(t)+x(-t)]$ and $o(t)=\\tfrac12[x(t)-x(-t)]$. These are the two formulas above.'},
 {t:'p', text:'Two quick cases. For $x(t)=t+1$, $\\Od\\{x(t)\\}=\\tfrac12(t+1)-\\tfrac12(-t+1)=t$ and $\\Ev\\{x(t)\\}=1$. For the step and $t\\neq0$, exactly one of $u(t)$ and $u(-t)$ is 1, so $\\Ev\\{u(t)\\}=\\tfrac12[u(t)+u(-t)]=\\tfrac12$.'},
-{t:'ex', hd:'Example 1.5', rows:[
+{t:'ex', hd:'Example 1.6', rows:[
  ['Given','The unit pulse $x(t)=1$ for $0<t<1$, and $x(t)=0$ otherwise.'],
  ['Find','$\\Ev\\{x(t)\\}$ and $\\Od\\{x(t)\\}$.'],
  ['Method','Write down the mirror image $x(-t)$ first. Then apply the two definitions interval by interval.'],
- ['Solution','The mirror image is $x(-t)=1$ for $0<-t<1$, that is for $-1<t<0$, and $0$ otherwise. The two pulses do not overlap, so on each interval only one of them is non-zero: $$\\Ev\\{x(t)\\}=\\tfrac12\\bigl[x(t)+x(-t)\\bigr]=\\begin{cases}\\tfrac12(0+1)=\\tfrac12,&-1<t<0\\\\\\tfrac12(1+0)=\\tfrac12,&0<t<1\\\\0,&|t|>1\\end{cases}$$ $$\\Od\\{x(t)\\}=\\tfrac12\\bigl[x(t)-x(-t)\\bigr]=\\begin{cases}\\tfrac12(0-1)=-\\tfrac12,&-1<t<0\\\\\\tfrac12(1-0)=\\tfrac12,&0<t<1\\\\0,&|t|>1.\\end{cases}$$'],
+ ['Solution','The mirror image is $x(-t)=1$ for $0<-t<1$, that is for $-1<t<0$, and $0$ otherwise. The two pulses do not overlap, so on each interval only one of them is non-zero: $$\\Ev\\{x(t)\\}=\\tfrac12\\bigl[x(t)+x(-t)\\bigr]=\\begin{cases}\\tfrac12(0+1)=\\tfrac12,&-1<t<0\\\\\\tfrac12(1+0)=\\tfrac12,&0<t<1\\\\0,&\\text{otherwise}\\end{cases}$$ $$\\Od\\{x(t)\\}=\\tfrac12\\bigl[x(t)-x(-t)\\bigr]=\\begin{cases}\\tfrac12(0-1)=-\\tfrac12,&-1<t<0\\\\\\tfrac12(1-0)=\\tfrac12,&0<t<1\\\\0,&\\text{otherwise.}\\end{cases}$$'],
  ['Check','Add the two parts. On $0<t<1$: $\\tfrac12+\\tfrac12=1=x(t)$. On $-1<t<0$: $\\tfrac12-\\tfrac12=0=x(t)$. Outside $[-1,1]$ both parts are $0$. The sum returns $x(t)$ everywhere.']
 ]},
 {t:'figrow', n:3, items:[
@@ -430,6 +438,8 @@ window.C1 = [
 {t:'p', text:'Check the first difference region by region. For $n<0$, both $u[n]$ and $u[n-1]$ are $0$. At $n=0$, $u[0]-u[-1]=1-0=1$. For $n\\ge1$, both are $1$, so they cancel. Only $n=0$ survives, which is $\\delta[n]$.'},
 {t:'p', text:'Each term $\\delta[n-k]$ of the running sum places one unit sample at $n=k$. The terms $k=0,1,2,\\dots$ therefore fill every $n\\ge0$ with a $1$ and leave $n<0$ at $0$. To write the sum as an accumulation up to $n$, substitute $m=n-k$. Then $k=0$ gives $m=n$, and $k\\to\\infty$ gives $m\\to-\\infty$:'},
 {t:'eq', tex:'u[n]=\\sum_{k=0}^{\\infty}\\delta[n-k]=\\sum_{m=-\\infty}^{n}\\delta[m].'},
+{t:'p', text:'The first difference of the running sum shows it. Write $u[n-1]=\\sum_{r=0}^{\\infty}\\delta[n-1-r]$ and put $k=r+1$, so it becomes the same sum with $k\\ge1$. Subtract it from $u[n]$; every term with $k\\ge1$ cancels and the $k=0$ term is left:'},
+{t:'eq', tex:'u[n]-u[n-1]=\\sum_{k=0}^{\\infty}\\delta[n-k]-\\sum_{k=1}^{\\infty}\\delta[n-k]=\\delta[n].'},
 {t:'p', text:'The two operations undo each other. A first difference reverses a running sum, and a running sum reverses a first difference. For example, take $x[n]=u[n]-u[n-3]$ region by region. For $n<0$ it is $0-0=0$. For $n=0,1,2$ it is $1-0=1$. For $n\\ge3$ it is $1-1=0$. So $u[n]-u[n-3]=\\delta[n]+\\delta[n-1]+\\delta[n-2]$, with three non-zero samples.'},
 
 {t:'h3', text:'The step as a sum of weighted impulses'},
@@ -448,7 +458,7 @@ window.C1 = [
  after:'The right-hand side is a <b>number</b>. Sifting is sampling followed by a sum.'},
 {t:'p', text:'To derive sifting, apply the sampling property inside the sum. Then take the constant $x[n_0]$ outside, and use the fact that $\\delta[n-n_0]$ has exactly one non-zero sample:'},
 {t:'eq', tex:'\\begin{aligned}\\sum_{n=-\\infty}^{\\infty}x[n]\\,\\delta[n-n_0]&=\\sum_{n=-\\infty}^{\\infty}x[n_0]\\,\\delta[n-n_0]\\\\&=x[n_0]\\sum_{n=-\\infty}^{\\infty}\\delta[n-n_0]\\\\&=x[n_0]\\cdot1.\\end{aligned}'},
-{t:'ex', hd:'Example 1.6', rows:[
+{t:'ex', hd:'Example 1.7', rows:[
  ['Given','$x[0]=1$, $x[1]=2$, $x[2]=3$, and $x[n]=0$ elsewhere. Take $n_0=2$.'],
  ['Find','The sampled sequence and the sifted value.'],
  ['Method','Multiply by $\\delta[n-2]$ to keep the sample at $n=2$. Then sum the sampled sequence to sift out its value.'],
@@ -496,7 +506,7 @@ window.C1 = [
    a.note(5.7,1.3,'x(t)',{anchor:'end',color:C.muted,fs:12,tex:true}); return a.svg();},
   cap:'Sampling: the impulse at $t_0$ is scaled by the value of $x$ there. Integrating returns that number.'}
 ]},
-{t:'ex', hd:'Example 1.7', rows:[
+{t:'ex', hd:'Example 1.8', rows:[
  ['Given','$x(t)=\\cos t$ and $t_0=\\pi$.'],
  ['Find','$\\displaystyle\\int_{-\\infty}^{\\infty}\\cos t\\;\\delta(t-\\pi)\\,\\d t$.'],
  ['Method','Use the sampling property to replace $\\cos t$ by its value at the impulse. Then use the unit area of the impulse.'],
@@ -568,7 +578,7 @@ window.C1 = [
 {t:'eq', tex:'\\begin{aligned}x(t+T)&=x(t)\\\\Ae^{j[\\omega_0(t+T)+\\theta]}&=Ae^{j(\\omega_0t+\\theta)}\\\\e^{j\\omega_0T}&=1\\\\\\omega_0T&=2\\pi k,\\qquad k\\in\\mathbb{Z}\\\\T&=\\frac{2\\pi k}{\\omega_0}.\\end{aligned}'},
 {t:'p', text:'The fourth line holds because $e^{j\\phi}=\\cos\\phi+j\\sin\\phi$ equals $1$ only when $\\cos\\phi=1$ and $\\sin\\phi=0$, that is when $\\phi$ is a whole number of turns: $e^{j2\\pi k}=\\cos(2\\pi k)+j\\sin(2\\pi k)=1+j0=1$.'},
 {t:'box', kind:'ok', html:'<span class="t">Result</span>The smallest positive period comes from $k=1$ when $\\omega_0>0$, so $T_0=2\\pi/|\\omega_0|$. Every continuous-time complex exponential with $\\omega_0\\neq0$ is periodic. There is no extra condition.'},
-{t:'ex', hd:'Example 1.8', rows:[
+{t:'ex', hd:'Example 1.9', rows:[
  ['Given','$x(t)=e^{j0.5\\pi t}$.'],
  ['Find','The fundamental period.'],
  ['Method','Use $T_0=2\\pi/\\omega_0$ because the exponent is purely imaginary and $\\omega_0\\neq0$.'],
@@ -590,7 +600,7 @@ window.C1 = [
 {t:'h3', text:'A sum of two exponentials'},
 {t:'p', text:'A sum of two complex exponentials with different frequencies can be written as one exponential times a cosine. Take out the exponential at the average frequency. What is left is two exponentials with opposite frequencies, and Euler\'s relation turns them into a cosine:'},
 {t:'eq', tex:'\\begin{aligned}e^{j\\phi}+e^{-j\\phi}&=(\\cos\\phi+j\\sin\\phi)+(\\cos\\phi-j\\sin\\phi)\\\\&=2\\cos\\phi.\\end{aligned}'},
-{t:'ex', hd:'Example 1.9', rows:[
+{t:'ex', hd:'Example 1.10', rows:[
  ['Given','$x(t)=e^{j3t}+e^{j5t}$.'],
  ['Find','$x(t)$ as one exponential times a real signal, and $|x(t)|$.'],
  ['Method','Factor out $e^{j4t}$, because $4=(3+5)/2$ is the average frequency. Then use $e^{j\\phi}+e^{-j\\phi}=2\\cos\\phi$ and $|e^{j4t}|=1$.'],
@@ -654,7 +664,7 @@ window.C1 = [
  ['Periodic?','For every $\\omega_0\\neq0$','Only if $\\omega_0/2\\pi$ is rational'],
  ['Distinct frequencies','Each $\\omega_0$ gives a different signal','$\\omega_0$ and $\\omega_0+2\\pi$ give the same sequence']
 ]},
-{t:'ex', hd:'Example 1.10', rows:[
+{t:'ex', hd:'Example 1.11', rows:[
  ['Given','$x[n]=e^{j(3\\pi/5)n}$.'],
  ['Find','The fundamental period $N_0$.'],
  ['Method','Use $N=2\\pi k/\\omega_0$ and take the smallest positive integer $k$ that makes $N$ an integer.'],
@@ -673,7 +683,7 @@ window.C1 = [
 
 {t:'h3', text:'A sampled sinusoid has its own period'},
 {t:'p', text:'A sequence may take its values from a periodic curve and still have a different period from the curve.'},
-{t:'ex', hd:'Example 1.11', rows:[
+{t:'ex', hd:'Example 1.12', rows:[
  ['Given','$x[n]=\\cos(6\\pi n/17)$, the values of the curve $\\cos(6\\pi t/17)$ at integer $t$.'],
  ['Find','The period $T_0$ of the curve, the fundamental period $N_0$ of the sequence, and the fundamental frequency of the sequence.'],
  ['Method','The curve has $T_0=2\\pi/\\omega_0$. The sequence needs the smallest integer $N=2\\pi k/\\omega_0$.'],
