@@ -284,6 +284,8 @@ chk("7.5 three-point average, T = 0.25: H_eff(j 2 pi) = 0.5; 6 pi > 4 pi gives 0
 chk("Ex 7.13 Omega_c = pi/4: 2000 pi rad/s and 1 kHz at 8 kHz; 5.5125 kHz at 44.1 kHz; pi/2 at 16 kHz is 4 kHz",
     near(PI / 4 * 8000, 2000 * PI, 1e-9) and near(PI / 4 * 8000 / (2 * PI), 1000, 1e-9)
     and near((PI / 4) / (2 * PI) * 44.1, 5.5125, 1e-9) and near((PI / 2) / (2 * PI) * 16, 4, 1e-12))
+chk("Ex 7.13 Omega_c = pi/4 at 44.1 kHz: omega_c = 11025 pi rad/s, f_c = 11025 pi / 2 pi = 5512.5 Hz",
+    near(PI / 4 * 44100, 11025 * PI, 1e-9) and near(11025 * PI / (2 * PI), 5512.5, 1e-9))
 chk("7.5 differentiator, T = 0.25: |H_d| at pi/2 is 2 pi, at pi is 4 pi", near((PI / 2) / 0.25, 2 * PI, 1e-12) and near(PI / 0.25, 4 * PI, 1e-12))
 # differentiator on a tone, fs = 1 kHz
 T = 1e-3

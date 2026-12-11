@@ -789,8 +789,8 @@ window.C7 = [
 {t:'ex', hd:'Example 7.13 — a digital cutoff in hertz', rows:[
  ['Given','A digital low-pass that keeps $|\\Omega|<\\Omega_c=\\pi/4$, run at $f_s=8$ kHz and then at $f_s=44.1$ kHz.'],
  ['Find','Its cutoff in rad/s and in hertz at each rate.'],
- ['Method','Read the key result backwards: the filter keeps $|\\omega T|<\\Omega_c$, so $\\omega_c=\\Omega_c/T=\\Omega_cf_s$ and $f_c=\\omega_c/2\\pi=\\Omega_cf_s/2\\pi$.'],
- ['Solution','At $f_s=8$ kHz: $$\\omega_c=\\frac{\\pi}{4}\\cdot8000=2000\\pi\\ \\text{rad/s},\\qquad f_c=\\frac{2000\\pi}{2\\pi}=1000\\ \\text{Hz}=1\\ \\text{kHz}.$$ At $f_s=44.1$ kHz: $f_c=\\frac{\\pi/4}{2\\pi}\\cdot44.1=\\frac{44.1}{8}=5.5125$ kHz. For $\\Omega_c=\\pi/4$ in general, $f_c=f_s/8$.'],
+ ['Method','Read the key result backwards to turn the stored cutoff into rad/s. Divide by $2\\pi$ to get hertz. Repeat at each sampling rate.'],
+ ['Solution','The filter keeps $|\\omega T|<\\Omega_c$, so $$\\omega_c=\\frac{\\Omega_c}{T}=\\Omega_c\\,f_s,\\qquad f_c=\\frac{\\omega_c}{2\\pi}=\\frac{\\Omega_c}{2\\pi}\\,f_s.$$ At $f_s=8$ kHz: $$\\omega_c=\\frac{\\pi}{4}\\cdot8000=2000\\pi\\ \\text{rad/s},\\qquad f_c=\\frac{2000\\pi}{2\\pi}=1000\\ \\text{Hz}=1\\ \\text{kHz}.$$ At $f_s=44.1$ kHz: $\\omega_c=\\frac{\\pi}{4}\\cdot44100=11025\\pi\\ \\text{rad/s}$ and $f_c=\\frac{\\pi/4}{2\\pi}\\cdot44.1=\\frac{44.1}{8}=5.5125$ kHz. For $\\Omega_c=\\pi/4$ in general, $f_c=f_s/8$.'],
  ['Check','The cutoff must lie below $f_s/2$, because $\\Omega_c<\\pi$: $1<4$ kHz and $5.5125<22.05$ kHz. The filter stores only $\\Omega_c$; the sampling rate decides where it acts. A sound card that changes its rate moves every cutoff with it, so a digital filter is designed for the rate it runs at. For a filter that keeps $|\\Omega|<\\pi/2$ at $16$ kHz, $f_c=\\frac{\\pi/2}{2\\pi}\\cdot16=4$ kHz.']
 ]},
 

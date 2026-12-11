@@ -125,6 +125,11 @@ close('3 e^{-1}', 3 * np.exp(-1), 1.103638)
 
 # ---------------- 5.5 convolution and multiplication ----------------
 close('|Y(j1)| = 1/sqrt(10)', 1 / (np.hypot(1, 1) * np.hypot(2, 1)), 0.316228)
+# Ex 5.18 check: the convolution integral of e^{-at}u and e^{-bt}u, a != b
+ta, tb, tc, tu = sp.symbols('a b t tau', positive=True)
+yc = sp.integrate(sp.exp(-ta * tu) * sp.exp(-tb * (tc - tu)), (tu, 0, tc), conds='none')
+check('Ex 5.18 int_0^t e^{-a tau} e^{-b(t-tau)} dtau = (e^{-at}-e^{-bt})/(b-a)',
+      sp.simplify(yc - (sp.exp(-ta * tc) - sp.exp(-tb * tc)) / (tb - ta)) == 0)
 # differentiator on cos(2t)
 check('d/dt cos(2t) = -2 sin(2t)', sp.simplify(sp.diff(sp.cos(2 * t), t) + 2 * sp.sin(2 * t)) == 0)
 # synchronous demodulation

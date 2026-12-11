@@ -31,7 +31,7 @@ The full gate chain is a release check, not a per-edit step. Routine edits (styl
 
 ```bash
 cd build && node pw.js qa.js
-cd build && node labtest.js
+cd build && node pw.js labtest.js
 cd build && node pw.js textclash.js
 cd build && node pw.js mathscan.js
 cd build && node pw.js ../notes/mathscan.js
