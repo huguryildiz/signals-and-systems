@@ -145,8 +145,8 @@ window.C23 = [
 {t:'ex', hd:'Example 2.4', rows:[
  ['Given','$y(t)=3\\,x(t-2)$.'],
  ['Find','The inverse system.'],
- ['Method','The system delays the input by 2 and then multiplies it by 3. Undo the two operations in reverse order: divide by 3, then advance by 2.'],
- ['Solution','The inverse is $$w(t)=\\tfrac13\\,y(t+2).$$'],
+ ['Method','Undo the two operations of the system in reverse order: first the gain, then the delay. This works because the system delays the input by 2 and then multiplies it by 3.'],
+ ['Solution','Evaluate the system rule at $t+2$, then divide by 3: $$\\begin{aligned}y(t+2)&=3\\,x\\bigl((t+2)-2\\bigr)=3\\,x(t)\\\\x(t)&=\\tfrac13\\,y(t+2).\\end{aligned}$$ So the inverse system is $$w(t)=\\tfrac13\\,y(t+2).$$'],
  ['Check','Substitute the system rule, evaluated at $t+2$: $$\\begin{aligned}w(t)&=\\tfrac13\\,y(t+2)\\\\&=\\tfrac13\\cdot3\\,x\\bigl((t+2)-2\\bigr)\\\\&=x(t).\\end{aligned}$$ The cascade returns the input. The candidates $\\tfrac13\\,y(t-2)$ and $3\\,y(t+2)$ return $x(t-4)$ and $9\\,x(t)$ instead.']
 ]},
 
@@ -171,14 +171,14 @@ window.C23 = [
 {t:'p', text:'A system that works while the signal arrives must be causal, because future input values are not yet available. A program that processes a stored recording may use later samples.'},
 
 {t:'h3', text:'Stability'},
-{t:'p', text:'A signal is <b>bounded</b> if some finite constant $B$ satisfies $|x(t)|\\le B$ for every $t$.'},
+{t:'p', text:'A signal is <b>bounded</b> if some finite constant $B$ satisfies $|x(t)|<B$ for every $t$.'},
 {t:'box', html:'<span class="t">Criterion</span>A system is <b>BIBO stable</b> if every bounded input produces a bounded output. BIBO stands for bounded input, bounded output.'},
 {t:'box', kind:'warn', html:'<span class="t">Proof and counterexample</span>To prove stability, derive an output bound that holds for every bounded input. To disprove stability, find one bounded input that produces an unbounded output.'},
 {t:'ex', hd:'Example 2.5', rows:[
  ['Given','$y(t)=2x^{2}(t-1)+x(3t)$.'],
  ['Find','Is the system BIBO stable?'],
- ['Method','Assume $|x(t)|\\le B$ for every $t$, and bound $|y|$ with the triangle inequality: the modulus of a sum is at most the sum of the moduli.'],
- ['Solution','Start from the system rule, apply the triangle inequality, then use the input bound: $$\\begin{aligned}|y(t)|&=\\bigl|2x^{2}(t-1)+x(3t)\\bigr|\\\\&\\le\\bigl|2x^{2}(t-1)\\bigr|+|x(3t)|\\\\&=2|x(t-1)|^{2}+|x(3t)|\\\\&\\le2B^{2}+B<\\infty.\\end{aligned}$$ The output has the finite bound $2B^{2}+B$, so the system is stable.'],
+ ['Method','Assume $|x(t)|<B$ for every $t$, and bound $|y|$ with the triangle inequality: the modulus of a sum is at most the sum of the moduli.'],
+ ['Solution','Start from the system rule, apply the triangle inequality, then use the input bound: $$\\begin{aligned}|y(t)|&=\\bigl|2x^{2}(t-1)+x(3t)\\bigr|\\\\&\\le\\bigl|2x^{2}(t-1)\\bigr|+|x(3t)|\\\\&=2|x(t-1)|^{2}+|x(3t)|\\\\&<2B^{2}+B<\\infty.\\end{aligned}$$ The output has the finite bound $2B^{2}+B$, so the system is stable.'],
  ['Check','A shift or a scale of the time axis does not change the set of values a signal takes. So $x(t-1)$ and $x(3t)$ are bounded by the same $B$.']
 ]},
 {t:'ex', hd:'Example 2.6', rows:[
@@ -261,7 +261,7 @@ window.C23 = [
  '<b>Time invariance.</b> Look for an explicit $t$ or $n$, or a scaled or reversed argument. If you find one, apply the two-path test.',
  '<b>Linearity.</b> Test with one scalar and one sum. Squares, products, $\\sin(x)$, absolute values, saturation and added constants usually fail.',
  '<b>Memory and causality.</b> Read every input argument. An argument different from $t$ or $n$ gives memory. An argument later than the output time gives non-causality.',
- '<b>Stability, then invertibility.</b> Assume $|x|\\le B$ and derive a finite output bound, or find a bounded input with an unbounded output. Then find an inverse formula, or two distinct inputs with the same output.'
+ '<b>Stability, then invertibility.</b> Assume $|x|<B$ and derive a finite output bound, or find a bounded input with an unbounded output. Then find an inverse formula, or two distinct inputs with the same output.'
 ]},
 {t:'box', kind:'ok', html:'<span class="t">One general implication</span><b>Memoryless implies causal</b>, because a memoryless system uses only the present input. The converse fails: $y[n]=x[n-1]$ is causal and has memory. A causal system need not be stable, and a linear system need not be time invariant.'},
 {t:'table', cap:'Six properties of seven example systems.', head:['System','Memoryless','Invertible','Causal','Stable','Time inv.','Linear'], rows:[

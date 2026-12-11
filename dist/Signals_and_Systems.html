@@ -20279,8 +20279,8 @@ const SC = [
       return `<svg viewBox="0 0 560 ${H}" xmlns="http://www.w3.org/2000/svg" role="img" font-family="Inter,-apple-system,sans-serif">${body}</svg>`; },
       caption:'An RC circuit and a car, each drawn inside a box, taken one at a time with Next. Seen from outside, both boxes are the same box.'}
   ], right:[
-    {t:'eq', tex:'\\begin{aligned}\\frac{dv_C(t)}{dt}+\\frac{1}{RC}\\,v_C(t)&=\\frac{1}{RC}\\,v_s(t)\\\\[10pt]\\frac{dv(t)}{dt}+\\frac{\\rho}{m}\\,v(t)&=\\frac{1}{m}\\,f(t)\\end{aligned}', label:'Two systems',
-      note:'RC circuit: voltage $v_s$ in, $v_C$ out. Car of mass $m$: force $f$ in, speed $v$ out, friction $\\rho v$.'},
+    {t:'eq', tex:'\\begin{aligned}v_s&=R\\,i+v_C,\\qquad i=C\\,\\frac{dv_C}{dt}\\\\\\Rightarrow\\;\\frac{dv_C(t)}{dt}+\\frac{1}{RC}\\,v_C(t)&=\\frac{1}{RC}\\,v_s(t)\\\\[10pt]m\\,\\frac{dv}{dt}&=f-\\rho\\,v\\\\\\Rightarrow\\;\\frac{dv(t)}{dt}+\\frac{\\rho}{m}\\,v(t)&=\\frac{1}{m}\\,f(t)\\end{aligned}', label:'Two systems',
+      note:'RC circuit: voltage $v_s$ in, $v_C$ out; Kirchhoff’s voltage law around the loop, then divide by $RC$. Car of mass $m$: force $f$ in, speed $v$ out; Newton’s second law with friction $\\rho v$, then divide by $m$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', tex:'\\begin{aligned}\\frac{dy(t)}{dt}+a\\,y(t)&=b\\,x(t)\\\\[10pt]y[n]+a\\,y[n-1]&=b\\,x[n]\\end{aligned}', label:'One form',
         note:'RC circuit: $a=b=1/RC$. Car: $a=\\rho/m$, $b=1/m$. A savings account has the second line. One method serves every system of a form.'}]},
@@ -20561,8 +20561,8 @@ const SC = [
   ], right:[
     {t:'note', kind:'def', head:'Inverse system', html:'An invertible system $S$ has an inverse system. Placed in series after $S$, the inverse returns the input: $w=x$ for every $x$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', tex:'\\begin{aligned}y[n]-y[n-1]&=\\sum_{k=-\\infty}^{n}x[k]-\\sum_{k=-\\infty}^{n-1}x[k]\\\\&=x[n]\\end{aligned}', label:'Undo the accumulator',
-        note:'Every term except $x[n]$ is in both sums and cancels. The first difference is the inverse of the accumulator.'}]},
+      {t:'eq', tex:'\\begin{aligned}y[n]-y[n-1]&=\\sum_{k=-\\infty}^{n}x[k]-\\sum_{k=-\\infty}^{n-1}x[k]\\\\&=\\Bigl(\\sum_{k=-\\infty}^{n-1}x[k]+x[n]\\Bigr)-\\sum_{k=-\\infty}^{n-1}x[k]\\\\&=x[n]\\end{aligned}', label:'Undo the accumulator',
+        note:'Split the last term $x[n]$ off the first sum. Every other term is in both sums and cancels. The first difference is the inverse of the accumulator.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'warn', head:'Where it is used', html:'A lossless encoder must be invertible. The decoder is its inverse system and recovers the message exactly.'}]},
     {t:'reveal', at:3, items:[
@@ -20626,7 +20626,7 @@ const SC = [
     {t:'reveal', at:2, items:[
       {t:'note', kind:'ok', head:'Causal', html:'$y[n]=x[n-1]$ and $\\displaystyle y(t)=\\int_{-\\infty}^{t}x(\\tau)\\,\\d\\tau$ use only the past. $y(t)=x(t)\\cos(t+1)$ uses only $x(t)$; the cosine is a known function of $t$, not a future input.'}]},
     {t:'reveal', at:3, items:[
-      {t:'note', kind:'err', head:'Not causal', html:'$y[n]=x[n]+x[n+1]$ uses a future sample.'}]}
+      {t:'note', kind:'err', head:'Not causal', html:'$y[n]=x[n]+x[n+1]$ uses a future sample: at $n=0$, $y[0]=x[0]+x[1]$ needs $x[1]$.'}]}
   ]}
 ]},
 
@@ -20672,7 +20672,7 @@ const SC = [
       {t:'note', kind:'def', head:'Given', html:'$y(t)=2x^{2}(t-1)+x(3t)$ and $|x(t)|<B$.<div class="nsep"></div>Is the system BIBO stable?',
         ask:{key:'m2-stable', choices:['Stable','Not stable'], answer:0}}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', key:true, tex:'\\begin{aligned}|y(t)|&=|2x^{2}(t-1)+x(3t)|\\\\&\\le2|x(t-1)|^{2}+|x(3t)|\\\\&\\le2B^{2}+B<\\infty\\end{aligned}', label:'Bound the output', note:'The triangle inequality gives the second line. A shift or a scale of $x$ keeps $|x|<B$, which gives the third.'}]}
+      {t:'eq', key:true, tex:'\\begin{aligned}|y(t)|&=|2x^{2}(t-1)+x(3t)|\\\\&\\le|2x^{2}(t-1)|+|x(3t)|\\\\&=2|x(t-1)|^{2}+|x(3t)|\\\\&<2B^{2}+B<\\infty\\end{aligned}', label:'Bound the output', note:'The triangle inequality gives the second line, and $|2x^{2}|=2|x|^{2}$ the third. A shift or a scale of $x$ keeps $|x|<B$, which gives the fourth.'}]}
   ]}
 ]},
 
@@ -20784,10 +20784,11 @@ const SC = [
     {t:'note', kind:'def', head:'Given', html:'$y[n]=n\\,x[n]$.<div class="nsep"></div>Is the system time invariant?',
       ask:{key:'m2-ti-b', choices:['Time invariant','Not time invariant'], answer:1}},
     {t:'reveal', at:1, items:[
-      {t:'eq', tex:'\\begin{aligned}x_1[n]&=\\delta[n]\\\\y_1[n]&=n\\delta[n]=0\\\\y_1[n-1]&=0\\end{aligned}', label:'Path 2 · shift the output'}]},
+      {t:'eq', tex:'\\begin{aligned}x_1[n]&=\\delta[n]\\\\y_1[n]&=n\\delta[n]=0\\\\y_1[n-1]&=0\\end{aligned}', label:'Path 2 · shift the output',
+        note:'$\\delta[n]$ is non-zero only at $n=0$, where the factor $n$ is $0$. So $y_1$ is zero for every $n$, and so is its shift.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', tex:'\\begin{aligned}x_2[n]&=\\delta[n-1]\\\\y_2[n]&=n\\delta[n-1]\\\\&=1\\cdot\\delta[n-1]=\\delta[n-1]\\neq0\\end{aligned}', label:'Path 1 · shift the input',
-        note:'The paths disagree, so the system is not time invariant. The explicit $n$ in the rule does not move with the input.'}]}
+        note:'$\\delta[n-1]$ is non-zero only at $n=1$, where the factor $n$ is $1$. The paths disagree, so the system is not time invariant. The explicit $n$ in the rule does not move with the input.'}]}
   ]}
 ]},
 
@@ -20820,7 +20821,8 @@ const SC = [
       {t:'eq', tex:'\\begin{aligned}x_2(t)&=x_1(t-t_0)\\\\y_2(t)&=x_2(2t)=x_1(2t-t_0)\\end{aligned}', label:'Path 1 · shift the input'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', tex:'\\begin{aligned}y_1(t)&=x_1(2t)\\\\y_1(t-t_0)&=x_1\\bigl(2(t-t_0)\\bigr)=x_1(2t-2t_0)\\end{aligned}', label:'Path 2 · shift the output',
-        note:'The shifts differ, $t_0$ against $2t_0$. The system is not time invariant.'}]},
+        note:'The shifts differ, $t_0$ against $2t_0$. The system is not time invariant.'},
+      {t:'eq', tex:'\\begin{aligned}t_0=2:\\quad y_2(t)&=x_1(2t-2)=1\\iff|2t-2|<2\\iff0<t<2\\\\y_1(t-2)&=x_1(2t-4)=1\\iff|2t-4|<2\\iff1<t<3\\end{aligned}'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'warn', head:'A second pattern', html:'The rule has no explicit $t$. The failure comes from the argument: a scale such as $x(2t)$ or a reversal such as $x[-n]$ changes the size or the direction of every shift.'}]}
   ]}
