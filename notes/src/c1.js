@@ -174,7 +174,9 @@ window.C1 = [
  ['Given','$x(t)=1$ for $0\\le t\\le1$, and $x(t)=0$ otherwise.'],
  ['Find','Is this an energy signal or a power signal?'],
  ['Method','Find $E_\\infty$ first because finite energy implies zero average power. This result then determines the class.'],
- ['Solution','Start with the definitions and then use the support of the signal: $$\\begin{aligned}E_\\infty&=\\int_{-\\infty}^{\\infty}|x(t)|^{2}\\,\\d t\\\\&=\\int_{0}^{1}1^{2}\\,\\d t\\\\&=\\left.t\\right|_{0}^{1}=1<\\infty.\\end{aligned}$$ For every $T\\ge1$, the window contains the whole pulse. Therefore $$\\begin{aligned}P_\\infty&=\\lim_{T\\to\\infty}\\frac{1}{2T}\\int_{-T}^{T}|x(t)|^{2}\\,\\d t\\\\&=\\lim_{T\\to\\infty}\\frac{1}{2T}\\int_{0}^{1}1\\,\\d t\\\\&=\\lim_{T\\to\\infty}\\frac{1}{2T}=0.\\end{aligned}$$ So $x(t)$ is an <b>energy signal</b>, with $E_\\infty=1$ J and $P_\\infty=0$ W. It is not a power signal.'],
+ ['Step 1','Use the energy definition and restrict the integral to the support $0\\le t\\le1$: $$\\begin{aligned}E_\\infty&=\\int_{-\\infty}^{\\infty}|x(t)|^{2}\\,\\d t\\\\&=\\int_{0}^{1}1^{2}\\,\\d t\\\\&=\\left.t\\right|_{0}^{1}=1<\\infty.\\end{aligned}$$'],
+ ['Step 2','Find the average power from its definition. For every $T\\ge1$, the window contains the whole pulse. Therefore $$\\begin{aligned}P_\\infty&=\\lim_{T\\to\\infty}\\frac{1}{2T}\\int_{-T}^{T}|x(t)|^{2}\\,\\d t\\\\&=\\lim_{T\\to\\infty}\\frac{1}{2T}\\int_{0}^{1}1\\,\\d t\\\\&=\\lim_{T\\to\\infty}\\frac{1}{2T}=0.\\end{aligned}$$'],
+ ['Solution','So $x(t)$ is an <b>energy signal</b>, with $E_\\infty=1$ J and $P_\\infty=0$ W. It is not a power signal.'],
  ['Check','Halving the amplitude must divide the energy by four. Direct calculation gives $\\int_0^1(1/2)^2\\,\\d t=\\left.t/4\\right|_{0}^{1}=1/4$, so the result has the required quadratic dependence on amplitude.']
 ]},
 
@@ -182,7 +184,9 @@ window.C1 = [
  ['Given','$x(t)=e^{-2t}$ for $t\\ge0$, and $x(t)=0$ for $t<0$.'],
  ['Find','Is this an energy signal or a power signal?'],
  ['Method','Calculate $E_\\infty$ from the definition. Then calculate $P_\\infty$ over the window $[-T,T]$ and take the limit. Both are needed to name the class with its two values.'],
- ['Solution','The signal is zero for $t<0$, so both integrals start at $0$, and $|e^{-2t}|^{2}=e^{-4t}$: $$\\begin{aligned}E_\\infty&=\\int_{-\\infty}^{\\infty}|x(t)|^{2}\\,\\d t\\\\&=\\int_{0}^{\\infty}e^{-4t}\\,\\d t\\\\&=\\left.-\\frac{e^{-4t}}{4}\\right|_{0}^{\\infty}=0+\\frac14=\\frac14.\\end{aligned}$$ At $\\infty$ the exponential is $0$. For the average power, use the same antiderivative on $[0,T]$: $$\\begin{aligned}P_\\infty&=\\lim_{T\\to\\infty}\\frac{1}{2T}\\int_{-T}^{T}|x(t)|^{2}\\,\\d t\\\\&=\\lim_{T\\to\\infty}\\frac{1}{2T}\\int_{0}^{T}e^{-4t}\\,\\d t\\\\&=\\lim_{T\\to\\infty}\\frac{1}{2T}\\Bigl[-\\frac{e^{-4t}}{4}\\Bigr]_{0}^{T}\\\\&=\\lim_{T\\to\\infty}\\frac{1}{2T}\\Bigl(-\\frac{e^{-4T}}{4}+\\frac14\\Bigr)\\\\&=\\lim_{T\\to\\infty}\\frac{1-e^{-4T}}{8T}=0.\\end{aligned}$$ The limit is $0$ because $1-e^{-4T}<1$ while $8T\\to\\infty$. So $E_\\infty=1/4$ J and $P_\\infty=0$ W: an energy signal.'],
+ ['Step 1','Find the energy from its definition. The signal is zero for $t<0$, so both integrals start at $0$, and $|e^{-2t}|^{2}=e^{-4t}$: $$\\begin{aligned}E_\\infty&=\\int_{-\\infty}^{\\infty}|x(t)|^{2}\\,\\d t\\\\&=\\int_{0}^{\\infty}e^{-4t}\\,\\d t\\\\&=\\left.-\\frac{e^{-4t}}{4}\\right|_{0}^{\\infty}=0+\\frac14=\\frac14.\\end{aligned}$$ At $\\infty$ the exponential is $0$.'],
+ ['Step 2','For the average power, use the same antiderivative on $[0,T]$: $$\\begin{aligned}P_\\infty&=\\lim_{T\\to\\infty}\\frac{1}{2T}\\int_{-T}^{T}|x(t)|^{2}\\,\\d t\\\\&=\\lim_{T\\to\\infty}\\frac{1}{2T}\\int_{0}^{T}e^{-4t}\\,\\d t\\\\&=\\lim_{T\\to\\infty}\\frac{1}{2T}\\Bigl[-\\frac{e^{-4t}}{4}\\Bigr]_{0}^{T}\\\\&=\\lim_{T\\to\\infty}\\frac{1}{2T}\\Bigl(-\\frac{e^{-4T}}{4}+\\frac14\\Bigr)\\\\&=\\lim_{T\\to\\infty}\\frac{1-e^{-4T}}{8T}=0.\\end{aligned}$$ The limit is $0$ because $1-e^{-4T}<1$ while $8T\\to\\infty$.'],
+ ['Solution','So $E_\\infty=1/4$ J and $P_\\infty=0$ W: an energy signal.'],
  ['Check','Replace $e^{-4t}$ by $e^{-2at}$ for $x(t)=e^{-at}u(t)$ with $a>0$. The same steps give $$E_\\infty=\\int_{0}^{\\infty}e^{-2at}\\,\\d t=\\Bigl[-\\frac{e^{-2at}}{2a}\\Bigr]_{0}^{\\infty}=\\frac{1}{2a}.$$ With $a=2$ this is $1/4$, as above. Doubling the decay rate halves the energy.']
 ]},
 
@@ -190,7 +194,9 @@ window.C1 = [
  ['Given','$x[n]=4$ for every integer $n$.'],
  ['Find','Is this an energy signal or a power signal?'],
  ['Method','Calculate $E_\\infty$ first. Calculate $P_\\infty$ next, with the exact sample count $2N+1$. Both are needed because infinite energy alone does not decide the class.'],
- ['Solution','Each sample contributes $|4|^{2}=16$, so $$\\begin{aligned}E_\\infty&=\\sum_{n=-\\infty}^{\\infty}|x[n]|^{2}\\\\&=\\sum_{n=-\\infty}^{\\infty}|4|^{2}\\\\&=\\sum_{n=-\\infty}^{\\infty}16\\to\\infty.\\end{aligned}$$ The finite window from $-N$ to $N$ contains $2N+1$ samples. Hence $$\\begin{aligned}P_\\infty&=\\lim_{N\\to\\infty}\\frac{1}{2N+1}\\sum_{n=-N}^{N}|x[n]|^{2}\\\\&=\\lim_{N\\to\\infty}\\frac{1}{2N+1}\\sum_{n=-N}^{N}16\\\\&=\\lim_{N\\to\\infty}\\frac{(2N+1)16}{2N+1}\\\\&=\\lim_{N\\to\\infty}16=16.\\end{aligned}$$ So $x[n]$ is a <b>power signal</b>, with $P_\\infty=16$.'],
+ ['Step 1','Find the energy from its definition. Each sample contributes $|4|^{2}=16$, so $$\\begin{aligned}E_\\infty&=\\sum_{n=-\\infty}^{\\infty}|x[n]|^{2}\\\\&=\\sum_{n=-\\infty}^{\\infty}|4|^{2}\\\\&=\\sum_{n=-\\infty}^{\\infty}16\\to\\infty.\\end{aligned}$$'],
+ ['Step 2','Find the average power over a finite window of samples. The finite window from $-N$ to $N$ contains $2N+1$ samples. Hence $$\\begin{aligned}P_\\infty&=\\lim_{N\\to\\infty}\\frac{1}{2N+1}\\sum_{n=-N}^{N}|x[n]|^{2}\\\\&=\\lim_{N\\to\\infty}\\frac{1}{2N+1}\\sum_{n=-N}^{N}16\\\\&=\\lim_{N\\to\\infty}\\frac{(2N+1)16}{2N+1}\\\\&=\\lim_{N\\to\\infty}16=16.\\end{aligned}$$'],
+ ['Solution','So $x[n]$ is a <b>power signal</b>, with $P_\\infty=16$.'],
  ['Check','A constant of amplitude $A$ must have $P_\\infty=A^{2}$, and here $4^{2}=16$. The factor $2N+1$ cancels exactly, which confirms the sample count was right.']
 ]},
 {t:'box', kind:'err', html:'<span class="t">Do not infer power from energy alone</span>Infinite energy does not imply infinite average power. For the constant sequence, both the energy sum and the sample count grow at the same rate. Their ratio approaches 16.'},
@@ -281,7 +287,10 @@ window.C1 = [
  ['Given','$x(t)$ is zero for $t<-2$, equal to $1$ on $[-2,0]$, equal to $2$ on $[0,2]$, and falls linearly from $2$ to $0$ on $[2,4]$.'],
  ['Find','Plot $y(t)=x(3t-5)$.'],
  ['Method','Here $a=3$ and $b=5$. Shift right by 5, then compress by 3. Each corner $c$ of $x(t)$ moves to the time $t$ that satisfies $3t-5=c$, and keeps its height.'],
- ['Solution','For the shift, each original corner $c$ moves to $c+5$, so $-2,0,2,4$ become $3,5,7,9$. For the final signal, solve the argument equation for each original corner: $$\\begin{aligned}3t-5&=c\\\\3t&=c+5\\\\t&=\\frac{c+5}{3}.\\end{aligned}$$ Thus $$c=-2,0,2,4\\quad\\Longrightarrow\\quad t=\\frac{3}{3},\\frac{5}{3},\\frac{7}{3},\\frac{9}{3}=1,\\frac53,\\frac73,3.$$ So $y(t)$ is $1$ on $[1,\\tfrac53]$, $2$ on $[\\tfrac53,\\tfrac73]$, falls linearly from $2$ to $0$ on $[\\tfrac73,3]$, and is zero elsewhere.'],
+ ['Step 1','Shift the signal first. For the shift, each original corner $c$ moves to $c+5$, so $-2,0,2,4$ become $3,5,7,9$.'],
+ ['Step 2','Then compress the time axis by 3. For the final signal, solve the argument equation for each original corner: $$\\begin{aligned}3t-5&=c\\\\3t&=c+5\\\\t&=\\frac{c+5}{3}.\\end{aligned}$$'],
+ ['Step 3','Put in the four corners. $$c=-2,0,2,4\\quad\\Longrightarrow\\quad t=\\frac{3}{3},\\frac{5}{3},\\frac{7}{3},\\frac{9}{3}=1,\\frac53,\\frac73,3.$$'],
+ ['Solution','So $y(t)$ is $1$ on $[1,\\tfrac53]$, $2$ on $[\\tfrac53,\\tfrac73]$, falls linearly from $2$ to $0$ on $[\\tfrac73,3]$, and is zero elsewhere.'],
  ['Check','The original support $[-2,4]$ has width 6. Compression by $a=3$ must give width $6/3=2$, and the result has support $[1,3]$. Also set $3t-5=0$. This gives $t=5/3$, where $y(5/3)=x(0)=2$.']
 ]},
 {t:'figrow', n:3, items:[
@@ -350,7 +359,9 @@ window.C1 = [
  ['Given','$x(t)=\\cos\\bigl(\\tfrac{2\\pi t}{3}\\bigr)+\\sin\\bigl(\\tfrac{\\pi t}{2}\\bigr)$.'],
  ['Find','The fundamental period $T_0$.'],
  ['Method','Find the period of each part from $T=2\\pi/\\omega$. Then take the least common multiple from the prime factorisations.'],
- ['Solution','The two periods are $$\\begin{aligned}T_1&=\\frac{2\\pi}{2\\pi/3}=3,\\\\T_2&=\\frac{2\\pi}{\\pi/2}=4.\\end{aligned}$$ Their ratio $3/4$ is rational. The factorisations are $3=3$ and $4=2^{2}$. They share no prime factor, so the least common multiple is their product: $$T_0=\\operatorname{lcm}(3,4)=3\\cdot4=12.$$'],
+ ['Step 1','Find the period of each part from $T=2\\pi/\\omega$. The two periods are $$\\begin{aligned}T_1&=\\frac{2\\pi}{2\\pi/3}=3,\\\\T_2&=\\frac{2\\pi}{\\pi/2}=4.\\end{aligned}$$'],
+ ['Step 2','Check the ratio, then take the least common multiple. Their ratio $3/4$ is rational. The factorisations are $3=3$ and $4=2^{2}$. They share no prime factor, so the least common multiple is their product: $$T_0=\\operatorname{lcm}(3,4)=3\\cdot4=12.$$'],
+ ['Solution','The fundamental period is $T_0=12$.'],
  ['Check','$12=4T_1=3T_2$. In one period of the sum the cosine makes four cycles and the sine makes three. No smaller common multiple exists: the multiples of 4 below 12 are 4 and 8, and neither is a multiple of 3.']
 ]},
 {t:'fig', svg:()=>{const x=t=>Math.cos(2*Math.PI*t/3)+Math.sin(Math.PI*t/2);
@@ -399,7 +410,10 @@ window.C1 = [
  ['Given','The unit pulse $x(t)=1$ for $0<t<1$, and $x(t)=0$ otherwise.'],
  ['Find','$\\Ev\\{x(t)\\}$ and $\\Od\\{x(t)\\}$.'],
  ['Method','Write down the mirror image $x(-t)$ first. Then apply the two definitions interval by interval.'],
- ['Solution','The mirror image is $x(-t)=1$ for $0<-t<1$, that is for $-1<t<0$, and $0$ otherwise. The two pulses do not overlap, so on each interval only one of them is non-zero: $$\\Ev\\{x(t)\\}=\\tfrac12\\bigl[x(t)+x(-t)\\bigr]=\\begin{cases}\\tfrac12(0+1)=\\tfrac12,&-1<t<0\\\\\\tfrac12(1+0)=\\tfrac12,&0<t<1\\\\0,&\\text{otherwise}\\end{cases}$$ $$\\Od\\{x(t)\\}=\\tfrac12\\bigl[x(t)-x(-t)\\bigr]=\\begin{cases}\\tfrac12(0-1)=-\\tfrac12,&-1<t<0\\\\\\tfrac12(1-0)=\\tfrac12,&0<t<1\\\\0,&\\text{otherwise.}\\end{cases}$$'],
+ ['Step 1','Reverse the time argument: $x(-t)=1$ for $0<-t<1$, that is for $-1<t<0$, and $0$ otherwise.'],
+ ['Step 2','Form the even part. The two pulses do not overlap, so on each interval only one of them is non-zero: $$\\Ev\\{x(t)\\}=\\tfrac12\\bigl[x(t)+x(-t)\\bigr]=\\begin{cases}\\tfrac12(0+1)=\\tfrac12,&-1<t<0\\\\\\tfrac12(1+0)=\\tfrac12,&0<t<1\\\\0,&\\text{otherwise}\\end{cases}$$'],
+ ['Step 3','Form the odd part. $$\\Od\\{x(t)\\}=\\tfrac12\\bigl[x(t)-x(-t)\\bigr]=\\begin{cases}\\tfrac12(0-1)=-\\tfrac12,&-1<t<0\\\\\\tfrac12(1-0)=\\tfrac12,&0<t<1\\\\0,&\\text{otherwise.}\\end{cases}$$'],
+ ['Solution','The even part is $\\tfrac12$ on $-1<t<0$ and on $0<t<1$. The odd part is $-\\tfrac12$ on $-1<t<0$ and $\\tfrac12$ on $0<t<1$. Both parts are zero elsewhere.'],
  ['Check','Add the two parts. On $0<t<1$: $\\tfrac12+\\tfrac12=1=x(t)$. On $-1<t<0$: $\\tfrac12-\\tfrac12=0=x(t)$. Outside $[-1,1]$ both parts are $0$. The sum returns $x(t)$ everywhere.']
 ]},
 {t:'figrow', n:3, items:[
@@ -462,7 +476,9 @@ window.C1 = [
  ['Given','$x[0]=1$, $x[1]=2$, $x[2]=3$, and $x[n]=0$ elsewhere. Take $n_0=2$.'],
  ['Find','The sampled sequence and the sifted value.'],
  ['Method','Multiply by $\\delta[n-2]$ to keep the sample at $n=2$. Then sum the sampled sequence to sift out its value.'],
- ['Solution','Sampling: $$x[n]\\,\\delta[n-2]=x[2]\\,\\delta[n-2]=3\\,\\delta[n-2],$$ a single stem of height 3 at $n=2$. Sifting: only $n=0,1,2$ can give non-zero terms, and $\\delta[n-2]$ is $0,0,1$ there: $$\\begin{aligned}\\sum_{n=-\\infty}^{\\infty}x[n]\\,\\delta[n-2]&=x[0](0)+x[1](0)+x[2](1)\\\\&=1\\cdot0+2\\cdot0+3\\cdot1\\\\&=3.\\end{aligned}$$'],
+ ['Step 1','Multiply by $\\delta[n-2]$ to keep one sample. $$x[n]\\,\\delta[n-2]=x[2]\\,\\delta[n-2]=3\\,\\delta[n-2],$$ a single stem of height 3 at $n=2$.'],
+ ['Step 2','Sum the sampled sequence to sift out its value. Only $n=0,1,2$ can give non-zero terms, and $\\delta[n-2]$ is $0,0,1$ there: $$\\begin{aligned}\\sum_{n=-\\infty}^{\\infty}x[n]\\,\\delta[n-2]&=x[0](0)+x[1](0)+x[2](1)\\\\&=1\\cdot0+2\\cdot0+3\\cdot1\\\\&=3.\\end{aligned}$$'],
+ ['Solution','The sampled sequence is $3\\,\\delta[n-2]$, and the sifted value is $3$.'],
  ['Check','The sampled result is a sequence. The sifted result is the number 3, which equals $x[2]$ as the sifting property requires.']
 ]},
 {t:'p', text:'The impulse may sit at a negative index. For $x[n]=n^{2}$, the impulse $\\delta[n+1]=\\delta[n-(-1)]$ sits at $n=-1$, so $\\sum_{n}n^{2}\\,\\delta[n+1]=x[-1]=(-1)^{2}=1$.'},
@@ -510,7 +526,8 @@ window.C1 = [
  ['Given','$x(t)=\\cos t$ and $t_0=\\pi$.'],
  ['Find','$\\displaystyle\\int_{-\\infty}^{\\infty}\\cos t\\;\\delta(t-\\pi)\\,\\d t$.'],
  ['Method','Use the sampling property to replace $\\cos t$ by its value at the impulse. Then use the unit area of the impulse.'],
- ['Solution','The impulse sits at $t=\\pi$, so $$\\begin{aligned}\\int_{-\\infty}^{\\infty}\\cos t\\;\\delta(t-\\pi)\\,\\d t&=\\int_{-\\infty}^{\\infty}\\cos(\\pi)\\,\\delta(t-\\pi)\\,\\d t\\\\&=\\cos(\\pi)\\int_{-\\infty}^{\\infty}\\delta(t-\\pi)\\,\\d t\\\\&=(-1)(1)=-1.\\end{aligned}$$'],
+ ['Step 1','Replace $\\cos t$ by its value at the impulse, then use the unit area. The impulse sits at $t=\\pi$, so $$\\begin{aligned}\\int_{-\\infty}^{\\infty}\\cos t\\;\\delta(t-\\pi)\\,\\d t&=\\int_{-\\infty}^{\\infty}\\cos(\\pi)\\,\\delta(t-\\pi)\\,\\d t\\\\&=\\cos(\\pi)\\int_{-\\infty}^{\\infty}\\delta(t-\\pi)\\,\\d t\\\\&=(-1)(1)=-1.\\end{aligned}$$'],
+ ['Solution','The integral equals $-1$.'],
  ['Check','The result is a number, not a signal. It equals $x(t_0)=\\cos\\pi=-1$, as the sifting property requires.']
 ]},
 
@@ -582,7 +599,8 @@ window.C1 = [
  ['Given','$x(t)=e^{j0.5\\pi t}$.'],
  ['Find','The fundamental period.'],
  ['Method','Use $T_0=2\\pi/\\omega_0$ because the exponent is purely imaginary and $\\omega_0\\neq0$.'],
- ['Solution','Here $\\omega_0=0.5\\pi$ rad/s, so $$T_0=\\frac{2\\pi}{\\omega_0}=\\frac{2\\pi}{0.5\\pi}=\\frac{2}{0.5}=4\\ \\text{s}.$$'],
+ ['Step 1','Use $T_0=2\\pi/\\omega_0$. Here $\\omega_0=0.5\\pi$ rad/s, so $$T_0=\\frac{2\\pi}{\\omega_0}=\\frac{2\\pi}{0.5\\pi}=\\frac{2}{0.5}=4\\ \\text{s}.$$'],
+ ['Solution','The fundamental period is $T_0=4$ s.'],
  ['Check','$0.5\\pi\\times4=2\\pi$, so the phase advances by one full turn over the calculated period.']
 ]},
 {t:'h3', text:'Case 3: $a=r+j\\omega_0$'},
@@ -604,7 +622,8 @@ window.C1 = [
  ['Given','$x(t)=e^{j3t}+e^{j5t}$.'],
  ['Find','$x(t)$ as one exponential times a real signal, and $|x(t)|$.'],
  ['Method','Factor out $e^{j4t}$, because $4=(3+5)/2$ is the average frequency. Then use $e^{j\\phi}+e^{-j\\phi}=2\\cos\\phi$ and $|e^{j4t}|=1$.'],
- ['Solution','$$\\begin{aligned}x(t)&=e^{j3t}+e^{j5t}\\\\&=e^{j4t}\\bigl(e^{-jt}+e^{jt}\\bigr)\\\\&=e^{j4t}\\,\\underbrace{2\\cos t}_{e^{-jt}+e^{jt}},\\\\|x(t)|&=\\underbrace{\\bigl|e^{j4t}\\bigr|}_{1}\\,|2\\cos t|=2|\\cos t|.\\end{aligned}$$'],
+ ['Step 1','Factor out $e^{j4t}$, use the cosine identity, then take the magnitude. $$\\begin{aligned}x(t)&=e^{j3t}+e^{j5t}\\\\&=e^{j4t}\\bigl(e^{-jt}+e^{jt}\\bigr)\\\\&=e^{j4t}\\,\\underbrace{2\\cos t}_{e^{-jt}+e^{jt}},\\\\|x(t)|&=\\underbrace{\\bigl|e^{j4t}\\bigr|}_{1}\\,|2\\cos t|=2|\\cos t|.\\end{aligned}$$'],
+ ['Solution','So $x(t)=e^{j4t}\\,2\\cos t$, one exponential times a real signal, and $|x(t)|=2|\\cos t|$.'],
  ['Check','At $t=0$ both terms equal $1$, so $x(0)=2$, and the formula gives $2e^{0}\\cos0=2$. At $t=\\pi/2$, $x=e^{j3\\pi/2}+e^{j5\\pi/2}=-j+j=0$, and $2|\\cos(\\pi/2)|=0$.']
 ]},
 {t:'p', text:'The same steps work for any two frequencies $\\omega-d$ and $\\omega+d$: $e^{j(\\omega-d)t}+e^{j(\\omega+d)t}=2e^{j\\omega t}\\cos(dt)$, with $|x(t)|=2|\\cos(dt)|$. The magnitude repeats every $\\pi/d$, so a smaller gap makes it change more slowly. For $x(t)=e^{j2t}+e^{j8t}$, the average is $\\omega=5$ and the half gap is $d=3$, so $x(t)=2e^{j5t}\\cos3t$ and $|x(t)|=2|\\cos3t|$.'},
@@ -668,7 +687,9 @@ window.C1 = [
  ['Given','$x[n]=e^{j(3\\pi/5)n}$.'],
  ['Find','The fundamental period $N_0$.'],
  ['Method','Use $N=2\\pi k/\\omega_0$ and take the smallest positive integer $k$ that makes $N$ an integer.'],
- ['Solution','Substitute the frequency before choosing $k$: $$\\begin{aligned}N&=\\frac{2\\pi k}{\\omega_0}\\\\&=\\frac{2\\pi k}{3\\pi/5}\\\\&=\\frac{10}{3}k.\\end{aligned}$$ $k=1$ gives $10/3$ and $k=2$ gives $20/3$, neither an integer. The smallest positive integer $k$ giving an integer $N$ is $k=3$, so $N_0=10$.'],
+ ['Step 1','Write $N$ as a function of $k$. Substitute the frequency before choosing $k$: $$\\begin{aligned}N&=\\frac{2\\pi k}{\\omega_0}\\\\&=\\frac{2\\pi k}{3\\pi/5}\\\\&=\\frac{10}{3}k.\\end{aligned}$$'],
+ ['Step 2','Try $k=1,2,3$ in turn. $k=1$ gives $10/3$ and $k=2$ gives $20/3$, neither an integer. The smallest positive integer $k$ giving an integer $N$ is $k=3$, so $N_0=10$.'],
+ ['Solution','The fundamental period is $N_0=10$ samples.'],
  ['Check','$\\omega_0N_0=\\dfrac{3\\pi}{5}\\times10=6\\pi=2\\pi\\times3$. The phase therefore advances by three full turns in ten samples.']
 ]},
 {t:'figrow', items:[
@@ -687,7 +708,10 @@ window.C1 = [
  ['Given','$x[n]=\\cos(6\\pi n/17)$, the values of the curve $\\cos(6\\pi t/17)$ at integer $t$.'],
  ['Find','The period $T_0$ of the curve, the fundamental period $N_0$ of the sequence, and the fundamental frequency of the sequence.'],
  ['Method','The curve has $T_0=2\\pi/\\omega_0$. The sequence needs the smallest integer $N=2\\pi k/\\omega_0$.'],
- ['Solution','With $\\omega_0=6\\pi/17$: $$\\begin{aligned}T_0&=\\frac{2\\pi}{6\\pi/17}=\\frac{17}{3}\\approx5.67,\\\\N&=\\frac{2\\pi k}{6\\pi/17}=\\frac{17}{3}k.\\end{aligned}$$ $k=1$ and $k=2$ give $17/3$ and $34/3$, which are not integers. $k=3$ gives $N_0=17=3T_0$. The fundamental frequency of the sequence is $$\\frac{2\\pi}{N_0}=\\frac{2\\pi}{17}=\\frac{\\omega_0}{3}.$$'],
+ ['Step 1','Find the period of the curve, and $N$ as a function of $k$. With $\\omega_0=6\\pi/17$: $$\\begin{aligned}T_0&=\\frac{2\\pi}{6\\pi/17}=\\frac{17}{3}\\approx5.67,\\\\N&=\\frac{2\\pi k}{6\\pi/17}=\\frac{17}{3}k.\\end{aligned}$$'],
+ ['Step 2','Find the smallest $k$ that makes $N$ an integer. $k=1$ and $k=2$ give $17/3$ and $34/3$, which are not integers. $k=3$ gives $N_0=17=3T_0$.'],
+ ['Step 3','Divide $2\\pi$ by $N_0$. The fundamental frequency of the sequence is $$\\frac{2\\pi}{N_0}=\\frac{2\\pi}{17}=\\frac{\\omega_0}{3}.$$'],
+ ['Solution','So $T_0=17/3$, $N_0=17$, and the fundamental frequency of the sequence is $2\\pi/17$ rad/sample.'],
  ['Check','One period of the sequence holds 3 cycles of the curve: $\\omega_0N_0=\\tfrac{6\\pi}{17}\\cdot17=6\\pi=3\\cdot2\\pi$. So the fundamental frequency is $\\omega_0/3$, not $\\omega_0$.']
 ]},
 {t:'fig', svg:()=>{const w=6*Math.PI/17;

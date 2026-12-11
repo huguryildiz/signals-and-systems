@@ -89,7 +89,9 @@ window.C23 = [
  ['Given','$S_1$: $y[n]=x[n-1]$, followed in series by $S_2$: $y[n]=2\\,x[n]$.'],
  ['Find','The rule of the whole connection.'],
  ['Method','Name the signal between the two systems. Write each system rule for it, then substitute one rule into the other.'],
- ['Solution','Call the output of $S_1$ $w[n]$. Then $w[n]=x[n-1]$. The system $S_2$ doubles its own input, which is $w[n]$: $$\\begin{aligned}y[n]&=2\\,w[n]\\\\&=2\\,x[n-1].\\end{aligned}$$ The connection delays the input by one sample and doubles it.'],
+ ['Step 1','Name the signal between the two systems. Call the output of $S_1$ $w[n]$. Then $w[n]=x[n-1]$.'],
+ ['Step 2','Apply $S_2$ to $w[n]$. The system $S_2$ doubles its own input, which is $w[n]$: $$\\begin{aligned}y[n]&=2\\,w[n]\\\\&=2\\,x[n-1].\\end{aligned}$$'],
+ ['Solution','The whole rule is $y[n]=2\\,x[n-1]$. The connection delays the input by one sample and doubles it.'],
  ['Check','Take $x[n]=\\delta[n]$. Then $w[n]=\\delta[n-1]$ and $y[n]=2\\,\\delta[n-1]$. The rule $y[n]=2\\,x[n-1]$ gives $2\\,\\delta[n-1]$ for the same input.']
 ]},
 
@@ -119,14 +121,18 @@ window.C23 = [
  ['Given','$y(t)=\\bigl[\\cos(t)+2\\bigr]x(t)$.'],
  ['Find','Is the system invertible?'],
  ['Method','Solve the system rule for $x(t)$, and show that the divisor is never zero.'],
- ['Solution','First bound the gain. Add 2 to each part of the bound on the cosine: $$\\begin{aligned}-1&\\le\\cos(t)\\le1\\\\1&\\le\\cos(t)+2\\le3.\\end{aligned}$$ The gain is never zero. Now divide the system equation by it: $$y(t)=\\bigl[\\cos(t)+2\\bigr]x(t)\\quad\\Longrightarrow\\quad x(t)=\\frac{y(t)}{\\cos(t)+2}.$$ Every input is recovered from its output, so the system is invertible.'],
+ ['Step 1','First bound the gain. Add 2 to each part of the bound on the cosine: $$\\begin{aligned}-1&\\le\\cos(t)\\le1\\\\1&\\le\\cos(t)+2\\le3.\\end{aligned}$$ The gain is never zero.'],
+ ['Step 2','Divide the system equation by the non-zero gain $\\cos(t)+2$: $$y(t)=\\bigl[\\cos(t)+2\\bigr]x(t)\\quad\\Longrightarrow\\quad x(t)=\\frac{y(t)}{\\cos(t)+2}.$$'],
+ ['Solution','Every input is recovered from its output, so the system is invertible.'],
  ['Check','Substitute the formula back: $\\bigl[\\cos t+2\\bigr]\\dfrac{y(t)}{\\cos t+2}=y(t)$. With the gain $\\cos(t)$ alone, the system would lose the input at every zero of the cosine.']
 ]},
 {t:'ex', hd:'Example 2.3', rows:[
  ['Given','$y(t)=x^{2}(t)$.'],
  ['Find','Is the system invertible?'],
  ['Method','Look for two distinct inputs that squaring maps to the same output.'],
- ['Solution','Take $x_1(t)=1$ and $x_2(t)=-1$ for all $t$. Then $$\\begin{aligned}S\\{x_1\\}&=1^{2}=1,\\\\S\\{x_2\\}&=(-1)^{2}=1.\\end{aligned}$$ The inputs are different, but their outputs are equal. The system is <b>not</b> invertible.'],
+ ['Step 1','Choose two inputs that differ only in sign. Take $x_1(t)=1$ and $x_2(t)=-1$ for all $t$.'],
+ ['Step 2','Apply the system to each input. $$\\begin{aligned}S\\{x_1\\}&=1^{2}=1,\\\\S\\{x_2\\}&=(-1)^{2}=1.\\end{aligned}$$'],
+ ['Solution','The inputs are different, but their outputs are equal. The system is <b>not</b> invertible.'],
  ['Check','One counterexample is enough. The sign of the input is lost and cannot be recovered from $y$ alone.']
 ]},
 {t:'box', kind:'err', html:'<span class="t">Not an inversion formula</span>Writing $x(t)=\\sqrt{y(t)}$ does not invert $y=x^{2}$. It keeps only one of the two possible inputs. An inversion formula must return the actual input, for every input.'},
@@ -146,7 +152,8 @@ window.C23 = [
  ['Given','$y(t)=3\\,x(t-2)$.'],
  ['Find','The inverse system.'],
  ['Method','Undo the delay, then the gain. This works because the system delays the input by 2 and multiplies it by 3, and each operation has an exact inverse.'],
- ['Solution','Evaluate the system rule at $t+2$, then divide by 3: $$\\begin{aligned}y(t+2)&=3\\,x\\bigl((t+2)-2\\bigr)=3\\,x(t)\\\\x(t)&=\\tfrac13\\,y(t+2).\\end{aligned}$$ So the inverse system is $$w(t)=\\tfrac13\\,y(t+2).$$'],
+ ['Step 1','Evaluate the system rule at $t+2$, then divide by 3: $$\\begin{aligned}y(t+2)&=3\\,x\\bigl((t+2)-2\\bigr)=3\\,x(t)\\\\x(t)&=\\tfrac13\\,y(t+2).\\end{aligned}$$'],
+ ['Solution','So the inverse system is $$w(t)=\\tfrac13\\,y(t+2).$$'],
  ['Check','Substitute the system rule, evaluated at $t+2$: $$\\begin{aligned}w(t)&=\\tfrac13\\,y(t+2)\\\\&=\\tfrac13\\cdot3\\,x\\bigl((t+2)-2\\bigr)\\\\&=x(t).\\end{aligned}$$ The cascade returns the input. The candidates $\\tfrac13\\,y(t-2)$ and $3\\,y(t+2)$ return $x(t-4)$ and $9\\,x(t)$ instead.']
 ]},
 
@@ -178,14 +185,17 @@ window.C23 = [
  ['Given','$y(t)=2x^{2}(t-1)+x(3t)$.'],
  ['Find','Is the system BIBO stable?'],
  ['Method','Assume $|x(t)|<B$ for every $t$, and bound $|y|$ with the triangle inequality: the modulus of a sum is at most the sum of the moduli.'],
- ['Solution','Start from the system rule, apply the triangle inequality, then use the input bound: $$\\begin{aligned}|y(t)|&=\\bigl|2x^{2}(t-1)+x(3t)\\bigr|\\\\&\\le\\bigl|2x^{2}(t-1)\\bigr|+|x(3t)|\\\\&=2|x(t-1)|^{2}+|x(3t)|\\\\&<2B^{2}+B<\\infty.\\end{aligned}$$ The output has the finite bound $2B^{2}+B$, so the system is stable.'],
+ ['Step 1','Start from the system rule, apply the triangle inequality, then use the input bound: $$\\begin{aligned}|y(t)|&=\\bigl|2x^{2}(t-1)+x(3t)\\bigr|\\\\&\\le\\bigl|2x^{2}(t-1)\\bigr|+|x(3t)|\\\\&=2|x(t-1)|^{2}+|x(3t)|\\\\&<2B^{2}+B<\\infty.\\end{aligned}$$'],
+ ['Solution','The output has the finite bound $2B^{2}+B$, so the system is stable.'],
  ['Check','A shift or a scale of the time axis does not change the set of values a signal takes. So $x(t-1)$ and $x(3t)$ are bounded by the same $B$.']
 ]},
 {t:'ex', hd:'Example 2.6', rows:[
  ['Given','$y[n]=\\sum_{k=-\\infty}^{n}x[k]$, the accumulator.'],
  ['Find','Is the system BIBO stable?'],
  ['Method','Look for one bounded input with an unbounded output.'],
- ['Solution','Take $x[n]=u[n]$, so $|x[n]|\\le1$. The factor $u[k]$ removes every $k<0$. For $n\\ge0$, $$\\begin{aligned}y[n]&=\\sum_{k=-\\infty}^{n}u[k]\\\\&=\\sum_{k=0}^{n}1\\\\&=n+1\\longrightarrow\\infty.\\end{aligned}$$ The input is bounded and the output is not. The system is <b>not</b> stable.'],
+ ['Step 1','Choose a bounded input. Take $x[n]=u[n]$, so $|x[n]|\\le1$.'],
+ ['Step 2','Run the sum for this input. The factor $u[k]$ removes every $k<0$. For $n\\ge0$, $$\\begin{aligned}y[n]&=\\sum_{k=-\\infty}^{n}u[k]\\\\&=\\sum_{k=0}^{n}1\\\\&=n+1\\longrightarrow\\infty.\\end{aligned}$$'],
+ ['Solution','The input is bounded and the output is not. The system is <b>not</b> stable.'],
  ['Check','The input never exceeds 1, and the output passes every bound. That is exactly the failure that BIBO stability rules out.']
 ]},
 {t:'figrow', items:[
@@ -210,21 +220,29 @@ window.C23 = [
  ['Given','$y(t)=\\sin\\bigl(x(t)\\bigr)$.'],
  ['Find','Is the system time invariant?'],
  ['Method','Compute both paths of the test for an arbitrary input $x_1$ and an arbitrary shift $t_0$.'],
- ['Solution','Path 1 shifts the input and then applies the system: $$\\begin{aligned}x_2(t)&=x_1(t-t_0),\\\\y_2(t)&=\\sin\\bigl(x_2(t)\\bigr)=\\sin\\bigl(x_1(t-t_0)\\bigr).\\end{aligned}$$ Path 2 applies the system and then shifts its output: $$\\begin{aligned}y_1(t)&=\\sin\\bigl(x_1(t)\\bigr),\\\\y_1(t-t_0)&=\\sin\\bigl(x_1(t-t_0)\\bigr).\\end{aligned}$$ So $y_2(t)=y_1(t-t_0)$. The system is time invariant.'],
+ ['Step 1','Path 1 shifts the input and then applies the system: $$\\begin{aligned}x_2(t)&=x_1(t-t_0),\\\\y_2(t)&=\\sin\\bigl(x_2(t)\\bigr)=\\sin\\bigl(x_1(t-t_0)\\bigr).\\end{aligned}$$'],
+ ['Step 2','Path 2 applies the system and then shifts its output: $$\\begin{aligned}y_1(t)&=\\sin\\bigl(x_1(t)\\bigr),\\\\y_1(t-t_0)&=\\sin\\bigl(x_1(t-t_0)\\bigr).\\end{aligned}$$'],
+ ['Solution','So $y_2(t)=y_1(t-t_0)$. The system is time invariant.'],
  ['Check','Both paths give the same expression, and neither step used a special input or a special $t_0$.']
 ]},
 {t:'ex', hd:'Example 2.8', rows:[
  ['Given','$y[n]=n\\,x[n]$.'],
  ['Find','Is the system time invariant?'],
  ['Method','Look for a counterexample with an impulse input and a one-sample shift.'],
- ['Solution','Take $x_1[n]=\\delta[n]$. Path 2 applies the system and then shifts: $$\\begin{aligned}y_1[n]&=n\\,\\delta[n]=0,\\\\y_1[n-1]&=0.\\end{aligned}$$ Path 1 shifts the input first: $$\\begin{aligned}x_2[n]&=\\delta[n-1],\\\\y_2[n]&=n\\,\\delta[n-1]\\\\&=1\\cdot\\delta[n-1]=\\delta[n-1].\\end{aligned}$$ The step $n\\,\\delta[n]=0$ holds because $\\delta[n]$ is non-zero only at $n=0$, where the factor $n$ is 0. The step $n\\,\\delta[n-1]=\\delta[n-1]$ holds because $\\delta[n-1]$ is non-zero only at $n=1$. So $y_2[n]\\neq y_1[n-1]$, and the system is <b>not</b> time invariant.'],
+ ['Step 1','Use an impulse input. Take $x_1[n]=\\delta[n]$. Path 2 applies the system and then shifts: $$\\begin{aligned}y_1[n]&=n\\,\\delta[n]=0,\\\\y_1[n-1]&=0.\\end{aligned}$$'],
+ ['Step 2','Path 1 shifts the input first: $$\\begin{aligned}x_2[n]&=\\delta[n-1],\\\\y_2[n]&=n\\,\\delta[n-1]\\\\&=1\\cdot\\delta[n-1]=\\delta[n-1].\\end{aligned}$$'],
+ ['Step 3','See why the two products differ. The equality $n\\,\\delta[n]=0$ holds because $\\delta[n]$ is non-zero only at $n=0$, where the factor $n$ is 0. The equality $n\\,\\delta[n-1]=\\delta[n-1]$ holds because $\\delta[n-1]$ is non-zero only at $n=1$.'],
+ ['Solution','So $y_2[n]\\neq y_1[n-1]$, and the system is <b>not</b> time invariant.'],
  ['Check','The two outputs differ at $n=1$: path 1 gives 1 there, and path 2 gives 0. The explicit $n$ in the rule does not move with the input.']
 ]},
 {t:'ex', hd:'Example 2.9', rows:[
  ['Given','$y(t)=x(2t)$.'],
  ['Find','Is the system time invariant?'],
  ['Method','Compute both paths for an arbitrary input. Then make the difference visible with the pulse $x_1(t)=1$ for $|t|<2$, zero elsewhere, and the shift $t_0=2$.'],
- ['Solution','Path 1 shifts the input and then applies the system. The system replaces $t$ by $2t$ in its input $x_2$: $$\\begin{aligned}x_2(t)&=x_1(t-t_0),\\\\y_2(t)&=x_2(2t)=x_1(2t-t_0).\\end{aligned}$$ Path 2 applies the system and then shifts the output: $$\\begin{aligned}y_1(t)&=x_1(2t),\\\\y_1(t-t_0)&=x_1\\bigl(2(t-t_0)\\bigr)=x_1(2t-2t_0).\\end{aligned}$$ The two shifts differ: $t_0$ against $2t_0$. For the pulse with $t_0=2$, $y_2(t)=1$ when $|2t-2|<2$. Add 2 to each side of $-2<2t-2<2$ and divide by 2: $0<t<2$. Likewise $y_1(t-2)=1$ when $|2t-4|<2$, that is $-2<2t-4<2$, so $1<t<3$. The two pulses differ, so the system is <b>not</b> time invariant.'],
+ ['Step 1','Path 1 shifts the input and then applies the system. The system replaces $t$ by $2t$ in its input $x_2$: $$\\begin{aligned}x_2(t)&=x_1(t-t_0),\\\\y_2(t)&=x_2(2t)=x_1(2t-t_0).\\end{aligned}$$'],
+ ['Step 2','Path 2 applies the system and then shifts the output: $$\\begin{aligned}y_1(t)&=x_1(2t),\\\\y_1(t-t_0)&=x_1\\bigl(2(t-t_0)\\bigr)=x_1(2t-2t_0).\\end{aligned}$$ The two shifts differ: $t_0$ against $2t_0$.'],
+ ['Step 3','Make the difference visible with the pulse. For the pulse with $t_0=2$, $y_2(t)=1$ when $|2t-2|<2$. Add 2 to each side of $-2<2t-2<2$ and divide by 2: $0<t<2$. Likewise $y_1(t-2)=1$ when $|2t-4|<2$, that is $-2<2t-4<2$, so $1<t<3$.'],
+ ['Solution','The two pulses differ, so the system is <b>not</b> time invariant.'],
  ['Check','The unshifted output $y_1(t)=x_1(2t)$ is the pulse $-1<t<1$. Path 1 moves it by $t_0/2=1$, to $0<t<2$. Path 2 moves it by $t_0=2$, to $1<t<3$.']
 ]},
 {t:'fig', svg:()=>{const a=ax({xr:[-2.5,4.5],yr:[-0.3,1.5],xlabel:'t',ylabel:'\\text{amplitude}',h:170,pad:{l:50,r:20,t:14,b:32},xstep:1,ytarget:2});
@@ -244,14 +262,17 @@ window.C23 = [
  ['Given','$y(t)=2\\pi\\,x(t)$.'],
  ['Find','Is the system linear?'],
  ['Method','Apply the system to a weighted sum and compare the result with the same weighted sum of the two outputs.'],
- ['Solution','Let $x_3=a\\,x_1+b\\,x_2$. Apply the system and distribute the constant: $$\\begin{aligned}S\\{x_3\\}&=S\\{a\\,x_1+b\\,x_2\\}\\\\&=2\\pi(a\\,x_1+b\\,x_2)\\\\&=a(2\\pi x_1)+b(2\\pi x_2)\\\\&=a\\,y_1+b\\,y_2.\\end{aligned}$$ Superposition holds, so the system is linear. It is also time invariant, so it is LTI (linear and time invariant).'],
+ ['Step 1','Apply the system to a weighted sum. Let $x_3=a\\,x_1+b\\,x_2$. Apply the system and distribute the constant: $$\\begin{aligned}S\\{x_3\\}&=S\\{a\\,x_1+b\\,x_2\\}\\\\&=2\\pi(a\\,x_1+b\\,x_2)\\\\&=a(2\\pi x_1)+b(2\\pi x_2)\\\\&=a\\,y_1+b\\,y_2.\\end{aligned}$$'],
+ ['Solution','Superposition holds, so the system is linear. It is also time invariant, so it is LTI (linear and time invariant).'],
  ['Check','The final expression is $a\\,S\\{x_1\\}+b\\,S\\{x_2\\}$ for arbitrary inputs and arbitrary complex scalars.']
 ]},
 {t:'ex', hd:'Example 2.11', rows:[
  ['Given','$y[n]=\\bigl(x[2n]\\bigr)^{2}$.'],
  ['Find','Is the system linear?'],
  ['Method','Compute both sides of the superposition test and compare them term by term.'],
- ['Solution','Let $x_3[n]=a\\,x_1[n]+b\\,x_2[n]$. Combining first and then applying the system gives $$\\begin{aligned}y_3[n]&=\\bigl(x_3[2n]\\bigr)^{2}\\\\&=\\bigl(a\\,x_1[2n]+b\\,x_2[2n]\\bigr)^{2}\\\\&=a^{2}x_1^{2}[2n]+2ab\\,x_1[2n]\\,x_2[2n]+b^{2}x_2^{2}[2n].\\end{aligned}$$ Applying the system first and then combining gives $$a\\,y_1[n]+b\\,y_2[n]=a\\,x_1^{2}[2n]+b\\,x_2^{2}[2n].$$ The first expression has a cross term, and its powers of $a$ and $b$ differ. The system is <b>not</b> linear.'],
+ ['Step 1','Let $x_3[n]=a\\,x_1[n]+b\\,x_2[n]$. Combining first and then applying the system gives $$\\begin{aligned}y_3[n]&=\\bigl(x_3[2n]\\bigr)^{2}\\\\&=\\bigl(a\\,x_1[2n]+b\\,x_2[2n]\\bigr)^{2}\\\\&=a^{2}x_1^{2}[2n]+2ab\\,x_1[2n]\\,x_2[2n]+b^{2}x_2^{2}[2n].\\end{aligned}$$'],
+ ['Step 2','Applying the system first and then combining gives $$a\\,y_1[n]+b\\,y_2[n]=a\\,x_1^{2}[2n]+b\\,x_2^{2}[2n].$$'],
+ ['Solution','The first expression has a cross term, and its powers of $a$ and $b$ differ. The system is <b>not</b> linear.'],
  ['Check','Scaling the input by $a$ scales this output by $a^{2}$, so homogeneity fails on its own.']
 ]},
 
@@ -378,7 +399,9 @@ window.C23 = [
  ['Given','$x[n]=\\{1,2,1,2\\}$ on $n=0,1,2,3$, and $h[n]=\\{1,1\\}$ on $n=0,1$. Both are zero elsewhere.'],
  ['Find','$y[n]=x[n]*h[n]$.'],
  ['Method','Only four samples of $x$ are non-zero, so the convolution sum has four terms. Each term is a copy of $h$, delayed to one sample of $x$ and scaled by its value.'],
- ['Solution','Start from the convolution sum and keep the terms $k=0,1,2,3$: $$\\begin{aligned}y[n]&=\\sum_{k=-\\infty}^{\\infty}x[k]\\,h[n-k]\\\\&=x[0]h[n]+x[1]h[n-1]+x[2]h[n-2]+x[3]h[n-3]\\\\&=h[n]+2h[n-1]+h[n-2]+2h[n-3].\\end{aligned}$$ Now evaluate at each $n$. Since $h[m]=1$ only for $m=0$ and $m=1$, the factor $h[n-k]$ is non-zero only when $n-k=0$ or $n-k=1$. Keep only those terms: $$\\begin{aligned}y[0]&=x[0]h[0]=1\\cdot1=1,\\\\y[1]&=x[0]h[1]+x[1]h[0]=1\\cdot1+2\\cdot1=3,\\\\y[2]&=x[1]h[1]+x[2]h[0]=2\\cdot1+1\\cdot1=3,\\\\y[3]&=x[2]h[1]+x[3]h[0]=1\\cdot1+2\\cdot1=3,\\\\y[4]&=x[3]h[1]=2\\cdot1=2.\\end{aligned}$$ For $n<0$ and $n>4$ no term survives, so $y[n]=0$. The result is $y=\\{1,3,3,3,2\\}$ on $n=0,\\dots,4$.'],
+ ['Step 1','Start from the convolution sum and keep the terms $k=0,1,2,3$: $$\\begin{aligned}y[n]&=\\sum_{k=-\\infty}^{\\infty}x[k]\\,h[n-k]\\\\&=x[0]h[n]+x[1]h[n-1]+x[2]h[n-2]+x[3]h[n-3]\\\\&=h[n]+2h[n-1]+h[n-2]+2h[n-3].\\end{aligned}$$'],
+ ['Step 2','Now evaluate at each $n$. Since $h[m]=1$ only for $m=0$ and $m=1$, the factor $h[n-k]$ is non-zero only when $n-k=0$ or $n-k=1$. Keep only those terms: $$\\begin{aligned}y[0]&=x[0]h[0]=1\\cdot1=1,\\\\y[1]&=x[0]h[1]+x[1]h[0]=1\\cdot1+2\\cdot1=3,\\\\y[2]&=x[1]h[1]+x[2]h[0]=2\\cdot1+1\\cdot1=3,\\\\y[3]&=x[2]h[1]+x[3]h[0]=1\\cdot1+2\\cdot1=3,\\\\y[4]&=x[3]h[1]=2\\cdot1=2.\\end{aligned}$$ For $n<0$ and $n>4$ no term survives, so $y[n]=0$.'],
+ ['Solution','The result is $y=\\{1,3,3,3,2\\}$ on $n=0,\\dots,4$.'],
  ['Check','The support must hold $4+2-1=5$ samples, from $0$ to $4$, which it does. The sums must multiply: $\\sum_n y[n]=1+3+3+3+2=12$, and $\\bigl(\\sum_n x[n]\\bigr)\\bigl(\\sum_n h[n]\\bigr)=6\\times2=12$. Also, $h=\\{1,1\\}$ is a two-point moving sum, so each output adds two neighbouring inputs: $1$, $1+2$, $2+1$, $1+2$, $2$.']
 ]},
 {t:'figrow', items:[
@@ -392,7 +415,11 @@ window.C23 = [
  ['Given','$x[n]=\\left(\\tfrac12\\right)^{n}u[n]$ and $h[n]=u[n]$.'],
  ['Find','$y[n]=x[n]*h[n]$.'],
  ['Method','Use the supports to set the summation limits. $u[k]$ keeps only $k\\ge0$, and $u[n-k]$ keeps only $k\\le n$. The overlap changes when $n$ changes sign, so treat $n<0$ and $n\\ge0$ separately.'],
- ['Solution','Substitute the two signals into the convolution sum: $$y[n]=\\sum_{k=-\\infty}^{\\infty}x[k]\\,h[n-k]=\\sum_{k=-\\infty}^{\\infty}\\left(\\tfrac12\\right)^{k}u[k]\\,u[n-k].$$ The factor $u[k]$ is 1 only for $k\\ge0$. The factor $u[n-k]$ is 1 only for $n-k\\ge0$, that is for $k\\le n$. A term survives only when both hold.<br><b>Case 1, $n<0$.</b> No $k$ satisfies both $k\\ge0$ and $k\\le n<0$. No term survives, so $y[n]=0$.<br><b>Case 2, $n\\ge0$.</b> The surviving terms are $0\\le k\\le n$, and on this range both steps equal 1: $$y[n]=\\sum_{k=0}^{n}\\left(\\tfrac12\\right)^{k}.$$ This is a finite geometric sum with first term 1, ratio $r=\\tfrac12$ and $n+1$ terms. Apply the formula in the box below with $a=1$ and $m=0$: $$\\begin{aligned}y[n]&=\\frac{1-\\left(\\tfrac12\\right)^{n+1}}{1-\\tfrac12}\\\\&=\\frac{1-\\left(\\tfrac12\\right)^{n+1}}{\\tfrac12}\\\\&=2-2\\left(\\tfrac12\\right)^{n+1}\\\\&=2-\\left(\\tfrac12\\right)^{n}.\\end{aligned}$$ The last line uses $2\\left(\\tfrac12\\right)^{n+1}=\\left(\\tfrac12\\right)^{n}$: the factor 2 cancels one factor of $\\tfrac12$.<br>Together, $y[n]=\\left(2-\\left(\\tfrac12\\right)^{n}\\right)u[n]$.'],
+ ['Step 1','Substitute the two signals into the convolution sum: $$y[n]=\\sum_{k=-\\infty}^{\\infty}x[k]\\,h[n-k]=\\sum_{k=-\\infty}^{\\infty}\\left(\\tfrac12\\right)^{k}u[k]\\,u[n-k].$$ The factor $u[k]$ is 1 only for $k\\ge0$. The factor $u[n-k]$ is 1 only for $n-k\\ge0$, that is for $k\\le n$. A term survives only when both hold.'],
+ ['Step 2','<b>Case 1, $n<0$.</b> No $k$ satisfies both $k\\ge0$ and $k\\le n<0$. No term survives, so $y[n]=0$.'],
+ ['Step 3','<b>Case 2, $n\\ge0$.</b> The surviving terms are $0\\le k\\le n$, and on this range both steps equal 1: $$y[n]=\\sum_{k=0}^{n}\\left(\\tfrac12\\right)^{k}.$$'],
+ ['Step 4','Sum the geometric series. This is a finite geometric sum with first term 1, ratio $r=\\tfrac12$ and $n+1$ terms. Apply the formula in the box below with $a=1$ and $m=0$: $$\\begin{aligned}y[n]&=\\frac{1-\\left(\\tfrac12\\right)^{n+1}}{1-\\tfrac12}\\\\&=\\frac{1-\\left(\\tfrac12\\right)^{n+1}}{\\tfrac12}\\\\&=2-2\\left(\\tfrac12\\right)^{n+1}\\\\&=2-\\left(\\tfrac12\\right)^{n}.\\end{aligned}$$ The last line uses $2\\left(\\tfrac12\\right)^{n+1}=\\left(\\tfrac12\\right)^{n}$: the factor 2 cancels one factor of $\\tfrac12$.'],
+ ['Solution','Together, $y[n]=\\left(2-\\left(\\tfrac12\\right)^{n}\\right)u[n]$.'],
  ['Check','At $n=0$ the formula gives $2-1=1$, and direct substitution gives $x[0]h[0]=1\\cdot1=1$. As $n\\to\\infty$, $y[n]\\to2$, the total sum of the input: $\\sum_{k\\ge0}\\left(\\tfrac12\\right)^{k}=1/(1-\\tfrac12)=2$. This fits $h[n]=u[n]$, which forms the running sum of its input.']
 ]},
 {t:'box', html:'<span class="t">Geometric sum</span>$\\displaystyle\\sum_{k=m}^{n}a\\,r^{k}=\\frac{a\\bigl(r^{m}-r^{n+1}\\bigr)}{1-r}$. The finite sum needs only $r\\neq1$. The condition $|r|<1$ is needed only when the sum runs to infinity.'},
@@ -430,7 +457,10 @@ window.C23 = [
  ['Given','$x(t)=e^{2t}u(-t)$ and $h(t)=u(t-3)$.'],
  ['Find','$y(t)=x(t)*h(t)$.'],
  ['Method','Use the two support conditions to set the integration limit. $x(\\tau)$ is non-zero for $\\tau\\le0$, and $h(t-\\tau)=u(t-\\tau-3)$ is non-zero for $\\tau\\le t-3$. The overlap ends at $\\min(0,\\,t-3)$, so the upper limit changes at $t=3$.'],
- ['Solution','Substitute the two signals into the convolution integral: $$y(t)=\\int_{-\\infty}^{\\infty}x(\\tau)\\,h(t-\\tau)\\,\\d\\tau=\\int_{-\\infty}^{\\infty}e^{2\\tau}u(-\\tau)\\,u(t-\\tau-3)\\,\\d\\tau.$$ The factor $u(-\\tau)$ is 1 only for $\\tau\\le0$. The factor $u(t-\\tau-3)$ is 1 only for $t-\\tau-3\\ge0$, that is for $\\tau\\le t-3$. Both must hold, so the integrand is $e^{2\\tau}$ for $\\tau\\le\\min(0,\\,t-3)$ and zero elsewhere. The antiderivative of $e^{2\\tau}$ is $\\tfrac12e^{2\\tau}$, and $e^{2\\tau}\\to0$ as $\\tau\\to-\\infty$, so the lower limit contributes zero.<br><b>Case 1, $t<3$.</b> Here $t-3<0$, so the upper limit is $t-3$: $$\\begin{aligned}y(t)&=\\int_{-\\infty}^{t-3}e^{2\\tau}\\,\\d\\tau\\\\&=\\Bigl[\\tfrac12e^{2\\tau}\\Bigr]_{-\\infty}^{t-3}\\\\&=\\tfrac12e^{2(t-3)}-0=\\tfrac12e^{2(t-3)}.\\end{aligned}$$ <b>Case 2, $t>3$.</b> Here $t-3>0$, so the upper limit is 0 and the whole of $x$ is covered: $$\\begin{aligned}y(t)&=\\int_{-\\infty}^{0}e^{2\\tau}\\,\\d\\tau\\\\&=\\Bigl[\\tfrac12e^{2\\tau}\\Bigr]_{-\\infty}^{0}\\\\&=\\tfrac12e^{0}-0=\\tfrac12.\\end{aligned}$$ Together, $y(t)=\\tfrac12e^{2(t-3)}$ for $t<3$ and $y(t)=\\tfrac12$ for $t>3$.'],
+ ['Step 1','Substitute the two signals into the convolution integral: $$y(t)=\\int_{-\\infty}^{\\infty}x(\\tau)\\,h(t-\\tau)\\,\\d\\tau=\\int_{-\\infty}^{\\infty}e^{2\\tau}u(-\\tau)\\,u(t-\\tau-3)\\,\\d\\tau.$$ The factor $u(-\\tau)$ is 1 only for $\\tau\\le0$. The factor $u(t-\\tau-3)$ is 1 only for $t-\\tau-3\\ge0$, that is for $\\tau\\le t-3$. Both must hold, so the integrand is $e^{2\\tau}$ for $\\tau\\le\\min(0,\\,t-3)$ and zero elsewhere. The antiderivative of $e^{2\\tau}$ is $\\tfrac12e^{2\\tau}$, and $e^{2\\tau}\\to0$ as $\\tau\\to-\\infty$, so the lower limit contributes zero.'],
+ ['Step 2','<b>Case 1, $t<3$.</b> Here $t-3<0$, so the upper limit is $t-3$: $$\\begin{aligned}y(t)&=\\int_{-\\infty}^{t-3}e^{2\\tau}\\,\\d\\tau\\\\&=\\Bigl[\\tfrac12e^{2\\tau}\\Bigr]_{-\\infty}^{t-3}\\\\&=\\tfrac12e^{2(t-3)}-0=\\tfrac12e^{2(t-3)}.\\end{aligned}$$'],
+ ['Step 3','<b>Case 2, $t>3$.</b> Here $t-3>0$, so the upper limit is 0 and the whole of $x$ is covered: $$\\begin{aligned}y(t)&=\\int_{-\\infty}^{0}e^{2\\tau}\\,\\d\\tau\\\\&=\\Bigl[\\tfrac12e^{2\\tau}\\Bigr]_{-\\infty}^{0}\\\\&=\\tfrac12e^{0}-0=\\tfrac12.\\end{aligned}$$'],
+ ['Solution','Together, $y(t)=\\tfrac12e^{2(t-3)}$ for $t<3$ and $y(t)=\\tfrac12$ for $t\\ge3$.'],
  ['Check','At $t=3$ the first branch gives $\\tfrac12e^{0}=\\tfrac12$, the value of the second, so the branches join continuously. The final value is the area of $x$, $\\int_{-\\infty}^{0}e^{2\\tau}\\,\\d\\tau=\\tfrac12$. This fits the system: the delayed step adds up the area of $x$ until $t-3$, and after $t=3$ it holds all of it.']
 ]},
 {t:'figrow', items:[
@@ -447,7 +477,12 @@ window.C23 = [
  ['Given','$x(t)=1$ on $0<t<1$ and zero elsewhere. $h(t)=t$ on $0<t<2$ and zero elsewhere.'],
  ['Find','$y(t)=x(t)*h(t)$.'],
  ['Method','Use $y(t)=\\int h(\\tau)\\,x(t-\\tau)\\,\\d\\tau$. This form reverses the rectangle, whose constant height makes the overlap easy to read. Its support becomes the window $t-1<\\tau<t$, of width 1, which moves across the ramp on $0<\\tau<2$.'],
- ['Solution','Substitute into the chosen form: $$y(t)=\\int_{-\\infty}^{\\infty}h(\\tau)\\,x(t-\\tau)\\,\\d\\tau.$$ Here $h(\\tau)=\\tau$ for $0<\\tau<2$. The factor $x(t-\\tau)$ equals 1 when $0<t-\\tau<1$. Solve this pair of inequalities for $\\tau$: subtract $t$ to get $-t<-\\tau<1-t$, then multiply by $-1$, which reverses both inequalities: $t-1<\\tau<t$. So the integrand is $\\tau$ on the overlap of $0<\\tau<2$ with $t-1<\\tau<t$, and zero elsewhere.<br>The window has the moving edges $t-1$ and $t$. The ramp has the fixed edges $0$ and $2$. Set each moving edge equal to each fixed edge: $t-1=0$, $t-1=2$, $t=0$ and $t=2$. This gives $t=0,1,2,3$, which divide the calculation into five cases. In every case the antiderivative of $\\tau$ is $\\tfrac12\\tau^{2}$.<br><b>$t<0$:</b> the window lies left of the ramp. There is no overlap, so $y=0$.<br><b>$0<t<1$:</b> the left edge $t-1$ is below 0, so the overlap is $0<\\tau<t$: $$y(t)=\\int_{0}^{t}\\tau\\,\\d\\tau=\\Bigl[\\tfrac12\\tau^{2}\\Bigr]_{0}^{t}=\\tfrac12t^{2}-0=\\tfrac12t^{2}.$$ <b>$1<t<2$:</b> the whole window lies on the ramp, so the overlap is $t-1<\\tau<t$: $$\\begin{aligned}y(t)&=\\int_{t-1}^{t}\\tau\\,\\d\\tau=\\Bigl[\\tfrac12\\tau^{2}\\Bigr]_{t-1}^{t}\\\\&=\\tfrac12t^{2}-\\tfrac12(t-1)^{2}\\\\&=\\tfrac12t^{2}-\\tfrac12\\bigl(t^{2}-2t+1\\bigr)\\\\&=t-\\tfrac12.\\end{aligned}$$ <b>$2<t<3$:</b> the right edge $t$ is past 2, so the overlap is $t-1<\\tau<2$: $$\\begin{aligned}y(t)&=\\int_{t-1}^{2}\\tau\\,\\d\\tau=\\Bigl[\\tfrac12\\tau^{2}\\Bigr]_{t-1}^{2}\\\\&=\\tfrac12\\cdot4-\\tfrac12(t-1)^{2}\\\\&=2-\\tfrac12\\bigl(t^{2}-2t+1\\bigr)\\\\&=-\\tfrac12t^{2}+t+\\tfrac32.\\end{aligned}$$ <b>$t>3$:</b> the window lies right of the ramp. There is no overlap, so $y=0$.'],
+ ['Step 1','Substitute into the chosen form: $$y(t)=\\int_{-\\infty}^{\\infty}h(\\tau)\\,x(t-\\tau)\\,\\d\\tau.$$ Here $h(\\tau)=\\tau$ for $0<\\tau<2$. The factor $x(t-\\tau)$ equals 1 when $0<t-\\tau<1$. Solve this pair of inequalities for $\\tau$: subtract $t$ to get $-t<-\\tau<1-t$, then multiply by $-1$, which reverses both inequalities: $t-1<\\tau<t$. So the integrand is $\\tau$ on the overlap of $0<\\tau<2$ with $t-1<\\tau<t$, and zero elsewhere.'],
+ ['Step 2','Find where the overlap changes. The window has the moving edges $t-1$ and $t$. The ramp has the fixed edges $0$ and $2$. Set each moving edge equal to each fixed edge: $t-1=0$, $t-1=2$, $t=0$ and $t=2$. This gives $t=0,1,2,3$, which divide the calculation into five cases. In every case the antiderivative of $\\tau$ is $\\tfrac12\\tau^{2}$.'],
+ ['Step 3','Work out the first two cases. <b>$t<0$:</b> the window lies left of the ramp. There is no overlap, so $y=0$.<br><b>$0<t<1$:</b> the left edge $t-1$ is below 0, so the overlap is $0<\\tau<t$: $$y(t)=\\int_{0}^{t}\\tau\\,\\d\\tau=\\Bigl[\\tfrac12\\tau^{2}\\Bigr]_{0}^{t}=\\tfrac12t^{2}-0=\\tfrac12t^{2}.$$'],
+ ['Step 4','Work out the middle case. <b>$1<t<2$:</b> the whole window lies on the ramp, so the overlap is $t-1<\\tau<t$: $$\\begin{aligned}y(t)&=\\int_{t-1}^{t}\\tau\\,\\d\\tau=\\Bigl[\\tfrac12\\tau^{2}\\Bigr]_{t-1}^{t}\\\\&=\\tfrac12t^{2}-\\tfrac12(t-1)^{2}\\\\&=\\tfrac12t^{2}-\\tfrac12\\bigl(t^{2}-2t+1\\bigr)\\\\&=t-\\tfrac12.\\end{aligned}$$'],
+ ['Step 5','Work out the last two cases. <b>$2<t<3$:</b> the right edge $t$ is past 2, so the overlap is $t-1<\\tau<2$: $$\\begin{aligned}y(t)&=\\int_{t-1}^{2}\\tau\\,\\d\\tau=\\Bigl[\\tfrac12\\tau^{2}\\Bigr]_{t-1}^{2}\\\\&=\\tfrac12\\cdot4-\\tfrac12(t-1)^{2}\\\\&=2-\\tfrac12\\bigl(t^{2}-2t+1\\bigr)\\\\&=-\\tfrac12t^{2}+t+\\tfrac32.\\end{aligned}$$ <b>$t>3$:</b> the window lies right of the ramp. There is no overlap, so $y=0$.'],
+ ['Solution','So $y(t)=0$ for $t<0$, $\\tfrac12t^{2}$ for $0<t<1$, $t-\\tfrac12$ for $1<t<2$, $-\\tfrac12t^{2}+t+\\tfrac32$ for $2<t<3$, and $0$ for $t>3$. At the boundaries $y(0)=y(3)=0$, $y(1)=\\tfrac12$ and $y(2)=\\tfrac32$.'],
  ['Check','<b>Continuity.</b> At $t=1$: $\\tfrac12\\cdot1^{2}=\\tfrac12$ and $1-\\tfrac12=\\tfrac12$. At $t=2$: $2-\\tfrac12=\\tfrac32$ and $-\\tfrac12\\cdot4+2+\\tfrac32=\\tfrac32$. At $t=3$: $-\\tfrac12\\cdot9+3+\\tfrac32=0$. Every pair of branches agrees. <b>Support.</b> The supports $[0,1]$ and $[0,2]$ add to $[0,3]$. <b>Area.</b> The areas must multiply: $\\int y=\\bigl(\\int x\\bigr)\\bigl(\\int h\\bigr)=1\\times2=2$. Integrate each branch: $$\\begin{aligned}\\int_{0}^{1}\\tfrac12t^{2}\\,\\d t&=\\Bigl[\\tfrac16t^{3}\\Bigr]_{0}^{1}=\\tfrac16,\\\\\\int_{1}^{2}\\bigl(t-\\tfrac12\\bigr)\\,\\d t&=\\Bigl[\\tfrac12t^{2}-\\tfrac12t\\Bigr]_{1}^{2}=(2-1)-\\bigl(\\tfrac12-\\tfrac12\\bigr)=1,\\\\\\int_{2}^{3}\\bigl(-\\tfrac12t^{2}+t+\\tfrac32\\bigr)\\,\\d t&=\\Bigl[-\\tfrac16t^{3}+\\tfrac12t^{2}+\\tfrac32t\\Bigr]_{2}^{3}\\\\&=\\bigl(-\\tfrac{27}{6}+\\tfrac92+\\tfrac92\\bigr)-\\bigl(-\\tfrac86+2+3\\bigr)=\\tfrac92-\\tfrac{11}{3}=\\tfrac56.\\end{aligned}$$ The total is $\\tfrac16+1+\\tfrac56=2$, as required.']
 ]},
 {t:'box', kind:'ok', html:'<span class="t">Find the boundaries before integrating</span>List the moving edges and the fixed edges, then set each moving edge equal to each fixed edge. The resulting values divide the calculation into all the cases it needs.'},
@@ -508,7 +543,9 @@ window.C23 = [
  ['Given','$h_1[n]=\\delta[n]-\\delta[n-1]$ and $h_2[n]=u[n]$ are connected in cascade.'],
  ['Find','The impulse response $h_1*h_2$ of the cascade.'],
  ['Method','Distribute the convolution over the two impulses of $h_1$. Convolution with $\\delta[n-n_0]$ shifts a signal by $n_0$ (Section 3.2).'],
- ['Solution','$$\\begin{aligned}h_1*h_2&=\\bigl(\\delta[n]-\\delta[n-1]\\bigr)*u[n]\\\\&=\\delta[n]*u[n]-\\delta[n-1]*u[n]\\\\&=u[n]-u[n-1].\\end{aligned}$$ Evaluate the difference region by region. For $n<0$ both steps are 0. At $n=0$ it is $1-0=1$. For $n\\ge1$ it is $1-1=0$. So $h_1*h_2=\\delta[n]$: the two systems are inverses of each other.'],
+ ['Step 1','Distribute the convolution over the two impulses of $h_1$. $$\\begin{aligned}h_1*h_2&=\\bigl(\\delta[n]-\\delta[n-1]\\bigr)*u[n]\\\\&=\\delta[n]*u[n]-\\delta[n-1]*u[n]\\\\&=u[n]-u[n-1].\\end{aligned}$$'],
+ ['Step 2','Evaluate the difference region by region. For $n<0$ both steps are 0. At $n=0$ it is $1-0=1$. For $n\\ge1$ it is $1-1=0$.'],
+ ['Solution','So $h_1*h_2=\\delta[n]$: the two systems are inverses of each other.'],
  ['Check','$h_2$ is the accumulator and $h_1$ is the first difference, and Section 2.2 showed that the first difference undoes the accumulator.']
 ]},
 
@@ -564,7 +601,8 @@ window.C23 = [
  ['Given','$h[n]=\\delta[n]-\\delta[n-2]$.'],
  ['Find','The step response $s[n]$.'],
  ['Method','Form the running sum $s[n]=\\sum_{k\\le n}h[k]$ region by region.'],
- ['Solution','The sum collects the samples of $h$ at $k\\le n$. The only non-zero samples are $h[0]=1$ and $h[2]=-1$. $$\\begin{aligned}n<0:&\\quad s[n]=0,\\\\n=0:&\\quad s[0]=h[0]=1,\\\\n=1:&\\quad s[1]=h[0]+h[1]=1+0=1,\\\\n\\ge2:&\\quad s[n]=h[0]+h[1]+h[2]=1+0-1=0.\\end{aligned}$$ So $s[n]=\\delta[n]+\\delta[n-1]$.'],
+ ['Step 1','Form the running sum region by region. The sum collects the samples of $h$ at $k\\le n$. The only non-zero samples are $h[0]=1$ and $h[2]=-1$. $$\\begin{aligned}n<0:&\\quad s[n]=0,\\\\n=0:&\\quad s[0]=h[0]=1,\\\\n=1:&\\quad s[1]=h[0]+h[1]=1+0=1,\\\\n\\ge2:&\\quad s[n]=h[0]+h[1]+h[2]=1+0-1=0.\\end{aligned}$$'],
+ ['Solution','So $s[n]=\\delta[n]+\\delta[n-1]$.'],
  ['Check','Recover $h$ with the first difference: $s[0]-s[-1]=1-0=1$, $s[1]-s[0]=1-1=0$, $s[2]-s[1]=0-1=-1$, and $0$ after that. This is $\\delta[n]-\\delta[n-2]$.']
 ]},
 
@@ -605,7 +643,9 @@ window.C23 = [
  ['Given','$y[n]=\\tfrac12\\,y[n-1]+x[n]$, at initial rest.'],
  ['Find','The impulse response $h[n]$.'],
  ['Method','Put $x[n]=\\delta[n]$, so $y[n]=h[n]$. Initial rest gives $h[n]=0$ for $n<0$. Run the recursion forward from $n=0$.'],
- ['Solution','The recursion is $h[n]=\\tfrac12\\,h[n-1]+\\delta[n]$. Start from $h[-1]=0$: $$\\begin{aligned}h[0]&=\\tfrac12\\,h[-1]+\\delta[0]=\\tfrac12\\cdot0+1=1,\\\\h[1]&=\\tfrac12\\,h[0]+\\delta[1]=\\tfrac12\\cdot1+0=\\tfrac12,\\\\h[2]&=\\tfrac12\\,h[1]+\\delta[2]=\\tfrac12\\cdot\\tfrac12+0=\\tfrac14.\\end{aligned}$$ For $n\\ge1$ the impulse term is 0, so each step halves the last sample: $h[n]=\\tfrac12\\,h[n-1]$. Starting from $h[0]=1$, this gives $h[n]=\\left(\\tfrac12\\right)^{n}$ for $n\\ge0$. Together, $h[n]=\\left(\\tfrac12\\right)^{n}u[n]$.'],
+ ['Step 1','Run the recursion for the first samples. The recursion is $h[n]=\\tfrac12\\,h[n-1]+\\delta[n]$. Start from $h[-1]=0$: $$\\begin{aligned}h[0]&=\\tfrac12\\,h[-1]+\\delta[0]=\\tfrac12\\cdot0+1=1,\\\\h[1]&=\\tfrac12\\,h[0]+\\delta[1]=\\tfrac12\\cdot1+0=\\tfrac12,\\\\h[2]&=\\tfrac12\\,h[1]+\\delta[2]=\\tfrac12\\cdot\\tfrac12+0=\\tfrac14.\\end{aligned}$$'],
+ ['Step 2','Find the pattern. For $n\\ge1$ the impulse term is 0, so each step halves the last sample: $h[n]=\\tfrac12\\,h[n-1]$. Starting from $h[0]=1$, this gives $h[n]=\\left(\\tfrac12\\right)^{n}$ for $n\\ge0$.'],
+ ['Solution','Together, $h[n]=\\left(\\tfrac12\\right)^{n}u[n]$.'],
  ['Check','The formula gives $h[0]=1$, $h[1]=\\tfrac12$ and $h[2]=\\tfrac14$, as the recursion did. With the feedback coefficient $-\\tfrac12$ instead, $y[n]=-\\tfrac12\\,y[n-1]+x[n]$ gives $h[0]=1$, $h[1]=-\\tfrac12$ and $h[2]=-\\tfrac12\\cdot\\left(-\\tfrac12\\right)=\\tfrac14$.']
 ]},
 
@@ -629,7 +669,9 @@ window.C23 = [
  ['Given','A display smooths a sensor reading with $y[n]=0.8\\,y[n-1]+0.2\\,x[n]$, at rest. The reading jumps to 25 °C at $n=0$: $x[n]=25\\,u[n]$.'],
  ['Find','The displayed value $y[n]$.'],
  ['Method','The system is LTI, so $y=x*h=25\\,(u*h)=25\\,s[n]$, where $s$ is the step response. Find $s$ as the running sum of $h[n]=0.2\\,(0.8)^{n}u[n]$.'],
- ['Solution','For $n<0$ no sample of $h$ is included, so $s[n]=0$. For $n\\ge0$, apply the finite geometric sum with $a=0.2$, $r=0.8$, $m=0$: $$\\begin{aligned}s[n]&=\\sum_{k=0}^{n}0.2\\,(0.8)^{k}\\\\&=\\frac{0.2\\bigl(1-0.8^{\\,n+1}\\bigr)}{1-0.8}\\\\&=1-0.8^{\\,n+1}.\\end{aligned}$$ So $y[n]=25\\bigl(1-0.8^{\\,n+1}\\bigr)u[n]$ °C.'],
+ ['Step 1','Treat $n<0$ first. For $n<0$ no sample of $h$ is included, so $s[n]=0$.'],
+ ['Step 2','For $n\\ge0$, use the finite geometric sum with $a=0.2$, $r=0.8$, $m=0$: $$\\begin{aligned}s[n]&=\\sum_{k=0}^{n}0.2\\,(0.8)^{k}\\\\&=\\frac{0.2\\bigl(1-0.8^{\\,n+1}\\bigr)}{1-0.8}\\\\&=1-0.8^{\\,n+1}.\\end{aligned}$$'],
+ ['Solution','So $y[n]=25\\bigl(1-0.8^{\\,n+1}\\bigr)u[n]$ °C.'],
  ['Check','Run the recursion from rest with $x[n]=25$: $y[0]=0.8\\cdot0+0.2\\cdot25=5$, and the formula gives $25(1-0.8)=5$. Next, $y[1]=0.8\\cdot5+5=9$, and $25(1-0.64)=9$. Next, $y[2]=0.8\\cdot9+5=12.2$, and $25(1-0.512)=12.2$. As $n\\to\\infty$, $0.8^{\\,n+1}\\to0$ and the display settles at 25 °C.']
 ]},
 
@@ -691,7 +733,10 @@ window.C23 = [
  ['Given','A car pulls away against drag: $10\\,\\dfrac{\\d v}{\\d t}+v=30\\,u(t)$, with $t$ in seconds and $v$ in m/s, at rest.'],
  ['Find','The speed $v(t)$.'],
  ['Method','Divide by 10 to reach the form $v^{\\prime}+a\\,v=x$. The input is then a scaled step, so the output is the same multiple of the step response.'],
- ['Solution','Dividing by 10 gives $v^{\\prime}+0.1\\,v=3\\,u(t)$, so $a=0.1$. The step response of $v^{\\prime}+0.1\\,v=x$ is $s(t)=\\frac{1}{0.1}\\bigl(1-e^{-0.1t}\\bigr)u(t)$. By linearity the input $3\\,u(t)$ gives $$\\begin{aligned}v(t)&=3\\,s(t)\\\\&=\\frac{3}{0.1}\\bigl(1-e^{-0.1t}\\bigr)u(t)\\\\&=30\\bigl(1-e^{-t/10}\\bigr)u(t)\\ \\text{m/s}.\\end{aligned}$$'],
+ ['Step 1','Put the equation in standard form. Dividing by 10 gives $v^{\\prime}+0.1\\,v=3\\,u(t)$, so $a=0.1$.'],
+ ['Step 2','Write the step response. The step response of $v^{\\prime}+0.1\\,v=x$ is $s(t)=\\frac{1}{0.1}\\bigl(1-e^{-0.1t}\\bigr)u(t)$.'],
+ ['Step 3','Scale the step response by 3. By linearity the input $3\\,u(t)$ gives $$\\begin{aligned}v(t)&=3\\,s(t)\\\\&=\\frac{3}{0.1}\\bigl(1-e^{-0.1t}\\bigr)u(t)\\\\&=30\\bigl(1-e^{-t/10}\\bigr)u(t)\\ \\text{m/s}.\\end{aligned}$$'],
+ ['Solution','The speed is $v(t)=30\\bigl(1-e^{-t/10}\\bigr)u(t)$ m/s.'],
  ['Check','Substitute into the original equation for $t>0$: $10\\cdot\\frac{30}{10}e^{-t/10}+30-30\\,e^{-t/10}=30$. The speed starts at 0 and settles at 30 m/s. After one time constant, $v(10)=30(1-e^{-1})\\approx18.96$ m/s.']
 ]},
 {t:'figrow', items:[
