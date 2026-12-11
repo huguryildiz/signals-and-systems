@@ -67,6 +67,10 @@ hr.thick{ border-top:2pt solid var(--accent); width:56pt; margin:6pt 0 14pt; }
    text-transform turns a_k into A_K, and letter-spacing pulls an expression
    apart glyph by glyph. */
 .katex{ text-transform:none; letter-spacing:normal; }
+/* A short formula and the punctuation after it, held together so the mark never
+   starts a line on its own. Chrome breaks after a formula by the formula's own
+   white-space, so the formula is held too. */
+.mp, .mp *{ white-space:nowrap; }
 
 /* equations */
 .eq{ margin:9pt 0; text-align:center; break-inside:avoid; }

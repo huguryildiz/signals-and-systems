@@ -25,7 +25,9 @@ const RENDER = (() => {
   function md(t){
     if(t==null) return '';
     return String(t).replace(/\$\$([^$]+)\$\$/g, (m,a)=>tex(a,true))
-                    .replace(/\$([^$]+)\$/g, (m,a)=>tex(a,false));
+                    /* a short formula and the punctuation after it never break apart (.mp in the
+                       stylesheet); a longer one is left free to wrap, so it cannot spill on a phone */
+                    .replace(/\$([^$]+)\$([.,;:?!)]?)/g, (m,a,p)=>p && a.length<=14 ? '<span class="mp">'+tex(a,false)+p+'</span>' : tex(a,false)+p);
   }
 
   /* ---------- glossary symbol linking ---------- */

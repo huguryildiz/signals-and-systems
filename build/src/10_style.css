@@ -407,6 +407,10 @@ body[data-sidebar=off] #sidebar{ display:none; }
   background:var(--navy); color:var(--ink);
 }
 .scene.dark .katex{ color:var(--ink); }
+/* A short formula and the punctuation after it, held together so the mark never
+   starts a line on its own. Chrome breaks after a formula by the formula's own
+   white-space, so the formula is held too. */
+.mp, .mp *{ white-space:nowrap; }
 .scene.dark .lede{ color:#C3CCD6; }
 
 /* eyebrow / metadata */
