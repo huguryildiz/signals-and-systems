@@ -519,11 +519,11 @@ REAL_IMPULSE,
   ]}
 ]},
 
-{ id:'m3-ex-dt2', module:'M3', nav:'Worked example · geometric', title:'Two Infinite Sequences', src:'pp. 16–17',
+{ id:'m3-ex-dt2', module:'M3', nav:'Worked example · geometric (1/2)', title:'Two Infinite Sequences (1/2)', src:'pp. 16–17',
   objective:'Set up the geometric example and split it into two cases by the overlap.',
   keywords:'geometric series convolution u[n] (1/2)^n case split overlap support', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 3 · Worked example', src:'pp. 16–17'},
-  {t:'title', text:'Two Infinite Sequences'},
+  {t:'title', text:'Two Infinite Sequences (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$x[n]$','rename: $x[k]$','$u[k]$','flip: $u[-k]$','shift: $u[-2-k]$','shift: $u[-k]$','shift: $u[1-k]$','shift: $u[2-k]$','shift: $u[3-k]$','shift: $u[4-k]$','shift: $u[5-k]$','$y[n]$']},
@@ -579,11 +579,11 @@ REAL_IMPULSE,
   ]}
 ]},
 
-{ id:'m3-ex-dt2-b', module:'M3', nav:'Worked example · the geometric sum', title:'Summing the Geometric Series', src:'pp. 16–17',
+{ id:'m3-ex-dt2-b', module:'M3', nav:'Worked example · the geometric sum (2/2)', title:'Two Infinite Sequences (2/2)', src:'pp. 16–17',
   objective:'Evaluate the finite geometric sum and check the result.',
   keywords:'finite geometric sum ratio accumulator running sum limit check', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 3 · Worked example', src:'pp. 16–17'},
-  {t:'title', text:'Summing the Geometric Series'},
+  {t:'title', text:'Two Infinite Sequences (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, sketch:{label:'Sketch $y[n]$ on the axes, then check it.'}, svg:()=>{
       const a=P.Axes({w:560,h:380,xr:[-2,11],yr:[-0.2,2.5],xlabel:'n',ylabel:'y[n]',pad:{l:48,r:24,t:20,b:34},xtarget:8,ytarget:3});
@@ -698,11 +698,11 @@ REAL_CONVSUM,
   ]}
 ]},
 
-{ id:'m3-ex-ct1', module:'M3', nav:'Worked example · limits from the overlap', title:'Limits from the Overlap', src:'pp. 18–19',
+{ id:'m3-ex-ct1', module:'M3', nav:'Worked example · limits from the overlap (1/2)', title:'Limits from the Overlap (1/2)', src:'pp. 18–19',
   objective:'Read the limits of both cases of the exponential and step example off the overlap.',
   keywords:'continuous convolution example e^{2t}u(-t) u(t-3) cases limits overlap', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 3 · Worked example', src:'pp. 18–19'},
-  {t:'title', text:'Limits from the Overlap'},
+  {t:'title', text:'Limits from the Overlap (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$h(\\tau)=u(\\tau-3)$','shift: $h(t+\\tau)$','scale: $h(t-\\tau)$']},
@@ -751,11 +751,11 @@ REAL_CONVSUM,
   ]}
 ]},
 
-{ id:'m3-ex-ct1-b', module:'M3', nav:'Worked example · the two branches', title:'Assembling the Two Branches', src:'pp. 18–19',
+{ id:'m3-ex-ct1-b', module:'M3', nav:'Worked example · the two branches (2/2)', title:'Limits from the Overlap (2/2)', src:'pp. 18–19',
   objective:'Assemble the two cases into one answer and check it.',
   keywords:'continuous convolution solution continuity final value delayed integrator', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 3 · Worked example', src:'pp. 18–19'},
-  {t:'title', text:'Assembling the Two Branches'},
+  {t:'title', text:'Limits from the Overlap (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, sketch:{label:'Sketch $y(t)$ on the axes, then check it.'}, svg:()=>{
       const a=P.Axes({w:560,h:380,xr:[-3,7],yr:[-0.1,1.2],xlabel:'t',ylabel:'y(t)',pad:{l:50,r:24,t:20,b:34},xtarget:11,ytarget:3});
@@ -778,11 +778,11 @@ REAL_CONVSUM,
   ]}
 ]},
 
-{ id:'m3-ex-ct2', module:'M3', nav:'Worked example · a moving window', title:'A Window Across a Ramp', src:'pp. 19–20',
+{ id:'m3-ex-ct2', module:'M3', nav:'Worked example · a moving window (1/3)', title:'A Window Across a Ramp (1/3)', src:'pp. 19–20',
   objective:'Set up the rectangle and ramp example and find every case boundary.',
   keywords:'piecewise convolution rectangle ramp window boundaries cases', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 3 · Worked example', src:'pp. 19–20'},
-  {t:'title', text:'A Window Across a Ramp'},
+  {t:'title', text:'A Window Across a Ramp (1/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       live:{controls:[{k:'t', label:'$t$', min:-0.5, max:3.5, step:0.05, v:1.5, show:v=>'$'+num(v)+'$'}]},
@@ -806,11 +806,11 @@ REAL_CONVSUM,
   ]}
 ]},
 
-{ id:'m3-ex-ct2-b', module:'M3', nav:'Worked example · five cases', title:'The Five Cases', src:'pp. 19–20',
+{ id:'m3-ex-ct2-b', module:'M3', nav:'Worked example · five cases (2/3)', title:'A Window Across a Ramp (2/3)', src:'pp. 19–20',
   objective:'Evaluate the integral in each case of the rectangle and ramp example.',
   keywords:'piecewise convolution five cases integral limits antiderivative', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 3 · Worked example', src:'pp. 19–20'},
-  {t:'title', text:'The Five Cases'},
+  {t:'title', text:'A Window Across a Ramp (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$t<0$','$0<t<1$','$1<t<2$','$2<t<3$','$t>3$']},
@@ -842,11 +842,11 @@ REAL_CONVSUM,
   ]}
 ]},
 
-{ id:'m3-ex-ct2-c', module:'M3', nav:'Worked example · the result', title:'Assembling the Five Cases', src:'pp. 19–20',
+{ id:'m3-ex-ct2-c', module:'M3', nav:'Worked example · the result (3/3)', title:'A Window Across a Ramp (3/3)', src:'pp. 19–20',
   objective:'Assemble the five cases and check continuity, support and area.',
   keywords:'piecewise convolution solution continuity support area moving integral', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 3 · Worked example', src:'pp. 19–20'},
-  {t:'title', text:'Assembling the Five Cases'},
+  {t:'title', text:'A Window Across a Ramp (3/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       live:{controls:[{k:'t', label:'$t$', min:-0.5, max:3.5, step:0.05, v:2, show:v=>'$'+num(v)+'$'}]},

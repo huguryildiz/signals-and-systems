@@ -21609,11 +21609,11 @@ REAL_IMPULSE,
   ]}
 ]},
 
-{ id:'m3-ex-dt2', module:'M3', nav:'Worked example · geometric', title:'Two Infinite Sequences', src:'pp. 16–17',
+{ id:'m3-ex-dt2', module:'M3', nav:'Worked example · geometric (1/2)', title:'Two Infinite Sequences (1/2)', src:'pp. 16–17',
   objective:'Set up the geometric example and split it into two cases by the overlap.',
   keywords:'geometric series convolution u[n] (1/2)^n case split overlap support', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 3 · Worked example', src:'pp. 16–17'},
-  {t:'title', text:'Two Infinite Sequences'},
+  {t:'title', text:'Two Infinite Sequences (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$x[n]$','rename: $x[k]$','$u[k]$','flip: $u[-k]$','shift: $u[-2-k]$','shift: $u[-k]$','shift: $u[1-k]$','shift: $u[2-k]$','shift: $u[3-k]$','shift: $u[4-k]$','shift: $u[5-k]$','$y[n]$']},
@@ -21669,11 +21669,11 @@ REAL_IMPULSE,
   ]}
 ]},
 
-{ id:'m3-ex-dt2-b', module:'M3', nav:'Worked example · the geometric sum', title:'Summing the Geometric Series', src:'pp. 16–17',
+{ id:'m3-ex-dt2-b', module:'M3', nav:'Worked example · the geometric sum (2/2)', title:'Two Infinite Sequences (2/2)', src:'pp. 16–17',
   objective:'Evaluate the finite geometric sum and check the result.',
   keywords:'finite geometric sum ratio accumulator running sum limit check', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 3 · Worked example', src:'pp. 16–17'},
-  {t:'title', text:'Summing the Geometric Series'},
+  {t:'title', text:'Two Infinite Sequences (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, sketch:{label:'Sketch $y[n]$ on the axes, then check it.'}, svg:()=>{
       const a=P.Axes({w:560,h:380,xr:[-2,11],yr:[-0.2,2.5],xlabel:'n',ylabel:'y[n]',pad:{l:48,r:24,t:20,b:34},xtarget:8,ytarget:3});
@@ -21788,11 +21788,11 @@ REAL_CONVSUM,
   ]}
 ]},
 
-{ id:'m3-ex-ct1', module:'M3', nav:'Worked example · limits from the overlap', title:'Limits from the Overlap', src:'pp. 18–19',
+{ id:'m3-ex-ct1', module:'M3', nav:'Worked example · limits from the overlap (1/2)', title:'Limits from the Overlap (1/2)', src:'pp. 18–19',
   objective:'Read the limits of both cases of the exponential and step example off the overlap.',
   keywords:'continuous convolution example e^{2t}u(-t) u(t-3) cases limits overlap', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 3 · Worked example', src:'pp. 18–19'},
-  {t:'title', text:'Limits from the Overlap'},
+  {t:'title', text:'Limits from the Overlap (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$h(\\tau)=u(\\tau-3)$','shift: $h(t+\\tau)$','scale: $h(t-\\tau)$']},
@@ -21841,11 +21841,11 @@ REAL_CONVSUM,
   ]}
 ]},
 
-{ id:'m3-ex-ct1-b', module:'M3', nav:'Worked example · the two branches', title:'Assembling the Two Branches', src:'pp. 18–19',
+{ id:'m3-ex-ct1-b', module:'M3', nav:'Worked example · the two branches (2/2)', title:'Limits from the Overlap (2/2)', src:'pp. 18–19',
   objective:'Assemble the two cases into one answer and check it.',
   keywords:'continuous convolution solution continuity final value delayed integrator', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 3 · Worked example', src:'pp. 18–19'},
-  {t:'title', text:'Assembling the Two Branches'},
+  {t:'title', text:'Limits from the Overlap (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, sketch:{label:'Sketch $y(t)$ on the axes, then check it.'}, svg:()=>{
       const a=P.Axes({w:560,h:380,xr:[-3,7],yr:[-0.1,1.2],xlabel:'t',ylabel:'y(t)',pad:{l:50,r:24,t:20,b:34},xtarget:11,ytarget:3});
@@ -21868,11 +21868,11 @@ REAL_CONVSUM,
   ]}
 ]},
 
-{ id:'m3-ex-ct2', module:'M3', nav:'Worked example · a moving window', title:'A Window Across a Ramp', src:'pp. 19–20',
+{ id:'m3-ex-ct2', module:'M3', nav:'Worked example · a moving window (1/3)', title:'A Window Across a Ramp (1/3)', src:'pp. 19–20',
   objective:'Set up the rectangle and ramp example and find every case boundary.',
   keywords:'piecewise convolution rectangle ramp window boundaries cases', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 3 · Worked example', src:'pp. 19–20'},
-  {t:'title', text:'A Window Across a Ramp'},
+  {t:'title', text:'A Window Across a Ramp (1/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       live:{controls:[{k:'t', label:'$t$', min:-0.5, max:3.5, step:0.05, v:1.5, show:v=>'$'+num(v)+'$'}]},
@@ -21896,11 +21896,11 @@ REAL_CONVSUM,
   ]}
 ]},
 
-{ id:'m3-ex-ct2-b', module:'M3', nav:'Worked example · five cases', title:'The Five Cases', src:'pp. 19–20',
+{ id:'m3-ex-ct2-b', module:'M3', nav:'Worked example · five cases (2/3)', title:'A Window Across a Ramp (2/3)', src:'pp. 19–20',
   objective:'Evaluate the integral in each case of the rectangle and ramp example.',
   keywords:'piecewise convolution five cases integral limits antiderivative', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 3 · Worked example', src:'pp. 19–20'},
-  {t:'title', text:'The Five Cases'},
+  {t:'title', text:'A Window Across a Ramp (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$t<0$','$0<t<1$','$1<t<2$','$2<t<3$','$t>3$']},
@@ -21932,11 +21932,11 @@ REAL_CONVSUM,
   ]}
 ]},
 
-{ id:'m3-ex-ct2-c', module:'M3', nav:'Worked example · the result', title:'Assembling the Five Cases', src:'pp. 19–20',
+{ id:'m3-ex-ct2-c', module:'M3', nav:'Worked example · the result (3/3)', title:'A Window Across a Ramp (3/3)', src:'pp. 19–20',
   objective:'Assemble the five cases and check continuity, support and area.',
   keywords:'piecewise convolution solution continuity support area moving integral', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 3 · Worked example', src:'pp. 19–20'},
-  {t:'title', text:'Assembling the Five Cases'},
+  {t:'title', text:'A Window Across a Ramp (3/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       live:{controls:[{k:'t', label:'$t$', min:-0.5, max:3.5, step:0.05, v:2, show:v=>'$'+num(v)+'$'}]},
@@ -23073,11 +23073,11 @@ codeScene({ id:'m4-code-eigen', nav:'Eigenfunctions', title:'Eigenfunctions in C
   ]}
 ]},
 
-{ id:'m4-period-ex-b', module:'M4', nav:'Worked example · a sum with phases', title:'A Sum with Phases', src:'pp. 26–27',
+{ id:'m4-period-ex-b', module:'M4', nav:'Worked example · a sum with phases (1/2)', title:'A Sum with Phases (1/2)', src:'pp. 26–27',
   objective:'Find the fundamental period and the harmonic numbers of a sum of sinusoids that carry phases.',
   keywords:'worked example fundamental period LCM 24/5 phase shift harmonic number 8 and 3 omega_0 5pi/12', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'pp. 26–27'},
-  {t:'title', text:'A Sum with Phases'},
+  {t:'title', text:'A Sum with Phases (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const a=AX({xr:[-5,5],yr:[-10,14.5],xlabel:'t',ylabel:'x(t)',xtarget:11});
@@ -23098,11 +23098,11 @@ codeScene({ id:'m4-code-eigen', nav:'Eigenfunctions', title:'Eigenfunctions in C
   ]}
 ]},
 
-{ id:'m4-period-ex-c', module:'M4', nav:'Worked example · its coefficients', title:'Coefficients of a Sum with Phases', src:'pp. 26–27',
+{ id:'m4-period-ex-c', module:'M4', nav:'Worked example · its coefficients (2/2)', title:'A Sum with Phases (2/2)', src:'pp. 26–27',
   objective:'Expand the sum with Euler, read off each complex coefficient, and plot magnitude and phase.',
   keywords:'worked example euler expansion complex coefficients magnitude phase a_8 a_3 7pi/10 conjugate symmetry', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'pp. 26–27'},
-  {t:'title', text:'Coefficients of a Sum with Phases'},
+  {t:'title', text:'A Sum with Phases (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$|a_k|$','$\\angle a_k$']},
@@ -23282,11 +23282,11 @@ codeScene({ id:'m4-code-synth', nav:'Synthesis and analysis', title:'Synthesis a
 
 /* ======================================================= 4.3 series worked out */
 
-{ id:'m4-rect', module:'M4', nav:'Rectangular wave · the integral', title:'Rectangular-Wave Coefficients', src:'p. 29',
+{ id:'m4-rect', module:'M4', nav:'Rectangular wave · the integral (1/3)', title:'Rectangular-Wave Coefficients (1/3)', src:'p. 29',
   objective:'Set up the analysis integral of the periodic rectangular wave for k ≠ 0.',
   keywords:'periodic rectangular wave pulse train coefficients analysis integral limits sine', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'p. 29'},
-  {t:'title', text:'Rectangular-Wave Coefficients'},
+  {t:'title', text:'Rectangular-Wave Coefficients (1/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const a=AX({yticksLeft:true,xr:[-5,5],yr:[-0.3,1.9],xlabel:'t',ylabel:'x(t)',
@@ -23308,11 +23308,11 @@ codeScene({ id:'m4-code-synth', nav:'Synthesis and analysis', title:'Synthesis a
   ]}
 ]},
 
-{ id:'m4-rect-eval', module:'M4', nav:'Rectangular wave · the evaluation', title:'Evaluating the Rectangular-Wave Integral', src:'p. 29',
+{ id:'m4-rect-eval', module:'M4', nav:'Rectangular wave · the evaluation (2/3)', title:'Rectangular-Wave Coefficients (2/3)', src:'p. 29',
   objective:'Evaluate the rectangular-wave integral for k ≠ 0 one step at a time.',
   keywords:'rectangular wave integral antiderivative limits euler sine evaluate derivation', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'p. 29'},
-  {t:'title', text:'Evaluating the Rectangular-Wave Integral'},
+  {t:'title', text:'Rectangular-Wave Coefficients (2/3)'},
   {t:'cols', ratio:'c-6-6', left:[
     {t:'eq', tex:'\\begin{aligned}a_k&=\\frac{1}{T_0}\\left[\\frac{e^{-jk\\omega_0t}}{-jk\\omega_0}\\right]_{-T_1}^{T_1}\\\\[8pt]&=\\frac{-1}{jk\\omega_0T_0}\\left[e^{-jk\\omega_0t}\\right]_{-T_1}^{T_1}\\end{aligned}', label:'1. Take the antiderivative',
       note:'The factor $-jk\\omega_0$ is not zero, because $k\\neq0$.'},
@@ -23329,11 +23329,11 @@ codeScene({ id:'m4-code-synth', nav:'Synthesis and analysis', title:'Synthesis a
   ]}
 ]},
 
-{ id:'m4-rect-b', module:'M4', nav:'Rectangular wave · the result', title:'Rectangular-Wave Solution', src:'p. 29',
+{ id:'m4-rect-b', module:'M4', nav:'Rectangular wave · the result (3/3)', title:'Rectangular-Wave Coefficients (3/3)', src:'p. 29',
   objective:'State both branches of the rectangular-wave coefficients and check them.',
   keywords:'rectangular wave coefficients both branches k=0 duty cycle real even zeros even harmonics', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'p. 29'},
-  {t:'title', text:'Rectangular-Wave Solution'},
+  {t:'title', text:'Rectangular-Wave Coefficients (3/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const a=AX({yticksLeft:true,xr:[-12.5,12.5],yr:[-0.2,0.62],xlabel:'k',ylabel:'a_k',xtarget:9,ytarget:4});
@@ -23458,11 +23458,11 @@ codeScene({ id:'m4-code-synth', nav:'Synthesis and analysis', title:'Synthesis a
   ]}
 ]},
 
-{ id:'m4-saw', module:'M4', nav:'Sawtooth wave', title:'Fourier Series of a Sawtooth Wave', src:'pp. 30–31',
+{ id:'m4-saw', module:'M4', nav:'Sawtooth wave (1/2)', title:'Fourier Series of a Sawtooth Wave (1/2)', src:'pp. 30–31',
   objective:'Set up the sawtooth coefficients with integration by parts.',
   keywords:'sawtooth wave coefficients integration by parts odd signal derivation', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'pp. 30–31'},
-  {t:'title', text:'Fourier Series of a Sawtooth Wave'},
+  {t:'title', text:'Fourier Series of a Sawtooth Wave (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const a=AX({yticksLeft:true,xr:[-1.7,1.7],yr:[-0.8,1.15],xlabel:'t',ylabel:'\\text{amplitude}',xtarget:7});
@@ -23484,11 +23484,11 @@ codeScene({ id:'m4-code-synth', nav:'Synthesis and analysis', title:'Synthesis a
   ]}
 ]},
 
-{ id:'m4-saw-b', module:'M4', nav:'Sawtooth · result', title:'Sawtooth Coefficients and Symmetry', src:'p. 31',
+{ id:'m4-saw-b', module:'M4', nav:'Sawtooth · result (2/2)', title:'Fourier Series of a Sawtooth Wave (2/2)', src:'p. 31',
   objective:'Evaluate the sawtooth coefficients and read the odd-signal symmetry off them.',
   keywords:'sawtooth result purely imaginary magnitude 0.159 phase alternating symmetry real odd', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'p. 31'},
-  {t:'title', text:'Sawtooth Coefficients and Symmetry'},
+  {t:'title', text:'Fourier Series of a Sawtooth Wave (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$|a_k|$','$\\angle a_k$']},
@@ -23636,11 +23636,11 @@ codeScene({ id:'m4-code-series', nav:'Series worked out', title:'Fourier Series 
   ]}
 ]},
 
-{ id:'m4-dtfs-ex', module:'M4', nav:'Discrete-time example · the period', title:'A Sum of Two Sequences', src:'p. 32',
+{ id:'m4-dtfs-ex', module:'M4', nav:'Discrete-time example · the period (1/2)', title:'A Sum of Two Sequences (1/2)', src:'p. 32',
   objective:'Find the period of a sum of a sine and a cosine sequence and the harmonic of each.',
   keywords:'discrete example period LCM 24 harmonic number integer period sinusoid sequence', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'p. 32'},
-  {t:'title', text:'A Sum of Two Sequences'},
+  {t:'title', text:'A Sum of Two Sequences (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const f=n=>Math.sin(5*Math.PI*n/6)+Math.cos(3*Math.PI*n/4+Math.PI/5);
@@ -23661,11 +23661,11 @@ codeScene({ id:'m4-code-series', nav:'Series worked out', title:'Fourier Series 
   ]}
 ]},
 
-{ id:'m4-dtfs-ex-b', module:'M4', nav:'Discrete-time example · the coefficients', title:'The Coefficients of the Sum', src:'p. 32',
+{ id:'m4-dtfs-ex-b', module:'M4', nav:'Discrete-time example · the coefficients (2/2)', title:'A Sum of Two Sequences (2/2)', src:'p. 32',
   objective:'Read the discrete-time coefficients off the Euler expansion and check the symmetry.',
   keywords:'discrete example coefficients euler a_9 a_10 magnitude phase conjugate symmetry', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'p. 32'},
-  {t:'title', text:'The Coefficients of the Sum'},
+  {t:'title', text:'A Sum of Two Sequences (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$|a_k|$','$\\angle a_k$']},
@@ -23689,11 +23689,11 @@ codeScene({ id:'m4-code-series', nav:'Series worked out', title:'Fourier Series 
   ]}
 ]},
 
-{ id:'m4-dt-square', module:'M4', nav:'DT square wave · the sum', title:'Discrete-Time Square-Wave Coefficients', src:'p. 33',
+{ id:'m4-dt-square', module:'M4', nav:'DT square wave · the sum (1/3)', title:'Discrete-Time Square-Wave Coefficients (1/3)', src:'p. 33',
   objective:'Set up the discrete square-wave coefficients as a finite geometric sum and state its condition.',
   keywords:'discrete rectangular wave geometric sum finite r != 1 condition unit circle', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'p. 33'},
-  {t:'title', text:'Discrete-Time Square-Wave Coefficients'},
+  {t:'title', text:'Discrete-Time Square-Wave Coefficients (1/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$x[n]$: $N=10$, $N_1=2$','$\\text{the ratio }r=e^{-jk2\\pi/10}$']},
@@ -23726,11 +23726,11 @@ codeScene({ id:'m4-code-series', nav:'Series worked out', title:'Fourier Series 
   ]}
 ]},
 
-{ id:'m4-dt-square-b', module:'M4', nav:'DT square wave · the result', title:'Discrete-Time Square-Wave Solution', src:'pp. 33–34',
+{ id:'m4-dt-square-b', module:'M4', nav:'DT square wave · the result (2/3)', title:'Discrete-Time Square-Wave Coefficients (2/3)', src:'pp. 33–34',
   objective:'Evaluate the geometric sum, symmetrise it and state both branches.',
   keywords:'discrete square wave coefficients geometric sum symmetrise sine ratio both branches (2N1+1)/N', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'pp. 33–34'},
-  {t:'title', text:'Discrete-Time Square-Wave Solution'},
+  {t:'title', text:'Discrete-Time Square-Wave Coefficients (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const a=AX({yticksLeft:true,xr:[-15.5,15.5],yr:[-0.2,0.66],xlabel:'k',ylabel:'a_k',xtarget:9,ytarget:4});
@@ -23750,11 +23750,11 @@ codeScene({ id:'m4-code-series', nav:'Series worked out', title:'Fourier Series 
   ]}
 ]},
 
-{ id:'m4-dt-square-c', module:'M4', nav:'DT square wave · reading the result', title:'Reading the Discrete Spectrum', src:'pp. 33–34',
+{ id:'m4-dt-square-c', module:'M4', nav:'DT square wave · reading the result (3/3)', title:'Discrete-Time Square-Wave Coefficients (3/3)', src:'pp. 33–34',
   objective:'Read how N and N₁ shape the coefficients and why the reconstruction is exact.',
   keywords:'discrete square wave spectrum period N width N1 exact reconstruction no Gibbs', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 4 · The discrete-time series', src:'pp. 33–34'},
-  {t:'title', text:'Reading the Discrete Spectrum'},
+  {t:'title', text:'Discrete-Time Square-Wave Coefficients (3/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$N=10$','$N=20$','$N=30$']},
@@ -23779,11 +23779,11 @@ codeScene({ id:'m4-code-series', nav:'Series worked out', title:'Fourier Series 
   ]}
 ]},
 
-{ id:'m4-dt-saw', module:'M4', nav:'DT sawtooth · pairing', title:'Discrete-Time Sawtooth Series', src:'pp. 34–35',
+{ id:'m4-dt-saw', module:'M4', nav:'DT sawtooth · pairing (1/2)', title:'Discrete-Time Sawtooth Series (1/2)', src:'pp. 34–35',
   objective:'Compute the coefficients of an odd period-11 sequence by pairing terms.',
   keywords:'discrete sawtooth N=11 odd sequence pairing sine sum purely imaginary', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'pp. 34–35'},
-  {t:'title', text:'Discrete-Time Sawtooth Series'},
+  {t:'title', text:'Discrete-Time Sawtooth Series (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const a=AX({yticksLeft:true,xr:[-17.8,17.8],yr:[-6.4,7.4],xlabel:'n',ylabel:'x[n]',xtarget:9});
@@ -23804,11 +23804,11 @@ codeScene({ id:'m4-code-series', nav:'Series worked out', title:'Fourier Series 
   ]}
 ]},
 
-{ id:'m4-dt-saw-b', module:'M4', nav:'DT sawtooth · reading the result', title:'Reading the Sawtooth Coefficients', src:'pp. 34–35',
+{ id:'m4-dt-saw-b', module:'M4', nav:'DT sawtooth · reading the result (2/2)', title:'Discrete-Time Sawtooth Series (2/2)', src:'pp. 34–35',
   objective:'Read the structure, the largest value and the periodicity of the sawtooth coefficients.',
   keywords:'discrete sawtooth purely imaginary largest coefficient 1.7747 periodic k odd', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'pp. 34–35'},
-  {t:'title', text:'Reading the Sawtooth Coefficients'},
+  {t:'title', text:'Discrete-Time Sawtooth Series (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$|a_k|$','$\\angle a_k$']},
@@ -24322,11 +24322,11 @@ codeScene({ id:'m4-code-props', nav:'Properties', title:'Properties in Code', sr
   ]}
 ]},
 
-{ id:'m4-lpf', module:'M4', nav:'Worked example · low-pass', title:'First-Order Low-Pass Filtering', src:'pp. 38–39',
+{ id:'m4-lpf', module:'M4', nav:'Worked example · low-pass (1/2)', title:'First-Order Low-Pass Filtering (1/2)', src:'pp. 38–39',
   objective:'Set up the low-pass example: frequency response, period and input coefficients.',
   keywords:'low pass filtering example e^{-t}u(t) H = 1/(1+j omega) period coefficients harmonics', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'pp. 38–39'},
-  {t:'title', text:'First-Order Low-Pass Filtering'},
+  {t:'title', text:'First-Order Low-Pass Filtering (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const a=AX({xr:[0,12],yr:[0,1.25],xlabel:'\\omega\\;(\\text{rad/s})',ylabel:'|H(j\\omega)|',xtarget:7,ytarget:3,
@@ -24350,11 +24350,11 @@ codeScene({ id:'m4-code-props', nav:'Properties', title:'Properties in Code', sr
   ]}
 ]},
 
-{ id:'m4-lpf-b', module:'M4', nav:'Low-pass · the output', title:'Low-Pass Output', src:'pp. 38–39',
+{ id:'m4-lpf-b', module:'M4', nav:'Low-pass · the output (2/2)', title:'First-Order Low-Pass Filtering (2/2)', src:'pp. 38–39',
   objective:'Form the output coefficients and assemble the real low-pass output.',
   keywords:'low pass output coefficients b_k amplitudes 0.303 0.157 0.106 phases pairing sketch', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'pp. 38–39'},
-  {t:'title', text:'Low-Pass Output'},
+  {t:'title', text:'First-Order Low-Pass Filtering (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, sketch:{label:'Sketch $y(t)$ on the axes, then check it.'}, svg:()=>{
       const a=AX({dropX:true,xr:[0,4],yr:[-1.5,4.2],xlabel:'t',ylabel:'\\text{amplitude}',xtarget:8});
@@ -24377,11 +24377,11 @@ codeScene({ id:'m4-code-props', nav:'Properties', title:'Properties in Code', sr
   ]}
 ]},
 
-{ id:'m4-hpf', module:'M4', nav:'Worked example · high-pass', title:'First-Order High-Pass Filtering', src:'pp. 39–40',
+{ id:'m4-hpf', module:'M4', nav:'Worked example · high-pass (1/2)', title:'First-Order High-Pass Filtering (1/2)', src:'pp. 39–40',
   objective:'Repeat the calculation with a high-pass response and see the average removed.',
   keywords:'high pass filtering j omega/(1+j omega) DC removed average zero coefficients', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'pp. 39–40'},
-  {t:'title', text:'First-Order High-Pass Filtering'},
+  {t:'title', text:'First-Order High-Pass Filtering (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const a=AX({xr:[0,12],yr:[0,1.25],xlabel:'\\omega\\;(\\text{rad/s})',ylabel:'|H(j\\omega)|',xtarget:7,ytarget:3,
@@ -24404,11 +24404,11 @@ codeScene({ id:'m4-code-props', nav:'Properties', title:'Properties in Code', sr
   ]}
 ]},
 
-{ id:'m4-hpf-b', module:'M4', nav:'High-pass · the output', title:'High-Pass Output', src:'pp. 39–40',
+{ id:'m4-hpf-b', module:'M4', nav:'High-pass · the output (2/2)', title:'First-Order High-Pass Filtering (2/2)', src:'pp. 39–40',
   objective:'Assemble the real high-pass output and avoid the two pairing slips.',
   keywords:'high pass output amplitudes 0.953 0.988 0.994 phases positive index sketch', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'pp. 39–40'},
-  {t:'title', text:'High-Pass Output'},
+  {t:'title', text:'First-Order High-Pass Filtering (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, sketch:{label:'Sketch $y(t)$ on the axes, then check it.'}, svg:()=>{
       const a=AX({dropX:true,xr:[0,4],yr:[-2.8,4.2],xlabel:'t',ylabel:'\\text{amplitude}',xtarget:8});
@@ -24512,11 +24512,11 @@ codeScene({ id:'m4-code-props', nav:'Properties', title:'Properties in Code', sr
   ]}
 ]},
 
-{ id:'m4-dt-filt', module:'M4', nav:'Worked example · discrete high-pass', title:'Discrete-Time High-Pass Filtering', src:'pp. 40–41',
+{ id:'m4-dt-filt', module:'M4', nav:'Worked example · discrete high-pass (1/2)', title:'Discrete-Time High-Pass Filtering (1/2)', src:'pp. 40–41',
   objective:'Filter a period-4 impulse train with a two-tap high-pass system.',
   keywords:'discrete filtering two tap first difference impulse train period 4 frequency response high pass', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'pp. 40–41'},
-  {t:'title', text:'Discrete-Time High-Pass Filtering'},
+  {t:'title', text:'Discrete-Time High-Pass Filtering (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$x[n]$','$|H_1(e^{j\\omega})|$']},
@@ -24546,11 +24546,11 @@ codeScene({ id:'m4-code-props', nav:'Properties', title:'Properties in Code', sr
   ]}
 ]},
 
-{ id:'m4-dt-filt-b', module:'M4', nav:'Discrete high-pass · the output', title:'Discrete-Time High-Pass Output', src:'pp. 40–41',
+{ id:'m4-dt-filt-b', module:'M4', nav:'Discrete high-pass · the output (2/2)', title:'Discrete-Time High-Pass Filtering (2/2)', src:'pp. 40–41',
   objective:'Assemble the discrete-time output and check it sample by sample.',
   keywords:'discrete high pass output 0.354 cos pi n/2 + pi/4 0.25 (-1)^n N/2 term check sketch', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'pp. 40–41'},
-  {t:'title', text:'Discrete-Time High-Pass Output'},
+  {t:'title', text:'Discrete-Time High-Pass Filtering (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, sketch:{label:'Sketch $y[n]$ on the axes, then check it.'}, svg:()=>{
       const a=AX({yticksLeft:true,xr:[-13,13],yr:[-0.75,1.35],xlabel:'n',ylabel:'\\text{amplitude}',xtarget:9,ytarget:4});
@@ -24638,11 +24638,11 @@ codeScene({ id:'m4-code-props', nav:'Properties', title:'Properties in Code', sr
   ]}
 ]},
 
-{ id:'m4-dt-rec-b', module:'M4', nav:'Worked example · recursive filter', title:'Recursive Filtering of an Impulse Train', src:'—',
+{ id:'m4-dt-rec-b', module:'M4', nav:'Worked example · recursive filter (1/2)', title:'Recursive Filtering of an Impulse Train (1/2)', src:'—',
   objective:'Filter the period-4 impulse train with the recursive filter a = 0.5: gains and output coefficients.',
   keywords:'recursive filter worked example impulse train period 4 a = 0.5 gains 2 2/3 coefficients b_k', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'—'},
-  {t:'title', text:'Recursive Filtering of an Impulse Train'},
+  {t:'title', text:'Recursive Filtering of an Impulse Train (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$x[n]$','$|H(e^{j\\omega})|$','$|b_k|$']},
@@ -24677,11 +24677,11 @@ codeScene({ id:'m4-code-props', nav:'Properties', title:'Properties in Code', sr
   ]}
 ]},
 
-{ id:'m4-dt-rec-c', module:'M4', nav:'Recursive filter · the output', title:'Recursive Filter Output', src:'—',
+{ id:'m4-dt-rec-c', module:'M4', nav:'Recursive filter · the output (2/2)', title:'Recursive Filtering of an Impulse Train (2/2)', src:'—',
   objective:'Assemble the output of the recursive filter and check it against the difference equation.',
   keywords:'recursive filter output 0.447 cos pi n/2 - 0.464 1/6 (-1)^n check 16/15 tail feedback', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'—'},
-  {t:'title', text:'Recursive Filter Output'},
+  {t:'title', text:'Recursive Filtering of an Impulse Train (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, sketch:{label:'Sketch $y[n]$ on the axes, then check it.'}, svg:()=>{
       const a=AX({dropX:true,yticksLeft:true,xr:[-13,13],yr:[-0.2,1.45],xlabel:'n',ylabel:'\\text{amplitude}',xtarget:9,ytarget:4});
@@ -25441,11 +25441,11 @@ codeScene({ id:'m5-code-transform', nav:'Series to transform', title:'The Transf
   ]}
 ]},
 
-{ id:'m5-ex-exp', module:'M5', nav:'Worked example · one-sided exponential', title:'One-Sided Exponential Transform', src:'p. 45',
+{ id:'m5-ex-exp', module:'M5', nav:'Worked example · one-sided exponential (1/3)', title:'One-Sided Exponential Transform (1/3)', src:'p. 45',
   objective:'Transform the decaying exponential and state where a > 0 is needed.',
   keywords:'worked example one-sided exponential decay 1/(a+jw) convergence condition', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 5 · Worked example', src:'p. 45'},
-  {t:'title', text:'One-Sided Exponential Transform'},
+  {t:'title', text:'One-Sided Exponential Transform (1/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       live:{controls:[{k:'a', label:'$a$', min:0.2, max:5, step:0.1, v:1, show:v=>'$'+(Math.round(v*10)/10)+'$'}]},
@@ -25469,11 +25469,11 @@ codeScene({ id:'m5-code-transform', nav:'Series to transform', title:'The Transf
   ]}
 ]},
 
-{ id:'m5-ex-exp-b', module:'M5', nav:'Exponential · the magnitude', title:'Magnitude of the Exponential Transform', src:'p. 45',
+{ id:'m5-ex-exp-b', module:'M5', nav:'Exponential · the magnitude (2/3)', title:'One-Sided Exponential Transform (2/3)', src:'p. 45',
   objective:'Read the magnitude of 1/(a+jω) and check its peak.',
   keywords:'magnitude spectrum 1/sqrt(a^2+w^2) peak 1/a decay rate width', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 5 · Worked example', src:'p. 45'},
-  {t:'title', text:'Magnitude of the Exponential Transform'},
+  {t:'title', text:'One-Sided Exponential Transform (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       live:{controls:[{k:'a', label:'$a$', min:0.2, max:5, step:0.1, v:1, show:v=>'$'+(Math.round(v*10)/10)+'$'}]},
@@ -25498,11 +25498,11 @@ codeScene({ id:'m5-code-transform', nav:'Series to transform', title:'The Transf
   ]}
 ]},
 
-{ id:'m5-ex-exp-phase', module:'M5', nav:'Exponential · the phase', title:'Phase of the Exponential Transform', src:'p. 45',
+{ id:'m5-ex-exp-phase', module:'M5', nav:'Exponential · the phase (3/3)', title:'One-Sided Exponential Transform (3/3)', src:'p. 45',
   objective:'Derive the phase with its minus sign and check it against the plot.',
   keywords:'phase arctan minus sign angle of a quotient subtraction error worked example', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 5 · Worked example', src:'p. 45'},
-  {t:'title', text:'Phase of the Exponential Transform'},
+  {t:'title', text:'One-Sided Exponential Transform (3/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       live:{controls:[{k:'a', label:'$a$', min:0.2, max:5, step:0.1, v:1, show:v=>'$'+(Math.round(v*10)/10)+'$'}]},
@@ -26622,11 +26622,11 @@ codeScene({ id:'m5-code-props', nav:'Properties', title:'Properties in Code', sr
   ]}
 ]},
 
-{ id:'m5-conv-ex', module:'M5', nav:'Worked example · two exponentials (1/2)', title:'Convolution of Two Exponentials (1/2)', src:'p. 57',
+{ id:'m5-conv-ex', module:'M5', nav:'Worked example · two exponentials (1/3)', title:'Convolution of Two Exponentials (1/3)', src:'p. 57',
   objective:'Multiply the two transforms and find the partial-fraction coefficients by the cover-up rule.',
   keywords:'worked example LTI two exponentials product of transforms partial fractions cover-up coefficients', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 5 · Worked example', src:'p. 57'},
-  {t:'title', text:'Convolution of Two Exponentials (1/2)'},
+  {t:'title', text:'Convolution of Two Exponentials (1/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const a=AX({xr:[-0.9,6],yr:[-0.1,1.2],xlabel:'t\\;(\\text{s})',ylabel:'\\text{amplitude}',yticksOverride:[0,0.5,1],ytickfmt:v=>String(v)});
@@ -26649,11 +26649,11 @@ codeScene({ id:'m5-code-props', nav:'Properties', title:'Properties in Code', sr
   ]}
 ]},
 
-{ id:'m5-conv-ex-y', module:'M5', nav:'Worked example · two exponentials (2/2)', title:'Convolution of Two Exponentials (2/2)', src:'p. 57',
+{ id:'m5-conv-ex-y', module:'M5', nav:'Worked example · two exponentials (2/3)', title:'Convolution of Two Exponentials (2/3)', src:'p. 57',
   objective:'Invert the partial fractions, then check the start value and the peak of the output.',
   keywords:'worked example inverse transform two exponentials output peak log 2 quarter check', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 5 · Worked example', src:'p. 57'},
-  {t:'title', text:'Convolution of Two Exponentials (2/2)'},
+  {t:'title', text:'Convolution of Two Exponentials (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const a=AX({xr:[-0.9,6],yr:[-0.1,1.2],xlabel:'t\\;(\\text{s})',ylabel:'\\text{amplitude}',yticksOverride:[0,0.25,0.5,1],ytickfmt:v=>String(v)});
@@ -26674,11 +26674,11 @@ codeScene({ id:'m5-code-props', nav:'Properties', title:'Properties in Code', sr
   ]}
 ]},
 
-{ id:'m5-conv-ex-b', module:'M5', nav:'Two exponentials · the spectra', title:'Spectra of the Two Exponentials', src:'p. 57',
+{ id:'m5-conv-ex-b', module:'M5', nav:'Two exponentials · the spectra (3/3)', title:'Convolution of Two Exponentials (3/3)', src:'p. 57',
   objective:'Read the convolution property as a product of magnitudes at each frequency.',
   keywords:'magnitude product |X| |H| |Y| DC value 0.5 frequency by frequency check', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 5 · Worked example', src:'p. 57'},
-  {t:'title', text:'Spectra of the Two Exponentials'},
+  {t:'title', text:'Convolution of Two Exponentials (3/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const a=AX({xr:[-6,6],yr:[-0.1,1.25],xlabel:'\\omega\\;(\\text{rad/s})',xpi:PI/2,ylabel:'\\text{magnitude}',yticksOverride:[0,0.5,1]});
@@ -27121,11 +27121,11 @@ codeScene({ id:'m5-code-conv', nav:'Convolution and multiplication', title:'Conv
   ]}
 ]},
 
-{ id:'m5-diffeq-ex', module:'M5', nav:'Worked example · simple poles (1/2)', title:'Partial Fractions with Distinct Poles (1/2)', src:'p. 63',
+{ id:'m5-diffeq-ex', module:'M5', nav:'Worked example · simple poles (1/3)', title:'Partial Fractions with Distinct Poles (1/3)', src:'p. 63',
   objective:'Read the frequency response off the equation, factor it, and find the partial-fraction coefficients.',
   keywords:'worked example partial fractions simple poles factor denominator cover-up coefficients half half', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 5 · Worked example', src:'p. 63'},
-  {t:'title', text:'Partial Fractions with Distinct Poles (1/2)'},
+  {t:'title', text:'Partial Fractions with Distinct Poles (1/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const h=t=>t<0?0:0.5*Math.exp(-t)+0.5*Math.exp(-3*t);
@@ -27149,11 +27149,11 @@ codeScene({ id:'m5-code-conv', nav:'Convolution and multiplication', title:'Conv
   ]}
 ]},
 
-{ id:'m5-diffeq-ex-h', module:'M5', nav:'Worked example · simple poles (2/2)', title:'Partial Fractions with Distinct Poles (2/2)', src:'p. 63',
+{ id:'m5-diffeq-ex-h', module:'M5', nav:'Worked example · simple poles (2/3)', title:'Partial Fractions with Distinct Poles (2/3)', src:'p. 63',
   objective:'Invert the two fractions and check the impulse response three ways.',
   keywords:'worked example inverse transform impulse response check DC gain area initial value stability', slide:true, steps:1, blocks:[
   {t:'eyebrow', text:'Module 5 · Worked example', src:'p. 63'},
-  {t:'title', text:'Partial Fractions with Distinct Poles (2/2)'},
+  {t:'title', text:'Partial Fractions with Distinct Poles (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const h=t=>t<0?0:0.5*Math.exp(-t)+0.5*Math.exp(-3*t);
@@ -27171,11 +27171,11 @@ codeScene({ id:'m5-code-conv', nav:'Convolution and multiplication', title:'Conv
   ]}
 ]},
 
-{ id:'m5-diffeq-ex-b', module:'M5', nav:'Simple poles · the frequency response', title:'Frequency Response of the Example', src:'p. 63',
+{ id:'m5-diffeq-ex-b', module:'M5', nav:'Simple poles · the frequency response (3/3)', title:'Partial Fractions with Distinct Poles (3/3)', src:'p. 63',
   objective:'Plot the magnitude and phase of the example and read them at low and high frequency.',
   keywords:'magnitude phase frequency response 2/3 low pass high frequency 1/omega phase odd', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 5 · Worked example', src:'p. 63'},
-  {t:'title', text:'Frequency Response of the Example'},
+  {t:'title', text:'Partial Fractions with Distinct Poles (3/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$|H(j\\omega)|$','$\\angle H(j\\omega)$']},
@@ -27229,11 +27229,11 @@ codeScene({ id:'m5-code-conv', nav:'Convolution and multiplication', title:'Conv
   ]}
 ]},
 
-{ id:'m5-diffeq-b', module:'M5', nav:'Worked example · a repeated pole', title:'Repeated-Pole Example', src:'p. 63',
+{ id:'m5-diffeq-b', module:'M5', nav:'Worked example · a repeated pole (1/2)', title:'Repeated-Pole Example (1/2)', src:'p. 63',
   objective:'Solve a full LTI problem with a double pole by the derivative rule.',
   keywords:'worked example repeated pole double pole coefficients quarter half minus quarter derivative rule', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 5 · Worked example', src:'p. 63'},
-  {t:'title', text:'Repeated-Pole Example'},
+  {t:'title', text:'Repeated-Pole Example (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const a=AX({xr:[-0.4,7],yr:[-0.1,1.2],xlabel:'t\\;(\\text{s})',ylabel:'\\text{amplitude}',yticksOverride:[0,0.5,1]});
@@ -27256,11 +27256,11 @@ codeScene({ id:'m5-code-conv', nav:'Convolution and multiplication', title:'Conv
   ]}
 ]},
 
-{ id:'m5-diffeq-b2', module:'M5', nav:'Worked example · the check', title:'Verification by Initial Value', src:'p. 63',
+{ id:'m5-diffeq-b2', module:'M5', nav:'Worked example · the check (2/2)', title:'Repeated-Pole Example (2/2)', src:'p. 63',
   objective:'Assemble the output and use y(0)=0 to catch a lost sign.',
   keywords:'worked example causal convolution starts at zero check sign lost candidates compare', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 5 · Worked example', src:'p. 63'},
-  {t:'title', text:'Verification by Initial Value'},
+  {t:'title', text:'Repeated-Pole Example (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$y(t)$ with $C=-\\tfrac14$','the wrong sign, $C=+\\tfrac14$']},
@@ -28391,11 +28391,11 @@ codeScene({ id:'m6-code-transform', nav:'Building the transform', title:'The DTF
 ]},
 
 /* ============================================================ a^n u[n] */
-{ id:'m6-ex-anun', module:'M6', nav:'Worked example · one-sided exponential', title:'Transform of $a^{n}u[n]$', src:'p. 66',
+{ id:'m6-ex-anun', module:'M6', nav:'Worked example · one-sided exponential (1/3)', title:'Transform of $a^{n}u[n]$ (1/3)', src:'p. 66',
   objective:'Transform a^n u[n] and state the condition the geometric sum needs.',
   keywords:'worked example a^n u[n] geometric series convergence |a|<1 one sided exponential transform', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 6 · Worked example', src:'p. 66'},
-  {t:'title', text:'Transform of $a^{n}u[n]$'},
+  {t:'title', text:'Transform of $a^{n}u[n]$ (1/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       live:{controls:[{k:'a', label:'$a$', min:-0.9, max:0.9, step:0.05, v:0.5, show:v=>'$'+(+v.toFixed(2))+'$'}]},
@@ -28419,11 +28419,11 @@ codeScene({ id:'m6-code-transform', nav:'Building the transform', title:'The DTF
   ]}
 ]},
 
-{ id:'m6-ex-anun-b', module:'M6', nav:'One-sided exponential · the magnitude', title:'Magnitude of the Transform of $a^{n}u[n]$', src:'pp. 66–67',
+{ id:'m6-ex-anun-b', module:'M6', nav:'One-sided exponential · the magnitude (2/3)', title:'Transform of $a^{n}u[n]$ (2/3)', src:'pp. 66–67',
   objective:'Derive the magnitude of 1/(1−a e^{−jω}) and its largest and smallest values in closed form.',
   keywords:'magnitude extremes 1/(1-a) 1/(1+a) closed form cos omega denominator negative a', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 6 · Worked example', src:'pp. 66–67'},
-  {t:'title', text:'Magnitude of the Transform of $a^{n}u[n]$'},
+  {t:'title', text:'Transform of $a^{n}u[n]$ (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       live:{controls:[{k:'a', label:'$a$', min:-0.9, max:0.9, step:0.05, v:0.5, show:v=>'$'+(+v.toFixed(2))+'$'}]},
@@ -28451,11 +28451,11 @@ codeScene({ id:'m6-code-transform', nav:'Building the transform', title:'The DTF
   ]}
 ]},
 
-{ id:'m6-ex-anun-c', module:'M6', nav:'One-sided exponential · the phase', title:'Phase of the Transform of $a^{n}u[n]$', src:'pp. 66–67',
+{ id:'m6-ex-anun-c', module:'M6', nav:'One-sided exponential · the phase (3/3)', title:'Transform of $a^{n}u[n]$ (3/3)', src:'pp. 66–67',
   objective:'Find the largest phase of 1/(1−a e^{−jω}) from the circle traced by its denominator.',
   keywords:'phase arctan largest phase arcsin a tangent circle denominator complex plane geometry', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 6 · Worked example', src:'pp. 66–67'},
-  {t:'title', text:'Phase of the Transform of $a^{n}u[n]$'},
+  {t:'title', text:'Transform of $a^{n}u[n]$ (3/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       live:{controls:[{k:'w', label:'$\\omega/\\pi$', min:-1, max:1, step:0.01, v:0.33, show:v=>'$'+(+v.toFixed(2))+'$'}]},
@@ -28488,11 +28488,11 @@ codeScene({ id:'m6-code-transform', nav:'Building the transform', title:'The DTF
 ]},
 
 /* ============================================================ a^{|n|} */
-{ id:'m6-ex-absn', module:'M6', nav:'Worked example · two-sided exponential', title:'Transform of $a^{|n|}$', src:'p. 67',
+{ id:'m6-ex-absn', module:'M6', nav:'Worked example · two-sided exponential (1/2)', title:'Transform of $a^{|n|}$ (1/2)', src:'p. 67',
   objective:'Transform a^{|n|} by splitting the sum at n = 0.',
   keywords:'two sided exponential a^{|n|} split the sum geometric series even sequence', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 6 · Worked example', src:'p. 67'},
-  {t:'title', text:'Transform of $a^{|n|}$'},
+  {t:'title', text:'Transform of $a^{|n|}$ (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       live:{controls:[{k:'a', label:'$a$', min:0.05, max:0.9, step:0.05, v:0.5, show:v=>'$'+(+v.toFixed(2))+'$'}]},
@@ -28516,11 +28516,11 @@ codeScene({ id:'m6-code-transform', nav:'Building the transform', title:'The DTF
   ]}
 ]},
 
-{ id:'m6-ex-absn-b', module:'M6', nav:'Two-sided exponential · the spectrum', title:'Spectrum of $a^{|n|}$', src:'p. 67',
+{ id:'m6-ex-absn-b', module:'M6', nav:'Two-sided exponential · the spectrum (2/2)', title:'Transform of $a^{|n|}$ (2/2)', src:'p. 67',
   objective:'Combine the two halves into one real, positive transform and find its extremes.',
   keywords:'two sided exponential real positive spectrum extremes (1+a)/(1-a) (1-a)/(1+a) common denominator', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 6 · Worked example', src:'p. 67'},
-  {t:'title', text:'Spectrum of $a^{|n|}$'},
+  {t:'title', text:'Transform of $a^{|n|}$ (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       live:{controls:[{k:'a', label:'$a$', min:0.05, max:0.9, step:0.05, v:0.5, show:v=>'$'+(+v.toFixed(2))+'$'}]},
@@ -28545,11 +28545,11 @@ codeScene({ id:'m6-code-transform', nav:'Building the transform', title:'The DTF
 ]},
 
 /* ============================================================ rectangular pulse */
-{ id:'m6-ex-rect', module:'M6', nav:'Worked example · rectangular pulse', title:'Transform of a Rectangular Sequence', src:'p. 67',
+{ id:'m6-ex-rect', module:'M6', nav:'Worked example · rectangular pulse (1/3)', title:'Transform of a Rectangular Sequence (1/3)', src:'p. 67',
   objective:'Set up the finite geometric sum of the rectangular sequence and state the one condition it needs.',
   keywords:'rectangular pulse finite geometric sum r not 1 2N1+1 terms condition', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 6 · Worked example', src:'p. 67'},
-  {t:'title', text:'Transform of a Rectangular Sequence'},
+  {t:'title', text:'Transform of a Rectangular Sequence (1/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const a=AX({xr:[-9,9],yr:[-0.2,1.5],xlabel:'n',ylabel:'x[n]',yticksOverride:[1]});
@@ -28572,11 +28572,11 @@ codeScene({ id:'m6-code-transform', nav:'Building the transform', title:'The DTF
   ]}
 ]},
 
-{ id:'m6-ex-rect-b', module:'M6', nav:'Rectangular pulse · the kernel', title:'The Dirichlet Kernel', src:'p. 67',
+{ id:'m6-ex-rect-b', module:'M6', nav:'Rectangular pulse · the kernel (2/3)', title:'Transform of a Rectangular Sequence (2/3)', src:'p. 67',
   objective:'Balance the exponents to reach the Dirichlet kernel, and handle the points where the formula is 0/0.',
   keywords:'dirichlet kernel balance exponents 2j sin excluded points 0/0 2N1+1 real transform', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 6 · Worked example', src:'p. 67'},
-  {t:'title', text:'The Dirichlet Kernel'},
+  {t:'title', text:'Transform of a Rectangular Sequence (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const a=AXW(-3*PI,3*PI,PI,{yr:[-2.0,7.2],ylabel:'X(e^{j\\omega})',
@@ -28597,11 +28597,11 @@ codeScene({ id:'m6-code-transform', nav:'Building the transform', title:'The DTF
   ]}
 ]},
 
-{ id:'m6-ex-rect-c', module:'M6', nav:'Rectangular pulse · reading it', title:'Reading the Dirichlet Kernel', src:'p. 67',
+{ id:'m6-ex-rect-c', module:'M6', nav:'Rectangular pulse · reading it (3/3)', title:'Transform of a Rectangular Sequence (3/3)', src:'p. 67',
   objective:'Locate the zeros of the Dirichlet kernel and compare two pulse widths.',
   keywords:'dirichlet kernel zeros 2 pi k/(2N1+1) main lobe width not a sinc periodic wider pulse narrower lobe', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 6 · The standard pairs', src:'p. 67'},
-  {t:'title', text:'Reading the Dirichlet Kernel'},
+  {t:'title', text:'Transform of a Rectangular Sequence (3/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$N_1=2$: peak $5$, first zero $2\\pi/5$','$N_1=4$: peak $9$, first zero $2\\pi/9$']},
@@ -28666,11 +28666,11 @@ codeScene({ id:'m6-code-transform', nav:'Building the transform', title:'The DTF
 ]},
 
 /* ============================================================ ideal low-pass */
-{ id:'m6-ex-lpf', module:'M6', nav:'Worked example · ideal low-pass', title:'Inverse Transform of an Ideal Low-Pass Band', src:'p. 68',
+{ id:'m6-ex-lpf', module:'M6', nav:'Worked example · ideal low-pass (1/2)', title:'Inverse Transform of an Ideal Low-Pass Band (1/2)', src:'p. 68',
   objective:'Invert the ideal discrete-time low-pass spectrum over one period.',
   keywords:'ideal low pass inverse transform synthesis integral one period sin(Wn)/(pi n) W/pi cutoff', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 6 · Worked example', src:'p. 68'},
-  {t:'title', text:'Inverse Transform of an Ideal Low-Pass Band'},
+  {t:'title', text:'Inverse Transform of an Ideal Low-Pass Band (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       live:{controls:[{k:'W', label:'$W/\\pi$', min:0.1, max:1, step:0.05, v:0.25, show:v=>'$'+(+v.toFixed(2))+'$'}]},
@@ -28698,11 +28698,11 @@ codeScene({ id:'m6-code-transform', nav:'Building the transform', title:'The DTF
   ]}
 ]},
 
-{ id:'m6-ex-lpf-b', module:'M6', nav:'Ideal low-pass · the sequence', title:'The Ideal Low-Pass Sequence', src:'p. 68',
+{ id:'m6-ex-lpf-b', module:'M6', nav:'Ideal low-pass · the sequence (2/2)', title:'Inverse Transform of an Ideal Low-Pass Band (2/2)', src:'p. 68',
   objective:'Write the low-pass sequence with the course sinc, check its prefactor, and relate band width to length.',
   keywords:'ideal low pass sequence sinc unnormalised convention W/pi prefactor band width decay delta', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 6 · The standard pairs', src:'p. 68'},
-  {t:'title', text:'The Ideal Low-Pass Sequence'},
+  {t:'title', text:'Inverse Transform of an Ideal Low-Pass Band (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       live:{controls:[{k:'W', label:'$W/\\pi$', min:0.1, max:1, step:0.05, v:0.25, show:v=>'$'+(+v.toFixed(2))+'$'}]},
@@ -28935,11 +28935,11 @@ codeScene({ id:'m6-code-pairs', nav:'Standard pairs', title:'Standard Pairs in C
 ]},
 
 /* ============================================================ impulse train */
-{ id:'m6-ex-imptrain', module:'M6', nav:'Worked example · impulse train', title:'Transform of an Impulse Train', src:'p. 70',
+{ id:'m6-ex-imptrain', module:'M6', nav:'Worked example · impulse train (1/2)', title:'Transform of an Impulse Train (1/2)', src:'p. 70',
   objective:'Transform the unit-sample train and keep the summation index apart from the sequence index.',
   keywords:'impulse train delta[n-mN] coefficients 1/N transform 2pi/N index summation variable worked example', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 6 · Worked example', src:'p. 70'},
-  {t:'title', text:'Transform of an Impulse Train'},
+  {t:'title', text:'Transform of an Impulse Train (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$x[n]$: $N=5$','$X(e^{j\\omega})$: weight $2\\pi/5$']},
@@ -28971,11 +28971,11 @@ codeScene({ id:'m6-code-pairs', nav:'Standard pairs', title:'Standard Pairs in C
   ]}
 ]},
 
-{ id:'m6-ex-imptrain-b', module:'M6', nav:'Impulse train · weights and spacing', title:'Impulse Train Weights and Spacing', src:'p. 70',
+{ id:'m6-ex-imptrain-b', module:'M6', nav:'Impulse train · weights and spacing (2/2)', title:'Transform of an Impulse Train (2/2)', src:'p. 70',
   objective:'Read the weights and the spacing of the impulse-train transform as N changes.',
   keywords:'impulse train weight spacing 2pi/N sparse dense check sum of weights 2pi index clash common error', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 6 · Worked example', src:'p. 70'},
-  {t:'title', text:'Impulse Train Weights and Spacing'},
+  {t:'title', text:'Transform of an Impulse Train (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       live:{controls:[{k:'N', label:'$N$', min:3, max:16, step:1, v:5, show:v=>'$'+v+'$'}]},
@@ -28997,11 +28997,11 @@ codeScene({ id:'m6-code-pairs', nav:'Standard pairs', title:'Standard Pairs in C
 ]},
 
 /* ============================================================ two cosines */
-{ id:'m6-ex-cos', module:'M6', nav:'Worked example · two cosines', title:'Reducing a Frequency into Range', src:'pp. 70–71',
+{ id:'m6-ex-cos', module:'M6', nav:'Worked example · two cosines (1/3)', title:'Line Spectrum of Two Cosines (1/3)', src:'pp. 70–71',
   objective:'Reduce two out-of-range frequencies into one period before placing the impulses.',
   keywords:'worked example two cosines 5pi/3 7pi/4 reduce frequency into range pi/3 pi/4 same samples', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 6 · Worked example', src:'pp. 70–71'},
-  {t:'title', text:'Reducing a Frequency into Range'},
+  {t:'title', text:'Line Spectrum of Two Cosines (1/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$2\\cos(5\\pi n/3)$ on a fast curve','the same stems on $2\\cos(\\pi t/3)$','$\\cos(7\\pi n/4)$ on a fast curve','the same stems on $\\cos(\\pi t/4)$']},
@@ -29032,11 +29032,11 @@ codeScene({ id:'m6-code-pairs', nav:'Standard pairs', title:'Standard Pairs in C
   ]}
 ]},
 
-{ id:'m6-ex-cos-c', module:'M6', nav:'Two cosines · the spectrum', title:'Line Spectrum of Two Cosines', src:'pp. 70–71',
+{ id:'m6-ex-cos-c', module:'M6', nav:'Two cosines · the spectrum (2/3)', title:'Line Spectrum of Two Cosines (2/3)', src:'pp. 70–71',
   objective:'Place the impulses of two reduced cosines with their weights and every 2π copy.',
   keywords:'two cosines spectrum solution weight 2pi pi impulses pi/3 pi/4 copies every 2pi real even', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 6 · Worked example', src:'pp. 70–71'},
-  {t:'title', text:'Line Spectrum of Two Cosines'},
+  {t:'title', text:'Line Spectrum of Two Cosines (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['both terms','$2\\cos(5\\pi n/3)$: weight $2\\pi$','$\\cos(7\\pi n/4)$: weight $\\pi$']},
@@ -29059,11 +29059,11 @@ codeScene({ id:'m6-code-pairs', nav:'Standard pairs', title:'Standard Pairs in C
   ]}
 ]},
 
-{ id:'m6-ex-cos-b', module:'M6', nav:'Two cosines · the fundamental period', title:'Fundamental Period of Two Cosines', src:'p. 71',
+{ id:'m6-ex-cos-b', module:'M6', nav:'Two cosines · the fundamental period (3/3)', title:'Line Spectrum of Two Cosines (3/3)', src:'p. 71',
   objective:'Apply the discrete-time fundamental-period rule to two cosines and to their sum.',
   keywords:'fundamental period discrete time N0 = 2pi m / omega0 smallest integer m LCM 6 8 24 rational', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 6 · Worked example', src:'p. 71'},
-  {t:'title', text:'Fundamental Period of Two Cosines'},
+  {t:'title', text:'Line Spectrum of Two Cosines (3/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$x_1[n]=2\\cos(5\\pi n/3)$: $N_0=6$','$x_2[n]=\\cos(7\\pi n/4)$: $N_0=8$','$x[n]=x_1[n]+x_2[n]$: $N_0=24$']},
@@ -29373,11 +29373,11 @@ codeScene({ id:'m6-code-periodic', nav:'Periodic sequences', title:'Periodic Seq
   ]}
 ]},
 
-{ id:'m6-expansion-b', module:'M6', nav:'Worked example · an expansion', title:'Time-Expansion Example', src:'p. 72',
+{ id:'m6-expansion-b', module:'M6', nav:'Worked example · an expansion (1/2)', title:'Time-Expansion Example (1/2)', src:'p. 72',
   objective:'Build a transform from a pulse by one shift, one expansion and one weighted sum.',
   keywords:'worked example five point pulse shift expand build sin(5 omega)/sin(omega) 15', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 6 · Worked example', src:'p. 72'},
-  {t:'title', text:'Time-Expansion Example'},
+  {t:'title', text:'Time-Expansion Example (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$|G(e^{j\\omega})|$','$|Y_{(2)}(e^{j\\omega})|$','$|X(e^{j\\omega})|$']},
@@ -29403,11 +29403,11 @@ codeScene({ id:'m6-code-periodic', nav:'Periodic sequences', title:'Periodic Seq
   ]}
 ]},
 
-{ id:'m6-expansion-d', module:'M6', nav:'Expansion · the denominator', title:'Denominator of the Pulse Transform', src:'p. 72',
+{ id:'m6-expansion-d', module:'M6', nav:'Expansion · the denominator (2/2)', title:'Time-Expansion Example (2/2)', src:'p. 72',
   objective:'Tell the transform of the pulse from the transform of its expansion by the argument of the denominator.',
   keywords:'common error denominator sin(omega/2) sin(omega) pole at pi Dirichlet expansion argument doubled', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 6 · Worked example', src:'p. 72'},
-  {t:'title', text:'Denominator of the Pulse Transform'},
+  {t:'title', text:'Time-Expansion Example (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const a=nameBelow(s4AX,{yr:[-2.6,8.6],ylabel:'\\text{value}',yticksOverride:[-1,0,1,5]});
@@ -29750,11 +29750,11 @@ codeScene({ id:'m6-code-props', nav:'Properties', title:'Properties in Code', sr
   ]}
 ]},
 
-{ id:'m6-conv-ex', module:'M6', nav:'Worked example · two exponentials', title:'Convolution of Two Exponential Sequences', src:'p. 73',
+{ id:'m6-conv-ex', module:'M6', nav:'Worked example · two exponentials (1/2)', title:'Convolution of Two Exponential Sequences (1/2)', src:'p. 73',
   objective:'Multiply two transforms and split the product into partial fractions in a named variable.',
   keywords:'worked example convolution a^n u[n] b^n u[n] partial fractions z = e^{-j omega} cover up coefficients', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 6 · Worked example', src:'p. 73'},
-  {t:'title', text:'Convolution of Two Exponential Sequences'},
+  {t:'title', text:'Convolution of Two Exponential Sequences (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$x[n]=(\\tfrac12)^{n}u[n]$','$h[n]=(\\tfrac14)^{n}u[n]$','$y[n]=x[n]*h[n]$']},
@@ -29782,11 +29782,11 @@ codeScene({ id:'m6-code-props', nav:'Properties', title:'Properties in Code', sr
   ]}
 ]},
 
-{ id:'m6-conv-ex-b', module:'M6', nav:'Two exponentials · the output', title:'Output of the Two Exponentials', src:'p. 73',
+{ id:'m6-conv-ex-b', module:'M6', nav:'Two exponentials · the output (2/2)', title:'Convolution of Two Exponential Sequences (2/2)', src:'p. 73',
   objective:'Invert the partial fractions, check the first samples and state the condition a ≠ b.',
   keywords:'solution (a^{n+1}-b^{n+1})/(a-b) check y[1]=0.75 direct convolution a not equal b u[n]', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 6 · Worked example', src:'p. 73'},
-  {t:'title', text:'Output of the Two Exponentials'},
+  {t:'title', text:'Convolution of Two Exponential Sequences (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       live:{controls:[{k:'b', label:'$b$', min:0.05, max:0.45, step:0.05, v:0.25, show:v=>'$'+v.toFixed(2)+'$'}]},
@@ -30018,11 +30018,11 @@ codeScene({ id:'m6-code-props', nav:'Properties', title:'Properties in Code', sr
 ]},
 
 /* ============================================================ modulation */
-{ id:'m6-mult-ex', module:'M6', nav:'Worked example · modulation', title:'Discrete-Time Modulation', src:'p. 76',
+{ id:'m6-mult-ex', module:'M6', nav:'Worked example · modulation (1/2)', title:'Discrete-Time Modulation (1/2)', src:'p. 76',
   objective:'Take one period of an impulse train into a periodic convolution and sift.',
   keywords:'modulation cosine carrier impulse train one period sift pi/3 periodic convolution commutes', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 6 · Worked example', src:'p. 76'},
-  {t:'title', text:'Discrete-Time Modulation'},
+  {t:'title', text:'Discrete-Time Modulation (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$X(e^{j\\omega})$','$Y(e^{j\\omega})$: impulses at $\\pm\\pi/3$']},
@@ -30050,11 +30050,11 @@ codeScene({ id:'m6-code-props', nav:'Properties', title:'Properties in Code', sr
   ]}
 ]},
 
-{ id:'m6-mult-ex-b', module:'M6', nav:'Modulation · the spectrum', title:'Spectrum of the Modulated Sequence', src:'p. 76',
+{ id:'m6-mult-ex-b', module:'M6', nav:'Modulation · the spectrum (2/2)', title:'Discrete-Time Modulation (2/2)', src:'p. 76',
   objective:'Compute the band edges of the modulated spectrum and check them against z[0].',
   keywords:'modulated spectrum band edges pi/12 7pi/12 half height check z[0]=1/4 overlap near 0 and pi sketch', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 6 · Worked example', src:'p. 76'},
-  {t:'title', text:'Spectrum of the Modulated Sequence'},
+  {t:'title', text:'Discrete-Time Modulation (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, sketch:{label:'Sketch $Z(e^{j\\omega})$ on the axes, then check it.'}, svg:()=>{
       const a=nameBelow(o=>AXW(-3*PI,3*PI,PI,o),{yr:[-0.3,1.6],ylabel:'\\text{spectrum}',yticksOverride:[0,0.5,1],ytickfmt:v=>String(v)});
@@ -30279,11 +30279,11 @@ codeScene({ id:'m6-code-conv', nav:'Convolution and multiplication', title:'Conv
   ]}
 ]},
 
-{ id:'m6-ex-diff', module:'M6', nav:'Worked example · second order', title:'Second-Order Difference Equation', src:'p. 78',
+{ id:'m6-ex-diff', module:'M6', nav:'Worked example · second order (1/2)', title:'Second-Order Difference Equation (1/2)', src:'p. 78',
   objective:'Read the frequency response off a second-order recursion, factor it and split it into partial fractions.',
   keywords:'worked example second order difference equation factor partial fractions A=4 B=-2 cover-up', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 6 · Worked example', src:'p. 78'},
-  {t:'title', text:'Second-Order Difference Equation'},
+  {t:'title', text:'Second-Order Difference Equation (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const a=AXW(-3*PI,3*PI,PI,{pad:{l:84,r:24,t:20,b:34},yr:[-0.75,7.6],ylabel:'|H(e^{j\\omega})|',
@@ -30307,11 +30307,11 @@ codeScene({ id:'m6-code-conv', nav:'Convolution and multiplication', title:'Conv
   ]}
 ]},
 
-{ id:'m6-ex-diff-c', module:'M6', nav:'Second order · the impulse response', title:'Impulse Response of the Example', src:'p. 78',
+{ id:'m6-ex-diff-c', module:'M6', nav:'Second order · the impulse response (2/2)', title:'Second-Order Difference Equation (2/2)', src:'p. 78',
   objective:'Invert the partial fractions to the impulse response and check it in the recursion.',
   keywords:'worked example impulse response h[n] 4 (1/2)^n - 2 (1/4)^n check recursion stable low pass', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 6 · Worked example', src:'p. 78'},
-  {t:'title', text:'Impulse Response of the Example'},
+  {t:'title', text:'Second-Order Difference Equation (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$h[n]$','$4(\\tfrac12)^{n}u[n]$ and $-2(\\tfrac14)^{n}u[n]$']},
@@ -30344,11 +30344,11 @@ codeScene({ id:'m6-code-conv', nav:'Convolution and multiplication', title:'Conv
 ]},
 
 /* ============================================================ repeated pole */
-{ id:'m6-ex-pair', module:'M6', nav:'The repeated-pole pair', title:'Repeated-Pole Transform Pair', src:'p. 79',
+{ id:'m6-ex-pair', module:'M6', nav:'The repeated-pole pair (1/2)', title:'Repeated-Pole Transform Pair (1/2)', src:'p. 79',
   objective:'Derive (n+1)a^n u[n] by differentiating the exponential pair with respect to a.',
   keywords:'repeated pole pair (n+1)a^n u[n] 1/(1-a e^{-j omega})^2 differentiate with respect to a shift index', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 6 · Difference equations', src:'p. 79'},
-  {t:'title', text:'Repeated-Pole Transform Pair'},
+  {t:'title', text:'Repeated-Pole Transform Pair (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       live:{controls:[{k:'a', label:'$a$', min:0.1, max:0.8, step:0.05, v:0.25, show:v=>'$'+(+v).toFixed(2)+'$'}]},
@@ -30377,11 +30377,11 @@ codeScene({ id:'m6-code-conv', nav:'Convolution and multiplication', title:'Conv
   ]}
 ]},
 
-{ id:'m6-ex-pair-b', module:'M6', nav:'Repeated pole · reading the pair', title:'Reading the Repeated-Pole Pair', src:'p. 79',
+{ id:'m6-ex-pair-b', module:'M6', nav:'Repeated pole · reading the pair (2/2)', title:'Repeated-Pole Transform Pair (2/2)', src:'p. 79',
   objective:'State the repeated-pole pair and give its exponent and its sign a reason.',
   keywords:'repeated pole pair exponent 2 sign minus common error 16/9 0.64 sign reversed spectrum', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 6 · Difference equations', src:'p. 79'},
-  {t:'title', text:'Reading the Repeated-Pole Pair'},
+  {t:'title', text:'Repeated-Pole Transform Pair (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['the pair, $a=\\tfrac14$','with the sign reversed']},
@@ -30408,11 +30408,11 @@ codeScene({ id:'m6-code-conv', nav:'Convolution and multiplication', title:'Conv
   ]}
 ]},
 
-{ id:'m6-ex-diff-b', module:'M6', nav:'Worked example · the output', title:'Output of a Repeated-Pole System', src:'p. 79',
+{ id:'m6-ex-diff-b', module:'M6', nav:'Worked example · the output (1/2)', title:'Output of a Repeated-Pole System (1/2)', src:'p. 79',
   objective:'Multiply the input and system transforms and expand a transform with a repeated factor.',
   keywords:'worked example output repeated pole partial fractions A=-4 B=-2 C=8 Y=HX z=0', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 6 · Worked example', src:'p. 79'},
-  {t:'title', text:'Output of a Repeated-Pole System'},
+  {t:'title', text:'Output of a Repeated-Pole System (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const a=AXW(-3*PI,3*PI,PI,{pad:{l:84,r:24,t:20,b:34},yr:[-0.95,10.2],ylabel:'|Y(e^{j\\omega})|',
@@ -30435,11 +30435,11 @@ codeScene({ id:'m6-code-conv', nav:'Convolution and multiplication', title:'Conv
   ]}
 ]},
 
-{ id:'m6-ex-diff-b2', module:'M6', nav:'Worked example · the output sequence', title:'Output Sequence and Its Check', src:'p. 79',
+{ id:'m6-ex-diff-b2', module:'M6', nav:'Worked example · the output sequence (2/2)', title:'Output of a Repeated-Pole System (2/2)', src:'p. 79',
   objective:'Assemble the output with the repeated-pole pair and check it by direct convolution.',
   keywords:'worked example output sequence y[n] repeated pole pair check convolution y[0]=2 y[1]=2 decay', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 6 · Worked example', src:'p. 79'},
-  {t:'title', text:'Output Sequence and Its Check'},
+  {t:'title', text:'Output of a Repeated-Pole System (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const a=AX({pad:{l:84,r:24,t:20,b:34},xr:[-3,16],yr:[-0.3,2.6],xlabel:'n',ylabel:'y[n]',xtarget:8,

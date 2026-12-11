@@ -630,11 +630,11 @@ codeScene({ id:'m4-code-eigen', nav:'Eigenfunctions', title:'Eigenfunctions in C
   ]}
 ]},
 
-{ id:'m4-period-ex-b', module:'M4', nav:'Worked example · a sum with phases', title:'A Sum with Phases', src:'pp. 26–27',
+{ id:'m4-period-ex-b', module:'M4', nav:'Worked example · a sum with phases (1/2)', title:'A Sum with Phases (1/2)', src:'pp. 26–27',
   objective:'Find the fundamental period and the harmonic numbers of a sum of sinusoids that carry phases.',
   keywords:'worked example fundamental period LCM 24/5 phase shift harmonic number 8 and 3 omega_0 5pi/12', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'pp. 26–27'},
-  {t:'title', text:'A Sum with Phases'},
+  {t:'title', text:'A Sum with Phases (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const a=AX({xr:[-5,5],yr:[-10,14.5],xlabel:'t',ylabel:'x(t)',xtarget:11});
@@ -655,11 +655,11 @@ codeScene({ id:'m4-code-eigen', nav:'Eigenfunctions', title:'Eigenfunctions in C
   ]}
 ]},
 
-{ id:'m4-period-ex-c', module:'M4', nav:'Worked example · its coefficients', title:'Coefficients of a Sum with Phases', src:'pp. 26–27',
+{ id:'m4-period-ex-c', module:'M4', nav:'Worked example · its coefficients (2/2)', title:'A Sum with Phases (2/2)', src:'pp. 26–27',
   objective:'Expand the sum with Euler, read off each complex coefficient, and plot magnitude and phase.',
   keywords:'worked example euler expansion complex coefficients magnitude phase a_8 a_3 7pi/10 conjugate symmetry', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'pp. 26–27'},
-  {t:'title', text:'Coefficients of a Sum with Phases'},
+  {t:'title', text:'A Sum with Phases (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$|a_k|$','$\\angle a_k$']},
@@ -839,11 +839,11 @@ codeScene({ id:'m4-code-synth', nav:'Synthesis and analysis', title:'Synthesis a
 
 /* ======================================================= 4.3 series worked out */
 
-{ id:'m4-rect', module:'M4', nav:'Rectangular wave · the integral', title:'Rectangular-Wave Coefficients', src:'p. 29',
+{ id:'m4-rect', module:'M4', nav:'Rectangular wave · the integral (1/3)', title:'Rectangular-Wave Coefficients (1/3)', src:'p. 29',
   objective:'Set up the analysis integral of the periodic rectangular wave for k ≠ 0.',
   keywords:'periodic rectangular wave pulse train coefficients analysis integral limits sine', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'p. 29'},
-  {t:'title', text:'Rectangular-Wave Coefficients'},
+  {t:'title', text:'Rectangular-Wave Coefficients (1/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const a=AX({yticksLeft:true,xr:[-5,5],yr:[-0.3,1.9],xlabel:'t',ylabel:'x(t)',
@@ -865,11 +865,11 @@ codeScene({ id:'m4-code-synth', nav:'Synthesis and analysis', title:'Synthesis a
   ]}
 ]},
 
-{ id:'m4-rect-eval', module:'M4', nav:'Rectangular wave · the evaluation', title:'Evaluating the Rectangular-Wave Integral', src:'p. 29',
+{ id:'m4-rect-eval', module:'M4', nav:'Rectangular wave · the evaluation (2/3)', title:'Rectangular-Wave Coefficients (2/3)', src:'p. 29',
   objective:'Evaluate the rectangular-wave integral for k ≠ 0 one step at a time.',
   keywords:'rectangular wave integral antiderivative limits euler sine evaluate derivation', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'p. 29'},
-  {t:'title', text:'Evaluating the Rectangular-Wave Integral'},
+  {t:'title', text:'Rectangular-Wave Coefficients (2/3)'},
   {t:'cols', ratio:'c-6-6', left:[
     {t:'eq', tex:'\\begin{aligned}a_k&=\\frac{1}{T_0}\\left[\\frac{e^{-jk\\omega_0t}}{-jk\\omega_0}\\right]_{-T_1}^{T_1}\\\\[8pt]&=\\frac{-1}{jk\\omega_0T_0}\\left[e^{-jk\\omega_0t}\\right]_{-T_1}^{T_1}\\end{aligned}', label:'1. Take the antiderivative',
       note:'The factor $-jk\\omega_0$ is not zero, because $k\\neq0$.'},
@@ -886,11 +886,11 @@ codeScene({ id:'m4-code-synth', nav:'Synthesis and analysis', title:'Synthesis a
   ]}
 ]},
 
-{ id:'m4-rect-b', module:'M4', nav:'Rectangular wave · the result', title:'Rectangular-Wave Solution', src:'p. 29',
+{ id:'m4-rect-b', module:'M4', nav:'Rectangular wave · the result (3/3)', title:'Rectangular-Wave Coefficients (3/3)', src:'p. 29',
   objective:'State both branches of the rectangular-wave coefficients and check them.',
   keywords:'rectangular wave coefficients both branches k=0 duty cycle real even zeros even harmonics', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'p. 29'},
-  {t:'title', text:'Rectangular-Wave Solution'},
+  {t:'title', text:'Rectangular-Wave Coefficients (3/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const a=AX({yticksLeft:true,xr:[-12.5,12.5],yr:[-0.2,0.62],xlabel:'k',ylabel:'a_k',xtarget:9,ytarget:4});
@@ -1015,11 +1015,11 @@ codeScene({ id:'m4-code-synth', nav:'Synthesis and analysis', title:'Synthesis a
   ]}
 ]},
 
-{ id:'m4-saw', module:'M4', nav:'Sawtooth wave', title:'Fourier Series of a Sawtooth Wave', src:'pp. 30–31',
+{ id:'m4-saw', module:'M4', nav:'Sawtooth wave (1/2)', title:'Fourier Series of a Sawtooth Wave (1/2)', src:'pp. 30–31',
   objective:'Set up the sawtooth coefficients with integration by parts.',
   keywords:'sawtooth wave coefficients integration by parts odd signal derivation', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'pp. 30–31'},
-  {t:'title', text:'Fourier Series of a Sawtooth Wave'},
+  {t:'title', text:'Fourier Series of a Sawtooth Wave (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const a=AX({yticksLeft:true,xr:[-1.7,1.7],yr:[-0.8,1.15],xlabel:'t',ylabel:'\\text{amplitude}',xtarget:7});
@@ -1041,11 +1041,11 @@ codeScene({ id:'m4-code-synth', nav:'Synthesis and analysis', title:'Synthesis a
   ]}
 ]},
 
-{ id:'m4-saw-b', module:'M4', nav:'Sawtooth · result', title:'Sawtooth Coefficients and Symmetry', src:'p. 31',
+{ id:'m4-saw-b', module:'M4', nav:'Sawtooth · result (2/2)', title:'Fourier Series of a Sawtooth Wave (2/2)', src:'p. 31',
   objective:'Evaluate the sawtooth coefficients and read the odd-signal symmetry off them.',
   keywords:'sawtooth result purely imaginary magnitude 0.159 phase alternating symmetry real odd', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'p. 31'},
-  {t:'title', text:'Sawtooth Coefficients and Symmetry'},
+  {t:'title', text:'Fourier Series of a Sawtooth Wave (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$|a_k|$','$\\angle a_k$']},
@@ -1193,11 +1193,11 @@ codeScene({ id:'m4-code-series', nav:'Series worked out', title:'Fourier Series 
   ]}
 ]},
 
-{ id:'m4-dtfs-ex', module:'M4', nav:'Discrete-time example · the period', title:'A Sum of Two Sequences', src:'p. 32',
+{ id:'m4-dtfs-ex', module:'M4', nav:'Discrete-time example · the period (1/2)', title:'A Sum of Two Sequences (1/2)', src:'p. 32',
   objective:'Find the period of a sum of a sine and a cosine sequence and the harmonic of each.',
   keywords:'discrete example period LCM 24 harmonic number integer period sinusoid sequence', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'p. 32'},
-  {t:'title', text:'A Sum of Two Sequences'},
+  {t:'title', text:'A Sum of Two Sequences (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const f=n=>Math.sin(5*Math.PI*n/6)+Math.cos(3*Math.PI*n/4+Math.PI/5);
@@ -1218,11 +1218,11 @@ codeScene({ id:'m4-code-series', nav:'Series worked out', title:'Fourier Series 
   ]}
 ]},
 
-{ id:'m4-dtfs-ex-b', module:'M4', nav:'Discrete-time example · the coefficients', title:'The Coefficients of the Sum', src:'p. 32',
+{ id:'m4-dtfs-ex-b', module:'M4', nav:'Discrete-time example · the coefficients (2/2)', title:'A Sum of Two Sequences (2/2)', src:'p. 32',
   objective:'Read the discrete-time coefficients off the Euler expansion and check the symmetry.',
   keywords:'discrete example coefficients euler a_9 a_10 magnitude phase conjugate symmetry', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'p. 32'},
-  {t:'title', text:'The Coefficients of the Sum'},
+  {t:'title', text:'A Sum of Two Sequences (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$|a_k|$','$\\angle a_k$']},
@@ -1246,11 +1246,11 @@ codeScene({ id:'m4-code-series', nav:'Series worked out', title:'Fourier Series 
   ]}
 ]},
 
-{ id:'m4-dt-square', module:'M4', nav:'DT square wave · the sum', title:'Discrete-Time Square-Wave Coefficients', src:'p. 33',
+{ id:'m4-dt-square', module:'M4', nav:'DT square wave · the sum (1/3)', title:'Discrete-Time Square-Wave Coefficients (1/3)', src:'p. 33',
   objective:'Set up the discrete square-wave coefficients as a finite geometric sum and state its condition.',
   keywords:'discrete rectangular wave geometric sum finite r != 1 condition unit circle', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'p. 33'},
-  {t:'title', text:'Discrete-Time Square-Wave Coefficients'},
+  {t:'title', text:'Discrete-Time Square-Wave Coefficients (1/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$x[n]$: $N=10$, $N_1=2$','$\\text{the ratio }r=e^{-jk2\\pi/10}$']},
@@ -1283,11 +1283,11 @@ codeScene({ id:'m4-code-series', nav:'Series worked out', title:'Fourier Series 
   ]}
 ]},
 
-{ id:'m4-dt-square-b', module:'M4', nav:'DT square wave · the result', title:'Discrete-Time Square-Wave Solution', src:'pp. 33–34',
+{ id:'m4-dt-square-b', module:'M4', nav:'DT square wave · the result (2/3)', title:'Discrete-Time Square-Wave Coefficients (2/3)', src:'pp. 33–34',
   objective:'Evaluate the geometric sum, symmetrise it and state both branches.',
   keywords:'discrete square wave coefficients geometric sum symmetrise sine ratio both branches (2N1+1)/N', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'pp. 33–34'},
-  {t:'title', text:'Discrete-Time Square-Wave Solution'},
+  {t:'title', text:'Discrete-Time Square-Wave Coefficients (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const a=AX({yticksLeft:true,xr:[-15.5,15.5],yr:[-0.2,0.66],xlabel:'k',ylabel:'a_k',xtarget:9,ytarget:4});
@@ -1307,11 +1307,11 @@ codeScene({ id:'m4-code-series', nav:'Series worked out', title:'Fourier Series 
   ]}
 ]},
 
-{ id:'m4-dt-square-c', module:'M4', nav:'DT square wave · reading the result', title:'Reading the Discrete Spectrum', src:'pp. 33–34',
+{ id:'m4-dt-square-c', module:'M4', nav:'DT square wave · reading the result (3/3)', title:'Discrete-Time Square-Wave Coefficients (3/3)', src:'pp. 33–34',
   objective:'Read how N and N₁ shape the coefficients and why the reconstruction is exact.',
   keywords:'discrete square wave spectrum period N width N1 exact reconstruction no Gibbs', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 4 · The discrete-time series', src:'pp. 33–34'},
-  {t:'title', text:'Reading the Discrete Spectrum'},
+  {t:'title', text:'Discrete-Time Square-Wave Coefficients (3/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$N=10$','$N=20$','$N=30$']},
@@ -1336,11 +1336,11 @@ codeScene({ id:'m4-code-series', nav:'Series worked out', title:'Fourier Series 
   ]}
 ]},
 
-{ id:'m4-dt-saw', module:'M4', nav:'DT sawtooth · pairing', title:'Discrete-Time Sawtooth Series', src:'pp. 34–35',
+{ id:'m4-dt-saw', module:'M4', nav:'DT sawtooth · pairing (1/2)', title:'Discrete-Time Sawtooth Series (1/2)', src:'pp. 34–35',
   objective:'Compute the coefficients of an odd period-11 sequence by pairing terms.',
   keywords:'discrete sawtooth N=11 odd sequence pairing sine sum purely imaginary', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'pp. 34–35'},
-  {t:'title', text:'Discrete-Time Sawtooth Series'},
+  {t:'title', text:'Discrete-Time Sawtooth Series (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const a=AX({yticksLeft:true,xr:[-17.8,17.8],yr:[-6.4,7.4],xlabel:'n',ylabel:'x[n]',xtarget:9});
@@ -1361,11 +1361,11 @@ codeScene({ id:'m4-code-series', nav:'Series worked out', title:'Fourier Series 
   ]}
 ]},
 
-{ id:'m4-dt-saw-b', module:'M4', nav:'DT sawtooth · reading the result', title:'Reading the Sawtooth Coefficients', src:'pp. 34–35',
+{ id:'m4-dt-saw-b', module:'M4', nav:'DT sawtooth · reading the result (2/2)', title:'Discrete-Time Sawtooth Series (2/2)', src:'pp. 34–35',
   objective:'Read the structure, the largest value and the periodicity of the sawtooth coefficients.',
   keywords:'discrete sawtooth purely imaginary largest coefficient 1.7747 periodic k odd', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'pp. 34–35'},
-  {t:'title', text:'Reading the Sawtooth Coefficients'},
+  {t:'title', text:'Discrete-Time Sawtooth Series (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$|a_k|$','$\\angle a_k$']},
@@ -1879,11 +1879,11 @@ codeScene({ id:'m4-code-props', nav:'Properties', title:'Properties in Code', sr
   ]}
 ]},
 
-{ id:'m4-lpf', module:'M4', nav:'Worked example · low-pass', title:'First-Order Low-Pass Filtering', src:'pp. 38–39',
+{ id:'m4-lpf', module:'M4', nav:'Worked example · low-pass (1/2)', title:'First-Order Low-Pass Filtering (1/2)', src:'pp. 38–39',
   objective:'Set up the low-pass example: frequency response, period and input coefficients.',
   keywords:'low pass filtering example e^{-t}u(t) H = 1/(1+j omega) period coefficients harmonics', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'pp. 38–39'},
-  {t:'title', text:'First-Order Low-Pass Filtering'},
+  {t:'title', text:'First-Order Low-Pass Filtering (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const a=AX({xr:[0,12],yr:[0,1.25],xlabel:'\\omega\\;(\\text{rad/s})',ylabel:'|H(j\\omega)|',xtarget:7,ytarget:3,
@@ -1907,11 +1907,11 @@ codeScene({ id:'m4-code-props', nav:'Properties', title:'Properties in Code', sr
   ]}
 ]},
 
-{ id:'m4-lpf-b', module:'M4', nav:'Low-pass · the output', title:'Low-Pass Output', src:'pp. 38–39',
+{ id:'m4-lpf-b', module:'M4', nav:'Low-pass · the output (2/2)', title:'First-Order Low-Pass Filtering (2/2)', src:'pp. 38–39',
   objective:'Form the output coefficients and assemble the real low-pass output.',
   keywords:'low pass output coefficients b_k amplitudes 0.303 0.157 0.106 phases pairing sketch', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'pp. 38–39'},
-  {t:'title', text:'Low-Pass Output'},
+  {t:'title', text:'First-Order Low-Pass Filtering (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, sketch:{label:'Sketch $y(t)$ on the axes, then check it.'}, svg:()=>{
       const a=AX({dropX:true,xr:[0,4],yr:[-1.5,4.2],xlabel:'t',ylabel:'\\text{amplitude}',xtarget:8});
@@ -1934,11 +1934,11 @@ codeScene({ id:'m4-code-props', nav:'Properties', title:'Properties in Code', sr
   ]}
 ]},
 
-{ id:'m4-hpf', module:'M4', nav:'Worked example · high-pass', title:'First-Order High-Pass Filtering', src:'pp. 39–40',
+{ id:'m4-hpf', module:'M4', nav:'Worked example · high-pass (1/2)', title:'First-Order High-Pass Filtering (1/2)', src:'pp. 39–40',
   objective:'Repeat the calculation with a high-pass response and see the average removed.',
   keywords:'high pass filtering j omega/(1+j omega) DC removed average zero coefficients', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'pp. 39–40'},
-  {t:'title', text:'First-Order High-Pass Filtering'},
+  {t:'title', text:'First-Order High-Pass Filtering (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const a=AX({xr:[0,12],yr:[0,1.25],xlabel:'\\omega\\;(\\text{rad/s})',ylabel:'|H(j\\omega)|',xtarget:7,ytarget:3,
@@ -1961,11 +1961,11 @@ codeScene({ id:'m4-code-props', nav:'Properties', title:'Properties in Code', sr
   ]}
 ]},
 
-{ id:'m4-hpf-b', module:'M4', nav:'High-pass · the output', title:'High-Pass Output', src:'pp. 39–40',
+{ id:'m4-hpf-b', module:'M4', nav:'High-pass · the output (2/2)', title:'First-Order High-Pass Filtering (2/2)', src:'pp. 39–40',
   objective:'Assemble the real high-pass output and avoid the two pairing slips.',
   keywords:'high pass output amplitudes 0.953 0.988 0.994 phases positive index sketch', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'pp. 39–40'},
-  {t:'title', text:'High-Pass Output'},
+  {t:'title', text:'First-Order High-Pass Filtering (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, sketch:{label:'Sketch $y(t)$ on the axes, then check it.'}, svg:()=>{
       const a=AX({dropX:true,xr:[0,4],yr:[-2.8,4.2],xlabel:'t',ylabel:'\\text{amplitude}',xtarget:8});
@@ -2069,11 +2069,11 @@ codeScene({ id:'m4-code-props', nav:'Properties', title:'Properties in Code', sr
   ]}
 ]},
 
-{ id:'m4-dt-filt', module:'M4', nav:'Worked example · discrete high-pass', title:'Discrete-Time High-Pass Filtering', src:'pp. 40–41',
+{ id:'m4-dt-filt', module:'M4', nav:'Worked example · discrete high-pass (1/2)', title:'Discrete-Time High-Pass Filtering (1/2)', src:'pp. 40–41',
   objective:'Filter a period-4 impulse train with a two-tap high-pass system.',
   keywords:'discrete filtering two tap first difference impulse train period 4 frequency response high pass', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'pp. 40–41'},
-  {t:'title', text:'Discrete-Time High-Pass Filtering'},
+  {t:'title', text:'Discrete-Time High-Pass Filtering (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$x[n]$','$|H_1(e^{j\\omega})|$']},
@@ -2103,11 +2103,11 @@ codeScene({ id:'m4-code-props', nav:'Properties', title:'Properties in Code', sr
   ]}
 ]},
 
-{ id:'m4-dt-filt-b', module:'M4', nav:'Discrete high-pass · the output', title:'Discrete-Time High-Pass Output', src:'pp. 40–41',
+{ id:'m4-dt-filt-b', module:'M4', nav:'Discrete high-pass · the output (2/2)', title:'Discrete-Time High-Pass Filtering (2/2)', src:'pp. 40–41',
   objective:'Assemble the discrete-time output and check it sample by sample.',
   keywords:'discrete high pass output 0.354 cos pi n/2 + pi/4 0.25 (-1)^n N/2 term check sketch', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'pp. 40–41'},
-  {t:'title', text:'Discrete-Time High-Pass Output'},
+  {t:'title', text:'Discrete-Time High-Pass Filtering (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, sketch:{label:'Sketch $y[n]$ on the axes, then check it.'}, svg:()=>{
       const a=AX({yticksLeft:true,xr:[-13,13],yr:[-0.75,1.35],xlabel:'n',ylabel:'\\text{amplitude}',xtarget:9,ytarget:4});
@@ -2195,11 +2195,11 @@ codeScene({ id:'m4-code-props', nav:'Properties', title:'Properties in Code', sr
   ]}
 ]},
 
-{ id:'m4-dt-rec-b', module:'M4', nav:'Worked example · recursive filter', title:'Recursive Filtering of an Impulse Train', src:'—',
+{ id:'m4-dt-rec-b', module:'M4', nav:'Worked example · recursive filter (1/2)', title:'Recursive Filtering of an Impulse Train (1/2)', src:'—',
   objective:'Filter the period-4 impulse train with the recursive filter a = 0.5: gains and output coefficients.',
   keywords:'recursive filter worked example impulse train period 4 a = 0.5 gains 2 2/3 coefficients b_k', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'—'},
-  {t:'title', text:'Recursive Filtering of an Impulse Train'},
+  {t:'title', text:'Recursive Filtering of an Impulse Train (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$x[n]$','$|H(e^{j\\omega})|$','$|b_k|$']},
@@ -2234,11 +2234,11 @@ codeScene({ id:'m4-code-props', nav:'Properties', title:'Properties in Code', sr
   ]}
 ]},
 
-{ id:'m4-dt-rec-c', module:'M4', nav:'Recursive filter · the output', title:'Recursive Filter Output', src:'—',
+{ id:'m4-dt-rec-c', module:'M4', nav:'Recursive filter · the output (2/2)', title:'Recursive Filtering of an Impulse Train (2/2)', src:'—',
   objective:'Assemble the output of the recursive filter and check it against the difference equation.',
   keywords:'recursive filter output 0.447 cos pi n/2 - 0.464 1/6 (-1)^n check 16/15 tail feedback', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example', src:'—'},
-  {t:'title', text:'Recursive Filter Output'},
+  {t:'title', text:'Recursive Filtering of an Impulse Train (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, sketch:{label:'Sketch $y[n]$ on the axes, then check it.'}, svg:()=>{
       const a=AX({dropX:true,yticksLeft:true,xr:[-13,13],yr:[-0.2,1.45],xlabel:'n',ylabel:'\\text{amplitude}',xtarget:9,ytarget:4});

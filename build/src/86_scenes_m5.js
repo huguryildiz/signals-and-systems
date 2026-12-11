@@ -478,11 +478,11 @@ codeScene({ id:'m5-code-transform', nav:'Series to transform', title:'The Transf
   ]}
 ]},
 
-{ id:'m5-ex-exp', module:'M5', nav:'Worked example · one-sided exponential', title:'One-Sided Exponential Transform', src:'p. 45',
+{ id:'m5-ex-exp', module:'M5', nav:'Worked example · one-sided exponential (1/3)', title:'One-Sided Exponential Transform (1/3)', src:'p. 45',
   objective:'Transform the decaying exponential and state where a > 0 is needed.',
   keywords:'worked example one-sided exponential decay 1/(a+jw) convergence condition', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 5 · Worked example', src:'p. 45'},
-  {t:'title', text:'One-Sided Exponential Transform'},
+  {t:'title', text:'One-Sided Exponential Transform (1/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       live:{controls:[{k:'a', label:'$a$', min:0.2, max:5, step:0.1, v:1, show:v=>'$'+(Math.round(v*10)/10)+'$'}]},
@@ -506,11 +506,11 @@ codeScene({ id:'m5-code-transform', nav:'Series to transform', title:'The Transf
   ]}
 ]},
 
-{ id:'m5-ex-exp-b', module:'M5', nav:'Exponential · the magnitude', title:'Magnitude of the Exponential Transform', src:'p. 45',
+{ id:'m5-ex-exp-b', module:'M5', nav:'Exponential · the magnitude (2/3)', title:'One-Sided Exponential Transform (2/3)', src:'p. 45',
   objective:'Read the magnitude of 1/(a+jω) and check its peak.',
   keywords:'magnitude spectrum 1/sqrt(a^2+w^2) peak 1/a decay rate width', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 5 · Worked example', src:'p. 45'},
-  {t:'title', text:'Magnitude of the Exponential Transform'},
+  {t:'title', text:'One-Sided Exponential Transform (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       live:{controls:[{k:'a', label:'$a$', min:0.2, max:5, step:0.1, v:1, show:v=>'$'+(Math.round(v*10)/10)+'$'}]},
@@ -535,11 +535,11 @@ codeScene({ id:'m5-code-transform', nav:'Series to transform', title:'The Transf
   ]}
 ]},
 
-{ id:'m5-ex-exp-phase', module:'M5', nav:'Exponential · the phase', title:'Phase of the Exponential Transform', src:'p. 45',
+{ id:'m5-ex-exp-phase', module:'M5', nav:'Exponential · the phase (3/3)', title:'One-Sided Exponential Transform (3/3)', src:'p. 45',
   objective:'Derive the phase with its minus sign and check it against the plot.',
   keywords:'phase arctan minus sign angle of a quotient subtraction error worked example', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 5 · Worked example', src:'p. 45'},
-  {t:'title', text:'Phase of the Exponential Transform'},
+  {t:'title', text:'One-Sided Exponential Transform (3/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       live:{controls:[{k:'a', label:'$a$', min:0.2, max:5, step:0.1, v:1, show:v=>'$'+(Math.round(v*10)/10)+'$'}]},
@@ -1659,11 +1659,11 @@ codeScene({ id:'m5-code-props', nav:'Properties', title:'Properties in Code', sr
   ]}
 ]},
 
-{ id:'m5-conv-ex', module:'M5', nav:'Worked example · two exponentials (1/2)', title:'Convolution of Two Exponentials (1/2)', src:'p. 57',
+{ id:'m5-conv-ex', module:'M5', nav:'Worked example · two exponentials (1/3)', title:'Convolution of Two Exponentials (1/3)', src:'p. 57',
   objective:'Multiply the two transforms and find the partial-fraction coefficients by the cover-up rule.',
   keywords:'worked example LTI two exponentials product of transforms partial fractions cover-up coefficients', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 5 · Worked example', src:'p. 57'},
-  {t:'title', text:'Convolution of Two Exponentials (1/2)'},
+  {t:'title', text:'Convolution of Two Exponentials (1/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const a=AX({xr:[-0.9,6],yr:[-0.1,1.2],xlabel:'t\\;(\\text{s})',ylabel:'\\text{amplitude}',yticksOverride:[0,0.5,1],ytickfmt:v=>String(v)});
@@ -1686,11 +1686,11 @@ codeScene({ id:'m5-code-props', nav:'Properties', title:'Properties in Code', sr
   ]}
 ]},
 
-{ id:'m5-conv-ex-y', module:'M5', nav:'Worked example · two exponentials (2/2)', title:'Convolution of Two Exponentials (2/2)', src:'p. 57',
+{ id:'m5-conv-ex-y', module:'M5', nav:'Worked example · two exponentials (2/3)', title:'Convolution of Two Exponentials (2/3)', src:'p. 57',
   objective:'Invert the partial fractions, then check the start value and the peak of the output.',
   keywords:'worked example inverse transform two exponentials output peak log 2 quarter check', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 5 · Worked example', src:'p. 57'},
-  {t:'title', text:'Convolution of Two Exponentials (2/2)'},
+  {t:'title', text:'Convolution of Two Exponentials (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const a=AX({xr:[-0.9,6],yr:[-0.1,1.2],xlabel:'t\\;(\\text{s})',ylabel:'\\text{amplitude}',yticksOverride:[0,0.25,0.5,1],ytickfmt:v=>String(v)});
@@ -1711,11 +1711,11 @@ codeScene({ id:'m5-code-props', nav:'Properties', title:'Properties in Code', sr
   ]}
 ]},
 
-{ id:'m5-conv-ex-b', module:'M5', nav:'Two exponentials · the spectra', title:'Spectra of the Two Exponentials', src:'p. 57',
+{ id:'m5-conv-ex-b', module:'M5', nav:'Two exponentials · the spectra (3/3)', title:'Convolution of Two Exponentials (3/3)', src:'p. 57',
   objective:'Read the convolution property as a product of magnitudes at each frequency.',
   keywords:'magnitude product |X| |H| |Y| DC value 0.5 frequency by frequency check', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 5 · Worked example', src:'p. 57'},
-  {t:'title', text:'Spectra of the Two Exponentials'},
+  {t:'title', text:'Convolution of Two Exponentials (3/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const a=AX({xr:[-6,6],yr:[-0.1,1.25],xlabel:'\\omega\\;(\\text{rad/s})',xpi:PI/2,ylabel:'\\text{magnitude}',yticksOverride:[0,0.5,1]});
@@ -2158,11 +2158,11 @@ codeScene({ id:'m5-code-conv', nav:'Convolution and multiplication', title:'Conv
   ]}
 ]},
 
-{ id:'m5-diffeq-ex', module:'M5', nav:'Worked example · simple poles (1/2)', title:'Partial Fractions with Distinct Poles (1/2)', src:'p. 63',
+{ id:'m5-diffeq-ex', module:'M5', nav:'Worked example · simple poles (1/3)', title:'Partial Fractions with Distinct Poles (1/3)', src:'p. 63',
   objective:'Read the frequency response off the equation, factor it, and find the partial-fraction coefficients.',
   keywords:'worked example partial fractions simple poles factor denominator cover-up coefficients half half', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 5 · Worked example', src:'p. 63'},
-  {t:'title', text:'Partial Fractions with Distinct Poles (1/2)'},
+  {t:'title', text:'Partial Fractions with Distinct Poles (1/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const h=t=>t<0?0:0.5*Math.exp(-t)+0.5*Math.exp(-3*t);
@@ -2186,11 +2186,11 @@ codeScene({ id:'m5-code-conv', nav:'Convolution and multiplication', title:'Conv
   ]}
 ]},
 
-{ id:'m5-diffeq-ex-h', module:'M5', nav:'Worked example · simple poles (2/2)', title:'Partial Fractions with Distinct Poles (2/2)', src:'p. 63',
+{ id:'m5-diffeq-ex-h', module:'M5', nav:'Worked example · simple poles (2/3)', title:'Partial Fractions with Distinct Poles (2/3)', src:'p. 63',
   objective:'Invert the two fractions and check the impulse response three ways.',
   keywords:'worked example inverse transform impulse response check DC gain area initial value stability', slide:true, steps:1, blocks:[
   {t:'eyebrow', text:'Module 5 · Worked example', src:'p. 63'},
-  {t:'title', text:'Partial Fractions with Distinct Poles (2/2)'},
+  {t:'title', text:'Partial Fractions with Distinct Poles (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const h=t=>t<0?0:0.5*Math.exp(-t)+0.5*Math.exp(-3*t);
@@ -2208,11 +2208,11 @@ codeScene({ id:'m5-code-conv', nav:'Convolution and multiplication', title:'Conv
   ]}
 ]},
 
-{ id:'m5-diffeq-ex-b', module:'M5', nav:'Simple poles · the frequency response', title:'Frequency Response of the Example', src:'p. 63',
+{ id:'m5-diffeq-ex-b', module:'M5', nav:'Simple poles · the frequency response (3/3)', title:'Partial Fractions with Distinct Poles (3/3)', src:'p. 63',
   objective:'Plot the magnitude and phase of the example and read them at low and high frequency.',
   keywords:'magnitude phase frequency response 2/3 low pass high frequency 1/omega phase odd', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 5 · Worked example', src:'p. 63'},
-  {t:'title', text:'Frequency Response of the Example'},
+  {t:'title', text:'Partial Fractions with Distinct Poles (3/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$|H(j\\omega)|$','$\\angle H(j\\omega)$']},
@@ -2266,11 +2266,11 @@ codeScene({ id:'m5-code-conv', nav:'Convolution and multiplication', title:'Conv
   ]}
 ]},
 
-{ id:'m5-diffeq-b', module:'M5', nav:'Worked example · a repeated pole', title:'Repeated-Pole Example', src:'p. 63',
+{ id:'m5-diffeq-b', module:'M5', nav:'Worked example · a repeated pole (1/2)', title:'Repeated-Pole Example (1/2)', src:'p. 63',
   objective:'Solve a full LTI problem with a double pole by the derivative rule.',
   keywords:'worked example repeated pole double pole coefficients quarter half minus quarter derivative rule', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 5 · Worked example', src:'p. 63'},
-  {t:'title', text:'Repeated-Pole Example'},
+  {t:'title', text:'Repeated-Pole Example (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
       const a=AX({xr:[-0.4,7],yr:[-0.1,1.2],xlabel:'t\\;(\\text{s})',ylabel:'\\text{amplitude}',yticksOverride:[0,0.5,1]});
@@ -2293,11 +2293,11 @@ codeScene({ id:'m5-code-conv', nav:'Convolution and multiplication', title:'Conv
   ]}
 ]},
 
-{ id:'m5-diffeq-b2', module:'M5', nav:'Worked example · the check', title:'Verification by Initial Value', src:'p. 63',
+{ id:'m5-diffeq-b2', module:'M5', nav:'Worked example · the check (2/2)', title:'Repeated-Pole Example (2/2)', src:'p. 63',
   objective:'Assemble the output and use y(0)=0 to catch a lost sign.',
   keywords:'worked example causal convolution starts at zero check sign lost candidates compare', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 5 · Worked example', src:'p. 63'},
-  {t:'title', text:'Verification by Initial Value'},
+  {t:'title', text:'Repeated-Pole Example (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$y(t)$ with $C=-\\tfrac14$','the wrong sign, $C=+\\tfrac14$']},
