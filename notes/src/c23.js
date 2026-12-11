@@ -145,7 +145,7 @@ window.C23 = [
 {t:'ex', hd:'Example 2.4', rows:[
  ['Given','$y(t)=3\\,x(t-2)$.'],
  ['Find','The inverse system.'],
- ['Method','Undo the two operations of the system in reverse order: first the gain, then the delay. This works because the system delays the input by 2 and then multiplies it by 3.'],
+ ['Method','Undo the delay, then the gain. This works because the system delays the input by 2 and multiplies it by 3, and each operation has an exact inverse.'],
  ['Solution','Evaluate the system rule at $t+2$, then divide by 3: $$\\begin{aligned}y(t+2)&=3\\,x\\bigl((t+2)-2\\bigr)=3\\,x(t)\\\\x(t)&=\\tfrac13\\,y(t+2).\\end{aligned}$$ So the inverse system is $$w(t)=\\tfrac13\\,y(t+2).$$'],
  ['Check','Substitute the system rule, evaluated at $t+2$: $$\\begin{aligned}w(t)&=\\tfrac13\\,y(t+2)\\\\&=\\tfrac13\\cdot3\\,x\\bigl((t+2)-2\\bigr)\\\\&=x(t).\\end{aligned}$$ The cascade returns the input. The candidates $\\tfrac13\\,y(t-2)$ and $3\\,y(t+2)$ return $x(t-4)$ and $9\\,x(t)$ instead.']
 ]},

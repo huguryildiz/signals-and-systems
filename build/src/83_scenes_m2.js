@@ -181,8 +181,8 @@ const SC = [
       return `<svg viewBox="0 0 560 ${H}" xmlns="http://www.w3.org/2000/svg" role="img" font-family="Inter,-apple-system,sans-serif">${body}</svg>`; },
       caption:'An RC circuit and a car, each drawn inside a box, taken one at a time with Next. Seen from outside, both boxes are the same box.'}
   ], right:[
-    {t:'eq', tex:'\\begin{aligned}v_s&=R\\,i+v_C,\\qquad i=C\\,\\frac{dv_C}{dt}\\\\\\Rightarrow\\;\\frac{dv_C(t)}{dt}+\\frac{1}{RC}\\,v_C(t)&=\\frac{1}{RC}\\,v_s(t)\\\\[10pt]m\\,\\frac{dv}{dt}&=f-\\rho\\,v\\\\\\Rightarrow\\;\\frac{dv(t)}{dt}+\\frac{\\rho}{m}\\,v(t)&=\\frac{1}{m}\\,f(t)\\end{aligned}', label:'Two systems',
-      note:'RC circuit: voltage $v_s$ in, $v_C$ out; Kirchhoff’s voltage law around the loop, then divide by $RC$. Car of mass $m$: force $f$ in, speed $v$ out; Newton’s second law with friction $\\rho v$, then divide by $m$.'},
+    {t:'eq', tex:'\\begin{aligned}v_s=R\\,i+v_C,\\quad i=C\\,\\frac{dv_C}{dt}\\;&\\Rightarrow\\;v_s=RC\\,\\frac{dv_C}{dt}+v_C\\\\&\\Rightarrow\\;\\frac{dv_C(t)}{dt}+\\frac{1}{RC}\\,v_C(t)=\\frac{1}{RC}\\,v_s(t)\\\\m\\,\\frac{dv}{dt}=f-\\rho\\,v\\;&\\Rightarrow\\;\\frac{dv(t)}{dt}+\\frac{\\rho}{m}\\,v(t)=\\frac{1}{m}\\,f(t)\\end{aligned}', label:'Two systems',
+      note:'RC circuit, $v_s$ in and $v_C$ out: Kirchhoff’s voltage law, then divide by $RC$. Car, force $f$ in and speed $v$ out: Newton’s law with friction $\\rho v$, then divide by $m$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', tex:'\\begin{aligned}\\frac{dy(t)}{dt}+a\\,y(t)&=b\\,x(t)\\\\[10pt]y[n]+a\\,y[n-1]&=b\\,x[n]\\end{aligned}', label:'One form',
         note:'RC circuit: $a=b=1/RC$. Car: $a=\\rho/m$, $b=1/m$. A savings account has the second line. One method serves every system of a form.'}]},
