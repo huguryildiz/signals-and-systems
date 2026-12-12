@@ -111,6 +111,8 @@ hr.thick{ border-top:2pt solid var(--accent); width:56pt; margin:6pt 0 14pt; }
 .ex dt{ font-family:var(--mono); font-size:7.8pt; letter-spacing:.1em;
   text-transform:uppercase; color:var(--slate); padding-top:1.5pt; }
 .ex dd{ margin:0; }
+.ex dt.wide{ grid-column:1 / -1; }
+.ex dt.wide + dd{ grid-column:2; }
 .ex dd p:last-child{ margin-bottom:0; }
 
 /* figures */

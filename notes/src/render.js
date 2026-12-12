@@ -164,8 +164,10 @@ ${trace(sy,['#8AD6E0','#6FC3CF'],1,.55,.45)}
        ${b.after?`<div class="after">${md(b.after)}</div>`:''}</div>`,
     box:    b=>{ const i=ico(ICONS[b.kind]?b.kind:'note'), body=md(b.html);
        return `<div class="box ${b.kind||''}">${b.hd?`<span class="t">${i}${md(b.hd)}</span>${body}`:body.replace('<span class="t">','<span class="t">'+i)}</div>`; },
+    /* A label that carries its reason ("Step 2 · …") is set as a heading row
+       above its answer; a short label keeps the narrow column. */
     ex:     b=>`<div class="ex"><div class="h">${ico('ex')}${md(b.hd||'Example')}</div><dl>${
-       b.rows.map(([k,v])=>`<dt>${md(k)}</dt><dd>${md(v)}</dd>`).join('')}</dl></div>`,
+       b.rows.map(([k,v])=>`<dt${/\s[·—]\s/.test(k)?' class="wide"':''}>${md(k)}</dt><dd>${md(v)}</dd>`).join('')}</dl></div>`,
     fig:    b=>{ const c=caption(b,'Figure');
        return `<figure${c.id}>${typeof b.svg==='function'?b.svg():b.svg}
        ${c.html}</figure>`; },
