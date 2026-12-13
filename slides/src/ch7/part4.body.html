@@ -1,0 +1,166 @@
+<section class="slide dark" data-p="144–146">
+ <div class="hd"><p class="eb" style="display:none">Reconstruction from Samples</p></div>
+ <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
+  <div>
+   <p class="op-eb">CHAPTER 7 &nbsp;•&nbsp; Sampling</p>
+   <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
+   <p class="op-n">Section 4</p>
+   <p class="op-t" style="margin-top:20px;font-size:96px">Reconstruction from Samples</p>
+   <div class="gvs" style="margin-top:44px"><span class="gv">Zero-order hold</span><span class="gv">First-order hold</span><span class="gv">Band-limited interpolation</span></div>
+  </div>
+  <p class="bignum">4</p>
+ </div>
+ <aside>Notes p.144–146.</aside>
+</section>
+
+<section class="slide" data-p="144">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Reconstruction from Samples</p></div><h2>Reconstruction approaches</h2><p class="st">Three ways to fill the gaps between samples</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <svg id="f7-test" width="1664" height="340" viewBox="0 0 1664 340" aria-label="The test signal from minus 5 to 5 with samples every half second" style="display:block;flex:none;max-width:100%;height:auto;"></svg><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;margin-top:30px"><div class="card red"><h3>(1) Zero-order hold</h3><p class="lead" style="font-size:34px;">keep each value until the next sample</p></div><div class="card gold"><h3>(2) First-order hold</h3><p class="lead" style="font-size:34px;">join neighbouring samples by straight lines</p></div><div class="card"><h3>(3) Band-limited interpolation</h3><p class="lead" style="font-size:34px;">add one sinc pulse per sample</p></div></div><p class="ann f" style="margin-top:16px;font-size:30px">This signal has sharp corners, so it is not band-limited: no sampling period gives exact recovery, but the error shrinks as T decreases.</p>
+ </div>
+ <aside>Notes p.144. The same test signal is used for the three methods.</aside>
+</section>
+
+<section class="slide" data-p="144">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Reconstruction from Samples</p></div><h2>Zero-order hold (ZOH)</h2><p class="st">Hold the sample until the next one is obtained · grey: x(t), red: output</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div class="M" style="font-size:46px;margin:0;">x_0(t)=x(nT),\qquad nT\le t\lt(n+1)T</div><svg id="f7-zoh1" width="1664" height="560" viewBox="0 0 1664 560" aria-label="Staircase reconstructions with T equal to 0.5 and 0.1" style="display:block;flex:none;max-width:100%;height:auto;"></svg>
+ </div>
+ <aside>Notes p.144. Redrawn; grey is x(t), red or blue is the output.</aside>
+</section>
+
+<section class="slide" data-p="144">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Reconstruction from Samples</p></div><h2>Zero-order hold: smaller T</h2><p class="st">The staircase follows the signal more closely</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <svg id="f7-zoh2" width="1664" height="560" viewBox="0 0 1664 560" aria-label="Staircase reconstructions with T equal to 0.05 and 0.01" style="display:block;flex:none;max-width:100%;height:auto;"></svg><p class="ann f" style="margin-top:20px">T = 0.5 loses most of the shape; at T = 0.01 the steps are too small to see.</p>
+ </div>
+ <aside>Notes p.144.</aside>
+</section>
+
+<section class="slide" data-p="144">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Reconstruction from Samples</p></div><h2>ZOH as a filter</h2><p class="st">Derivation</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 440px;gap:40px;align-items:center;"><div><div class="nstep" style="margin-top:0px"><span class="n">1</span><div><p class="ann" style="margin:0 0 6px">one pulse of width T per sample</p><div class="M" style="font-size:40px;margin:0;">x_0(t)=\sum_n x(nT)\,h_0(t-nT)=x_p(t)*h_0(t)</div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><p class="ann" style="margin:0 0 6px">transform of the pulse on 0 ≤ t &lt; T</p><div class="M" style="font-size:40px;margin:0;">H_0(j\omega)=\int_0^{T}e^{-j\omega t}\,dt=\frac{1-e^{-j\omega T}}{j\omega}</div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">3</span><div><p class="ann" style="margin:0 0 6px">factor out half of the exponent</p><div class="M" style="font-size:40px;margin:0;">\R{H_0(j\omega)=e^{-j\omega T/2}\,\frac{2\sin(\omega T/2)}{\omega}}</div></div></div></div><div><svg id="f7-kern" width="430" height="610" viewBox="0 0 430 610" aria-label="The rectangular pulse h0 and the triangular pulse h1" style="display:block;flex:none;max-width:100%;height:auto;"></svg></div></div>
+ </div>
+ <aside>Derivation, added.</aside>
+</section>
+
+<section class="slide" data-p="144">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Reconstruction from Samples</p></div><h2>First-order hold (FOH)</h2><p class="st">Linear interpolation · grey: x(t), red: output</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div class="M" style="font-size:40px;margin:0;">x_1(t)=x(nT)+\frac{x\big((n+1)T\big)-x(nT)}{T}\,(t-nT),\quad nT\le t\le(n+1)T</div><svg id="f7-foh1" width="1664" height="560" viewBox="0 0 1664 560" aria-label="Straight-line reconstructions with T equal to 0.5 and 0.1" style="display:block;flex:none;max-width:100%;height:auto;"></svg>
+ </div>
+ <aside>Notes p.144. Redrawn.</aside>
+</section>
+
+<section class="slide" data-p="144">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Reconstruction from Samples</p></div><h2>First-order hold: smaller T</h2><p class="st">Straight segments approach the curve</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <svg id="f7-foh2" width="1664" height="560" viewBox="0 0 1664 560" aria-label="Straight-line reconstructions with T equal to 0.05 and 0.01" style="display:block;flex:none;max-width:100%;height:auto;"></svg>
+ </div>
+ <aside>Notes p.144.</aside>
+</section>
+
+<section class="slide" data-p="144">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Reconstruction from Samples</p></div><h2>FOH as a filter</h2><p class="st">Derivation</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div class="nstep" style="margin-top:0px"><span class="n">1</span><div><p class="ann" style="margin:0 0 6px">h₁(t) = 1 − |t|/T on |t| ≤ T: between nT and (n+1)T only two triangles are non-zero</p><div class="M" style="font-size:40px;margin:0;">\sum_k x(kT)\,h_1(t-kT)=(1-\lambda)\,x(nT)+\lambda\,x\big((n+1)T\big),\ \ \lambda=\tfrac{t-nT}{T}</div></div></div><div class="nstep f" style="margin-top:34px"><span class="n">2</span><div><p class="ann" style="margin:0 0 6px">a triangle is a rectangle of width T convolved with itself, divided by T</p><div class="M" style="font-size:40px;margin:0;">h_1=\tfrac1T\,\Pi_T*\Pi_T,\qquad\Pi_T(t)=1\ \text{for }|t|\lt T/2</div></div></div><div class="nstep f" style="margin-top:34px"><span class="n">3</span><div><p class="ann" style="margin:0 0 6px">convolution in time is multiplication in frequency</p><div class="M" style="font-size:40px;margin:0;">\R{H_1(j\omega)=\frac1T\Big[\frac{2\sin(\omega T/2)}{\omega}\Big]^{2}}</div></div></div><div class="nstep f" style="margin-top:34px"><span class="n">4</span><div><p class="ann" style="margin:0 0 6px">h₁ starts at t = −T, so this filter needs the next sample: delay the output by T to make it causal</p></div></div>
+ </div>
+ <aside>Derivation, added.</aside>
+</section>
+
+<section class="slide" data-p="145">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Reconstruction from Samples</p></div><h2>Band-limited interpolation</h2><p class="st">Pass the impulse train through the ideal filter</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <svg width="1500" height="330" viewBox="0 0 1500 330" aria-label="Sampling by multiplication with p(t), then reconstruction by an ideal low-pass filter of gain T and cut-off omega_c" style="display:block"><rect x="20" y="20" width="640" height="260" fill="none" stroke="#8A8FA8" stroke-width="2" stroke-dasharray="10 8"/><rect x="760" y="20" width="720" height="260" fill="none" stroke="#8A8FA8" stroke-width="2" stroke-dasharray="10 8"/><line x1="130" y1="200" x2="328" y2="200" stroke="#23264A" stroke-width="3"/><path d="M340 200l-16 -8v16z" fill="#23264A"/><circle cx="370" cy="200" r="30" fill="#fff" stroke="#23264A" stroke-width="3"/><path d="M353 183l34 34M387 183l-34 34" stroke="#23264A" stroke-width="3"/><line x1="370" y1="95" x2="370" y2="156" stroke="#23264A" stroke-width="3"/><path d="M370 168l-8 -16h16z" fill="#23264A"/><line x1="400" y1="200" x2="888" y2="200" stroke="#23264A" stroke-width="3"/><path d="M900 200l-16 -8v16z" fill="#23264A"/><line x1="1120" y1="200" x2="1348" y2="200" stroke="#23264A" stroke-width="3"/><path d="M1360 200l-16 -8v16z" fill="#23264A"/><text x="80" y="210" text-anchor="middle" style="font-size:32px;fill:#23264A;font-family:'Source Sans 3',Arial,sans-serif">x(t)</text><text x="370" y="75" text-anchor="middle" style="font-size:32px;fill:#23264A;font-family:'Source Sans 3',Arial,sans-serif">p(t) = Σ δ(t − nT)</text><text x="560" y="185" text-anchor="middle" style="font-size:32px;fill:#23264A;font-family:'Source Sans 3',Arial,sans-serif">x<tspan baseline-shift="sub" font-size="0.72em">p</tspan>(t)</text><text x="1420" y="210" text-anchor="middle" style="font-size:32px;fill:#23264A;font-family:'Source Sans 3',Arial,sans-serif">x<tspan baseline-shift="sub" font-size="0.72em">r</tspan>(t)</text><rect x="900" y="150" width="220" height="100" fill="#F5F7FC" stroke="#1C2A5E" stroke-width="3"/><text x="1010" y="212" text-anchor="middle" style="font-size:32px;fill:#23264A;font-family:'Source Sans 3',Arial,sans-serif">H<tspan baseline-shift="sub" font-size="0.72em">LP</tspan>(jω)</text><path d="M870 110H940V50H1080V110H1160" fill="none" stroke="#C8102E" stroke-width="3"/><text x="1010" y="42" text-anchor="middle" style="font-size:26px;fill:#C8102E;font-family:'Source Sans 3',Arial,sans-serif">gain T</text><text x="940" y="138" text-anchor="middle" style="font-size:26px;fill:#23264A;font-family:'Source Sans 3',Arial,sans-serif">−ω<tspan baseline-shift="sub" font-size="0.72em">c</tspan></text><text x="1080" y="138" text-anchor="middle" style="font-size:26px;fill:#23264A;font-family:'Source Sans 3',Arial,sans-serif">ω<tspan baseline-shift="sub" font-size="0.72em">c</tspan></text><text x="1180" y="118" text-anchor="middle" style="font-size:26px;fill:#23264A;font-family:'Source Sans 3',Arial,sans-serif">ω</text><text x="340" y="315" text-anchor="middle" style="font-size:30px;fill:#1F5FBF;font-family:'Source Sans 3',Arial,sans-serif">Sampling (A/D)</text><text x="1120" y="315" text-anchor="middle" style="font-size:30px;fill:#1F5FBF;font-family:'Source Sans 3',Arial,sans-serif">Reconstruction (D/A)</text></svg><div style="display:flex;flex-direction:column;align-items:center"><div class="f M" style="font-size:56px;margin:0;margin:50px 0 0;">x_r(t)=x_p(t)*h_{LP}(t)</div></div>
+ </div>
+ <aside>Notes p.145.</aside>
+</section>
+
+<section class="slide" data-p="145">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Reconstruction from Samples</p></div><h2>One shifted pulse per sample</h2><p class="st">Derivation</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div class="nstep" style="margin-top:0px"><span class="n">1</span><div><p class="ann" style="margin:0 0 6px">insert the sampled signal</p><div class="M" style="font-size:46px;margin:0;">x_r(t)=\Big(\sum_{n=-\infty}^{\infty}x(nT)\,\delta(t-nT)\Big)*h_{LP}(t)</div></div></div><div class="nstep f" style="margin-top:34px"><span class="n">2</span><div><p class="ann" style="margin:0 0 6px">convolution is linear; x(nT) is a number</p><div class="M" style="font-size:46px;margin:0;">=\sum_{n}x(nT)\,\big(\delta(t-nT)*h_{LP}(t)\big)</div></div></div><div class="nstep f" style="margin-top:34px"><span class="n">3</span><div><p class="ann" style="margin:0 0 6px">convolving with a shifted impulse shifts h<sub>LP</sub></p><div class="M" style="font-size:46px;margin:0;">\R{x_r(t)=\sum_{n=-\infty}^{\infty}x(nT)\,h_{LP}(t-nT)}</div></div></div>
+ </div>
+ <aside>Notes p.145.</aside>
+</section>
+
+<section class="slide" data-p="145">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Reconstruction from Samples</p></div><h2>Impulse response of the ideal filter</h2><p class="st">Inverse Fourier transform of H<sub>LP</sub>(jω)</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div class="nstep" style="margin-top:0px"><span class="n">1</span><div><p class="ann" style="margin:0 0 6px">H<sub>LP</sub>(jω) = T inside |ω| &lt; ω<sub>c</sub>, zero outside</p><div class="M" style="font-size:44px;margin:0;">h_{LP}(t)=\frac{1}{2\pi}\int_{-\omega_c}^{\omega_c}T\,e^{j\omega t}\,d\omega</div></div></div><div class="nstep f" style="margin-top:22px"><span class="n">2</span><div><p class="ann" style="margin:0 0 6px">integrate</p><div class="M" style="font-size:44px;margin:0;">=\frac{T}{2\pi}\cdot\frac{e^{j\omega_c t}-e^{-j\omega_c t}}{jt}</div></div></div><div class="nstep f" style="margin-top:22px"><span class="n">3</span><div><p class="ann" style="margin:0 0 6px">Euler: the difference is 2j sin(ω<sub>c</sub> t)</p><div class="M" style="font-size:44px;margin:0;">\R{h_{LP}(t)=\frac{T\sin(\omega_c t)}{\pi t}}</div></div></div><p class="ann f" style="margin-top:18px">at t = 0 the value is the limit, h<sub>LP</sub>(0) = Tω<sub>c</sub>/π</p>
+ </div>
+ <aside>Notes p.145.</aside>
+</section>
+
+<section class="slide" data-p="145">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Reconstruction from Samples</p></div><h2>The interpolation formula</h2><p class="st">Band-limited interpolation</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:flex;flex-direction:column;align-items:center"><div class="result M" style="font-size:56px;margin:0;padding:18px 40px;">x_r(t)=\sum_{n=-\infty}^{\infty}x(nT)\,\frac{T\sin\big(\omega_c(t-nT)\big)}{\pi(t-nT)}</div></div><div class="f" style="display:grid;grid-template-columns:620px 1fr;gap:40px;align-items:center;margin-top:34px"><div><svg id="f7-lp" width="600" height="370" viewBox="0 0 600 370" aria-label="The sinc pulse equals 1 at t = 0 and 0 at all other multiples of T" style="display:block;flex:none;max-width:100%;height:auto;"></svg></div><div><p class="lead" style="font-size:38px;">Choose <span class="m">\omega_c=\omega_s/2=\pi/T</span>:</p><div class="M" style="font-size:40px;margin:0;margin:20px 0 0">h_{LP}(t)=\frac{\sin(\pi t/T)}{\pi t/T},\qquad h_{LP}(nT)=\begin{cases}1,&amp;n=0\\0,&amp;n\ne0\end{cases}</div><p class="lead" style="font-size:36px;margin-top:24px">At each sample instant only its own pulse is non-zero, so <span class="m">x_r(nT)=x(nT)</span>.</p></div></div>
+ </div>
+ <aside>Notes p.145. The choice ω_c = ω_s/2 is the one used in the plots.</aside>
+</section>
+
+<section class="slide" data-p="145">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Reconstruction from Samples</p></div><h2>Adding the pulses</h2><p class="st">T = 0.5, ω<sub>c</sub> = π/T · blue: the pulse sum (numerical), including samples outside the window</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <svg id="f7-pulses" width="1664" height="510" viewBox="0 0 1664 510" aria-label="One sinc pulse per sample and their sum, which passes through every sample" style="display:block;flex:none;max-width:100%;height:auto;"></svg><div style="display:flex;flex-direction:column;align-items:center"><div class="M" style="font-size:40px;margin:0;margin:16px 0 0;">\text{red pulse: }\;x(\R{2}T)\,\frac{T\sin\big(\omega_c(t-\R{2}T)\big)}{\pi(t-\R{2}T)}</div></div>
+ </div>
+ <aside>Notes p.145. Dashed: single pulses; blue: their sum.</aside>
+</section>
+
+<section class="slide" data-p="146">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Reconstruction from Samples</p></div><h2>Band-limited interpolation: results</h2><p class="st">T = 0.5 and T = 0.1</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <svg id="f7-bl1" width="1664" height="560" viewBox="0 0 1664 560" aria-label="Sinc reconstructions with T equal to 0.5 and 0.1" style="display:block;flex:none;max-width:100%;height:auto;"></svg><p class="ann f" style="margin-top:20px">At T = 0.5 the output passes through the samples but swings below zero between them: x(t) is not band-limited.</p>
+ </div>
+ <aside>Notes p.146.</aside>
+</section>
+
+<section class="slide" data-p="146">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Reconstruction from Samples</p></div><h2>Band-limited interpolation: smaller T</h2><p class="st">T = 0.05 and T = 0.01</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <svg id="f7-bl2" width="1664" height="560" viewBox="0 0 1664 560" aria-label="Sinc reconstructions with T equal to 0.05 and 0.01" style="display:block;flex:none;max-width:100%;height:auto;"></svg><p class="ann f" style="margin-top:20px">The difference from x(t) becomes very small, mostly near the corners.</p>
+ </div>
+ <aside>Notes p.146.</aside>
+</section>
+
+<section class="slide tint" data-p="145">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Reconstruction from Samples</p></div><h2>One instant, three methods</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
+   <p class="gx" style="">The samples are <span class="hlg">x(0) = 1, x(T) = 3, x(2T) = 2</span>; all other samples are 0.</p>
+   <p class="q on">Find the output at <b>t = 1.5T</b> with ZOH, FOH and band-limited interpolation (ω<sub>c</sub> = π/T).</p>
+  </div>
+  <div class="solv">
+   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+   <div class="nstep" style="margin-top:0px"><span class="n">1</span><div><p class="ann" style="margin:0 0 6px">ZOH keeps x(T); FOH takes the average of x(T) and x(2T)</p><div class="M" style="font-size:38px;margin:0;">x_0=\R{3},\qquad x_1=\tfrac{3+2}{2}=\R{2.5}</div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><p class="ann" style="margin:0 0 6px">pulses sin(πu)/(πu) at u = 1.5, 0.5, −0.5</p><div class="M" style="font-size:38px;margin:0;">x_r=1\cdot\big(-\tfrac{2}{3\pi}\big)+3\cdot\tfrac{2}{\pi}+2\cdot\tfrac{2}{\pi}\approx\R{2.97}</div></div></div><svg id="f7-ex-hold" width="960" height="330" viewBox="0 0 960 330" aria-label="The three reconstructions of three samples, compared at t = 1.5T" style="display:block;flex:none;max-width:100%;height:auto;margin-top:14px"></svg><p class="ann" style="font-size:28px">grey: ZOH · green dashed: FOH · navy: band-limited</p>
+  </div>
+ </div>
+ <aside>Extra example, added.</aside>
+</section>
+
+<section class="slide tint" data-p="145">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Reconstruction from Samples</p></div><h2>How flat are the holds?</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
+   <p class="gx" style="">Compare ZOH and FOH with the ideal filter just inside the band edge <span class="hlg">ω → ω<sub>s</sub>/2 = π/T</span>. Give |H(jω)|/T.</p>
+   
+  </div>
+  <div class="solv">
+   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+   <div class="nstep" style="margin-top:0px"><span class="n">1</span><div><p class="ann" style="margin:0 0 6px">at ω = π/T we have ωT/2 = π/2</p><div class="M" style="font-size:36px;margin:0;">\frac{|H_0|}{T}=\frac{\sin(\pi/2)}{\pi/2}=\frac2\pi\approx\R{0.64},\qquad\frac{|H_1|}{T}=\Big(\frac2\pi\Big)^{2}\approx\R{0.41}</div></div></div><svg id="f7-droop" width="980" height="360" viewBox="0 0 980 360" aria-label="Magnitude responses: ideal filter, zero-order hold and first-order hold" style="display:block;flex:none;max-width:100%;height:auto;margin-top:14px"></svg><p class="ann" style="font-size:28px">red: ideal · navy: ZOH · green: FOH. The holds weaken high frequencies and pass part of the replicas.</p>
+  </div>
+ </div>
+ <aside>Extra example, added.</aside>
+</section>
+
+<section class="slide" data-p="144–146">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Reconstruction from Samples</p></div><h2>Summary</h2><p class="st">Three reconstruction methods</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px"><div class="card red"><h3>Zero-order hold</h3><div class="M" style="font-size:40px;margin:0;">H_0=e^{-j\omega T/2}\,\tfrac{2\sin(\omega T/2)}{\omega}</div></div><div class="card gold"><h3>First-order hold</h3><div class="M" style="font-size:40px;margin:0;">H_1=\tfrac1T\Big[\tfrac{2\sin(\omega T/2)}{\omega}\Big]^{2}</div></div><div class="card"><h3>Band-limited interpolation</h3><div class="M" style="font-size:38px;margin:0;">x_r(t)=\sum_n x(nT)\,\tfrac{T\sin(\omega_c(t-nT))}{\pi(t-nT)}</div></div><div class="card"><h3>Trade-off</h3><p class="lead" style="font-size:32px;">Holds are simple but approximate. The sinc sum with ω<sub>c</sub> = ω<sub>s</sub>/2 is exact if ω<sub>s</sub> &gt; 2ω<sub>M</sub>, but needs all samples.</p></div></div>
+ </div>
+ <aside>Summary of reconstruction.</aside>
+</section>

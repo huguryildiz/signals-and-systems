@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TITLE</title>
+<meta name="claude:search" content="A lecture slide deck transcribed from handwritten probability lecture notes. It looks like handwritten lecture notes on grid paper, with red underlined headings, blue boxed equations and yellow highlights.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Kalam:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<style>
+/* VOICE: the lecturer's own notebook, projected; nothing added to it.
+   IDEA: each slide is one region of a page of the handwritten lecture notes.
+   PICTURE: grid paper, the notes' headings, boxes, tags and redrawn plots.
+   COLOUR and TYPE: the notes' pen colours; Palatino for titles and subheadings, Kalam for pen remarks, Atkinson Hyperlegible for text, KaTeX for mathematics.
+   LAYOUT: fixed 1920x1080 stage scaled to the window; heading top-left, week tag top-right, notes page at the foot. */
+:root{color-scheme:light;
+ --bg:#dfe3e8;--paper:#fdfdfb;--grid:#e7ebef;
+ --ink:#1d2126;--mute:#5c6670;
+ --red:#cf2a1f;--blue:#1769d6;--green:#0b7a4b;--purple:#7a2d9c;--cyan:#9fe3f2;
+ --hl:#fff16a;--hlink:#1d2126;--tagex:#fff16a;--taghw:#9be27a;
+ --plot:#1f6fb8;--plot2:#d3d9df;--frame:#9aa3ad}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
+body{color:var(--ink);font:400 36px/1.38 "Atkinson Hyperlegible",system-ui,sans-serif}
+#vp{position:fixed;inset:0;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;background:var(--paper);
+ background-image:linear-gradient(var(--grid) 1.5px,transparent 1.5px),linear-gradient(90deg,var(--grid) 1.5px,transparent 1.5px);
+ background-size:48px 48px;background-position:-1px -1px;box-shadow:0 10px 40px rgba(0,0,0,.25);overflow:hidden}
+.slide{position:absolute;inset:0;padding:84px 128px 130px;display:none;flex-direction:column}
+.slide.cur{display:flex}
+.hd{display:flex;align-items:flex-start;justify-content:space-between;gap:40px;margin-bottom:28px}
+.hd h2{margin:0;font:400 56px/1.15 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;color:var(--red);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:10px}
+.ft{position:absolute;left:128px;right:128px;bottom:52px;display:flex;justify-content:flex-end;font-size:26px;color:var(--mute)}
+p{margin:0 0 20px}
+.sub{display:inline-block;font:700 38px/1.2 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;color:var(--blue);text-decoration:underline;text-underline-offset:8px;margin:0 0 12px}
+.sub.g{color:var(--green)}.sub.r{color:var(--red)}
+.prop{font:700 42px/1.2 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;color:var(--red);margin:0 0 16px}
+.prop u{text-underline-offset:8px}
+.cr{color:var(--red)}.cb{color:var(--blue)}.cg{color:var(--green)}.cp{color:var(--purple)}
+.pen{font-family:Kalam,cursive;font-size:34px;line-height:1.25}
+.caps{font-family:Kalam,cursive;color:var(--blue);font-size:32px;letter-spacing:.5px}
+ul.b{list-style:none;margin:0;padding:0}
+ul.b>li{padding-left:52px;margin:0 0 18px}
+ul.b>li::before{content:"";display:inline-block;width:18px;height:18px;margin:0 26px 0 -44px;border-radius:50%;background:var(--blue);vertical-align:middle}
+ul.g>li::before{background:var(--green)}ul.pp>li::before{background:var(--purple)}
+ul.s{list-style:none;margin:0;padding:0}
+ul.s>li{padding-left:56px;margin:0 0 16px}
+ul.s>li::before{content:"\2731";display:inline-block;width:56px;margin-left:-56px;color:var(--green);font-size:40px;line-height:1;vertical-align:middle}
+ul.s.pu>li::before{color:var(--purple)}
+.box{display:inline-block;border:3px solid var(--blue);padding:8px 24px}
+.gbox{display:inline-block;border:3px solid var(--green);padding:6px 18px}
+.hl{display:inline-block;background:var(--hl);border:3px solid var(--blue);padding:8px 24px}
+.hlw{background:var(--hl);padding:0 10px;border-radius:14px;color:var(--hlink)}
+.cyan{background:var(--cyan);padding:0 10px;border-radius:14px}
+.tagrow{display:flex;align-items:flex-start;gap:26px}
+.tag{flex:none;font:700 30px/1 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;padding:14px 18px;color:#1d3a8a;background:var(--tagex)}
+.tag.hw{background:var(--taghw);color:#173d12;border-radius:10px}
+.cloud{flex:none;font:700 30px/1 Kalam,cursive;color:var(--blue);border:2.5px solid var(--blue);border-radius:999px;padding:12px 22px;letter-spacing:1px}
+.sol{flex:none;display:inline-grid;place-items:center;width:72px;height:72px;border-radius:50%;border:3px solid var(--blue);background:var(--hl);color:var(--hlink);font:400 34px/1 Kalam,cursive}
+.bang{flex:none;display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--red);color:#fff;font:700 36px/1 "Atkinson Hyperlegible",sans-serif}
+.row{display:flex;gap:44px;align-items:center;flex-wrap:wrap}
+.col2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:start}
+.M{margin:6px 0 16px}
+.M .katex-display{margin:0;text-align:left}
+.M .katex-display>.katex{text-align:left}
+.katex{font-size:1.06em}
+.ctr .katex-display>.katex{text-align:center}
+.sm{font-size:32px}.xs{font-size:28px}
+.note{border:3px solid var(--red);border-radius:12px;padding:12px 22px;font-size:28px;line-height:1.35;color:var(--ink)}
+.note b{color:var(--red)}
+.moodle{border:3px solid var(--purple);color:var(--purple);padding:14px 24px;font:400 34px/1.35 Kalam,cursive}
+.f{opacity:0;transition:opacity .28s ease;pointer-events:none}
+.f.on{opacity:1;pointer-events:auto}
+.tbl{border-collapse:collapse;width:100%;font-size:25px;line-height:1.3}
+.tbl th{text-align:left;font-weight:700;border-top:2px solid var(--frame);border-bottom:2px solid var(--frame);padding:8px 14px}
+.tbl td{padding:6px 14px;vertical-align:middle;border-bottom:1px solid var(--plot2)}
+.tbl .katex{font-size:1.02em}
+.bd{position:relative;width:960px;height:400px;flex:none}
+.bd svg{position:absolute;inset:0}
+.bd .lab{position:absolute;transform:translate(-50%,-50%);font-size:24px;white-space:nowrap}
+svg text{font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
+.frame{fill:none;stroke:var(--frame);stroke-width:1.5}
+.gl{stroke:var(--plot2);stroke-width:1}
+.zl{stroke:var(--frame);stroke-width:1.2}
+.tk{fill:var(--ink);font-size:23px}
+.tkr{fill:var(--red);font-size:25px}
+.lb{fill:var(--ink);font-size:25px;font-style:italic}
+.ttl{fill:var(--ink);font-size:23px}
+.vl{fill:var(--ink);font-size:18px}
+.ln{fill:none;stroke:var(--plot);stroke-width:3;stroke-linejoin:round}
+.ln.thin{stroke-width:2}
+.ln.ref{stroke:var(--frame);stroke-width:2;stroke-dasharray:8 8}
+.env{fill:none;stroke:var(--red);stroke-width:2.5;stroke-dasharray:10 8}
+.stem line{stroke:var(--plot);stroke-width:3}
+.stem circle{fill:var(--plot)}
+.stem.off line{stroke:var(--plot2)}.stem.off circle{fill:var(--plot2)}
+.an{fill:var(--red);font-family:Kalam,cursive;font-size:30px}
+.ang{fill:var(--green);font-family:Kalam,cursive;font-size:30px}
+.anb{fill:var(--blue);font-family:Kalam,cursive;font-size:30px}
+.anp{fill:var(--purple);font-family:Kalam,cursive;font-size:28px}
+.arr{stroke:var(--red);stroke-width:2.5;fill:none}
+.wire{stroke:var(--ink);stroke-width:2;fill:none}
+.blk{stroke:var(--ink);stroke-width:2}
+.ctl{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
+.ctl .lab{font-size:28px;color:var(--mute);margin-right:6px}
+.chip{font:400 28px/1 "Atkinson Hyperlegible",sans-serif;min-height:54px;padding:10px 20px;border-radius:28px;border:2.5px solid var(--blue);background:transparent;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--blue);color:var(--paper)}
+.chip:focus-visible,#bar button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.chip .katex{font-size:1em}
+.cover{justify-content:center}
+.cover .kick{font:700 44px/1.2 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;color:var(--ink);margin:0 0 6px}
+.cover .lnote{font:400 36px/1.2 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;color:var(--mute);margin:0 0 60px}
+.cover h1{font:700 70px/1.12 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;color:var(--red);margin:0 0 30px;max-width:1500px;text-wrap:balance}
+.cover .meta{font-size:30px;color:var(--mute)}
+.cover .hint{font:400 32px/1.3 Kalam,cursive;color:var(--blue);margin-top:40px}
+#bar{position:fixed;right:14px;bottom:12px;display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:30px;background:color-mix(in srgb,var(--paper) 88%,transparent);box-shadow:0 2px 10px rgba(0,0,0,.18);font:400 16px/1 "Atkinson Hyperlegible",sans-serif;transition:opacity .4s}
+#bar.idle{opacity:.15}
+#bar button{width:44px;height:44px;border-radius:22px;border:1.5px solid var(--frame);background:var(--paper);color:var(--ink);font-size:20px;cursor:pointer}
+#num{min-width:70px;text-align:center;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.f{transition:none}}
+</style>
+</head>

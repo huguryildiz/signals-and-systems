@@ -1,0 +1,233 @@
+<section class="slide dark" data-p="123">
+ <div class="hd"><p class="eb" style="display:none">Properties of<br>the DTFT</p></div>
+ <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
+  <div>
+   <p class="op-eb">CHAPTER 5 &nbsp;•&nbsp; Discrete-Time Fourier Transform</p>
+   <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
+   <p class="op-n">Section 3</p>
+   <p class="op-t" style="margin-top:20px">Properties of<br>the DTFT</p>
+   <div class="gvs" style="margin-top:44px"><span class="gv">Linearity and shifts</span><span class="gv">Conjugation</span><span class="gv">Differencing</span><span class="gv">Time expansion</span><span class="gv">Parseval</span><span class="gv">Convolution</span><span class="gv">Multiplication</span></div>
+  </div>
+  <p class="bignum">3</p>
+ </div>
+ <aside>Notes p.123–130.</aside>
+</section>
+
+<section class="slide" data-p="123">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>Periodicity and linearity</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:stretch;"><div class="card"><h3>(1) Periodicity</h3><div class="M" style="font-size:40px;margin:0;">X(e^{j\omega})=X(e^{j(\omega+2\pi)})</div><div class="f"><div class="M" style="font-size:36px;margin:0;margin-top:30px">e^{-j(\omega+2\pi)n}=e^{-j\omega n}</div></div><p class="ann" style="font-size:28px;margin-top:26px">proved in Section 1</p></div><div class="card"><h3>(2) Linearity</h3><div class="M" style="font-size:36px;margin:0;">a\,x_1[n]+b\,x_2[n]\;\overset{\mathcal F}{\longleftrightarrow}\;a\,X_1(e^{j\omega})+b\,X_2(e^{j\omega})</div><div class="f"><div class="M" style="font-size:34px;margin:0;margin-top:30px">\sum_n\big(ax_1[n]+bx_2[n]\big)e^{-j\omega n}</div></div><div class="f"><div class="M" style="font-size:34px;margin:0;margin-top:30px">=a\sum_nx_1[n]e^{-j\omega n}+b\sum_nx_2[n]e^{-j\omega n}</div></div><p class="ann" style="font-size:28px;margin-top:26px">a sum is linear</p></div></div>
+ </div>
+ <aside>Notes p.123. Throughout, x[n] has the transform X.</aside>
+</section>
+
+<section class="slide" data-p="123">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>Shifts in time and in frequency</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:stretch;"><div class="card"><h3>(3) Time shift</h3><div class="M" style="font-size:40px;margin:0;">x[n-n_0]\;\overset{\mathcal F}{\longleftrightarrow}\;e^{-j\omega n_0}X(e^{j\omega})</div><div class="f"><div class="M" style="font-size:36px;margin:0;margin-top:30px">\sum_nx[n-n_0]e^{-j\omega n}=\sum_mx[m]e^{-j\omega(m+n_0)}</div></div><div class="f"><div class="M" style="font-size:36px;margin:0;margin-top:30px">=e^{-j\omega n_0}\sum_mx[m]e^{-j\omega m}</div></div><p class="ann" style="font-size:28px;margin-top:26px">m = n − n₀. The magnitude is unchanged; the phase gains −ωn₀.</p></div><div class="card"><h3>(4) Frequency shift</h3><div class="M" style="font-size:40px;margin:0;">e^{j\omega_0n}x[n]\;\overset{\mathcal F}{\longleftrightarrow}\;X(e^{j(\omega-\omega_0)})</div><div class="f"><div class="M" style="font-size:36px;margin:0;margin-top:30px">\sum_ne^{j\omega_0n}x[n]e^{-j\omega n}</div></div><div class="f"><div class="M" style="font-size:36px;margin:0;margin-top:30px">=\sum_nx[n]e^{-j(\omega-\omega_0)n}</div></div><p class="ann" style="font-size:28px;margin-top:26px">Modulation moves the whole periodic spectrum by ω₀.</p></div></div>
+ </div>
+ <aside>Notes p.123. Proofs added.</aside>
+</section>
+
+<section class="slide" data-p="123">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>Conjugation and time reversal</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:stretch;"><div class="card"><h3>(5) Conjugation</h3><div class="M" style="font-size:40px;margin:0;">x^*[n]\;\overset{\mathcal F}{\longleftrightarrow}\;X^*(e^{-j\omega})</div><div class="f"><div class="M" style="font-size:36px;margin:0;margin-top:30px">\sum_nx^*[n]e^{-j\omega n}=\Big(\sum_nx[n]e^{j\omega n}\Big)^{*}</div></div><div class="f"><div class="M" style="font-size:36px;margin:0;margin-top:30px">=\big(X(e^{-j\omega})\big)^{*}</div></div></div><div class="card"><h3>(7) Time reversal</h3><div class="M" style="font-size:40px;margin:0;">x[-n]\;\overset{\mathcal F}{\longleftrightarrow}\;X(e^{-j\omega})</div><div class="f"><div class="M" style="font-size:36px;margin:0;margin-top:30px">\sum_nx[-n]e^{-j\omega n}=\sum_mx[m]e^{j\omega m}</div></div><div class="f"><div class="M" style="font-size:36px;margin:0;margin-top:30px">=X(e^{-j\omega})</div></div><p class="ann" style="font-size:28px;margin-top:26px">m = −n</p></div></div>
+ </div>
+ <aside>Notes p.123. Proofs added. The numbering follows the notes.</aside>
+</section>
+
+<section class="slide" data-p="123">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>What conjugation says about real signals</h2><p class="st">Properties (5) and (7)</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:42px;margin:0;">x[n]=x^*[n]\;\Rightarrow\;X(e^{j\omega})=X^*(e^{-j\omega})</div><p class="ann" style="margin-top:8px;font-size:30px">conjugate symmetry</p></div></div>
+<div class="nstep f" style="margin-top:14px"><span class="n">2</span><div><div class="M" style="font-size:42px;margin:0;">\mathrm{Re}\,X\text{ and }|X|\text{ are even in }\omega,\qquad\mathrm{Im}\,X\text{ and }\angle X\text{ are odd}</div><p class="ann" style="margin-top:8px;font-size:30px">the phase is odd modulo 2π, where X ≠ 0</p></div></div>
+<div class="nstep f" style="margin-top:14px"><span class="n">3</span><div><div class="M" style="font-size:42px;margin:0;">x\text{ also even: }x[-n]=x[n]\Rightarrow X(e^{j\omega})=X(e^{-j\omega})</div><p class="ann" style="margin-top:8px;font-size:30px">then X is real and even</p></div></div>
+<div class="nstep f" style="margin-top:14px"><span class="n">4</span><div><div class="M" style="font-size:42px;margin:0;">x\text{ also odd: }x[-n]=-x[n]\Rightarrow X(e^{j\omega})=-X(e^{-j\omega})</div><p class="ann" style="margin-top:8px;font-size:30px">then X is purely imaginary and odd</p></div></div>
+<div class="nstep f" style="margin-top:14px"><span class="n">5</span><div><div class="M" style="font-size:42px;margin:0;">\mathrm{Ev}\{x[n]\}\leftrightarrow\mathrm{Re}\{X\},\qquad\mathrm{Od}\{x[n]\}\leftrightarrow j\,\mathrm{Im}\{X\}</div></div></div>
+ </div>
+ <aside>Added: symmetry rows of the property table.</aside>
+</section>
+
+<section class="slide" data-p="123">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>First difference</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<p class="lead" style="font-size:40px;"><span class="term">(6) Differencing in time</span></p><div class="M" style="font-size:54px;margin:0;margin-top:24px">x[n]-x[n-1]\;\overset{\mathcal F}{\longleftrightarrow}\;\big(1-e^{-j\omega}\big)X(e^{j\omega})</div><div class="f"><div class="M" style="font-size:46px;margin:0;margin-top:60px">\mathcal F\{x[n]-x[n-1]\}=X(e^{j\omega})-e^{-j\omega}X(e^{j\omega})=\big(1-e^{-j\omega}\big)X(e^{j\omega})</div></div><div class="f"><p class="ann" style="font-size:32px;margin-top:50px">Linearity and the time shift with n₀ = 1. The factor is zero at ω = 0: differencing removes the constant part, and is the discrete counterpart of d/dt.</p></div>
+ </div>
+ <aside>Notes p.123.</aside>
+</section>
+
+<section class="slide" data-p="123">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>Running sum (accumulation)</h2><p class="st">Derivation</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:36px;margin:0;">y[n]=\sum_{k=-\infty}^{n}x[k]\quad\Rightarrow\quad y[n]-y[n-1]=x[n]</div></div></div>
+<div class="nstep f" style="margin-top:12px"><span class="n">2</span><div><div class="M" style="font-size:36px;margin:0;">\big(1-e^{-j\omega}\big)Y(e^{j\omega})=X(e^{j\omega})\;\Rightarrow\;Y=\frac{X(e^{j\omega})}{1-e^{-j\omega}}\quad(\omega\ne2\pi k)</div><p class="ann" style="margin-top:8px;font-size:30px">differencing property</p></div></div>
+<div class="nstep f" style="margin-top:12px"><span class="n">3</span><div><div class="M" style="font-size:36px;margin:0;">\text{at }\omega=2\pi k\text{ a constant part may be hidden: add }\pi X(e^{j0})\sum_k\delta(\omega-2\pi k)</div><p class="ann" style="margin-top:8px;font-size:30px">for summable x the running sum tends to <span class="m">X(e^{{j0}})</span>, average level <span class="m">X(e^{{j0}})/2</span> over all n; the fraction is a principal value</p></div></div><div class="f"><div class="result M" style="font-size:38px;margin:0;margin-top:14px;align-self:center">\sum_{k=-\infty}^{n}x[k]\;\overset{\mathcal F}{\longleftrightarrow}\;\frac{X(e^{j\omega})}{1-e^{-j\omega}}+\pi X(e^{j0})\sum_{k=-\infty}^{\infty}\delta(\omega-2\pi k)</div></div>
+ </div>
+ <aside>Added derivation of the accumulation row of the property table.</aside>
+</section>
+
+<section class="slide" data-p="123">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>The unit step</h2><p class="st">Derivation</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:50px;margin:0;">u[n]=\sum_{k=-\infty}^{n}\delta[k],\qquad\delta[n]\leftrightarrow 1</div><p class="ann" style="margin-top:8px;font-size:30px">the step is the running sum of an impulse</p></div></div>
+<div class="nstep f" style="margin-top:40px"><span class="n">2</span><div><div class="M" style="font-size:50px;margin:0;">X(e^{j\omega})=1,\qquad X(e^{j0})=1</div><p class="ann" style="margin-top:8px;font-size:30px">the fraction below is understood as a principal value at ω = 2πk</p></div></div><div class="f"><div class="result M" style="font-size:52px;margin:0;margin-top:50px;align-self:center">u[n]\;\overset{\mathcal F}{\longleftrightarrow}\;\frac{1}{1-e^{-j\omega}}+\sum_{k=-\infty}^{\infty}\pi\,\delta(\omega-2\pi k)</div></div>
+ </div>
+ <aside>Added derivation.</aside>
+</section>
+
+<section class="slide" data-p="123">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>Time expansion</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<p class="lead" style="font-size:40px;"><span class="term">(8) Time expansion</span>: insert <span class="m">k-1</span> zeros between samples (<span class="m">k</span> a positive integer).</p><div class="M" style="font-size:48px;margin:0;margin-top:30px">x_{(k)}[n]=\begin{cases}x[n/k], &amp; n\text{ a multiple of }k\\ 0, &amp; \text{otherwise}\end{cases}</div><div class="f"><div class="M" style="font-size:42px;margin:0;margin-top:40px">X_{(k)}(e^{j\omega})=\sum_{n}x_{(k)}[n]e^{-j\omega n}=\sum_{r=-\infty}^{\infty}x_{(k)}[rk]\,e^{-j\omega rk}=\sum_{r}x[r]e^{-j(k\omega)r}</div></div><div class="f"><div class="result M" style="font-size:54px;margin:0;margin-top:40px;align-self:center">x_{(k)}[n]\;\overset{\mathcal F}{\longleftrightarrow}\;X(e^{jk\omega})</div></div><div class="f"><p class="ann" style="font-size:32px;margin-top:24px;text-align:center">Spreading in time compresses the spectrum: it now repeats every 2π/k.</p></div>
+ </div>
+ <aside>Notes p.123. Proof added.</aside>
+</section>
+
+<section class="slide" data-p="124">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>Time expansion of a pulse, k = 2 and k = 3</h2><p class="st">Example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<svg data-fig="expand" width="1664" height="660" viewBox="0 0 1664 660" aria-label="A pulse of length 5 expanded by 2 and 3, with DTFTs compressed by the same factors" style="flex:none;display:block;margin:0 auto;"></svg>
+ </div>
+ <aside>Notes p.124: x[n], x[n/2] and x[n/3] on the multiples.</aside>
+</section>
+
+<section class="slide" data-p="124">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>Differentiation in frequency</h2><p class="st">Property (9)</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:36px;margin:0;">X(e^{j\omega})=\sum_{n=-\infty}^{\infty}x[n]e^{-j\omega n}</div></div></div>
+<div class="nstep f" style="margin-top:8px"><span class="n">2</span><div><div class="M" style="font-size:36px;margin:0;">\frac{dX(e^{j\omega})}{d\omega}=\sum_{n=-\infty}^{\infty}(-jn)\,x[n]e^{-j\omega n}</div><p class="ann" style="margin-top:8px;font-size:30px">term by term, valid when <span class="m">\sum_n|n\,x[n]|\lt\infty</span></p></div></div>
+<div class="nstep f" style="margin-top:8px"><span class="n">3</span><div><div class="M" style="font-size:36px;margin:0;">j\,\frac{dX(e^{j\omega})}{d\omega}=\sum_{n=-\infty}^{\infty}n\,x[n]e^{-j\omega n}</div><p class="ann" style="margin-top:8px;font-size:30px">multiply both sides by j</p></div></div><div class="f"><div class="result M" style="font-size:42px;margin:0;margin-top:12px;align-self:center">n\,x[n]\;\overset{\mathcal F}{\longleftrightarrow}\;j\,\frac{dX(e^{j\omega})}{d\omega}</div></div>
+ </div>
+ <aside>Notes p.124, property (9). Proof added.</aside>
+</section>
+
+<section class="slide" data-p="124">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>The pair for (n + 1) aⁿ u[n]</h2><p class="st">Derivation</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:44px;margin:0;">j\frac{d}{d\omega}\Big(\frac{1}{1-ae^{-j\omega}}\Big)=j\,\frac{-\,ja\,e^{-j\omega}}{(1-ae^{-j\omega})^{2}}=\frac{ae^{-j\omega}}{(1-ae^{-j\omega})^{2}}</div><p class="ann" style="margin-top:8px;font-size:30px">so n aⁿu[n] has this transform</p></div></div>
+<div class="nstep f" style="margin-top:22px"><span class="n">2</span><div><div class="M" style="font-size:44px;margin:0;">(n+1)a^nu[n]=n\,a^nu[n]+a^nu[n]</div></div></div>
+<div class="nstep f" style="margin-top:22px"><span class="n">3</span><div><div class="M" style="font-size:44px;margin:0;">\frac{ae^{-j\omega}}{(1-ae^{-j\omega})^2}+\frac{1-ae^{-j\omega}}{(1-ae^{-j\omega})^2}=\frac{1}{(1-ae^{-j\omega})^2}</div><p class="ann" style="margin-top:8px;font-size:30px">add the two transforms</p></div></div><div class="f"><div class="result M" style="font-size:46px;margin:0;margin-top:28px;align-self:center">(n+1)a^nu[n]\;\overset{\mathcal F}{\longleftrightarrow}\;\frac{1}{(1-ae^{-j\omega})^{2}},\qquad|a|\lt1</div></div>
+ </div>
+ <aside>Added derivation; used for repeated poles. |a| < 1.</aside>
+</section>
+
+<section class="slide" data-p="124">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>Higher powers of the same factor</h2><p class="st">Derivation</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:40px;margin:0;">\frac{(n+r-1)!}{n!\,(r-1)!}\,a^nu[n]\;\overset{\mathcal F}{\longleftrightarrow}\;\frac{1}{(1-ae^{-j\omega})^{r}}</div><p class="ann" style="margin-top:8px;font-size:30px"><span class="m">r=1,2,\ldots</span> and <span class="m">|a|\lt1</span>; true for r = 1 and r = 2</p></div></div>
+<div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="M" style="font-size:40px;margin:0;">\text{differentiate the pair for }r:\quad n\,c_r[n]a^nu[n]\leftrightarrow\frac{r\,ae^{-j\omega}}{(1-ae^{-j\omega})^{r+1}}</div><p class="ann" style="margin-top:8px;font-size:30px">cᵣ[n] is the factorial ratio above, for n ≥ 0</p></div></div>
+<div class="nstep f" style="margin-top:18px"><span class="n">3</span><div><div class="M" style="font-size:40px;margin:0;">\text{add }r\times\text{ the pair for }r:\quad (n+r)\,c_r[n]a^nu[n]\leftrightarrow\frac{r}{(1-ae^{-j\omega})^{r+1}}</div></div></div>
+<div class="nstep f" style="margin-top:18px"><span class="n">4</span><div><div class="M" style="font-size:40px;margin:0;">c_{r+1}[n]=\frac{n+r}{r}\,c_r[n]=\frac{(n+r)!}{n!\,r!}</div><p class="ann" style="margin-top:8px;font-size:30px">so the formula holds for r + 1</p></div></div>
+ </div>
+ <aside>Added: induction for the general row of the pair table.</aside>
+</section>
+
+<section class="slide" data-p="124">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>Parseval's relation</h2><p class="st">Property (10)</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:38px;margin:0;">\sum_n|x[n]|^2=\sum_nx[n]\,x^*[n]=\sum_nx[n]\Big(\frac1{2\pi}\int_{2\pi}X^*(e^{j\omega})e^{-j\omega n}d\omega\Big)</div><p class="ann" style="margin-top:8px;font-size:30px">conjugate the synthesis equation</p></div></div>
+<div class="nstep f" style="margin-top:20px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0;">=\frac1{2\pi}\int_{2\pi}X^*(e^{j\omega})\Big(\sum_nx[n]e^{-j\omega n}\Big)d\omega</div><p class="ann" style="margin-top:8px;font-size:30px">exchange sum and integral (shown for summable x, true for every finite-energy x)</p></div></div><div class="f"><div class="result M" style="font-size:44px;margin:0;margin-top:22px;align-self:center">\sum_{n=-\infty}^{\infty}|x[n]|^{2}=\frac{1}{2\pi}\int_{2\pi}|X(e^{j\omega})|^{2}\,d\omega</div></div><div class="f"><p class="ann" style="font-size:32px;margin-top:24px;text-align:center">The energy can be added over time or over one period of frequency.</p></div>
+ </div>
+ <aside>Notes p.124, property (10). Proof added.</aside>
+</section>
+
+<section class="slide" data-p="124">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>Convolution</h2><p class="st">Property (11)</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:38px;margin:0;">y[n]=x[n]*h[n]=\sum_{k}x[k]\,h[n-k]</div></div></div>
+<div class="nstep f" style="margin-top:12px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0;">Y(e^{j\omega})=\sum_n\sum_kx[k]h[n-k]e^{-j\omega n}=\sum_kx[k]\sum_nh[n-k]e^{-j\omega n}</div><p class="ann" style="margin-top:8px;font-size:30px">exchange the sums (x and h absolutely summable)</p></div></div>
+<div class="nstep f" style="margin-top:12px"><span class="n">3</span><div><div class="M" style="font-size:38px;margin:0;">=\sum_kx[k]\,e^{-j\omega k}H(e^{j\omega})</div><p class="ann" style="margin-top:8px;font-size:30px">time shift property</p></div></div><div class="f"><div class="result M" style="font-size:44px;margin:0;margin-top:18px;align-self:center">y[n]=x[n]*h[n]\;\overset{\mathcal F}{\longleftrightarrow}\;Y(e^{j\omega})=X(e^{j\omega})\,H(e^{j\omega})</div></div><div class="f"><p class="ann" style="font-size:32px;margin-top:22px;text-align:center">Convolution in time is multiplication in frequency. It also holds for the ideal filters below, in the finite-energy sense.</p></div>
+ </div>
+ <aside>Notes p.124, property (11). Proof added.</aside>
+</section>
+
+<section class="slide" data-p="125">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>Two exponentials</h2><p class="st">Example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div><p class="gx" style="margin-top:0px">The input <span class="m">x[n]=a^nu[n]</span> drives a system with <span class="m">h[n]=b^nu[n]</span>, <span class="m">|a|\lt1,\ |b|\lt1,\ a\ne b,\ ab\ne0</span>.</p><p class="gx" style="margin-top:10px">Find <span class="m">y[n]</span>.</p></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:38px;margin:0;">X(e^{j\omega})=\frac{1}{1-ae^{-j\omega}},\qquad H(e^{j\omega})=\frac{1}{1-be^{-j\omega}}</div></div></div>
+<div class="nstep f" style="margin-top:36px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0;">Y(e^{j\omega})=X\,H=\frac{1}{(1-ae^{-j\omega})(1-be^{-j\omega})}</div><p class="ann" style="margin-top:8px;font-size:30px">convolution property</p></div></div>
+<div class="nstep f" style="margin-top:36px"><span class="n">3</span><div><div class="M" style="font-size:38px;margin:0;">=\frac{A}{1-ae^{-j\omega}}+\frac{B}{1-be^{-j\omega}}</div><p class="ann" style="margin-top:8px;font-size:30px">partial fractions</p></div></div>
+  </div>
+ </div>
+ <aside>Notes p.125.</aside>
+</section>
+
+<section class="slide" data-p="125">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>Two exponentials: the residues</h2><p class="st">Example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div><p class="gx" style="margin-top:0px">The input <span class="m">x[n]=a^nu[n]</span> drives a system with <span class="m">h[n]=b^nu[n]</span>, <span class="m">|a|\lt1,\ |b|\lt1,\ a\ne b,\ ab\ne0</span>.</p><p class="gx" style="margin-top:10px">Find <span class="m">y[n]</span>.</p></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:40px;margin:0;">A=(1-az)\,Y\Big|_{z=1/a}=\frac{1}{1-b/a}=\frac{a}{a-b}</div><p class="ann" style="margin-top:8px;font-size:30px">in Y, write <span class="m">z</span> for <span class="m">e^{-j\omega}</span> and treat it as a free variable</p></div></div>
+<div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="M" style="font-size:40px;margin:0;">B=(1-bz)\,Y\Big|_{z=1/b}=\frac{1}{1-a/b}=\frac{-b}{a-b}</div></div></div>
+<div class="nstep f" style="margin-top:18px"><span class="n">3</span><div><div class="M" style="font-size:40px;margin:0;">Y(e^{j\omega})=\frac{a}{a-b}\,\frac{1}{1-ae^{-j\omega}}-\frac{b}{a-b}\,\frac{1}{1-be^{-j\omega}}</div></div></div>
+<div class="nstep f" style="margin-top:18px"><span class="n">4</span><div><div class="result M" style="font-size:40px;margin:0">y[n]=\dfrac{a^{n+1}-b^{n+1}}{a-b}\,u[n]</div><p class="ann" style="margin-top:8px;font-size:30px">inverse of each term, then collect</p></div></div>
+  </div>
+ </div>
+ <aside>Notes p.125.</aside>
+</section>
+
+<section class="slide tint" data-p="125">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>The case of equal bases</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div><p class="gx" style="margin-top:0px">Repeat the last example with <span class="m">b=a</span>.</p></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:46px;margin:0;">Y(e^{j\omega})=\frac{1}{(1-ae^{-j\omega})^{2}}</div><p class="ann" style="margin-top:8px;font-size:30px">there is nothing to split</p></div></div>
+<div class="nstep f" style="margin-top:44px"><span class="n">2</span><div><div class="M" style="font-size:46px;margin:0;">\R{y[n]=(n+1)\,a^nu[n]}</div><p class="ann" style="margin-top:8px;font-size:30px">the pair derived above</p></div></div>
+<div class="nstep f" style="margin-top:44px"><span class="n">3</span><div><div class="M" style="font-size:46px;margin:0;">\lim_{b\to a}\frac{a^{n+1}-b^{n+1}}{a-b}=(n+1)a^n\ \checkmark</div><p class="ann" style="margin-top:8px;font-size:30px">agrees with the case a ≠ b</p></div></div>
+  </div>
+ </div>
+ <aside>Extra example; the notes example needs a ≠ b.</aside>
+</section>
+
+<section class="slide" data-p="126">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>a = 1/2 and b = 1/4: spectra multiply</h2><p class="st">Example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<svg data-fig="conv" width="1664" height="660" viewBox="0 0 1664 660" aria-label="x, h and y = x convolved with h, each with its magnitude and phase spectrum" style="flex:none;display:block;margin:0 auto;"></svg>
+ </div>
+ <aside>Notes p.126. Magnitudes multiply and phases add.</aside>
+</section>
+
+<section class="slide" data-p="126">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>Two ideal low-pass sequences</h2><p class="st">Home exercise</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">HOME EXERCISE</p></div><p class="gx" style="margin-top:0px"><span class="m">x[n]=\tfrac{\sin(\frac{\pi}{2}n)}{\pi n}</span> drives a system with <span class="m">h[n]=\tfrac{\sin(\frac{\pi}{4}n)}{\pi n}</span>. Find <span class="m">y[n]</span>.</p></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:42px;margin:0;">X=1\text{ for }|\omega|\le\tfrac{\pi}{2},\qquad H=1\text{ for }|\omega|\le\tfrac{\pi}{4}</div><p class="ann" style="margin-top:8px;font-size:30px">zero elsewhere in [−π, π]</p></div></div>
+<div class="nstep f" style="margin-top:44px"><span class="n">2</span><div><div class="M" style="font-size:42px;margin:0;">Y=XH=1\text{ for }|\omega|\le\tfrac{\pi}{4},\ 0\text{ otherwise}</div><p class="ann" style="margin-top:8px;font-size:30px">only the common band survives</p></div></div>
+<div class="nstep f" style="margin-top:44px"><span class="n">3</span><div><div class="M" style="font-size:42px;margin:0;">\R{y[n]=\frac{\sin(\frac{\pi}{4}n)}{\pi n}}</div></div></div>
+  </div>
+ </div>
+ <aside>Notes p.126, home exercise.</aside>
+</section>
+
+<section class="slide" data-p="126">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>Two ideal low-pass sequences: plots</h2><p class="st">Home exercise</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<svg data-fig="lp2" width="1664" height="660" viewBox="0 0 1664 660" aria-label="x, h and y with their ideal low-pass spectra" style="flex:none;display:block;margin:0 auto;"></svg>
+ </div>
+ <aside>Notes p.126.</aside>
+</section>
+
+<section class="slide" data-p="127">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>A sum through a low-pass filter</h2><p class="st">Home exercise</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">HOME EXERCISE</p></div><p class="gx" style="margin-top:0px"><span class="m">x[n]=\tfrac{\sin(\frac{\pi}{4}n)}{\pi n}+\tfrac{\sin(\frac{3\pi}{4}n)}{\pi n}</span> drives a system with <span class="m">h[n]=\tfrac{\sin(\frac{\pi}{2}n)}{\pi n}</span>.</p><p class="gx" style="margin-top:10px">Find <span class="m">y[n]</span>.</p></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:36px;margin:0;">X=\begin{cases}2,&amp;|\omega|\le\pi/4\\1,&amp;\pi/4\lt|\omega|\le3\pi/4\\0,&amp;3\pi/4\lt|\omega|\le\pi\end{cases}</div><p class="ann" style="margin-top:8px;font-size:30px">add the two rectangles</p></div></div>
+<div class="nstep f" style="margin-top:16px"><span class="n">2</span><div><div class="M" style="font-size:36px;margin:0;">Y=XH=\begin{cases}2,&amp;|\omega|\le\pi/4\\1,&amp;\pi/4\lt|\omega|\le\pi/2\\0,&amp;\pi/2\lt|\omega|\le\pi\end{cases}</div><p class="ann" style="margin-top:8px;font-size:30px">H passes |ω| ≤ π/2</p></div></div>
+<div class="nstep f" style="margin-top:16px"><span class="n">3</span><div><div class="M" style="font-size:36px;margin:0;">\R{y[n]=\frac{\sin(\frac{\pi}{2}n)}{\pi n}+\frac{\sin(\frac{\pi}{4}n)}{\pi n}}</div><p class="ann" style="margin-top:8px;font-size:30px">Y is the sum of a π/2 and a π/4 rectangle</p></div></div>
+  </div>
+ </div>
+ <aside>Notes p.127, home exercise.</aside>
+</section>
+
+<section class="slide" data-p="127">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>A sum through a low-pass filter: plots</h2><p class="st">Home exercise</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<svg data-fig="lp3" width="1664" height="660" viewBox="0 0 1664 660" aria-label="x, h and y with spectra that take the values 2, 1 and 0" style="flex:none;display:block;margin:0 auto;"></svg>
+ </div>
+ <aside>Notes p.127.</aside>
+</section>

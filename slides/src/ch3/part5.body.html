@@ -1,0 +1,279 @@
+<section class="slide dark" data-p="67–74">
+ <div class="hd"><p class="eb" style="display:none">Fourier Series and LTI Systems</p></div>
+ <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
+  <div>
+   <p class="op-eb">CHAPTER 3 &nbsp;•&nbsp; Fourier Series Representation of Periodic Signals</p>
+   <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
+   <p class="op-n">Section 5</p>
+   <p class="op-t" style="margin-top:20px;font-size:108px">Fourier Series and LTI Systems</p>
+   <div class="gvs" style="margin-top:44px"><span class="gv">Output coefficients</span><span class="gv">CT low-pass</span><span class="gv">CT high-pass</span><span class="gv">DT high-pass</span><span class="gv">DT low-pass</span></div>
+  </div>
+  <p class="bignum">5</p>
+ </div>
+ <aside>Notes pp.67–74.</aside>
+</section>
+
+<section class="slide" data-p="67">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Fourier Series and LTI Systems</p></div><h2>Transfer function and frequency response</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div class="ctl" style="display:flex;flex-direction:column;align-items:stretch;margin:0;width:100%;gap:0"><div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:0px;align-items:stretch"><div class="card"><h3>Continuous time</h3><div class="ctl" style="display:block;margin:0"><p class="ann" style="font-size:32px;margin:4px 0 0 0px">Transfer function</p><div class="M" style="font-size:46px;margin:6px 0 0">H(s)=\int_{-\infty}^{\infty}h(t)\,e^{-st}\,dt</div><p class="ann" style="font-size:32px;margin:24px 0 0 0px">Frequency response (<span class="m">s=j\omega</span>)</p><div class="M" style="font-size:46px;margin:6px 0 0">H(j\omega)=\int_{-\infty}^{\infty}h(t)\,e^{-j\omega t}\,dt</div><div class="M" style="font-size:46px;margin:30px 0 0">e^{j\omega t}\ \to\ H(j\omega)\,e^{j\omega t}</div></div></div><div class="card red"><h3>Discrete time</h3><div class="ctl" style="display:block;margin:0"><p class="ann" style="font-size:32px;margin:4px 0 0 0px">Transfer function</p><div class="M" style="font-size:46px;margin:6px 0 0">H(z)=\sum_{n=-\infty}^{\infty}h[n]\,z^{-n}</div><p class="ann" style="font-size:32px;margin:24px 0 0 0px">Frequency response (<span class="m">z=e^{j\omega}</span>)</p><div class="M" style="font-size:46px;margin:6px 0 0">H(e^{j\omega})=\sum_{n=-\infty}^{\infty}h[n]\,e^{-j\omega n}</div><div class="M" style="font-size:46px;margin:30px 0 0">e^{j\omega n}\ \to\ H(e^{j\omega})\,e^{j\omega n}</div></div></div></div></div>
+ </div>
+ <aside>Notes p.67.</aside>
+</section>
+
+<section class="slide" data-p="67">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Fourier Series and LTI Systems</p></div><h2>Eigenfunctions and frequency response</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div class="ctl" style="display:flex;flex-direction:column;align-items:stretch;margin:0;width:100%;gap:0"><div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:0px;align-items:stretch"><div class="card"><h3>Continuous time</h3><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:52px;margin:6px 0 0">e^{st}\ \to\ H(s)\,e^{st}</div><div class="M" style="font-size:46px;margin:30px 0 0">s=j\omega:\quad e^{j\omega t}\ \to\ H(j\omega)\,e^{j\omega t}</div></div></div><div class="card red"><h3>Discrete time</h3><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:52px;margin:6px 0 0">z^{n}\ \to\ H(z)\,z^{n}</div><div class="M" style="font-size:46px;margin:30px 0 0">z=e^{j\omega}:\quad e^{j\omega n}\ \to\ H(e^{j\omega})\,e^{j\omega n}</div></div></div></div><p class="ann" style="font-size:32px;margin:40px 0 0 0px">the frequency response is used when the defining integral or sum converges</p></div>
+ </div>
+ <aside>Notes p.67.</aside>
+</section>
+
+<section class="slide" data-p="67">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Fourier Series and LTI Systems</p></div><h2>A Fourier series through an LTI system</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="align-items:center">
+  <div class="ctl" style="display:flex;flex-direction:column;align-items:center;margin:0;width:100%;gap:0"><p class="lead" style="font-size:40px;margin:0px 0 0 0px">Feed the series of <span class="m">x</span> into the system: each harmonic is scaled by the frequency response at its own frequency.</p><div class="result M" style="font-size:48px;margin:30px 0 0">x(t)=\sum_{k=-\infty}^{\infty}a_k\,e^{jk\omega_0t}\ \xrightarrow{\;S\;}\ y(t)=\sum_{k=-\infty}^{\infty}\underbrace{a_kH(jk\omega_0)}_{\R{b_k}}\,e^{jk\omega_0t}</div></div><div class="result M f" style="font-size:48px;margin:24px 0 0">x[n]=\sum_{k=\langle N\rangle}a_k\,e^{jk\omega_0n}\ \xrightarrow{\;S\;}\ y[n]=\sum_{k=\langle N\rangle}\underbrace{a_kH(e^{jk\omega_0})}_{\R{b_k}}\,e^{jk\omega_0n}</div><p class="lead f" style="font-size:38px;margin:36px 0 0 0px">The input period is also a period of the output: <span class="m">\;y\leftrightarrow b_k</span>. No harmonic with a new frequency appears.</p>
+ </div>
+ <aside>Notes p.67.</aside>
+</section>
+
+<section class="slide tint" data-p="67">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Fourier Series and LTI Systems</p></div><h2>CT low-pass filter</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div><div class="ctl" style="display:block;margin:0"><p class="gx"><span class="m">x(t)=1+\cos(\pi t)+\sin(2\pi t)+\cos(3\pi t+\tfrac{\pi}{3})</span> drives <span class="m">h(t)=e^{-t}u(t)</span>, an RC circuit with <span class="m">RC=1</span>.</p><p class="q on"><b>Step 1.</b> Frequency response.</p><p class="q"><b>Step 2.</b> Coefficients of <span class="m">x(t)</span>.</p><p class="q"><b>Step 3.</b> Coefficients of <span class="m">y(t)</span>.</p><p class="q"><b>Step 4.</b> <span class="m">y(t)</span>.</p></div></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>STEP 1</p></div>
+   <svg id="f-rc-lp" width="640" height="210" viewBox="0 0 640 210" aria-label="RC low-pass circuit: series resistor, capacitor to ground, output across the capacitor" style="display:block;flex:none;margin-top:0px"></svg><div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:33px;margin:0px 0 0">\begin{aligned}H(j\omega)&amp;=\int_0^{\infty}e^{-t}e^{-j\omega t}dt=\frac{-1}{1+j\omega}\Big[e^{-t(1+j\omega)}\Big]_0^{\infty}\\&amp;=\R{\frac{1}{1+j\omega}}\end{aligned}</div><div class="M" style="font-size:44px;margin:10px 0 0">\R{|H(j\omega)|=\frac{1}{\sqrt{1+\omega^2}}}</div></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:42px;margin:0px 0 0">\R{\angle H(j\omega)=\angle1-\angle(1+j\omega)=-\tan^{-1}\omega}</div><p class="ann" style="margin-top:6px"><span class="m">1+j\omega</span> has real part 1 and imaginary part <span class="m">\omega</span></p></div></div></div>
+  </div>
+ </div>
+ <aside>Notes p.67.</aside>
+</section>
+
+<section class="slide" data-p="67">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Fourier Series and LTI Systems</p></div><h2>The angle of the denominator</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 700px;gap:60px;align-items:center;margin-top:0px"><div><p class="lead" style="font-size:40px;margin:0px 0 0 0px"><span class="m">1+j\omega</span> has real part 1 and imaginary part <span class="m">\omega</span>, so its angle <span class="m">\theta</span> satisfies</p><div class="M" style="font-size:50px;margin:30px 0 0">\tan\theta=\omega\ \Rightarrow\ \theta=\tan^{-1}\omega</div><div class="result M" style="font-size:48px;margin:40px 0 0">\angle H(j\omega)=0-\theta=-\tan^{-1}\omega</div><div class="M" style="font-size:48px;margin:40px 0 0">|1+j\omega|=\sqrt{1+\omega^2}</div></div><div><svg id="f-angle" width="700" height="560" viewBox="0 0 700 560" aria-label="complex plane: the point 1 + j omega at angle theta from the real axis" style="display:block;flex:none;margin-top:0px"></svg></div></div>
+ </div>
+ <aside>Notes p.67.</aside>
+</section>
+
+<section class="slide" data-p="68">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Fourier Series and LTI Systems</p></div><h2>Low-pass: magnitude and phase</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:0px;align-items:stretch"><svg id="f-lp-m" width="816" height="560" viewBox="0 0 816 560" aria-label="magnitude of 1/(1+j omega): 1 at zero, falling toward 0" style="display:block;flex:none;margin-top:0px"></svg><svg id="f-lp-p" width="816" height="560" viewBox="0 0 816 560" aria-label="phase of 1/(1+j omega): from pi/2 to minus pi/2" style="display:block;flex:none;margin-top:0px"></svg></div><div class="result M f" style="font-size:44px;margin:20px 0 0">|H(j\omega)|\to0\ \text{as}\ |\omega|\to\infty:\ \text{a low-pass filter}</div>
+ </div>
+ <aside>Notes p.68.</aside>
+</section>
+
+<section class="slide tint" data-p="68">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Fourier Series and LTI Systems</p></div><h2>CT low-pass: the period</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div><div class="ctl" style="display:block;margin:0"><p class="gx"><span class="m">x(t)=1+\cos(\pi t)+\sin(2\pi t)+\cos(3\pi t+\tfrac{\pi}{3})</span>.</p><p class="q"><b>Step 1.</b> Frequency response.</p><p class="q on"><b>Step 2.</b> Coefficients of <span class="m">x(t)</span>.</p><p class="q"><b>Step 3.</b> Coefficients of <span class="m">y(t)</span>.</p><p class="q"><b>Step 4.</b> <span class="m">y(t)</span>.</p></div></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>STEP 2</p></div>
+   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:40px;margin:0px 0 0">\begin{gathered}\cos\pi t:\ T=2,\qquad\sin2\pi t:\ T=1\\\cos\big(3\pi t+\tfrac{\pi}{3}\big):\ T=\tfrac23\end{gathered}</div><p class="ann" style="margin-top:6px">every positive number is a period of the constant 1: no restriction</p></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:34px;margin:0px 0 0">\mathrm{LCM}\Big(2,1,\tfrac23\Big)=\mathrm{LCM}\Big(\tfrac63,\tfrac23\Big)=\frac{\mathrm{LCM}(6,2)}{3}=2</div><p class="ann" style="margin-top:6px"><span class="m">\mathrm{LCM}(2,1)=2</span> first</p></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">3</span><div><div class="M" style="font-size:46px;margin:0px 0 0">\R{T_0=2\ \text{s},\qquad\omega_0=\pi\ \text{rad/s}}</div></div></div>
+  </div>
+ </div>
+ <aside>Notes p.68.</aside>
+</section>
+
+<section class="slide tint" data-p="68">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Fourier Series and LTI Systems</p></div><h2>CT low-pass: the input coefficients</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div><div class="ctl" style="display:block;margin:0"><p class="gx"><span class="m">x(t)=1+\cos(\pi t)+\sin(2\pi t)+\cos(3\pi t+\tfrac{\pi}{3})</span>, <span class="m">\omega_0=\pi</span>.</p><p class="q"><b>Step 1.</b> Frequency response.</p><p class="q on"><b>Step 2.</b> Coefficients of <span class="m">x(t)</span>.</p><p class="q"><b>Step 3.</b> Coefficients of <span class="m">y(t)</span>.</p><p class="q"><b>Step 4.</b> <span class="m">y(t)</span>.</p></div></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>STEP 2, BY EULER</p></div>
+   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:40px;margin:0px 0 0">\begin{aligned}x(t)=1&amp;+\tfrac12e^{j\pi t}+\tfrac12e^{-j\pi t}+\tfrac{1}{2j}e^{j2\pi t}-\tfrac{1}{2j}e^{-j2\pi t}\\&amp;+\tfrac12e^{j\pi/3}e^{j3\pi t}+\tfrac12e^{-j\pi/3}e^{-j3\pi t}\end{aligned}</div><div class="M" style="font-size:46px;margin:10px 0 0">a_0=1,\qquad a_1=a_{-1}=\tfrac12</div></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:46px;margin:0px 0 0">a_2=\tfrac{1}{2j},\qquad a_{-2}=-\tfrac{1}{2j}</div><div class="M" style="font-size:46px;margin:10px 0 0">a_3=\tfrac12e^{j\pi/3},\qquad a_{-3}=\tfrac12e^{-j\pi/3}</div><p class="ann" style="margin-top:6px"><span class="m">e^{\pm j\theta}=\cos\theta\pm j\sin\theta</span>, <span class="m">\cos\theta=\tfrac12(e^{j\theta}+e^{-j\theta})</span>, <span class="m">\sin\theta=\tfrac{1}{2j}(e^{j\theta}-e^{-j\theta})</span>, <span class="m">e^{j(3\pi t+\pi/3)}=e^{j3\pi t}e^{j\pi/3}</span></p></div></div></div>
+  </div>
+ </div>
+ <aside>Notes p.68.</aside>
+</section>
+
+<section class="slide tint" data-p="69">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Fourier Series and LTI Systems</p></div><h2>CT low-pass: the output coefficients</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div><div class="ctl" style="display:block;margin:0"><p class="gx">Each harmonic is scaled at its own frequency: <span class="m">b_k=a_k\,H(jk\pi)</span>.</p><p class="q"><b>Step 1.</b> Frequency response.</p><p class="q"><b>Step 2.</b> Coefficients of <span class="m">x(t)</span>.</p><p class="q on"><b>Step 3.</b> Coefficients of <span class="m">y(t)</span>.</p><p class="q"><b>Step 4.</b> <span class="m">y(t)</span>.</p></div></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>STEP 3</p></div>
+   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:44px;margin:0px 0 0">b_{-3}=a_{-3}\,H(-j3\pi)=\tfrac12e^{-j\pi/3}\,\frac{1}{1-j3\pi}</div><div class="M" style="font-size:44px;margin:10px 0 0">\frac{1}{1-j3\pi}\approx0.011+j0.105</div></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:44px;margin:0px 0 0">\R{b_{-3}\approx0.048+j0.021\approx0.053\,e^{j0.42}}</div><p class="ann" style="margin-top:6px">0.42 rad is about <span class="m">24^{\circ}</span></p></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">3</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:36px;margin:0px 0 0">b_0=1,\ \ |b_{\pm1}|\approx0.15,\ \ |b_{\pm2}|\approx0.08,\ \ |b_{\pm3}|\approx0.05</div><p class="ann" style="margin-top:6px"><span class="m">\angle b_1\approx-1.26</span>, <span class="m">\angle b_2\approx-2.98</span>, <span class="m">\angle b_3\approx-0.42</span> rad</p></div></div></div>
+  </div>
+ </div>
+ <aside>Notes p.69.</aside>
+</section>
+
+<section class="slide" data-p="69">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Fourier Series and LTI Systems</p></div><h2>Low-pass: input and output spectra</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:0px;align-items:stretch"><svg id="f-lpa-m" width="816" height="320" viewBox="0 0 816 320" aria-label="magnitude of a_k: 1 at k=0, 0.5 elsewhere" style="display:block;flex:none;margin-top:0px"></svg><svg id="f-lpa-p" width="816" height="320" viewBox="0 0 816 320" aria-label="phase of a_k" style="display:block;flex:none;margin-top:0px"></svg><svg id="f-lpb-m" width="816" height="320" viewBox="0 0 816 320" aria-label="magnitude of b_k: 1, 0.15, 0.08, 0.05" style="display:block;flex:none;margin-top:0px"></svg><svg id="f-lpb-p" width="816" height="320" viewBox="0 0 816 320" aria-label="phase of b_k" style="display:block;flex:none;margin-top:0px"></svg></div><p class="lead f" style="font-size:36px;margin:10px 0 0 0px"><b>The high-frequency components are suppressed.</b> The DC term passes unchanged.</p>
+ </div>
+ <aside>Notes p.69.</aside>
+</section>
+
+<section class="slide" data-p="69">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Fourier Series and LTI Systems</p></div><h2>Low-pass: the output signal</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div class="M" style="font-size:46px;margin:0px 0 0">y(t)=\sum_{k=-3}^{3}|b_k|\,e^{j\angle b_k}\,e^{jk\pi t}</div><div class="M f" style="font-size:40px;margin:16px 0 0">\begin{aligned}y(t)\approx1&amp;+\underbrace{0.15e^{j1.26}e^{-j\pi t}+0.15e^{-j1.26}e^{j\pi t}}_{0.30\cos(\pi t-1.26)}\\[6pt]&amp;+\underbrace{0.08e^{j2.98}e^{-j2\pi t}+0.08e^{-j2.98}e^{j2\pi t}}_{0.16\cos(2\pi t-2.98)}\\[6pt]&amp;+\underbrace{0.053e^{j0.42}e^{-j3\pi t}+0.053e^{-j0.42}e^{j3\pi t}}_{0.11\cos(3\pi t-0.42)}\end{aligned}</div><div class="result M f" style="font-size:38px;margin:2px 0 0">y(t)\approx1+0.30\cos(\pi t-1.26)+0.16\cos(2\pi t-2.98)+0.11\cos(3\pi t-0.42)</div><p class="ann f" style="font-size:30px;margin:16px 0 0 0px">phases in radians: <span class="m">1.26\approx72^{\circ}</span>, <span class="m">2.98\approx171^{\circ}</span>, <span class="m">0.42\approx24^{\circ}</span>; the last amplitude is <span class="m">2\times0.053\approx0.11</span></p>
+ </div>
+ <aside>Notes pp.69–70.</aside>
+</section>
+
+<section class="slide" data-p="70">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Fourier Series and LTI Systems</p></div><h2>Low-pass: input and output signals</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <svg id="f-lp-x" width="1664" height="270" viewBox="0 0 1664 270" aria-label="input x(t), period 2, ranging from about -1.64 to 2.53" style="display:block;flex:none;margin-top:0px"></svg><svg id="f-lp-y" width="1664" height="270" viewBox="0 0 1664 270" aria-label="output y(t), period 2, ranging from about 0.61 to 1.42" style="display:block;flex:none;margin-top:16px"></svg><div class="M f" style="font-size:42px;margin:14px 0 0">\sum_k|a_k|^2=2.5,\qquad\sum_k|b_k|^2\approx1.06</div>
+ </div>
+ <aside>Notes p.70. The two sums are the average powers (Parseval).</aside>
+</section>
+
+<section class="slide tint" data-p="70">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Fourier Series and LTI Systems</p></div><h2>Home exercise: CT high-pass filter</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">HOME EXERCISE</p></div><div class="ctl" style="display:block;margin:0"><p class="gx">Re-solve the previous example with <span class="m">H(j\omega)=\dfrac{j\omega}{1+j\omega}</span>.</p><p class="q on"><b>Step 1.</b> Frequency response.</p><p class="q"><b>Steps 2–3.</b> <span class="m">a_k</span> and <span class="m">b_k</span>.</p><p class="q"><b>Step 4.</b> <span class="m">y(t)</span>.</p></div></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>STEP 1</p></div>
+   <svg id="f-rc-hp" width="640" height="210" viewBox="0 0 640 210" aria-label="RC high-pass circuit: series capacitor, resistor to ground, output across the resistor" style="display:block;flex:none;margin-top:0px"></svg><div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:42px;margin:0px 0 0">\frac{V_o(s)}{V_i(s)}=\frac{s}{s+1/RC}\ \ \xrightarrow{RC=1,\ s=j\omega}\ \ \frac{j\omega}{1+j\omega}</div><div class="M" style="font-size:44px;margin:10px 0 0">\R{|H(j\omega)|=\frac{|\omega|}{\sqrt{1+\omega^2}}}</div></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:44px;margin:0px 0 0">\R{\angle H(j\omega)=\pm\tfrac{\pi}{2}-\tan^{-1}\omega}</div><p class="ann" style="margin-top:6px"><span class="m">+</span> for <span class="m">\omega&gt;0</span>, <span class="m">-</span> for <span class="m">\omega&lt;0</span></p></div></div></div>
+  </div>
+ </div>
+ <aside>Notes p.70.</aside>
+</section>
+
+<section class="slide" data-p="70">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Fourier Series and LTI Systems</p></div><h2>High-pass: magnitude and phase</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:0px;align-items:stretch"><svg id="f-hp-m" width="816" height="560" viewBox="0 0 816 560" aria-label="magnitude of j omega/(1+j omega): 0 at zero, rising toward 1" style="display:block;flex:none;margin-top:0px"></svg><svg id="f-hp-p" width="816" height="560" viewBox="0 0 816 560" aria-label="phase of j omega/(1+j omega): jumps from minus pi/2 to pi/2 at zero" style="display:block;flex:none;margin-top:0px"></svg></div><div class="result M f" style="font-size:44px;margin:20px 0 0">H(0)=0,\quad|H(j\omega)|\to1\ \text{as}\ |\omega|\to\infty:\ \text{a high-pass filter}</div>
+ </div>
+ <aside>Notes p.70.</aside>
+</section>
+
+<section class="slide" data-p="71">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Fourier Series and LTI Systems</p></div><h2>High-pass: input and output spectra</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:0px;align-items:stretch"><svg id="f-hpa-m" width="816" height="320" viewBox="0 0 816 320" aria-label="magnitude of a_k" style="display:block;flex:none;margin-top:0px"></svg><svg id="f-hpa-p" width="816" height="320" viewBox="0 0 816 320" aria-label="phase of a_k" style="display:block;flex:none;margin-top:0px"></svg><svg id="f-hpb-m" width="816" height="320" viewBox="0 0 816 320" aria-label="magnitude of b_k: 0 at k=0, 0.48, 0.49, 0.50" style="display:block;flex:none;margin-top:0px"></svg><svg id="f-hpb-p" width="816" height="320" viewBox="0 0 816 320" aria-label="phase of b_k" style="display:block;flex:none;margin-top:0px"></svg></div><p class="lead f" style="font-size:36px;margin:10px 0 0 0px">The DC term is removed; the harmonics pass with nearly their full size.</p>
+ </div>
+ <aside>Notes p.71.</aside>
+</section>
+
+<section class="slide" data-p="71">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Fourier Series and LTI Systems</p></div><h2>High-pass: the output signal</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div class="ctl" style="display:flex;flex-direction:column;align-items:stretch;margin:0;width:100%;gap:0"><p class="lead" style="font-size:40px;margin:0px 0 0 0px">Pair the terms <span class="m">k</span> and <span class="m">-k</span>, for example at <span class="m">k=\pm2</span>:</p><div class="M" style="font-size:44px;margin:14px 0 0">0.494e^{j1.41}e^{-j2\pi t}+0.494e^{-j1.41}e^{j2\pi t}\approx0.99\cos(2\pi t-1.41)</div></div><div class="result M f" style="font-size:42px;margin:16px 0 0">y(t)\approx0.95\cos(\pi t+0.31)+0.99\cos(2\pi t-1.41)+0.99\cos(3\pi t+1.15)</div><svg id="f-hp-x" width="1664" height="210" viewBox="0 0 1664 210" aria-label="input x(t), period 2" style="display:block;flex:none;margin-top:14px"></svg><svg id="f-hp-y" width="1664" height="230" viewBox="0 0 1664 230" aria-label="high-pass output y(t), zero mean, period 2" style="display:block;flex:none;margin-top:6px"></svg>
+ </div>
+ <aside>Notes p.71. 2 × 0.494 = 0.988 ≈ 0.99.</aside>
+</section>
+
+<section class="slide tint" data-p="71">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Fourier Series and LTI Systems</p></div><h2>DT high-pass filter</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div><div class="ctl" style="display:block;margin:0"><p class="gx"><span class="m">x[n]=\sum_{k=-\infty}^{\infty}\delta[n-4k]</span> drives <span class="m">h[n]=0.5\,\delta[n]-0.5\,\delta[n-1]</span>. Find <span class="m">y[n]</span>.</p><p class="q on"><b>Step 1.</b> Frequency response.</p><p class="q"><b>Step 2.</b> Coefficients of <span class="m">x[n]</span>.</p><p class="q"><b>Step 3.</b> Coefficients of <span class="m">y[n]</span>.</p><p class="q"><b>Step 4.</b> <span class="m">y[n]</span>.</p></div></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>STEP 1</p></div>
+   <svg id="f-h-hp" width="640" height="250" viewBox="0 0 640 250" aria-label="impulse response: 0.5 at n=0 and minus 0.5 at n=1" style="display:block;flex:none;margin-top:0px"></svg><div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:36px;margin:0px 0 0">H(e^{j\omega})=h[0]e^{-j\omega0}+h[1]e^{-j\omega1}=\R{0.5\,(1-e^{-j\omega})}</div><div class="M" style="font-size:34px;margin:10px 0 0">0.5-0.5\cos\omega+j0.5\sin\omega=j\,e^{-j\omega/2}\sin(\omega/2)</div></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:44px;margin:0px 0 0">\R{|H(e^{j\omega})|=|\sin(\omega/2)|}</div><p class="ann" style="margin-top:6px">zero at <span class="m">\omega=0</span>, one at <span class="m">\omega=\pm\pi</span></p></div></div></div>
+  </div>
+ </div>
+ <aside>Notes p.71.</aside>
+</section>
+
+<section class="slide" data-p="72">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Fourier Series and LTI Systems</p></div><h2>DT high-pass: magnitude and phase</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:0px;align-items:stretch"><svg id="f-dhp-m" width="816" height="560" viewBox="0 0 816 560" aria-label="magnitude of 0.5(1 - exp(-j omega)) on -pi to pi: 0 at zero, 1 at plus minus pi" style="display:block;flex:none;margin-top:0px"></svg><svg id="f-dhp-p" width="816" height="560" viewBox="0 0 816 560" aria-label="phase of the DT high-pass filter" style="display:block;flex:none;margin-top:0px"></svg></div><div class="M f" style="font-size:40px;margin:20px 0 0">\angle H(e^{j\omega})=\pm\tfrac{\pi}{2}-\tfrac{\omega}{2},\quad+\text{ for }0&lt;\omega\le\pi,\ -\text{ for }-\pi\le\omega&lt;0</div>
+ </div>
+ <aside>Notes p.72.</aside>
+</section>
+
+<section class="slide tint" data-p="72">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Fourier Series and LTI Systems</p></div><h2>DT high-pass: the input coefficients</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div><div class="ctl" style="display:block;margin:0"><p class="gx"><span class="m">x[n]</span> is a periodic impulse train with period <span class="m">N_0=4</span>, so <span class="m">\omega_0=\pi/2</span>.</p><p class="q"><b>Step 1.</b> Frequency response.</p><p class="q on"><b>Step 2.</b> Coefficients of <span class="m">x[n]</span>.</p><p class="q"><b>Step 3.</b> Coefficients of <span class="m">y[n]</span>.</p><p class="q"><b>Step 4.</b> <span class="m">y[n]</span>.</p></div></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>STEP 2</p></div>
+   <svg id="f-dimp" width="640" height="200" viewBox="0 0 640 200" aria-label="periodic impulse train with period 4" style="display:block;flex:none;margin-top:0px"></svg><div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:40px;margin:0px 0 0">a_k=\frac14\sum_{n=0}^{3}x[n]\,e^{-jk(\pi/2)n}</div><div class="M" style="font-size:40px;margin:10px 0 0">=\frac14\,x[0]\,e^{-jk(\pi/2)0}</div><p class="ann" style="margin-top:6px">only <span class="m">n=0</span> is nonzero in one period</p></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="M" style="font-size:40px;margin:0px 0 0">\R{a_k=\frac14\quad\text{for all }k,\qquad a_k=a_{k+4}}</div></div></div>
+  </div>
+ </div>
+ <aside>Notes p.72.</aside>
+</section>
+
+<section class="slide tint" data-p="72">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Fourier Series and LTI Systems</p></div><h2>DT high-pass: the output coefficients</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div><div class="ctl" style="display:block;margin:0"><p class="gx"><span class="m">a_k=\tfrac14</span> and <span class="m">b_k=a_k\,H(e^{jk\pi/2})</span>, with <span class="m">b_k=b_{k+4}</span>. Take one period, <span class="m">k=-1,0,1,2</span>.</p><p class="q"><b>Step 1.</b> Frequency response.</p><p class="q"><b>Step 2.</b> Coefficients of <span class="m">x[n]</span>.</p><p class="q on"><b>Step 3.</b> Coefficients of <span class="m">y[n]</span>.</p><p class="q"><b>Step 4.</b> <span class="m">y[n]</span>.</p></div></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>STEP 3</p></div>
+   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:38px;margin:0px 0 0">b_{-1}=\tfrac14\cdot\tfrac12\big(1-e^{j\pi/2}\big)=\tfrac18(1-j)\approx0.18\,e^{-j\pi/4}</div><div class="M" style="font-size:44px;margin:10px 0 0">b_0=\tfrac14H(e^{j0})=0</div></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:44px;margin:0px 0 0">b_1=\tfrac18(1+j)\approx0.18\,e^{j\pi/4}</div><div class="M" style="font-size:44px;margin:10px 0 0">b_2=\tfrac14H(e^{j\pi})=\tfrac14</div></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">3</span><div><div class="M" style="font-size:44px;margin:0px 0 0">\R{b_{-1}=b_3}</div><p class="ann" style="margin-top:6px">a check of the periodicity</p></div></div>
+  </div>
+ </div>
+ <aside>Notes p.72.</aside>
+</section>
+
+<section class="slide" data-p="72">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Fourier Series and LTI Systems</p></div><h2>DT high-pass: the two spectra</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:0px;align-items:stretch"><svg id="f-dhpa-m" width="816" height="320" viewBox="0 0 816 320" aria-label="magnitude of a_k: all 0.25" style="display:block;flex:none;margin-top:0px"></svg><svg id="f-dhpa-p" width="816" height="320" viewBox="0 0 816 320" aria-label="phase of a_k: all zero" style="display:block;flex:none;margin-top:0px"></svg><svg id="f-dhpb-m" width="816" height="320" viewBox="0 0 816 320" aria-label="magnitude of b_k: 0.18, 0, 0.18, 0.25" style="display:block;flex:none;margin-top:0px"></svg><svg id="f-dhpb-p" width="816" height="320" viewBox="0 0 816 320" aria-label="phase of b_k: minus pi/4, pi/4 and 0" style="display:block;flex:none;margin-top:0px"></svg></div><p class="ann" style="font-size:32px;margin:10px 0 0 0px">one period, <span class="m">k=-1,\dots,2</span>; where <span class="m">b_k=0</span> the phase has no meaning</p>
+ </div>
+ <aside>Notes p.72.</aside>
+</section>
+
+<section class="slide" data-p="73">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Fourier Series and LTI Systems</p></div><h2>DT high-pass: the output</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div class="M" style="font-size:42px;margin:0px 0 0">y[n]=\sum_{k=\langle4\rangle}b_k\,e^{jk\omega_0n}=b_{-1}e^{-j\pi n/2}+b_0+b_1e^{j\pi n/2}+b_2e^{j\pi n}</div><div class="M f" style="font-size:42px;margin:20px 0 0">y[n]=\tfrac{\sqrt2}{8}e^{-j\pi/4}e^{-j\pi n/2}+0+\tfrac{\sqrt2}{8}e^{j\pi/4}e^{j\pi n/2}+0.25\,(-1)^n</div><div class="result M f" style="font-size:42px;margin:20px 0 0">y[n]=\tfrac{\sqrt2}{4}\cos\!\Big(\frac{\pi}{2}n+\frac{\pi}{4}\Big)+0.25\,(-1)^n,\qquad\tfrac{\sqrt2}{4}\approx0.354</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:30px;align-items:stretch"><svg id="f-dhp-x" width="816" height="320" viewBox="0 0 816 320" aria-label="input: impulse train of period 4" style="display:block;flex:none;margin-top:0px"></svg><svg id="f-dhp-y" width="816" height="320" viewBox="0 0 816 320" aria-label="output: 0.5 at n=0, minus 0.5 at n=1, zero at n=2 and 3, period 4" style="display:block;flex:none;margin-top:0px"></svg></div>
+ </div>
+ <aside>Notes p.73. Check: y[n] = 0.5x[n] − 0.5x[n−1].</aside>
+</section>
+
+<section class="slide tint" data-p="73–74">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Fourier Series and LTI Systems</p></div><h2>Home exercise: DT low-pass filter</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">HOME EXERCISE</p></div><div class="ctl" style="display:block;margin:0"><p class="gx">Re-solve the previous example with <span class="m">h[n]=0.5\,\delta[n]+0.5\,\delta[n-1]</span>.</p><p class="q on"><b>Step 1.</b> Frequency response.</p><p class="q on"><b>Steps 2–3.</b> <span class="m">a_k</span> and <span class="m">b_k</span>.</p><p class="q"><b>Step 4.</b> <span class="m">y[n]</span>.</p></div></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>STEPS 1–3</p></div>
+   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:44px;margin:0px 0 0">H(e^{j\omega})=0.5\,(1+e^{-j\omega})=e^{-j\omega/2}\cos(\omega/2)</div><div class="M" style="font-size:44px;margin:10px 0 0">a_k=\tfrac14\ \ \text{for all }k</div><p class="ann" style="margin-top:6px">the input has not changed</p></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:44px;margin:0px 0 0">b_0=\tfrac14,\qquad b_2=0</div><div class="M" style="font-size:44px;margin:10px 0 0">b_1=\tfrac18(1-j)\approx0.18\,e^{-j\pi/4}</div></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">3</span><div><div class="M" style="font-size:44px;margin:0px 0 0">b_{-1}=\tfrac18(1+j)\approx0.18\,e^{j\pi/4}</div></div></div>
+  </div>
+ </div>
+ <aside>Notes pp.73–74.</aside>
+</section>
+
+<section class="slide" data-p="74">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Fourier Series and LTI Systems</p></div><h2>DT low-pass: magnitude and phase</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:0px;align-items:stretch"><svg id="f-dlp-m" width="816" height="560" viewBox="0 0 816 560" aria-label="magnitude cos(omega/2): 1 at zero, 0 at plus minus pi" style="display:block;flex:none;margin-top:0px"></svg><svg id="f-dlp-p" width="816" height="560" viewBox="0 0 816 560" aria-label="phase minus omega over 2" style="display:block;flex:none;margin-top:0px"></svg></div><div class="result M f" style="font-size:42px;margin:20px 0 0">|H(e^{j\omega})|=\cos(\omega/2),\quad\angle H(e^{j\omega})=-\omega/2\quad(|\omega|&lt;\pi)</div>
+ </div>
+ <aside>Notes p.74.</aside>
+</section>
+
+<section class="slide" data-p="74">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Fourier Series and LTI Systems</p></div><h2>DT low-pass: the input</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:0px;align-items:stretch"><svg id="f-dlpa-m" width="816" height="340" viewBox="0 0 816 340" aria-label="magnitude of a_k: all 0.25" style="display:block;flex:none;margin-top:0px"></svg><svg id="f-dlpa-p" width="816" height="340" viewBox="0 0 816 340" aria-label="phase of a_k: all zero" style="display:block;flex:none;margin-top:0px"></svg></div><svg id="f-dlp-x" width="1664" height="320" viewBox="0 0 1664 320" aria-label="input: impulse train of period 4" style="display:block;flex:none;margin-top:30px"></svg>
+ </div>
+ <aside>Notes p.74.</aside>
+</section>
+
+<section class="slide" data-p="74">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Fourier Series and LTI Systems</p></div><h2>DT low-pass: spectra and output</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:0px;align-items:stretch"><svg id="f-dlpb-m" width="816" height="320" viewBox="0 0 816 320" aria-label="magnitude of b_k: 0.18, 0.25, 0.18, 0" style="display:block;flex:none;margin-top:0px"></svg><svg id="f-dlpb-p" width="816" height="320" viewBox="0 0 816 320" aria-label="phase of b_k: pi/4, 0, minus pi/4" style="display:block;flex:none;margin-top:0px"></svg></div><div class="result M f" style="font-size:44px;margin:14px 0 0">y[n]=\tfrac14+\tfrac{\sqrt2}{4}\cos\!\Big(\frac{\pi}{2}n-\frac{\pi}{4}\Big)</div><svg id="f-dlp-y" width="1664" height="210" viewBox="0 0 1664 210" aria-label="output: 0.5 at n=0 and 1, zero at n=2 and 3, period 4" style="display:block;flex:none;margin-top:20px"></svg>
+ </div>
+ <aside>Notes p.74. Check: y[n] = 0.5x[n] + 0.5x[n−1].</aside>
+</section>
+
+<section class="slide tint" data-p="67">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Fourier Series and LTI Systems</p></div><h2>A three-point average</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div><div class="ctl" style="display:block;margin:0"><p class="gx">Let <span class="m">h[n]=\tfrac13(\delta[n]+\delta[n-1]+\delta[n-2])</span> and <span class="m">x[n]=2+\cos\tfrac{2\pi n}{3}+3(-1)^n</span>.</p><p class="q on"><b>(a)</b> Find <span class="m">H(e^{j\omega})</span> at the input frequencies.</p><p class="q on"><b>(b)</b> Find <span class="m">y[n]</span>.</p></div></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:46px;margin:0px 0 0">H(e^{j\omega})=\tfrac13\big(1+e^{-j\omega}+e^{-j2\omega}\big)</div><div class="M" style="font-size:46px;margin:10px 0 0">H(e^{j0})=1,\qquad H(e^{\pm j2\pi/3})=0</div><p class="ann" style="margin-top:6px">three equally spaced phasors add to zero</p></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:46px;margin:0px 0 0">H(e^{j\pi})=\tfrac13(1-1+1)=\tfrac13</div><div class="M" style="font-size:50px;margin:10px 0 0">\R{y[n]=2+(-1)^n}</div><p class="ann" style="margin-top:6px">the component with period 3 is removed completely</p></div></div></div>
+  </div>
+ </div>
+ <aside>Extra example, added.</aside>
+</section>
+
+<section class="slide tint" data-p="67">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Fourier Series and LTI Systems</p></div><h2>An ideal low-pass filter</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div><div class="ctl" style="display:block;margin:0"><p class="gx">The rectangular wave with <span class="m">T=4</span>, <span class="m">T_1=1</span> drives <span class="m">H(j\omega)=1</span> for <span class="m">|\omega|&lt;2\pi</span> and 0 otherwise.</p><p class="q on"><b>(a)</b> Which harmonics pass?</p><p class="q on"><b>(b)</b> Find <span class="m">y(t)</span>.</p></div></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:46px;margin:0px 0 0">\omega_0=\frac{\pi}{2},\qquad|k\omega_0|&lt;2\pi\ \Leftrightarrow\ |k|\le3</div><div class="M" style="font-size:41px;margin:10px 0 0">a_0=\tfrac12,\ \ a_{\pm1}=\tfrac1\pi,\ \ a_{\pm2}=0,\ \ a_{\pm3}=-\tfrac{1}{3\pi}</div></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:46px;margin:0px 0 0">\R{y(t)=\frac12+\frac2\pi\cos\frac{\pi t}{2}-\frac{2}{3\pi}\cos\frac{3\pi t}{2}}</div><p class="ann" style="margin-top:6px">this is the partial sum <span class="m">x_3(t)</span>: an ideal low-pass filter truncates the series</p></div></div></div>
+  </div>
+ </div>
+ <aside>Extra example, added.</aside>
+</section>
+
+<section class="slide dark" data-p="67–74">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Fourier Series and LTI Systems</p></div><h2>Summary</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:0px;align-items:stretch"><div class="card"><h3>Output coefficients</h3><div class="M" style="font-size:42px;margin:0px 0 0">b_k=a_kH(jk\omega_0),\quad b_k=a_kH(e^{jk\omega_0})</div></div><div class="card red"><h3>CT filters (<span class="m">RC=1</span>)</h3><div class="M" style="font-size:42px;margin:0px 0 0">\text{LP: }\tfrac{1}{1+j\omega},\quad\text{HP: }\tfrac{j\omega}{1+j\omega}</div></div><div class="card gold"><h3>DT filters</h3><div class="M" style="font-size:42px;margin:0px 0 0">\text{LP: }\tfrac{1+e^{-j\omega}}{2},\quad\text{HP: }\tfrac{1-e^{-j\omega}}{2}</div></div><div class="card"><h3>Same period</h3><div class="M" style="font-size:42px;margin:0px 0 0">\text{no new frequencies appear}</div></div></div>
+ </div>
+ <aside>Section summary.</aside>
+</section>

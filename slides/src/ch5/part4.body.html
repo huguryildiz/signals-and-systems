@@ -1,0 +1,138 @@
+<section class="slide" data-p="127">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>Multiplication</h2><p class="st">Property (12)</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:38px;margin:0;">Z(e^{j\omega})=\sum_nx[n]\,y[n]\,e^{-j\omega n},\qquad z[n]=x[n]y[n]</div></div></div>
+<div class="nstep f" style="margin-top:10px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0;">=\sum_n\Big(\frac1{2\pi}\int_{2\pi}X(e^{j\theta})e^{j\theta n}d\theta\Big)y[n]e^{-j\omega n}</div><p class="ann" style="margin-top:8px;font-size:30px">synthesis equation for x[n]</p></div></div>
+<div class="nstep f" style="margin-top:10px"><span class="n">3</span><div><div class="M" style="font-size:38px;margin:0;">=\frac1{2\pi}\int_{2\pi}X(e^{j\theta})\Big(\sum_ny[n]e^{-j(\omega-\theta)n}\Big)d\theta</div><p class="ann" style="margin-top:8px;font-size:30px">exchange sum and integral (x and y summable; also true for finite-energy signals)</p></div></div><div class="f"><div class="result M" style="font-size:42px;margin:0;margin-top:14px;align-self:center">x[n]\,y[n]\;\overset{\mathcal F}{\longleftrightarrow}\;\frac1{2\pi}\int_{2\pi}X(e^{j\theta})\,Y(e^{j(\omega-\theta)})\,d\theta</div></div><div class="f"><p class="ann" style="font-size:32px;margin-top:20px;text-align:center">This is the periodic convolution of X and Y. Multiplication in time is convolution in frequency.</p></div>
+ </div>
+ <aside>Notes p.127, property (12). Proof added.</aside>
+</section>
+
+<section class="slide" data-p="128">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>Product of two sinc sequences</h2><p class="st">Example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div><p class="gx" style="margin-top:0px">Let <span class="m">x[n]=\tfrac{\sin(3\pi n/4)}{\pi n}</span> and <span class="m">y[n]=\tfrac{\sin(\pi n/2)}{\pi n}</span>.</p><p class="gx" style="margin-top:10px">Determine and plot the DTFT of <span class="m">z[n]=x[n]\,y[n]</span>.</p><svg data-fig="zspec" width="560" height="330" viewBox="0 0 560 330" aria-label="Rectangular spectra X with half width 3 pi over 4 and Y with half width pi over 2" style="flex:none;display:block;margin:0 auto;margin-top:20px"></svg></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:42px;margin:0;">X(e^{j\omega})=\begin{cases}1,&amp;|\omega|\le 3\pi/4\\0,&amp;3\pi/4\lt|\omega|\le\pi\end{cases}</div></div></div>
+<div class="nstep f" style="margin-top:34px"><span class="n">2</span><div><div class="M" style="font-size:42px;margin:0;">Y(e^{j\omega})=\begin{cases}1,&amp;|\omega|\le\pi/2\\0,&amp;\pi/2\lt|\omega|\le\pi\end{cases}</div></div></div>
+<div class="nstep f" style="margin-top:34px"><span class="n">3</span><div><div class="M" style="font-size:42px;margin:0;">Z(e^{j\omega})=\frac1{2\pi}\int_{-\pi}^{\pi}X(e^{j\theta})\,Y(e^{j(\omega-\theta)})\,d\theta</div><p class="ann" style="margin-top:8px;font-size:30px">periodic convolution over one period; the values at the jumps do not matter</p></div></div>
+  </div>
+ </div>
+ <aside>Notes p.128.</aside>
+</section>
+
+<section class="slide" data-p="128">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>Convolve one period of each first</h2><p class="st">Example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:40px;margin:0;">\text{one pulse of }X\ (|\theta|\le\tfrac{3\pi}{4})\ \text{against one pulse of }Y\ (|\theta|\le\tfrac{\pi}{2})</div><p class="ann" style="margin-top:8px;font-size:30px">convolve them, then add all shifts by 2πk</p></div></div>
+<div class="nstep f" style="margin-top:26px"><span class="n">2</span><div><div class="M" style="font-size:40px;margin:0;">\text{full overlap for }|\omega|\le\tfrac{3\pi}{4}-\tfrac{\pi}{2}=\tfrac{\pi}{4}:\quad\frac1{2\pi}\int_{-\pi/2}^{\pi/2}1\,d\theta=\R{\tfrac12}</div></div></div>
+<div class="nstep f" style="margin-top:26px"><span class="n">3</span><div><div class="M" style="font-size:40px;margin:0;">\text{no overlap for }|\omega|\ge\tfrac{3\pi}{4}+\tfrac{\pi}{2}=\tfrac{5\pi}{4}</div><p class="ann" style="margin-top:8px;font-size:30px">in between, the overlap changes linearly over an interval of length π</p></div></div><div class="f"><svg data-fig="trap" width="1660" height="270" viewBox="0 0 1660 270" aria-label="Two pulses convolve to a triangle; the two spectra overlap fully in a rectangle of width pi; trapezoid of height one half, flat between minus pi over 4 and pi over 4, zero beyond plus and minus 5 pi over 4" style="flex:none;display:block;margin:0 auto;margin-top:16px"></svg></div>
+ </div>
+ <aside>Notes p.128.</aside>
+</section>
+
+<section class="slide" data-p="129">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>Add the copies shifted by 2π</h2><p class="st">Example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<svg data-fig="overlap" width="1664" height="620" viewBox="0 0 1664 620" aria-label="Three shifted trapezoids, their overlaps between 3 pi over 4 and 5 pi over 4, and their sum" style="flex:none;display:block;margin:0 auto;"></svg>
+ </div>
+ <aside>Notes p.129. The trapezoid is wider than 2π, so neighbouring copies overlap.</aside>
+</section>
+
+<section class="slide" data-p="129">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>The value in the overlap</h2><p class="st">Example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div style="display:grid;grid-template-columns:1fr 720px;gap:40px;align-items:center"><div><div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:36px;margin:0;">\text{falling copy: }\ \frac12\cdot\frac{5\pi/4-\omega}{\pi},\qquad\tfrac{3\pi}{4}\le\omega\le\tfrac{5\pi}{4}</div><p class="ann" style="margin-top:8px;font-size:30px">similar triangles</p></div></div>
+<div class="nstep f" style="margin-top:28px"><span class="n">2</span><div><div class="M" style="font-size:36px;margin:0;">\text{rising copy: }\ \frac12\cdot\frac{\omega-3\pi/4}{\pi}</div></div></div>
+<div class="nstep f" style="margin-top:28px"><span class="n">3</span><div><div class="M" style="font-size:36px;margin:0;">\text{sum }=\frac12\cdot\frac{5\pi/4-3\pi/4}{\pi}=\R{\frac14}</div><p class="ann" style="margin-top:8px;font-size:30px">constant over the whole overlap</p></div></div>
+<div class="nstep f" style="margin-top:28px"><span class="n">4</span><div><div class="M" style="font-size:36px;margin:0;">\text{for example at }\omega=\pi:\ \tfrac18+\tfrac18=\tfrac14</div></div></div></div><svg data-fig="simtri" width="720" height="380" viewBox="0 0 720 380" aria-label="Similar triangles: a ramp of height one half over a length pi has height one quarter at distance pi over 2 and one eighth at distance pi over 4 from its end" style="flex:none;display:block;margin:0 auto;"></svg></div>
+ </div>
+ <aside>Notes p.129. In the drawing: a = 1/4 at distance π/2 and b = 1/8 at distance π/4 from the end of the ramp.</aside>
+</section>
+
+<section class="slide" data-p="129">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>The result on one period</h2><p class="st">Example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div class="result M" style="font-size:42px;margin:0;align-self:center">Z(e^{j\omega})=\begin{cases}\tfrac12,&amp;|\omega|\le\pi/4\\[4pt] \tfrac12-\dfrac{|\omega|-\pi/4}{2\pi},&amp;\pi/4\lt|\omega|\le3\pi/4\\[8pt] \tfrac14,&amp;3\pi/4\lt|\omega|\le\pi\end{cases}</div><div class="f"><svg data-fig="zfinal" width="1400" height="250" viewBox="0 0 1400 250" aria-label="Final periodic spectrum: one half near zero, falling to one quarter at 3 pi over 4, flat at one quarter around pi" style="flex:none;display:block;margin:0 auto;margin-top:20px"></svg></div><div class="f"><p class="ann" style="font-size:30px;margin-top:14px;text-align:center">Check: <span class="m">z[0]=\frac1{2\pi}\int_{2\pi}Z\,d\omega=\tfrac38=x[0]\,y[0]=\tfrac34\cdot\tfrac12</span></p></div>
+ </div>
+ <aside>Notes p.129.</aside>
+</section>
+
+<section class="slide" data-p="130">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>Square of a sinc sequence</h2><p class="st">Home exercise</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">HOME EXERCISE</p></div><p class="gx" style="margin-top:0px">Let <span class="m">x[n]=y[n]=\tfrac{\sin(\pi n/2)}{\pi n}</span>. Determine and plot the DTFT of <span class="m">z[n]=x[n]y[n]</span>.</p></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:42px;margin:0;">X=Y=1\text{ for }|\omega|\le\tfrac{\pi}{2}</div><p class="ann" style="margin-top:8px;font-size:30px">values at the jumps do not change z[n] or Z</p></div></div>
+<div class="nstep f" style="margin-top:26px"><span class="n">2</span><div><div class="M" style="font-size:42px;margin:0;">\text{two width-}\pi\text{ pulses convolve to a triangle}</div></div></div>
+<div class="nstep f" style="margin-top:26px"><span class="n">3</span><div><div class="M" style="font-size:42px;margin:0;">Z(0)=\frac1{2\pi}\cdot\pi=\tfrac12</div></div></div>
+<div class="nstep f" style="margin-top:26px"><span class="n">4</span><div><div class="result M" style="font-size:44px;margin:0">Z(e^{j\omega})=\dfrac12\Big(1-\dfrac{|\omega|}{\pi}\Big),\quad|\omega|\le\pi</div><p class="ann" style="margin-top:8px;font-size:30px">the triangle just fills one period: no overlap</p></div></div>
+  </div>
+ </div>
+ <aside>Notes p.130, home exercise.</aside>
+</section>
+
+<section class="slide" data-p="130">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>Square of a sinc sequence: plots</h2><p class="st">Home exercise</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<svg data-fig="tri" width="1664" height="660" viewBox="0 0 1664 660" aria-label="x, y and z = x y with their spectra: two rectangles and a periodic triangle" style="flex:none;display:block;margin:0 auto;"></svg>
+ </div>
+ <aside>Notes p.130.</aside>
+</section>
+
+<section class="slide" data-p="130">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>Sinc times cosine</h2><p class="st">Home exercise</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">HOME EXERCISE</p></div><p class="gx" style="margin-top:0px">Let <span class="m">x[n]=\tfrac{\sin(\pi n/4)}{\pi n}</span> and <span class="m">y[n]=\cos(\pi n/3)</span>. Determine and plot the DTFT of <span class="m">z[n]=x[n]y[n]</span>.</p></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:36px;margin:0;">Y(e^{j\omega})=\pi\,\delta(\omega-\tfrac{\pi}{3})+\pi\,\delta(\omega+\tfrac{\pi}{3}),\quad|\omega|\le\pi</div></div></div>
+<div class="nstep f" style="margin-top:22px"><span class="n">2</span><div><div class="M" style="font-size:36px;margin:0;">Z=\frac1{2\pi}X*Y=\tfrac12X(e^{j(\omega-\pi/3)})+\tfrac12X(e^{j(\omega+\pi/3)})</div><p class="ann" style="margin-top:8px;font-size:30px">convolution with an impulse shifts X</p></div></div>
+<div class="nstep f" style="margin-top:22px"><span class="n">3</span><div><div class="M" style="font-size:36px;margin:0;">\text{band edges: }\tfrac{\pi}{3}-\tfrac{\pi}{4}=\tfrac{\pi}{12},\qquad\tfrac{\pi}{3}+\tfrac{\pi}{4}=\tfrac{7\pi}{12}</div></div></div>
+<div class="nstep f" style="margin-top:22px"><span class="n">4</span><div><div class="result M" style="font-size:44px;margin:0">Z=\tfrac12\ \text{ for }\ \tfrac{\pi}{12}\lt|\omega|\lt\tfrac{7\pi}{12}</div><p class="ann" style="margin-top:8px;font-size:30px">zero elsewhere in [−π, π]; 1/4 at the jumps, which changes no sample</p></div></div>
+  </div>
+ </div>
+ <aside>Notes p.130, home exercise.</aside>
+</section>
+
+<section class="slide" data-p="130">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>Sinc times cosine: plots</h2><p class="st">Home exercise</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<svg data-fig="mod" width="1664" height="660" viewBox="0 0 1664 660" aria-label="x, cosine and their product with spectra: rectangle, impulse pair and two shifted half height rectangles" style="flex:none;display:block;margin:0 auto;"></svg>
+ </div>
+ <aside>Notes p.130.</aside>
+</section>
+
+<section class="slide tint" data-p="130">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>Shift and scale</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div><p class="gx" style="margin-top:0px">Find the DTFT of <span class="m">x[n]=(1/2)^n u[n-3]</span>.</p></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:46px;margin:0;">x[n]=\big(\tfrac12\big)^3\,\big(\tfrac12\big)^{n-3}u[n-3]</div><p class="ann" style="margin-top:8px;font-size:30px">write it as a shifted basic signal</p></div></div>
+<div class="nstep f" style="margin-top:40px"><span class="n">2</span><div><div class="M" style="font-size:46px;margin:0;">\R{X(e^{j\omega})=\frac{\tfrac18\,e^{-j3\omega}}{1-\tfrac12e^{-j\omega}}}</div><p class="ann" style="margin-top:8px;font-size:30px">linearity and time shift with n₀ = 3</p></div></div>
+<div class="nstep f" style="margin-top:40px"><span class="n">3</span><div><div class="M" style="font-size:46px;margin:0;">X(e^{j0})=\tfrac14=\sum_{n=3}^{\infty}\big(\tfrac12\big)^n\ \checkmark</div><p class="ann" style="margin-top:8px;font-size:30px">check at ω = 0</p></div></div>
+  </div>
+ </div>
+ <aside>Extra example.</aside>
+</section>
+
+<section class="slide tint" data-p="130">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>Energy by Parseval</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div><p class="gx" style="margin-top:0px">Find <span class="m">E=\sum_n\big(\tfrac{\sin(\pi n/2)}{\pi n}\big)^2</span>.</p></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:46px;margin:0;">x[n]\leftrightarrow X=1\text{ for }|\omega|\le\pi/2</div><p class="ann" style="margin-top:8px;font-size:30px">the two jump points do not change the integral</p></div></div>
+<div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="M" style="font-size:46px;margin:0;">E=\frac1{2\pi}\int_{-\pi/2}^{\pi/2}1\,d\omega</div><p class="ann" style="margin-top:8px;font-size:30px">Parseval</p></div></div>
+<div class="nstep f" style="margin-top:30px"><span class="n">3</span><div><div class="M" style="font-size:46px;margin:0;">\R{E=\tfrac12}</div><p class="ann" style="margin-top:8px;font-size:30px">no infinite sum has to be evaluated</p></div></div>
+<div class="nstep f" style="margin-top:30px"><span class="n">4</span><div><div class="M" style="font-size:46px;margin:0;">\text{the same value: }\ x[0]=\tfrac12</div><p class="ann" style="margin-top:8px;font-size:30px">for an ideal low-pass the energy is W/π</p></div></div>
+  </div>
+ </div>
+ <aside>Extra example.</aside>
+</section>
+
+<section class="slide dark" data-p="123–130">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>Summary</h2><p class="st">Properties that do most of the work</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px"><div class="card"><h3>Shifts</h3><div class="M" style="font-size:36px;margin:0;">x[n-n_0]\leftrightarrow e^{-j\omega n_0}X</div><div class="M" style="font-size:36px;margin:0;margin-top:14px">e^{j\omega_0n}x[n]\leftrightarrow X(e^{j(\omega-\omega_0)})</div></div><div class="card"><h3>Convolution and product</h3><div class="M" style="font-size:36px;margin:0;">x*h\leftrightarrow XH</div><div class="M" style="font-size:34px;margin:0;margin-top:14px">xy\leftrightarrow\tfrac1{2\pi}\int_{2\pi}X(e^{j\theta})Y(e^{j(\omega-\theta)})d\theta</div></div><div class="card"><h3>Derivative and difference</h3><div class="M" style="font-size:36px;margin:0;">n\,x[n]\leftrightarrow j\,\tfrac{dX}{d\omega}</div><div class="M" style="font-size:36px;margin:0;margin-top:14px">x[n]-x[n-1]\leftrightarrow(1-e^{-j\omega})X</div></div><div class="card"><h3>Parseval</h3><div class="M" style="font-size:38px;margin:0;">\sum_n|x[n]|^2=\tfrac1{2\pi}\int_{2\pi}|X|^2d\omega</div></div></div>
+ </div>
+ <aside>Summary of Section 3.</aside>
+</section>

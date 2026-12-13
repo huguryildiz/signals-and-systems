@@ -1,0 +1,197 @@
+<section class="slide dark" data-p="56–61">
+ <div class="hd"><p class="eb" style="display:none">Discrete-Time Fourier Series</p></div>
+ <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
+  <div>
+   <p class="op-eb">CHAPTER 3 &nbsp;•&nbsp; Fourier Series Representation of Periodic Signals</p>
+   <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
+   <p class="op-n">Section 3</p>
+   <p class="op-t" style="margin-top:20px;font-size:108px">Discrete-Time Fourier Series</p>
+   <div class="gvs" style="margin-top:44px"><span class="gv">Finite sums</span><span class="gv">Periodic coefficients</span><span class="gv">Rectangular wave</span><span class="gv">Exact reconstruction</span></div>
+  </div>
+  <p class="bignum">3</p>
+ </div>
+ <aside>Notes pp.56–61.</aside>
+</section>
+
+<section class="slide" data-p="56">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Discrete-Time Fourier Series</p></div><h2>Discrete-time Fourier series</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div class="ctl" style="display:flex;flex-direction:column;align-items:stretch;margin:0;width:100%;gap:0"><p class="lead" style="font-size:40px;margin:0px 0 0 0px">Let <span class="m">x[n]=x[n+N]</span>: a DT signal of period <span class="m">N</span>, with <span class="m">\omega_0=2\pi/N</span>.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:40px;align-items:stretch"><div class="card"><h3>Synthesis: FS representation</h3><div class="M" style="font-size:54px;margin:10px 0 0">x[n]=\sum_{k=\langle N\rangle}a_k\,e^{jk(2\pi/N)n}</div></div><div class="card red"><h3>Analysis: FS coefficients</h3><div class="M" style="font-size:54px;margin:10px 0 0">a_k=\frac1N\sum_{n=\langle N\rangle}x[n]\,e^{-jk(2\pi/N)n}</div></div></div></div><p class="lead f" style="font-size:40px;margin:40px 0 0 0px"><span class="m">\langle N\rangle</span> means a sum over any <span class="m">N</span> consecutive integers, that is, one period.</p><p class="ann f" style="font-size:34px;margin:14px 0 0 0px">both sums are finite: there are no convergence questions</p>
+ </div>
+ <aside>Notes p.56.</aside>
+</section>
+
+<section class="slide" data-p="56">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Discrete-Time Fourier Series</p></div><h2>Why the DT analysis formula holds</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div class="ctl" style="display:flex;flex-direction:column;align-items:stretch;margin:0;width:100%;gap:0"><p class="lead" style="font-size:40px;margin:0px 0 0 0px">Summed over one period, a harmonic exponential is <span class="m">N</span> or zero:</p><div class="M" style="font-size:48px;margin:24px 0 0">\sum_{n=\langle N\rangle}e^{j(k-m)(2\pi/N)n}=\begin{cases}N,&amp;k-m=0,\pm N,\pm2N,\dots\\0,&amp;\text{otherwise}\end{cases}</div><p class="ann" style="font-size:32px;margin:10px 0 0 0px">a geometric sum with ratio <span class="m">r\neq1</span> and <span class="m">r^N=1</span> vanishes</p></div><p class="lead f" style="font-size:40px;margin:30px 0 0 0px">Multiply the synthesis sum by <span class="m">e^{-jm(2\pi/N)n}</span> and sum over <span class="m">n</span>:</p><div class="M f" style="font-size:44px;margin:20px 0 0">\sum_{n=\langle N\rangle}x[n]\,e^{-jm(2\pi/N)n}=\sum_{k=\langle N\rangle}a_k\sum_{n=\langle N\rangle}e^{j(k-m)(2\pi/N)n}=N\,a_m</div>
+ </div>
+ <aside>Notes p.56.</aside>
+</section>
+
+<section class="slide" data-p="56">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Discrete-Time Fourier Series</p></div><h2>DT coefficients are periodic</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1.45fr 1fr;gap:60px;align-items:start;margin-top:0px"><div><div class="result M" style="font-size:54px;margin:0px 0 0">a_k=a_{k+N}\qquad\text{for all }k</div><p class="lead" style="font-size:40px;margin:30px 0 0 0px"><b>Proof.</b></p><div class="M f" style="font-size:44px;margin:16px 0 0">\begin{aligned}a_{k+N}&amp;=\frac1N\sum_{n=\langle N\rangle}x[n]\,e^{-j(k+N)(2\pi/N)n}\\&amp;=\frac1N\sum_{n=\langle N\rangle}x[n]\,e^{-jk(2\pi/N)n}\;\underbrace{e^{-j2\pi n}}_{\R{=1,\ n\in\mathbb{Z}}}=a_k\end{aligned}</div></div><div><div class="card red f"><h3>Not true in continuous time</h3><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:40px;margin:6px 0 0">e^{-j2\pi t}\neq1\quad\text{for general }t\in\mathbb{R}</div><div class="M" style="font-size:40px;margin:16px 0 0">t\notin\mathbb{Z}\ \Rightarrow\ e^{-j2\pi t}\neq1</div><div class="M" style="font-size:40px;margin:16px 0 0">t\in\mathbb{Z}\ \Rightarrow\ e^{-j2\pi t}=1</div></div></div></div></div>
+ </div>
+ <aside>Notes p.56.</aside>
+</section>
+
+<section class="slide tint" data-p="57">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Discrete-Time Fourier Series</p></div><h2>Two DT sinusoids: the period</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div><div class="ctl" style="display:block;margin:0"><p class="gx">Determine and plot the FS coefficients of <span class="m">x[n]=\sin\!\big(\tfrac{5\pi}{6}n\big)+\cos\!\big(\tfrac{3\pi}{4}n+\tfrac{\pi}{5}\big)</span></p><p class="q on"><b>(a)</b> Find the fundamental period.</p><p class="q"><b>(b)</b> Find the coefficients <span class="m">a_k</span>.</p><p class="q"><b>(c)</b> Plot <span class="m">x[n]</span>, <span class="m">|a_k|</span> and <span class="m">\angle a_k</span>.</p></div></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION (a)</p></div>
+   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:33px;margin:0px 0 0">\sin\tfrac{5\pi}{6}n:\quad N=\frac{2\pi}{5\pi/6}\,m=\frac{12}{5}m\ \xrightarrow{m=5}\ N=12</div><p class="ann" style="margin-top:6px"><span class="m">N</span> must be an integer; <span class="m">m</span> counts cycles</p></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:33px;margin:0px 0 0">\cos\big(\tfrac{3\pi}{4}n+\tfrac{\pi}{5}\big):\quad N=\frac{2\pi}{3\pi/4}\,m=\frac83m\ \xrightarrow{m=3}\ N=8</div><div class="M" style="font-size:48px;margin:10px 0 0">\R{N_0=\mathrm{LCM}(12,8)=24}</div></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">3</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:46px;margin:0px 0 0">\tfrac{5\pi}{6}=10\cdot\tfrac{2\pi}{24},\qquad \tfrac{3\pi}{4}=9\cdot\tfrac{2\pi}{24}</div><p class="ann" style="margin-top:6px">the two frequencies are harmonics <span class="m">k=10</span> and <span class="m">k=9</span></p></div></div></div>
+  </div>
+ </div>
+ <aside>Notes p.57.</aside>
+</section>
+
+<section class="slide tint" data-p="57">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Discrete-Time Fourier Series</p></div><h2>Two DT sinusoids: Euler expansion</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div><div class="ctl" style="display:block;margin:0"><p class="gx"><span class="m">x[n]=\sin\!\big(10\tfrac{2\pi}{24}n\big)+\cos\!\big(9\tfrac{2\pi}{24}n+\tfrac{\pi}{5}\big)</span></p><p class="q"><b>(a)</b> Find the fundamental period.</p><p class="q on"><b>(b)</b> Find the coefficients <span class="m">a_k</span>.</p><p class="q"><b>(c)</b> Plot <span class="m">x[n]</span>, <span class="m">|a_k|</span> and <span class="m">\angle a_k</span>.</p></div></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION (b)</p></div>
+   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:44px;margin:0px 0 0">\begin{aligned}x[n]&amp;=\tfrac{1}{2j}e^{j\frac{5\pi}{6}n}-\tfrac{1}{2j}e^{-j\frac{5\pi}{6}n}\\&amp;+\tfrac12e^{j\pi/5}e^{j\frac{3\pi}{4}n}+\tfrac12e^{-j\pi/5}e^{-j\frac{3\pi}{4}n}\end{aligned}</div><div class="M" style="font-size:46px;margin:10px 0 0">a_{10}=\tfrac{1}{2j},\qquad a_{-10}=-\tfrac{1}{2j}</div></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:46px;margin:0px 0 0">a_9=\tfrac12e^{j\pi/5},\qquad a_{-9}=\tfrac12e^{-j\pi/5}</div><div class="M" style="font-size:35px;margin:10px 0 0">\R{|a_{\pm9}|=|a_{\pm10}|=\tfrac12,\quad \angle a_{\pm9}=\pm\tfrac{\pi}{5},\quad \angle a_{\pm10}=\mp\tfrac{\pi}{2}}</div><p class="ann" style="margin-top:6px"><span class="m">|j|=1</span>, <span class="m">|e^{j\theta}|=1</span>, <span class="m">\angle(1/2j)=0^{\circ}-90^{\circ}=-90^{\circ}</span>; other <span class="m">a_k</span> in a period are zero</p></div></div></div>
+  </div>
+ </div>
+ <aside>Notes p.57.</aside>
+</section>
+
+<section class="slide" data-p="57">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Discrete-Time Fourier Series</p></div><h2>Signal and spectrum: period 24</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <svg id="f-dt1-x" width="1664" height="290" viewBox="0 0 1664 290" aria-label="x[n] of the two-sinusoid example, period 24" style="display:block;flex:none;margin-top:0px"></svg><div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:10px;align-items:stretch"><svg id="f-dt1-m" width="816" height="360" viewBox="0 0 816 360" aria-label="magnitude of a_k, one half at k = plus minus 9 and plus minus 10" style="display:block;flex:none;margin-top:0px"></svg><svg id="f-dt1-p" width="816" height="360" viewBox="0 0 816 360" aria-label="phase of a_k: pi/2 at -10, minus pi/5 at -9, pi/5 at 9, minus pi/2 at 10" style="display:block;flex:none;margin-top:0px"></svg></div><div class="M f" style="font-size:40px;margin:16px 0 0">a_k=a_{k+24}:\qquad a_9=a_{33}=a_{-15},\qquad a_{10}=a_{-14}=a_{34}=a_{-38}</div>
+ </div>
+ <aside>Notes p.57.</aside>
+</section>
+
+<section class="slide" data-p="58">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Discrete-Time Fourier Series</p></div><h2>DT periodic rectangular wave</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <p class="lead" style="font-size:40px;margin:0px 0 0 0px"><span class="term">Example.</span> Period <span class="m">N</span>, with <span class="m">x[n]=1</span> for <span class="m">|n|\le N_1</span> and 0 elsewhere in the period, where <span class="m">2N_1+1\le N</span>. Find and plot <span class="m">a_k</span>.</p><svg id="f-drect" width="1664" height="320" viewBox="0 0 1664 320" aria-label="DT periodic rectangular wave, ones for absolute n up to N1, period N" style="display:block;flex:none;margin-top:20px"></svg><p class="lead f" style="font-size:40px;margin:20px 0 0 0px">For <span class="m">k\neq0,\pm N,\pm2N,\dots</span>:</p><div class="M f" style="font-size:46px;margin:14px 0 0">a_k=\frac1N\sum_{n=\langle N\rangle}x[n]\,e^{-jk(2\pi/N)n}=\frac1N\sum_{n=-N_1}^{N_1}e^{-jk(2\pi/N)n}</div>
+ </div>
+ <aside>Notes p.58.</aside>
+</section>
+
+<section class="slide" data-p="58">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Discrete-Time Fourier Series</p></div><h2>Geometric sum</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="align-items:center">
+  <div class="result M" style="font-size:46px;margin:0px 0 0">\sum_{n=m}^{M}a\,r^n=\frac{a\,(r^m-r^{M+1})}{1-r},\qquad r\neq1</div><p class="lead f" style="font-size:40px;margin:20px 0 0 0px">Here <span class="m">r=e^{-jk(2\pi/N)}</span>, which differs from 1 because <span class="m">k</span> is not a multiple of <span class="m">N</span>:</p><div class="M f" style="font-size:46px;margin:12px 0 0">\sum_{n=-N_1}^{N_1}e^{-jk(2\pi/N)n}=\frac{\overbrace{e^{jk(2\pi/N)N_1}-e^{-jk(2\pi/N)(N_1+1)}}^{\text{(1)}}}{\underbrace{1-e^{-jk(2\pi/N)}}_{\text{(2)}}}</div><p class="ann f" style="font-size:32px;margin:14px 0 0 0px">next: pull the factor <span class="m">e^{-jk\pi/N}</span> out of both (1) and (2)</p>
+ </div>
+ <aside>Notes p.58.</aside>
+</section>
+
+<section class="slide" data-p="58–59">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Discrete-Time Fourier Series</p></div><h2>Numerator and denominator</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="align-items:center">
+  <p class="lead" style="font-size:40px;margin:0px 0 0 0px"><b>(1) Numerator</b></p><div class="M" style="font-size:44px;margin:16px 0 0">\begin{aligned}e^{jk\frac{2\pi}{N}N_1}-e^{-jk\frac{2\pi}{N}(N_1+1)}&amp;=e^{-jk\frac{2\pi}{2N}}\Big[e^{jk\frac{2\pi}{N}(N_1+\frac12)}-e^{-jk\frac{2\pi}{N}(N_1+\frac12)}\Big]\\[6pt]&amp;=e^{-jk\frac{2\pi}{2N}}\,2j\sin\!\Big(\frac{2\pi k}{N}\big(N_1+\tfrac12\big)\Big)\end{aligned}</div><p class="lead f" style="font-size:40px;margin:44px 0 0 0px"><b>(2) Denominator</b></p><div class="M f" style="font-size:44px;margin:16px 0 0">\begin{aligned}1-e^{-jk\frac{2\pi}{N}}&amp;=e^{-jk\frac{2\pi}{2N}}\Big[e^{jk\frac{2\pi}{2N}}-e^{-jk\frac{2\pi}{2N}}\Big]\\[6pt]&amp;=e^{-jk\frac{2\pi}{2N}}\,2j\sin\!\Big(\frac{\pi k}{N}\Big)\end{aligned}</div>
+ </div>
+ <aside>Notes p.58–59.</aside>
+</section>
+
+<section class="slide" data-p="59">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Discrete-Time Fourier Series</p></div><h2>DT rectangular wave: the coefficients</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="align-items:center">
+  <div class="ctl" style="display:flex;flex-direction:column;align-items:center;margin:0;width:100%;gap:0"><p class="lead" style="font-size:40px;margin:0px 0 0 0px">The common factors <span class="m">e^{-jk\pi/N}</span> and <span class="m">2j</span> cancel in the ratio. For <span class="m">k=0,\pm N,\pm2N,\dots</span> every term of the sum is 1 (as in <span class="m">\sum_{n=-3}^{3}2=2(2\cdot3+1)=14</span>, constant times number of terms):</p><div class="M" style="font-size:50px;margin:24px 0 0">a_k=\frac1N\sum_{n=-N_1}^{N_1}1=\frac{2N_1+1}{N}</div></div><div class="result M f" style="font-size:48px;margin:28px 0 0">a_k=\begin{cases}\dfrac1N\,\dfrac{\sin\big(\frac{2\pi k}{N}(N_1+\frac12)\big)}{\sin(\pi k/N)},&amp;k\neq0,\pm N,\pm2N,\dots\\[16pt]\dfrac{2N_1+1}{N},&amp;k=0,\pm N,\pm2N,\dots\end{cases}</div>
+ </div>
+ <aside>Notes p.59.</aside>
+</section>
+
+<section class="slide" data-p="60">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Discrete-Time Fourier Series</p></div><h2>Spectra for N = 10, 20, 30 with N₁ = 2</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <svg id="f-dspec" width="1664" height="650" viewBox="0 0 1664 650" aria-label="a_k for N=10, 20 and 30 with N1=2; each sequence repeats with period N" style="display:block;flex:none;margin-top:0px"></svg><p class="ann" style="font-size:32px;margin:14px 0 0 0px">Each sequence repeats every <span class="m">N</span> samples. A longer period makes <span class="m">Na_k</span> sample the same envelope more densely.</p>
+ </div>
+ <aside>Notes p.60.</aside>
+</section>
+
+<section class="slide" data-p="60">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Discrete-Time Fourier Series</p></div><h2>Reconstruction: M = 1 and M = 2</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <p class="lead" style="font-size:38px;margin:0px 0 0 0px">Sum only the harmonics <span class="m">|k|\le M</span>: <span class="m">\;x_M[n]=\sum_{|k|\le M}a_k\,e^{jk(2\pi/9)n}</span>, for <span class="m">N=9</span>, <span class="m">N_1=2</span>.</p><svg id="f-drec1" width="1664" height="600" viewBox="0 0 1664 600" aria-label="DT rectangular wave with N=9 and its sums with M=1 (MSE 0.042) and M=2 (MSE 0.035)" style="display:block;flex:none;margin-top:16px"></svg>
+ </div>
+ <aside>Notes p.60. MSE averaged over one period.</aside>
+</section>
+
+<section class="slide" data-p="60">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Discrete-Time Fourier Series</p></div><h2>Reconstruction: M = 3 and M = 4</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <svg id="f-drec2" width="1664" height="560" viewBox="0 0 1664 560" aria-label="sums with M=3 (MSE 0.011) and M=4 (MSE 0, exact)" style="display:block;flex:none;margin-top:0px"></svg><p class="lead" style="font-size:38px;margin:24px 0 0 0px">With <span class="m">N=9</span>, the harmonics <span class="m">|k|\le4</span> are all nine terms of one period, so <span class="m">x_4[n]=x[n]</span> exactly: <span class="term">no Gibbs phenomenon</span> in discrete time.</p>
+ </div>
+ <aside>Notes p.60.</aside>
+</section>
+
+<section class="slide" data-p="60">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Discrete-Time Fourier Series</p></div><h2>The series of the DT rectangular wave</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="align-items:center">
+  <div class="ctl" style="display:flex;flex-direction:column;align-items:center;margin:0;width:100%;gap:0"><div class="result M" style="font-size:60px;margin:0px 0 0">x[n]=a_0+\sum_{k=1}^{N-1}a_k\,e^{jk(2\pi/N)n}</div><p class="lead" style="font-size:40px;margin:40px 0 0 0px">with</p><div class="M" style="font-size:56px;margin:24px 0 0">a_0=\frac{2N_1+1}{N},\qquad a_k=\frac1N\,\frac{\sin\big(\frac{2\pi k}{N}(N_1+\frac12)\big)}{\sin(\pi k/N)}</div></div>
+ </div>
+ <aside>Notes p.60.</aside>
+</section>
+
+<section class="slide tint" data-p="61">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Discrete-Time Fourier Series</p></div><h2>Home exercise: DT sawtooth</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">HOME EXERCISE</p></div><div class="ctl" style="display:block;margin:0"><p class="gx">Let <span class="m">x[n]=n</span> for <span class="m">-5\le n\le5</span>, repeated with period <span class="m">N=11</span>.</p><p class="q on"><b>(a)</b> Determine and plot the FS coefficients.</p><p class="q"><b>(b)</b> Plot the FS representation of <span class="m">x[n]</span> (with MATLAB).</p></div></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION (a)</p></div>
+   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:40px;margin:0px 0 0">a_0=\frac1{11}\sum_{n=-5}^{5}n=0</div><div class="M" style="font-size:40px;margin:10px 0 0">a_k=\frac1{11}\sum_{n=-5}^{5}n\,e^{-jk(2\pi/11)n}</div></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:40px;margin:0px 0 0">\R{a_k=-\frac{2j}{11}\sum_{n=1}^{5}n\,\sin\!\Big(\frac{2\pi kn}{11}\Big)}</div><p class="ann" style="margin-top:6px">the terms <span class="m">n</span> and <span class="m">-n</span> combine into one sine</p></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">3</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:40px;margin:0px 0 0">|a_{1}|\approx1.77,\ \ |a_2|\approx0.92,\ \ |a_3|\approx0.66</div><p class="ann" style="margin-top:6px"><span class="m">a_k</span> is purely imaginary and odd, with period 11</p></div></div></div>
+  </div>
+ </div>
+ <aside>Notes p.61.</aside>
+</section>
+
+<section class="slide" data-p="61">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Discrete-Time Fourier Series</p></div><h2>DT sawtooth: signal and spectrum</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <svg id="f-dsaw-x" width="1664" height="290" viewBox="0 0 1664 290" aria-label="DT sawtooth with period 11, values -5 to 5" style="display:block;flex:none;margin-top:0px"></svg><div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:20px;align-items:stretch"><svg id="f-dsaw-m" width="816" height="370" viewBox="0 0 816 370" aria-label="magnitude of the DT sawtooth coefficients, k from -20 to 20, period 11" style="display:block;flex:none;margin-top:0px"></svg><svg id="f-dsaw-p" width="816" height="370" viewBox="0 0 816 370" aria-label="phase of the DT sawtooth coefficients, plus or minus pi/2 no mark where the coefficient is zero" style="display:block;flex:none;margin-top:0px"></svg></div>
+ </div>
+ <aside>Notes p.61.</aside>
+</section>
+
+<section class="slide" data-p="61">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Discrete-Time Fourier Series</p></div><h2>DT sawtooth: M = 2 and M = 3</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <svg id="f-dsr1" width="1664" height="650" viewBox="0 0 1664 650" aria-label="DT sawtooth and its sums with M=2 (MSE 1.990) and M=3 (MSE 1.115)" style="display:block;flex:none;margin-top:0px"></svg>
+ </div>
+ <aside>Notes p.61.</aside>
+</section>
+
+<section class="slide" data-p="61">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Discrete-Time Fourier Series</p></div><h2>DT sawtooth: M = 4 and M = 5</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <svg id="f-dsr2" width="1664" height="560" viewBox="0 0 1664 560" aria-label="sums with M=4 (MSE 0.510) and M=5 (MSE 0, exact)" style="display:block;flex:none;margin-top:0px"></svg><p class="lead" style="font-size:38px;margin:20px 0 0 0px"><span class="m">M=5</span> uses all eleven harmonics of one period, so the signal is recovered exactly: again no Gibbs phenomenon.</p>
+ </div>
+ <aside>Notes p.61.</aside>
+</section>
+
+<section class="slide tint" data-p="56">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Discrete-Time Fourier Series</p></div><h2>Reading off DT coefficients</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div><div class="ctl" style="display:block;margin:0"><p class="gx">Let <span class="m">x[n]=1+\cos\!\big(\tfrac{\pi}{3}n\big)+2\sin\!\big(\tfrac{\pi}{2}n\big)</span>.</p><p class="q on"><b>(a)</b> Find the period <span class="m">N</span>.</p><p class="q on"><b>(b)</b> Find <span class="m">a_k</span> for one period.</p></div></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:43px;margin:0px 0 0">N_1=6,\quad N_2=4,\quad \R{N=\mathrm{LCM}(6,4)=12}</div><div class="M" style="font-size:48px;margin:10px 0 0">\tfrac{\pi}{3}=2\cdot\tfrac{2\pi}{12},\qquad\tfrac{\pi}{2}=3\cdot\tfrac{2\pi}{12}</div></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:32px;margin:0px 0 0">x[n]=1+\tfrac12\big(e^{j2\omega_0n}+e^{-j2\omega_0n}\big)+\tfrac1j\big(e^{j3\omega_0n}-e^{-j3\omega_0n}\big)</div><p class="ann" style="margin-top:6px"><span class="m">\omega_0=2\pi/12</span></p></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">3</span><div><div class="M" style="font-size:40px;margin:0px 0 0">\R{a_0=1,\ \ a_{\pm2}=\tfrac12,\ \ a_3=-j,\ \ a_{-3}=j}</div></div></div>
+  </div>
+ </div>
+ <aside>Extra example, added.</aside>
+</section>
+
+<section class="slide tint" data-p="56">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Discrete-Time Fourier Series</p></div><h2>Four samples, four coefficients</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div><div class="ctl" style="display:block;margin:0"><p class="gx"><span class="m">x[n]</span> has period 4 with <span class="m">x[0],x[1],x[2],x[3]=2,1,0,1</span>.</p><p class="q on"><b>(a)</b> Find <span class="m">a_0,a_1,a_2,a_3</span>.</p><p class="q on"><b>(b)</b> Write <span class="m">x[n]</span> as a series.</p></div></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:42px;margin:0px 0 0">a_k=\tfrac14\sum_{n=0}^{3}x[n]\,(-j)^{kn}</div><p class="ann" style="margin-top:6px"><span class="m">e^{-j2\pi/4}=-j</span></p></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:34px;margin:0px 0 0">a_0=\tfrac14(2+1+0+1)=1,\qquad a_1=\tfrac14(2-j+j)=\tfrac12</div><div class="M" style="font-size:34px;margin:10px 0 0">a_2=\tfrac14(2-1-1)=0,\qquad a_3=\tfrac14(2+j-j)=\tfrac12</div></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">3</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:42px;margin:0px 0 0">\R{x[n]=1+\tfrac12e^{j\pi n/2}+\tfrac12e^{j3\pi n/2}=1+\cos\tfrac{\pi n}{2}}</div><p class="ann" style="margin-top:6px"><span class="m">e^{j3\pi n/2}=e^{-j\pi n/2}</span></p></div></div></div>
+  </div>
+ </div>
+ <aside>Extra example, added.</aside>
+</section>
+
+<section class="slide dark" data-p="56–61">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Discrete-Time Fourier Series</p></div><h2>Summary</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:0px;align-items:stretch"><div class="card"><h3>DTFS pair</h3><div class="M" style="font-size:42px;margin:0px 0 0">\begin{gathered}x[n]=\sum_{\langle N\rangle}a_ke^{jk\omega_0n}\\a_k=\tfrac1N\sum_{\langle N\rangle}x[n]e^{-jk\omega_0n}\end{gathered}</div></div><div class="card red"><h3>Periodicity</h3><div class="M" style="font-size:42px;margin:0px 0 0">\begin{gathered}a_{k+N}=a_k\\a_{mN}=\tfrac{2N_1+1}{N}\ \text{(rect.)}\end{gathered}</div></div><div class="card gold"><h3>Rectangular wave</h3><div class="M" style="font-size:42px;margin:0px 0 0">a_k=\tfrac1N\tfrac{\sin((2\pi k/N)(N_1+1/2))}{\sin(\pi k/N)}</div></div><div class="card"><h3>Reconstruction</h3><div class="M" style="font-size:42px;margin:0px 0 0">\text{finitely many terms: exact, no Gibbs}</div></div></div>
+ </div>
+ <aside>Section summary.</aside>
+</section>

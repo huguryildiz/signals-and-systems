@@ -1,0 +1,286 @@
+<section class="slide dark" data-p="48–55">
+ <div class="hd"><p class="eb" style="display:none">Continuous-Time Fourier Series</p></div>
+ <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
+  <div>
+   <p class="op-eb">CHAPTER 3 &nbsp;•&nbsp; Fourier Series Representation of Periodic Signals</p>
+   <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
+   <p class="op-n">Section 2</p>
+   <p class="op-t" style="margin-top:20px;font-size:108px">Continuous-Time Fourier Series</p>
+   <div class="gvs" style="margin-top:44px"><span class="gv">Harmonics</span><span class="gv">Analysis and synthesis</span><span class="gv">Spectra</span><span class="gv">Partial sums</span><span class="gv">Gibbs phenomenon</span></div>
+  </div>
+  <p class="bignum">2</p>
+ </div>
+ <aside>Notes pp.48–55.</aside>
+</section>
+
+<section class="slide" data-p="48">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Continuous-Time Fourier Series</p></div><h2>Fourier series representation</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div class="ctl" style="display:flex;flex-direction:column;align-items:stretch;margin:0;width:100%;gap:0"><p class="lead" style="font-size:36px;margin:0px 0 0 0px">A <b>periodic</b> signal <span class="m">x(t)</span> can be written as a linear combination of harmonically related complex exponentials (piecewise-smooth <span class="m">x(t)</span>; at a jump the sum gives the midpoint):</p><div style="display:grid;grid-template-columns:1.6fr 1fr;gap:40px;margin-top:36px;align-items:stretch"><div class="result M" style="font-size:56px;margin:0px 0 0">x(t)=\sum_{k=-\infty}^{\infty}a_k\,e^{jk\omega_0t}</div><div class="result M" style="font-size:56px;margin:0px 0 0">\omega_0=\frac{2\pi}{T_0}</div></div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;margin-top:50px;align-items:stretch"><div class="card"><h3><span class="m">a_k</span></h3><p class="lead" style="font-size:36px;margin:0px 0 0 0px">the <span class="term">Fourier series coefficients</span></p></div><div class="card red"><h3><span class="m">\omega_0</span>, <span class="m">T_0</span></h3><p class="lead" style="font-size:36px;margin:0px 0 0 0px">fundamental frequency and fundamental period</p></div><div class="card gold"><h3><span class="m">\phi_k(t)=e^{jk\omega_0t}</span></h3><p class="lead" style="font-size:36px;margin:0px 0 0 0px">the <span class="m">k</span>th <span class="term">harmonic component</span>, at frequency <span class="m">k\omega_0</span></p></div></div></div>
+ </div>
+ <aside>Notes p.48.</aside>
+</section>
+
+<section class="slide tint" data-p="48">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Continuous-Time Fourier Series</p></div><h2>A sum of sinusoids: the period</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div><div class="ctl" style="display:block;margin:0"><p class="gx">Determine and plot the FS coefficients of <span class="m">x(t)=1+\tfrac12\cos(2\pi t)+\sin(3\pi t)</span>.</p><p class="q on"><b>(a)</b> Find the fundamental period.</p><p class="q"><b>(b)</b> Find the coefficients <span class="m">a_k</span>.</p><p class="q"><b>(c)</b> Plot <span class="m">x(t)</span>, <span class="m">|a_k|</span> and <span class="m">\angle a_k</span>.</p></div></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION (a)</p></div>
+   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:46px;margin:0px 0 0">1=\cos(0\,t):\quad \omega=0</div><p class="ann" style="margin-top:6px">every positive number is a period of a constant, so it does not restrict the LCM</p></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:38px;margin:0px 0 0">\begin{gathered}\cos(2\pi t):\ T=\frac{2\pi}{2\pi}=1\\\sin(3\pi t):\ T=\frac{2\pi}{3\pi}=\frac23\end{gathered}</div><div class="M" style="font-size:39px;margin:10px 0 0">\mathrm{LCM}\Big(1,\tfrac23\Big)=\mathrm{LCM}\Big(\tfrac33,\tfrac23\Big)=\frac{\mathrm{LCM}(3,2)}{3}=\R{2}</div><p class="ann" style="margin-top:6px">write both periods over the same denominator</p></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">3</span><div><div class="M" style="font-size:44px;margin:0px 0 0">\R{T_0=2\ \text{s},\qquad \omega_0=\frac{2\pi}{2}=\pi\ \text{rad/s}}</div></div></div>
+  </div>
+ </div>
+ <aside>Notes p.48.</aside>
+</section>
+
+<section class="slide" data-p="48">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Continuous-Time Fourier Series</p></div><h2>Why the LCM gives the period</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <p class="lead" style="font-size:38px;margin:0px 0 0 0px">A common multiple of the periods, where <b>every</b> term has completed whole periods, is a period of the sum.</p><svg id="f-lcm" width="1664" height="530" viewBox="0 0 1664 530" aria-label="a pulse train of period 2, one of height 2 and period 3, and their sum of period 6" style="display:block;flex:none;margin-top:20px"></svg><p class="lead" style="font-size:38px;margin:10px 0 0 0px">Periods 2 and 3 give <span class="m">\mathrm{LCM}(2,3)=6</span>.</p>
+ </div>
+ <aside>Notes p.48, margin sketch.</aside>
+</section>
+
+<section class="slide tint" data-p="49">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Continuous-Time Fourier Series</p></div><h2>Home exercise: LCM of fractions</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">HOME EXERCISE</p></div><div class="ctl" style="display:block;margin:0"><p class="gx">Find the least common multiple.</p><p class="q on"><b>(a)</b> <span class="m">\mathrm{LCM}(2/9,\,8/21)</span></p><p class="q on"><b>(b)</b> <span class="m">\mathrm{LCM}(2/9,\,8/21,\,7/3)</span></p></div></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:48px;margin:0px 0 0">\tfrac29=\tfrac{14}{63},\qquad \tfrac8{21}=\tfrac{24}{63}</div><p class="ann" style="margin-top:6px">same denominator first</p></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="M" style="font-size:42px;margin:0px 0 0">\mathrm{LCM}\Big(\tfrac{14}{63},\tfrac{24}{63}\Big)=\frac{\mathrm{LCM}(14,24)}{63}=\frac{168}{63}=\R{\frac83}</div><p class="ann" style="margin-top:6px">(a)</p></div></div><div class="nstep f" style="margin-top:30px"><span class="n">3</span><div><div class="M" style="font-size:48px;margin:0px 0 0">\mathrm{LCM}\Big(\tfrac83,\tfrac73\Big)=\frac{\mathrm{LCM}(8,7)}{3}=\R{\frac{56}{3}}</div><p class="ann" style="margin-top:6px">(b): group the first two numbers, then add the third</p></div></div>
+  </div>
+ </div>
+ <aside>Notes p.49.</aside>
+</section>
+
+<section class="slide tint" data-p="49">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Continuous-Time Fourier Series</p></div><h2>A sum of sinusoids: Euler expansion</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div><div class="ctl" style="display:block;margin:0"><p class="gx">Determine and plot the FS coefficients of <span class="m">x(t)=1+\tfrac12\cos(2\pi t)+\sin(3\pi t)</span>, with <span class="m">\omega_0=\pi</span>.</p><p class="q"><b>(a)</b> Find the fundamental period.</p><p class="q on"><b>(b)</b> Find the coefficients <span class="m">a_k</span>.</p><p class="q"><b>(c)</b> Plot <span class="m">x(t)</span>, <span class="m">|a_k|</span> and <span class="m">\angle a_k</span>.</p></div></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION (b)</p></div>
+   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:35px;margin:0px 0 0">x(t)=1+\tfrac12\Big[\tfrac12e^{j2\pi t}+\tfrac12e^{-j2\pi t}\Big]+\tfrac{1}{2j}\Big[e^{j3\pi t}-e^{-j3\pi t}\Big]</div><p class="ann" style="margin-top:6px"><span class="m">\sin\theta=\tfrac{1}{2j}e^{j\theta}-\tfrac{1}{2j}e^{-j\theta}</span></p></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:40px;margin:0px 0 0">\begin{aligned}x(t)=\ &amp;1\,e^{j0\pi t}+\tfrac14e^{j(2)\pi t}+\tfrac14e^{j(-2)\pi t}\\+\,&amp;\tfrac{1}{2j}e^{j(3)\pi t}-\tfrac{1}{2j}e^{j(-3)\pi t}\end{aligned}</div><p class="ann" style="margin-top:6px">match each term with <span class="m">a_ke^{jk\pi t}</span>; <span class="m">\cos2\pi t</span> is at 1 Hz, <span class="m">\sin3\pi t</span> at 1.5 Hz</p></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">3</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:40px;margin:0px 0 0">\R{a_0=1,\ \ a_2=a_{-2}=\tfrac14,\ \ a_3=\tfrac{1}{2j},\ \ a_{-3}=-\tfrac{1}{2j}}</div><p class="ann" style="margin-top:6px"><span class="m">a_k=0</span> for every other <span class="m">k</span>; <span class="m">a_0</span> is the DC term</p></div></div></div>
+  </div>
+ </div>
+ <aside>Notes p.49.</aside>
+</section>
+
+<section class="slide" data-p="49">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Continuous-Time Fourier Series</p></div><h2>Magnitude and phase of the third harmonic</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:center;margin-top:0px"><div><div class="M" style="font-size:48px;margin:0px 0 0">a_3=\frac{1}{2j}=-\frac{j}{2}=|a_3|\,e^{j\angle a_3}</div><div class="M f" style="font-size:48px;margin:36px 0 0">|a_3|=\frac{|1|}{|2j|}=\frac12</div><div class="M f" style="font-size:48px;margin:36px 0 0">\angle a_3=\angle 1-\angle(2j)=0-\frac{\pi}{2}=-\frac{\pi}{2}</div><div class="M f" style="font-size:48px;margin:36px 0 0">|a_{-3}|=\tfrac12,\qquad \angle a_{-3}=+\tfrac{\pi}{2}</div></div><div><div class="card"><h3>Two points to keep</h3><div class="ctl" style="display:block;margin:0"><p class="lead" style="font-size:36px;margin:0px 0 0 0px">A magnitude is never negative.</p><p class="lead" style="font-size:36px;margin:10px 0 0 0px">The sign of a coefficient shows up in its phase.</p><p class="lead" style="font-size:36px;margin:10px 0 0 0px">Here <span class="m">a_{-3}=a_3^{*}</span>: same magnitude, opposite phase.</p><div class="M" style="font-size:40px;margin:16px 0 0">e^{\pm j\theta}=\cos\theta\pm j\sin\theta</div><svg id="f-cplane" width="700" height="270" viewBox="0 0 700 270" aria-label="complex plane: the number 1 at angle 0 and the number 2j at angle pi/2" style="display:block;flex:none;margin-top:6px"></svg></div></div></div></div>
+ </div>
+ <aside>Notes p.49.</aside>
+</section>
+
+<section class="slide" data-p="49">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Continuous-Time Fourier Series</p></div><h2>The signal and its spectrum</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <svg id="f-ex1-x" width="1664" height="260" viewBox="0 0 1664 260" aria-label="x(t) = 1 + 0.5 cos 2 pi t + sin 3 pi t, period 2 seconds" style="display:block;flex:none;margin-top:0px"></svg><div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:30px;align-items:stretch"><svg id="f-ex1-m" width="816" height="380" viewBox="0 0 816 380" aria-label="magnitude of a_k: 1 at k=0, 1/4 at k=plus minus 2, 1/2 at k=plus minus 3" style="display:block;flex:none;margin-top:0px"></svg><svg id="f-ex1-p" width="816" height="380" viewBox="0 0 816 380" aria-label="phase of a_k: plus pi/2 at k=-3, minus pi/2 at k=3, zero for k=0 and plus minus 2, none where a_k is zero" style="display:block;flex:none;margin-top:0px"></svg></div>
+ </div>
+ <aside>Notes p.49. The spectrum is nonzero only at k = 0, ±2, ±3.</aside>
+</section>
+
+<section class="slide tint" data-p="50">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Continuous-Time Fourier Series</p></div><h2>Home exercise: phase-shifted sinusoids</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">HOME EXERCISE</p></div><div class="ctl" style="display:block;margin:0"><p class="gx">Determine and plot the FS coefficients of <span class="m">x(t)=3+5\cos\!\big(\tfrac{10\pi}{3}t+\tfrac{\pi}{4}\big)+4\sin\!\big(\tfrac{5\pi}{4}t-\tfrac{\pi}{5}\big)</span>.</p><p class="q on"><b>(a)</b> Find <span class="m">\omega_0</span>.</p><p class="q"><b>(b)</b> Find the coefficients and plot them.</p></div></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION (a)</p></div>
+   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:48px;margin:0px 0 0">T_1=\frac{2\pi}{10\pi/3}=\frac35,\qquad T_2=\frac{2\pi}{5\pi/4}=\frac85</div><div class="M" style="font-size:48px;margin:10px 0 0">T_0=\mathrm{LCM}\Big(\tfrac35,\tfrac85\Big)=\frac{\mathrm{LCM}(3,8)}{5}=\frac{24}{5}</div></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:48px;margin:0px 0 0">\R{\omega_0=\frac{2\pi}{24/5}=\frac{5\pi}{12}}</div><div class="M" style="font-size:37px;margin:10px 0 0">\frac{10\pi}{3}=k\,\frac{5\pi}{12}\Rightarrow k=8,\qquad \frac{5\pi}{4}=k\,\frac{5\pi}{12}\Rightarrow k=3</div><p class="ann" style="margin-top:6px">which harmonics the two sinusoids are</p></div></div></div>
+  </div>
+ </div>
+ <aside>Notes p.50.</aside>
+</section>
+
+<section class="slide tint" data-p="50">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Continuous-Time Fourier Series</p></div><h2>Home exercise: the coefficients</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">HOME EXERCISE</p></div><div class="ctl" style="display:block;margin:0"><p class="gx"><span class="m">x(t)=3+5\cos(8\omega_0t+\tfrac{\pi}{4})+4\sin(3\omega_0t-\tfrac{\pi}{5})</span>, <span class="m">\omega_0=\tfrac{5\pi}{12}</span>.</p><p class="q"><b>(a)</b> Find <span class="m">\omega_0</span>.</p><p class="q on"><b>(b)</b> Find the coefficients and plot them.</p></div></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION (b)</p></div>
+   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:48px;margin:0px 0 0">a_0=3</div><div class="M" style="font-size:48px;margin:10px 0 0">a_8=\tfrac52e^{j\pi/4},\qquad a_{-8}=\tfrac52e^{-j\pi/4}</div><p class="ann" style="margin-top:6px">from <span class="m">5\cos(\theta+\phi)=\tfrac52e^{j(\theta+\phi)}+\tfrac52e^{-j(\theta+\phi)}</span></p></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:48px;margin:0px 0 0">a_3=\frac{4}{2j}e^{-j\pi/5}=2e^{-j7\pi/10}</div><p class="ann" style="margin-top:6px">because <span class="m">1/j=e^{-j\pi/2}</span></p></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">3</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:48px;margin:0px 0 0">a_{-3}=a_3^{*}=2e^{+j7\pi/10}</div><div class="M" style="font-size:46px;margin:10px 0 0">\R{a_k=0\ \text{for all other}\ k}</div></div></div></div>
+  </div>
+ </div>
+ <aside>Notes p.50.</aside>
+</section>
+
+<section class="slide" data-p="50">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Continuous-Time Fourier Series</p></div><h2>Home exercise: signal and spectrum</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <svg id="f-hw1-x" width="1664" height="270" viewBox="0 0 1664 270" aria-label="x(t) of the home exercise, period 24/5" style="display:block;flex:none;margin-top:0px"></svg><div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:20px;align-items:stretch"><svg id="f-hw1-m" width="816" height="380" viewBox="0 0 816 380" aria-label="magnitude of a_k: 3 at k=0, 2 at k=plus minus 3, 2.5 at k=plus minus 8" style="display:block;flex:none;margin-top:0px"></svg><svg id="f-hw1-p" width="816" height="380" viewBox="0 0 816 380" aria-label="phase of a_k: minus pi/4 at k=-8, 7 pi/10 at k=-3, minus 7 pi/10 at k=3, pi/4 at k=8" style="display:block;flex:none;margin-top:0px"></svg></div>
+ </div>
+ <aside>Notes p.50.</aside>
+</section>
+
+<section class="slide" data-p="51">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Continuous-Time Fourier Series</p></div><h2>Continuous-time Fourier series coefficients</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div class="ctl" style="display:flex;flex-direction:column;align-items:stretch;margin:0;width:100%;gap:0"><p class="lead" style="font-size:40px;margin:0px 0 0 0px">What if <span class="m">x(t)</span> is not given as a sum of sines and cosines? <b>Theorem.</b> For a piecewise-smooth signal of period <span class="m">T</span>, with <span class="m">\omega_0=2\pi/T</span>:</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:24px;align-items:stretch"><div class="card"><h3>Analysis: spectral coefficients</h3><div class="M" style="font-size:54px;margin:10px 0 0">a_k=\frac1T\int_{T}x(t)\,e^{-jk\omega_0t}\,dt</div></div><div class="card red"><h3>Synthesis: Fourier series of <span class="m">x(t)</span></h3><div class="M" style="font-size:54px;margin:10px 0 0">x(t)=\sum_{k=-\infty}^{\infty}a_k\,e^{jk\omega_0t}</div></div></div></div><div class="result M f" style="font-size:46px;margin:22px 0 0">\text{DC term:}\qquad a_0=\frac1T\int_{T}x(t)\,dt</div><p class="ann f" style="font-size:34px;margin:16px 0 0 0px"><span class="m">\int_T</span> runs over any single period; <span class="m">a_0</span> is the average value of <span class="m">x(t)</span></p>
+ </div>
+ <aside>Notes p.51.</aside>
+</section>
+
+<section class="slide" data-p="51">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Continuous-Time Fourier Series</p></div><h2>Why the analysis formula holds</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div class="ctl" style="display:flex;flex-direction:column;align-items:stretch;margin:0;width:100%;gap:0"><p class="lead" style="font-size:40px;margin:0px 0 0 0px">Multiply the series by <span class="m">e^{-jm\omega_0t}</span> and integrate over one period (term by term):</p><div class="M" style="font-size:50px;margin:30px 0 0">\int_T x(t)\,e^{-jm\omega_0t}dt=\sum_{k}a_k\int_T e^{j(k-m)\omega_0t}dt</div></div><p class="lead f" style="font-size:40px;margin:30px 0 0 0px">Over a whole number of cycles an exponential integrates to zero:</p><div class="M f" style="font-size:50px;margin:20px 0 0">\int_T e^{j(k-m)\omega_0t}dt=\begin{cases}T,&amp;k=m\\0,&amp;k\neq m\end{cases}</div><div class="result M f" style="font-size:46px;margin:30px 0 0">\int_T x(t)\,e^{-jm\omega_0t}dt=T\,a_m\quad\Longrightarrow\quad a_m=\frac1T\int_T x(t)\,e^{-jm\omega_0t}dt</div>
+ </div>
+ <aside>Notes p.51.</aside>
+</section>
+
+<section class="slide" data-p="51">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Continuous-Time Fourier Series</p></div><h2>Periodic rectangular wave</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <p class="lead" style="font-size:40px;margin:0px 0 0 0px"><span class="term">Example.</span> Find and plot the FS coefficients of the wave of period <span class="m">T</span> that equals 1 for <span class="m">|t|&lt;T_1</span> and 0 for <span class="m">T_1&lt;|t|&lt;T/2</span>.</p><svg id="f-rect" width="1664" height="420" viewBox="0 0 1664 420" aria-label="periodic rectangular wave, one for absolute t less than T1, period T" style="display:block;flex:none;margin-top:40px"></svg><p class="lead f" style="font-size:40px;margin:20px 0 0 0px">Integrate over <span class="m">-T/2\le t\le T/2</span>, where only <span class="m">|t|&lt;T_1</span> contributes.</p><p class="ann f" style="font-size:30px;margin:10px 0 0 0px">at the jumps the series takes the midpoint value <span class="m">1/2</span></p>
+ </div>
+ <aside>Notes p.51.</aside>
+</section>
+
+<section class="slide" data-p="51">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Continuous-Time Fourier Series</p></div><h2>Rectangular wave: the nonzero harmonics</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="align-items:center">
+  <div class="M" style="font-size:46px;margin:10px 0 0">\begin{aligned}a_k&amp;=\frac1T\int_{-T/2}^{T/2}x(t)\,e^{-jk\omega_0t}dt=\frac1T\int_{-T_1}^{T_1}e^{-jk\omega_0t}dt=\frac{-1}{jk\omega_0T}\Big[e^{-jk\omega_0t}\Big]_{-T_1}^{T_1}\\[10pt]&amp;=\frac{1}{jk\omega_0T}\Big[\underbrace{e^{jk\omega_0T_1}-e^{-jk\omega_0T_1}}_{\B{2j\sin(k\omega_0T_1)}}\Big]=\frac{2}{k\omega_0T}\sin(k\omega_0T_1)\end{aligned}</div><p class="lead f" style="font-size:40px;margin:40px 0 0 0px">Since <span class="m">\omega_0=2\pi/T</span>, we have <span class="m">\omega_0T=2\pi</span>:</p><div class="result M f" style="font-size:52px;margin:24px 0 0">a_k=\frac{1}{k\pi}\sin\!\Big(2\pi k\frac{T_1}{T}\Big),\qquad k\neq0</div>
+ </div>
+ <aside>Notes p.51.</aside>
+</section>
+
+<section class="slide" data-p="52">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Continuous-Time Fourier Series</p></div><h2>Rectangular wave: DC term and the series</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="align-items:center">
+  <div class="M" style="font-size:44px;margin:0px 0 0">a_0=\frac1T\int_{-T_1}^{T_1}1\,dt=\frac{2T_1}{T}</div><div class="result M f" style="font-size:40px;margin:14px 0 0">a_k=\begin{cases}\dfrac{1}{k\pi}\sin\!\Big(2\pi k\dfrac{T_1}{T}\Big),&amp;k\neq0\\[10pt]\dfrac{2T_1}{T},&amp;k=0\end{cases}</div><p class="lead f" style="font-size:40px;margin:12px 0 0 0px">Therefore</p><div class="M f" style="font-size:42px;margin:8px 0 0">x(t)=\frac{2T_1}{T}+\sum_{\substack{k=-\infty\\k\neq0}}^{\infty}\frac{\sin(2\pi kT_1/T)}{\pi k}\,e^{jk(2\pi/T)t}</div>
+ </div>
+ <aside>Notes p.52.</aside>
+</section>
+
+<section class="slide" data-p="52">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Continuous-Time Fourier Series</p></div><h2>Spectra as the period grows: T = 4T₁, 8T₁, 16T₁</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <svg id="f-spec1" width="1664" height="650" viewBox="0 0 1664 650" aria-label="a_k for T=4T1, 8T1 and 16T1, k from -30 to 30; the main lobe widens in k as T grows" style="display:block;flex:none;margin-top:0px"></svg><p class="ann" style="font-size:30px;margin:10px 0 0 0px"><span class="m">T=4T_1</span>: <span class="m">a_0=0.5</span>, <span class="m">a_{\pm1}=1/\pi</span>, first zero at <span class="m">k=\pm2</span>. For <span class="m">8T_1</span> it is at <span class="m">k=\pm4</span>, for <span class="m">16T_1</span> at <span class="m">k=\pm8</span>.</p>
+ </div>
+ <aside>Notes p.52.</aside>
+</section>
+
+<section class="slide" data-p="52">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Continuous-Time Fourier Series</p></div><h2>Spectra as the period grows: T = 32T₁, 64T₁</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <svg id="f-spec2" width="1664" height="620" viewBox="0 0 1664 620" aria-label="a_k for T=32T1 and 64T1, k from -30 to 30" style="display:block;flex:none;margin-top:0px"></svg><p class="ann" style="font-size:32px;margin:14px 0 0 0px">A long period gives a low-frequency picture: neighbouring low harmonics are nearly equal, and each one is small.</p>
+ </div>
+ <aside>Notes p.52.</aside>
+</section>
+
+<section class="slide" data-p="52–53">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Continuous-Time Fourier Series</p></div><h2>The envelope of the coefficients</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <p class="lead" style="font-size:40px;margin:0px 0 0 0px">At <span class="m">\omega=k\omega_0</span> the coefficients satisfy <span class="m">T\,a_k=\dfrac{2\sin(k\omega_0T_1)}{k\omega_0}</span> (<span class="m">2T_1</span> at <span class="m">k=0</span>); plotted for <span class="m">T_1=1</span>:</p><svg id="f-env" width="1664" height="480" viewBox="0 0 1664 480" aria-label="T times a_k as samples of the envelope 2 sin(omega T1) / omega, for T = 4T1, 8T1, 16T1" style="display:block;flex:none;margin-top:20px"></svg><p class="lead f" style="font-size:38px;margin:16px 0 0 0px"><span class="m">T\,a_k</span> are regularly spaced <b>samples of the envelope</b> <span class="m">\dfrac{2\sin(\omega T_1)}{\omega}</span>. The spacing <span class="m">2\pi/T</span> shrinks as <span class="m">T</span> grows.</p>
+ </div>
+ <aside>Notes p.52–53.</aside>
+</section>
+
+<section class="slide" data-p="53">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Continuous-Time Fourier Series</p></div><h2>How many coefficients are enough?</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div class="ctl" style="display:flex;flex-direction:column;align-items:stretch;margin:0;width:100%;gap:0"><p class="lead" style="font-size:40px;margin:0px 0 0 0px">Keep only the harmonics up to <span class="m">N</span>:</p><div class="M" style="font-size:44px;margin:10px 0 0">x_N(t)=\sum_{k=-N}^{N}a_k\,e^{jk\omega_0t}</div><p class="lead" style="font-size:40px;margin:20px 0 0 0px"><span class="m">x_N(t)</span> approximates <span class="m">x(t)</span>, and it approaches <span class="m">x(t)</span> as <span class="m">N\to\infty</span> (at a jump it goes to the midpoint).</p><p class="lead" style="font-size:40px;margin:16px 0 0 0px">Approximation error: <span class="m">e_N(t)=x(t)-x_N(t)</span>.</p></div><p class="lead f" style="font-size:40px;margin:20px 0 0 0px">The <span class="term">mean squared error</span> is the error, squared, averaged over one period (compare <span class="m">\mathrm{Var}(X)=E[(X-\mu)^2]</span>):</p><div class="result M f" style="font-size:50px;margin:14px 0 0">\mathrm{MSE}=\frac1T\int_T|e_N(t)|^2\,dt</div>
+ </div>
+ <aside>Notes p.53.</aside>
+</section>
+
+<section class="slide" data-p="53">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Continuous-Time Fourier Series</p></div><h2>The MSE from the coefficients</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <p class="lead" style="font-size:36px;margin:0px 0 0 0px">The error holds exactly the harmonics that were left out:</p><div class="M" style="font-size:46px;margin:12px 0 0">e_N(t)=\sum_{|k|&gt;N}a_k\,e^{jk\omega_0t}</div><p class="lead f" style="font-size:40px;margin:16px 0 0 0px">By Parseval’s relation (Section 4), the average power of a series is the sum of <span class="m">|a_k|^2</span>:</p><div class="result M f" style="font-size:44px;margin:12px 0 0">\mathrm{MSE}_N=\sum_{|k|&gt;N}|a_k|^2=\frac1T\int_T|x(t)|^2dt-\sum_{k=-N}^{N}|a_k|^2</div><p class="lead f" style="font-size:40px;margin:16px 0 0 0px">For the rectangular wave with <span class="m">T=4T_1</span>: <span class="m">\mathrm{MSE}_N=\tfrac12-\sum_{|k|\le N}|a_k|^2</span>.</p>
+ </div>
+ <aside>Notes p.53.</aside>
+</section>
+
+<section class="slide" data-p="54">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Continuous-Time Fourier Series</p></div><h2>Partial sums of the rectangular wave: N = 3, 9</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <svg id="f-ps1" width="1664" height="690" viewBox="0 0 1664 690" aria-label="rectangular wave with T1=1, T=4, and its partial sums with N=3 (MSE 0.025) and N=9 (MSE 0.010)" style="display:block;flex:none;margin-top:0px"></svg>
+ </div>
+ <aside>Notes p.54. T1 = 1, T = 4.</aside>
+</section>
+
+<section class="slide" data-p="54">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Continuous-Time Fourier Series</p></div><h2>Partial sums of the rectangular wave: N = 27, 81</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <svg id="f-ps2" width="1664" height="620" viewBox="0 0 1664 620" aria-label="partial sums with N=27 (MSE 0.004) and N=81 (MSE 0.001)" style="display:block;flex:none;margin-top:0px"></svg><p class="ann" style="font-size:34px;margin:16px 0 0 0px">The MSE keeps falling, but the ripples beside each jump do not vanish.</p>
+ </div>
+ <aside>Notes p.54.</aside>
+</section>
+
+<section class="slide" data-p="54">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Continuous-Time Fourier Series</p></div><h2>The Gibbs phenomenon</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:900px 1fr;gap:50px;align-items:center;margin-top:0px"><div><svg id="f-gibbs" width="900" height="620" viewBox="0 0 900 620" aria-label="zoom near the upward jump at t=-1: partial sums N=9, 27 and 81 all overshoot by about 9 percent of the jump" style="display:block;flex:none;margin-top:0px"></svg></div><div><p class="lead" style="font-size:38px;margin:0px 0 0 0px">Near a jump, <span class="m">x_N(t)</span> overshoots. As <span class="m">N</span> grows the ripple moves toward the jump and gets narrower, but its peak does <b>not</b> vanish.</p><p class="lead f" style="font-size:38px;margin:30px 0 0 0px">Unit upward jump at <span class="m">t=0</span>, large <span class="m">N</span>:</p><div class="M f" style="font-size:40px;margin:16px 0 0">x_N(t)\approx\frac12+\frac1\pi\int_0^{(N+\frac12)\omega_0t}\frac{\sin u}{u}\,du</div><p class="lead f" style="font-size:38px;margin:24px 0 0 0px">The integral peaks at upper limit <span class="m">\pi</span>:</p><div class="result M f" style="font-size:33px;margin:12px 0 0">\text{peak}\to\frac12+\frac1\pi\int_0^{\pi}\frac{\sin u}{u}du\approx1.09</div><p class="ann f" style="font-size:32px;margin:14px 0 0 0px">an overshoot of about 9% of the jump</p></div></div>
+ </div>
+ <aside>Notes p.54.</aside>
+</section>
+
+<section class="slide tint" data-p="54">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Continuous-Time Fourier Series</p></div><h2>Home exercise: sawtooth wave</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">HOME EXERCISE</p></div><div class="ctl" style="display:block;margin:0"><p class="gx">Let <span class="m">x(t)=t</span> for <span class="m">-\tfrac12&lt;t&lt;\tfrac12</span>, repeated with period <span class="m">T=1</span>.</p><p class="q on"><b>(a)</b> Determine and plot the FS coefficients.</p><p class="q"><b>(b)</b> Plot <span class="m">x_N(t)</span> for several <span class="m">N</span> (with MATLAB) and find the MSE.</p></div></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION (a)</p></div>
+   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:40px;margin:0px 0 0">a_0=\int_{-1/2}^{1/2}t\,dt=0,\qquad \omega_0=2\pi</div><div class="M" style="font-size:40px;margin:10px 0 0">a_k=\int_{-1/2}^{1/2}t\,e^{-j2\pi kt}dt</div></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0px 0 0">=\Big[\frac{t\,e^{-j2\pi kt}}{-j2\pi k}\Big]_{-1/2}^{1/2}+\frac{1}{j2\pi k}\underbrace{\int_{-1/2}^{1/2}e^{-j2\pi kt}dt}_{=0}</div><p class="ann" style="margin-top:6px">integration by parts</p></div></div><div class="nstep f" style="margin-top:30px"><span class="n">3</span><div><div class="M" style="font-size:40px;margin:0px 0 0">\R{a_k=\frac{\cos(\pi k)}{-j2\pi k}=\frac{j(-1)^k}{2\pi k},\qquad k\neq0}</div></div></div>
+  </div>
+ </div>
+ <aside>Notes p.54.</aside>
+</section>
+
+<section class="slide" data-p="54">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Continuous-Time Fourier Series</p></div><h2>Sawtooth wave and its spectrum</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <svg id="f-saw-x" width="1664" height="240" viewBox="0 0 1664 240" aria-label="sawtooth wave of period 1 between -0.5 and 0.5" style="display:block;flex:none;margin-top:0px"></svg><p class="ann" style="font-size:28px;margin:4px 0 0 0px">in the neighbouring periods <span class="m">x(t)=t+1</span> and <span class="m">x(t)=t-1</span>; the coefficient integral may use any one period</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:20px;align-items:stretch"><svg id="f-saw-m" width="816" height="380" viewBox="0 0 816 380" aria-label="magnitude of the sawtooth coefficients, 1 over 2 pi absolute k, zero at k=0" style="display:block;flex:none;margin-top:0px"></svg><svg id="f-saw-p" width="816" height="380" viewBox="0 0 816 380" aria-label="phase of the sawtooth coefficients, alternating between plus and minus pi/2" style="display:block;flex:none;margin-top:0px"></svg></div>
+ </div>
+ <aside>Notes p.54.</aside>
+</section>
+
+<section class="slide" data-p="55">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Continuous-Time Fourier Series</p></div><h2>Sawtooth partial sums: N = 3, 9</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <svg id="f-sps1" width="1664" height="620" viewBox="0 0 1664 620" aria-label="sawtooth partial sums N=3 (MSE 0.014) and N=9 (MSE 0.005)" style="display:block;flex:none;margin-top:0px"></svg><div class="M" style="font-size:28px;margin:0px 0 0">x_N(t)=\sum_{k=1}^{N}\frac{(-1)^{k+1}}{\pi k}\sin(2\pi kt)</div>
+ </div>
+ <aside>Notes p.55.</aside>
+</section>
+
+<section class="slide" data-p="55">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Continuous-Time Fourier Series</p></div><h2>Sawtooth partial sums: N = 27, 81</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <svg id="f-sps2" width="1664" height="620" viewBox="0 0 1664 620" aria-label="sawtooth partial sums N=27 (MSE 0.002) and N=81 (MSE 0.001)" style="display:block;flex:none;margin-top:0px"></svg><p class="ann" style="font-size:34px;margin:16px 0 0 0px">The same Gibbs overshoot appears at every jump of the sawtooth.</p>
+ </div>
+ <aside>Notes p.55.</aside>
+</section>
+
+<section class="slide" data-p="55">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Continuous-Time Fourier Series</p></div><h2>Periodic impulse train (comb)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 760px;gap:50px;align-items:center;margin-top:0px"><div><p class="lead" style="font-size:38px;margin:0px 0 0 0px"><span class="term">Example.</span> Find and plot the FS coefficients of <span class="m">x(t)=\sum_{k=-\infty}^{\infty}\delta(t-kT)</span>.</p><div class="M" style="font-size:46px;margin:36px 0 0">a_k=\frac1T\int_{-T/2}^{T/2}\delta(t)\,e^{-jk\omega_0t}dt</div><p class="lead f" style="font-size:36px;margin:24px 0 0 0px">Only the impulse at <span class="m">t=0</span> lies in this period. By the sifting property,</p><div class="result M f" style="font-size:44px;margin:16px 0 0">a_k=\frac1T\,e^{-jk\omega_0\cdot0}=\frac1T\qquad\text{for every }k</div></div><div><svg id="f-comb-x" width="760" height="320" viewBox="0 0 760 320" aria-label="periodic impulse train, unit impulses at multiples of T" style="display:block;flex:none;margin-top:0px"></svg><svg id="f-comb-a" width="760" height="320" viewBox="0 0 760 320" aria-label="all coefficients of the impulse train equal 1/T" style="display:block;flex:none;margin-top:20px"></svg></div></div>
+ </div>
+ <aside>Notes p.55.</aside>
+</section>
+
+<section class="slide tint" data-p="49">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Continuous-Time Fourier Series</p></div><h2>Coefficients by inspection</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div><div class="ctl" style="display:block;margin:0"><p class="gx">Let <span class="m">x(t)=2\cos^2(2t)+\sin(6t)</span>.</p><p class="q on"><b>(a)</b> Find <span class="m">\omega_0</span>.</p><p class="q on"><b>(b)</b> Find the nonzero <span class="m">a_k</span>.</p></div></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:48px;margin:0px 0 0">x(t)=1+\cos 4t+\sin 6t</div><p class="ann" style="margin-top:6px"><span class="m">2\cos^2\theta=1+\cos2\theta</span></p></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:46px;margin:0px 0 0">T_0=\mathrm{LCM}\Big(\tfrac{\pi}{2},\tfrac{\pi}{3}\Big)=\pi,\qquad \R{\omega_0=2}</div><div class="M" style="font-size:35px;margin:10px 0 0">x(t)=1+\tfrac12e^{j2\omega_0t}+\tfrac12e^{-j2\omega_0t}+\tfrac{1}{2j}e^{j3\omega_0t}-\tfrac{1}{2j}e^{-j3\omega_0t}</div></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">3</span><div><div class="M" style="font-size:44px;margin:0px 0 0">\R{a_0=1,\ \ a_{\pm2}=\tfrac12,\ \ a_3=\tfrac{1}{2j},\ \ a_{-3}=-\tfrac{1}{2j}}</div></div></div>
+  </div>
+ </div>
+ <aside>Extra example, added.</aside>
+</section>
+
+<section class="slide tint" data-p="51">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Continuous-Time Fourier Series</p></div><h2>A pulse that is not centred</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div><div class="ctl" style="display:block;margin:0"><p class="gx">Period <span class="m">T=3</span>, with <span class="m">x(t)=1</span> for <span class="m">0\le t&lt;1</span> and <span class="m">x(t)=0</span> for <span class="m">1\le t&lt;3</span>.</p><p class="q on"><b>(a)</b> Find <span class="m">a_0</span>.</p><p class="q on"><b>(b)</b> Find <span class="m">a_k</span> for <span class="m">k\neq0</span>.</p></div></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:42px;margin:0px 0 0">a_0=\frac13\int_0^1dt=\frac13,\qquad\omega_0=\frac{2\pi}{3}</div><div class="M" style="font-size:42px;margin:10px 0 0">a_k=\frac13\int_0^1e^{-jk\omega_0t}dt=\frac{1-e^{-j2\pi k/3}}{j2\pi k}</div></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="M" style="font-size:46px;margin:0px 0 0">=\frac{e^{-j\pi k/3}\big(e^{j\pi k/3}-e^{-j\pi k/3}\big)}{j2\pi k}</div><p class="ann" style="margin-top:6px">take out half of the exponent</p></div></div><div class="nstep f" style="margin-top:30px"><span class="n">3</span><div><div class="M" style="font-size:48px;margin:0px 0 0">\R{a_k=e^{-j\pi k/3}\,\frac{\sin(\pi k/3)}{\pi k}}</div><p class="ann" style="margin-top:6px">the centred pulse, delayed by 1/2: the delay changes only the phase</p></div></div>
+  </div>
+ </div>
+ <aside>Extra example, added.</aside>
+</section>
+
+<section class="slide dark" data-p="48–55">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Continuous-Time Fourier Series</p></div><h2>Summary</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:0px;align-items:stretch"><div class="card"><h3>Synthesis and analysis</h3><div class="M" style="font-size:42px;margin:0px 0 0">\begin{gathered}x(t)=\sum_ka_ke^{jk\omega_0t}\\a_k=\tfrac1T\int_Tx(t)e^{-jk\omega_0t}dt\end{gathered}</div></div><div class="card red"><h3>Rectangular wave (<span class="m">k\ne0</span> for <span class="m">a_k</span>)</h3><div class="M" style="font-size:42px;margin:0px 0 0">a_0=\tfrac{2T_1}{T},\ a_k=\tfrac{\sin(2\pi kT_1/T)}{\pi k}</div></div><div class="card gold"><h3>Impulse train and sawtooth</h3><div class="M" style="font-size:42px;margin:0px 0 0">\text{comb: }a_k=\tfrac1T,\quad\text{saw: }\tfrac{j(-1)^k}{2\pi k}\,(a_0=0)</div></div><div class="card"><h3>Partial sums</h3><div class="M" style="font-size:42px;margin:0px 0 0">\mathrm{MSE}_N=\sum_{|k|&gt;N}|a_k|^2;\ \text{Gibbs}\approx9\%</div></div></div>
+ </div>
+ <aside>Section summary.</aside>
+</section>

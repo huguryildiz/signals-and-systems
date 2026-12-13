@@ -1,0 +1,262 @@
+<section class="slide tint" data-p="37">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Linear Time-Invariant Systems</p><p class="eb">The Convolution Integral</p></div><h2>A rectangular pulse and a ramp</h2><p class="st">Example · steps 1 and 2: plot x(τ) and h(τ)</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div>
+   <p class="gx" style="margin-top:0px"><span class="m">x(t)=\begin{cases}1,&amp;0\lt t\lt 1\\0,&amp;\text{otherwise}\end{cases}</span></p><p class="gx" style="margin-top:12px"><span class="m">h(t)=\begin{cases}t,&amp;0\lt t\lt 2\\0,&amp;\text{otherwise}\end{cases}</span></p><p class="q on">Determine and plot <span class="m">y(t)=x(t)*h(t)</span>.</p>
+  </div>
+  <div class="solv">
+   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>STEPS 1 AND 2 · REPLACE t BY τ</p></div>
+<svg class="fig" style="display:block;flex:none;" width="940" height="230" viewBox="0 0 940 230" aria-label="x of tau: unit pulse from 0 to 1" data-spec="{&quot;title&quot;: &quot;x(τ)&quot;, &quot;xr&quot;: [-3, 5], &quot;yr&quot;: [0, 1.5], &quot;xt&quot;: [[0, &quot;0&quot;], [1, &quot;1&quot;]], &quot;lines&quot;: [{&quot;p&quot;: [[-3, 0], [0, 0], [0, 1], [1, 1], [1, 0], [5, 0]]}], &quot;texts&quot;: [{&quot;x&quot;: 0.5, &quot;y&quot;: 1.12, &quot;s&quot;: &quot;1&quot;}], &quot;xl&quot;: &quot;τ&quot;}"></svg><div class="f" style="margin-top:20px"><svg class="fig" style="display:block;flex:none;" width="940" height="300" viewBox="0 0 940 300" aria-label="h of tau: ramp rising from 0 towards 2 as tau approaches 2, zero outside" data-spec="{&quot;title&quot;: &quot;h(τ)&quot;, &quot;xr&quot;: [-3, 5], &quot;yr&quot;: [0, 2.6], &quot;xt&quot;: [[0, &quot;0&quot;], [2, &quot;2&quot;]], &quot;lines&quot;: [{&quot;p&quot;: [[-3, 0], [0, 0], [2, 2], [2, 0], [5, 0]], &quot;c&quot;: &quot;g&quot;}], &quot;texts&quot;: [{&quot;x&quot;: 2, &quot;y&quot;: 2.14, &quot;s&quot;: &quot;2&quot;}, {&quot;x&quot;: 0.85, &quot;y&quot;: 1.2, &quot;s&quot;: &quot;τ&quot;}], &quot;xl&quot;: &quot;τ&quot;}"></svg></div>
+  </div>
+ </div>
+ <aside>Notes p.37.</aside>
+</section>
+
+<section class="slide tint" data-p="37">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Linear Time-Invariant Systems</p><p class="eb">The Convolution Integral</p></div><h2>A rectangular pulse and a ramp</h2><p class="st">Example · aside: moving a ramp</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div>
+   <p class="gx" style="margin-top:0px"><span class="m">x(t)=\begin{cases}1,&amp;0\lt t\lt 1\\0,&amp;\text{otherwise}\end{cases}</span></p><p class="gx" style="margin-top:12px"><span class="m">h(t)=\begin{cases}t,&amp;0\lt t\lt 2\\0,&amp;\text{otherwise}\end{cases}</span></p><p class="q on">Determine and plot <span class="m">y(t)=x(t)*h(t)</span>.</p>
+  </div>
+  <div class="solv">
+   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>ASIDE · A SHIFTED RAMP CHANGES ITS FORMULA</p></div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;align-items:center;"><svg class="fig" style="display:block;flex:none;" width="310" height="260" viewBox="0 0 310 260" aria-label="Unit-height ramp: r(t)" data-spec="{&quot;title&quot;: &quot;r(t)&quot;, &quot;xr&quot;: [-2.6, 2.6], &quot;yr&quot;: [0, 1.5], &quot;xt&quot;: [[0, &quot;0&quot;], [1, &quot;1&quot;]], &quot;lines&quot;: [{&quot;p&quot;: [[-2.6, 0], [0, 0], [1, 1], [1, 0], [2.6, 0]], &quot;c&quot;: &quot;r&quot;}], &quot;texts&quot;: [{&quot;x&quot;: 1, &quot;y&quot;: 1.12, &quot;s&quot;: &quot;1&quot;}], &quot;xl&quot;: &quot;t&quot;}"></svg><svg class="fig" style="display:block;flex:none;" width="310" height="260" viewBox="0 0 310 260" aria-label="Unit-height ramp: r(t − 1)" data-spec="{&quot;title&quot;: &quot;r(t − 1)&quot;, &quot;xr&quot;: [-2.6, 2.6], &quot;yr&quot;: [0, 1.5], &quot;xt&quot;: [[1, &quot;1&quot;], [2, &quot;2&quot;]], &quot;lines&quot;: [{&quot;p&quot;: [[-2.6, 0], [1, 0], [2, 1], [2, 0], [2.6, 0]], &quot;c&quot;: &quot;r&quot;}], &quot;texts&quot;: [{&quot;x&quot;: 2, &quot;y&quot;: 1.12, &quot;s&quot;: &quot;1&quot;}], &quot;xl&quot;: &quot;t&quot;}"></svg><svg class="fig" style="display:block;flex:none;" width="310" height="260" viewBox="0 0 310 260" aria-label="Unit-height ramp: r(−t − 1)" data-spec="{&quot;title&quot;: &quot;r(−t − 1)&quot;, &quot;xr&quot;: [-2.6, 2.6], &quot;yr&quot;: [0, 1.5], &quot;xt&quot;: [[-2, &quot;−2&quot;], [-1, &quot;−1&quot;]], &quot;lines&quot;: [{&quot;p&quot;: [[-2.6, 0], [-2, 0], [-2, 1], [-1, 0], [2.6, 0]], &quot;c&quot;: &quot;r&quot;}], &quot;texts&quot;: [{&quot;x&quot;: -2, &quot;y&quot;: 1.12, &quot;s&quot;: &quot;1&quot;}], &quot;xl&quot;: &quot;t&quot;}"></svg></div><div class="M f" style="font-size:44px;margin:36px 0 0">\begin{aligned}r(t)&amp;=t,&amp;0\lt t\lt 1\\ r(t-1)&amp;=t-1,&amp;1\lt t\lt 2\\ r(-t-1)&amp;=-t-1,&amp;-2\lt t\lt -1\end{aligned}</div><p class="ann f" style="font-size:30px;margin-top:24px">Each signal is 0 outside its interval. Replace every <span class="m">t</span> in the formula and in the interval. A constant pulse keeps the same height under both moves.</p>
+  </div>
+ </div>
+ <aside>Notes p.37.</aside>
+</section>
+
+<section class="slide tint" data-p="37">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Linear Time-Invariant Systems</p><p class="eb">The Convolution Integral</p></div><h2>A rectangular pulse and a ramp</h2><p class="st">Example · step 3: choose which signal to flip</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div>
+   <p class="gx" style="margin-top:0px"><span class="m">x(t)=\begin{cases}1,&amp;0\lt t\lt 1\\0,&amp;\text{otherwise}\end{cases}</span></p><p class="gx" style="margin-top:12px"><span class="m">h(t)=\begin{cases}t,&amp;0\lt t\lt 2\\0,&amp;\text{otherwise}\end{cases}</span></p><p class="q on">Determine and plot <span class="m">y(t)=x(t)*h(t)</span>.</p>
+  </div>
+  <div class="solv">
+   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>STEP 3 · PICK THE EASIER FORM</p></div>
+<div class="M" style="font-size:38px;margin:0">y(t)=\int_{-\infty}^{\infty}x(\tau)\,h(t-\tau)\,d\tau</div><p class="ann" style="font-size:30px;margin-top:10px">correct, but the ramp must be shifted and mirrored: <span class="m">h(t-\tau)=t-\tau</span> on <span class="m">t-2\lt\tau\lt t</span></p><div class="result f" style="align-self:flex-start;padding:10px 30px;margin-top:14px"><div class="M" style="font-size:38px;margin:0">y(t)=\int_{-\infty}^{\infty}h(\tau)\,x(t-\tau)\,d\tau</div></div><p class="ann f" style="font-size:32px;margin-top:12px"><b>Use this one</b>: only the pulse moves, and it has a constant height.</p><div class="f" style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin-top:12px"><svg class="fig" style="display:block;flex:none;" width="470" height="185" viewBox="0 0 470 185" aria-label="h of tau, a ramp on 0 to 2" data-spec="{&quot;title&quot;: &quot;h(τ)&quot;, &quot;xr&quot;: [-2.8, 2.8], &quot;yr&quot;: [0, 2.6], &quot;xt&quot;: [[0, &quot;0&quot;], [2, &quot;2&quot;]], &quot;lines&quot;: [{&quot;p&quot;: [[-2.8, 0], [0, 0], [2, 2], [2, 0], [2.8, 0]], &quot;c&quot;: &quot;g&quot;}], &quot;xl&quot;: &quot;τ&quot;}"></svg><svg class="fig" style="display:block;flex:none;" width="470" height="185" viewBox="0 0 470 185" aria-label="h of minus tau, the mirrored ramp on minus 2 to 0" data-spec="{&quot;title&quot;: &quot;h(−τ)&quot;, &quot;xr&quot;: [-2.8, 2.8], &quot;yr&quot;: [0, 2.6], &quot;xt&quot;: [[-2, &quot;−2&quot;], [0, &quot;0&quot;]], &quot;lines&quot;: [{&quot;p&quot;: [[-2.8, 0], [-2, 0], [-2, 2], [0, 0], [2.8, 0]], &quot;c&quot;: &quot;g&quot;}], &quot;xl&quot;: &quot;τ&quot;}"></svg></div>
+  </div>
+ </div>
+ <aside>Notes p.37.</aside>
+</section>
+
+<section class="slide tint" data-p="37">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Linear Time-Invariant Systems</p><p class="eb">The Convolution Integral</p></div><h2>A rectangular pulse and a ramp</h2><p class="st">Example · step 3: shift, then scale the pulse</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div>
+   <p class="gx" style="margin-top:0px"><span class="m">x(t)=\begin{cases}1,&amp;0\lt t\lt 1\\0,&amp;\text{otherwise}\end{cases}</span></p><p class="gx" style="margin-top:12px"><span class="m">h(t)=\begin{cases}t,&amp;0\lt t\lt 2\\0,&amp;\text{otherwise}\end{cases}</span></p><p class="q on">Determine and plot <span class="m">y(t)=x(t)*h(t)</span>.</p>
+  </div>
+  <div class="solv">
+   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>BUILD x(t − τ)</p></div>
+<svg class="fig" style="display:block;flex:none;" width="940" height="148" viewBox="0 0 940 148" aria-label="x(τ): unit pulse between 0 and 1" data-spec="{&quot;title&quot;: &quot;x(τ)&quot;, &quot;xr&quot;: [-3, 4], &quot;yr&quot;: [0, 1.5], &quot;xt&quot;: [[0, &quot;0&quot;], [1, &quot;1&quot;]], &quot;lines&quot;: [{&quot;p&quot;: [[-3, 0], [0, 0], [0, 1], [1, 1], [1, 0], [4, 0]]}], &quot;texts&quot;: [{&quot;x&quot;: 0.5, &quot;y&quot;: 1.12, &quot;s&quot;: &quot;1&quot;}], &quot;xl&quot;: &quot;τ&quot;}"></svg><div class="f" style="margin-top:10px"><p class="lead" style="font-size:30px;"><span class="term">Shift</span> ↓ &nbsp;replace <span class="m">\tau</span> by <span class="m">t+\tau</span></p><svg class="fig" style="display:block;flex:none;" width="940" height="148" viewBox="0 0 940 148" aria-label="x(t + τ): unit pulse between 0−t and 1−t" data-spec="{&quot;title&quot;: &quot;x(t + τ)&quot;, &quot;xr&quot;: [-3, 4], &quot;yr&quot;: [0, 1.5], &quot;xt&quot;: [[-1.6, &quot;0−t&quot;], [-0.6, &quot;1−t&quot;]], &quot;lines&quot;: [{&quot;p&quot;: [[-3, 0], [-1.6, 0], [-1.6, 1], [-0.6, 1], [-0.6, 0], [4, 0]]}], &quot;texts&quot;: [{&quot;x&quot;: -1.1, &quot;y&quot;: 1.12, &quot;s&quot;: &quot;1&quot;}], &quot;xl&quot;: &quot;τ&quot;}"></svg></div><div class="f" style="margin-top:10px"><p class="lead" style="font-size:30px;"><span class="term">Scale</span> by −1 ↓ &nbsp;replace <span class="m">\tau</span> by <span class="m">-\tau</span></p><svg class="fig" style="display:block;flex:none;" width="940" height="148" viewBox="0 0 940 148" aria-label="x(t − τ): unit pulse between t−1 and t" data-spec="{&quot;title&quot;: &quot;x(t − τ)&quot;, &quot;xr&quot;: [-3, 4], &quot;yr&quot;: [0, 1.5], &quot;xt&quot;: [[0.6, &quot;t−1&quot;], [1.6, &quot;t&quot;]], &quot;lines&quot;: [{&quot;p&quot;: [[-3, 0], [0.6, 0], [0.6, 1], [1.6, 1], [1.6, 0], [4, 0]]}], &quot;texts&quot;: [{&quot;x&quot;: 1.1, &quot;y&quot;: 1.12, &quot;s&quot;: &quot;1&quot;}], &quot;xl&quot;: &quot;τ&quot;}"></svg></div><p class="ann f" style="font-size:28px;margin-top:8px">The pulse now occupies <span class="m">t-1\lt\tau\lt t</span>: it slides to the right as <span class="m">t</span> grows.</p>
+  </div>
+ </div>
+ <aside>Notes p.37.</aside>
+</section>
+
+<section class="slide tint" data-p="38">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Linear Time-Invariant Systems</p><p class="eb">The Convolution Integral</p></div><h2>A rectangular pulse and a ramp</h2><p class="st">Example · case I: t ≤ 0</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div>
+   <p class="gx" style="margin-top:0px"><span class="m">x(t)=\begin{cases}1,&amp;0\lt t\lt 1\\0,&amp;\text{otherwise}\end{cases}</span></p><p class="gx" style="margin-top:12px"><span class="m">h(t)=\begin{cases}t,&amp;0\lt t\lt 2\\0,&amp;\text{otherwise}\end{cases}</span></p><p class="q on">Determine and plot <span class="m">y(t)=x(t)*h(t)</span>.</p>
+  </div>
+  <div class="solv">
+   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>STEP 4 · CASE I</p></div>
+<svg class="fig" style="display:block;flex:none;" width="940" height="285" viewBox="0 0 940 285" aria-label="Ramp h of tau and pulse x of t minus tau drawn for t = -0.6" data-spec="{&quot;title&quot;: &quot;h(τ) (green),  x(t − τ) (red)&quot;, &quot;xr&quot;: [-2.2, 4.4], &quot;yr&quot;: [0, 2.6], &quot;xt&quot;: [[-1.6, &quot;t−1&quot;], [-0.6, &quot;t&quot;], [0, &quot;0&quot;], [2, &quot;2&quot;]], &quot;fills&quot;: [], &quot;lines&quot;: [{&quot;p&quot;: [[-2.2, 0], [0, 0], [2, 2], [2, 0], [4.4, 0]], &quot;c&quot;: &quot;g&quot;}, {&quot;p&quot;: [[-1.6, 0], [-1.6, 1], [-0.6, 1], [-0.6, 0]], &quot;c&quot;: &quot;r&quot;}], &quot;texts&quot;: [{&quot;x&quot;: 2, &quot;y&quot;: 2.14, &quot;s&quot;: &quot;2&quot;}, {&quot;x&quot;: -1.1, &quot;y&quot;: 1.14, &quot;s&quot;: &quot;1&quot;, &quot;c&quot;: &quot;r&quot;}], &quot;xl&quot;: &quot;τ&quot;}"></svg><div class="f" style="margin-top:14px"><div class="M" style="font-size:38px;margin:0">t\le 0:\ \text{ the pulse is to the left of the ramp}</div></div><div style="margin-top:14px"><div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:38px;margin:0">h(\tau)\,x(t-\tau)=0</div></div></div><div class="nstep f" style="margin-top:10px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0">\R{y(t)=0}</div></div></div></div>
+  </div>
+ </div>
+ <aside>Notes p.38.</aside>
+</section>
+
+<section class="slide tint" data-p="38">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Linear Time-Invariant Systems</p><p class="eb">The Convolution Integral</p></div><h2>A rectangular pulse and a ramp</h2><p class="st">Example · case II: 0 < t ≤ 1</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div>
+   <p class="gx" style="margin-top:0px"><span class="m">x(t)=\begin{cases}1,&amp;0\lt t\lt 1\\0,&amp;\text{otherwise}\end{cases}</span></p><p class="gx" style="margin-top:12px"><span class="m">h(t)=\begin{cases}t,&amp;0\lt t\lt 2\\0,&amp;\text{otherwise}\end{cases}</span></p><p class="q on">Determine and plot <span class="m">y(t)=x(t)*h(t)</span>.</p>
+  </div>
+  <div class="solv">
+   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>STEP 4 · CASE II</p></div>
+<svg class="fig" style="display:block;flex:none;" width="940" height="285" viewBox="0 0 940 285" aria-label="Ramp h of tau and pulse x of t minus tau drawn for t = 0.7" data-spec="{&quot;title&quot;: &quot;h(τ) (green),  x(t − τ) (red)&quot;, &quot;xr&quot;: [-2.2, 4.4], &quot;yr&quot;: [0, 2.6], &quot;xt&quot;: [[-0.3, &quot;t−1&quot;], [0, &quot;0&quot;], [0.7, &quot;t&quot;], [2, &quot;2&quot;]], &quot;fills&quot;: [{&quot;p&quot;: [[0, 0], [0, 0], [0.7, 0.7], [0.7, 0]], &quot;c&quot;: &quot;g&quot;, &quot;o&quot;: 0.3}], &quot;lines&quot;: [{&quot;p&quot;: [[-2.2, 0], [0, 0], [2, 2], [2, 0], [4.4, 0]], &quot;c&quot;: &quot;g&quot;}, {&quot;p&quot;: [[-0.30000000000000004, 0], [-0.30000000000000004, 1], [0.7, 1], [0.7, 0]], &quot;c&quot;: &quot;r&quot;}], &quot;texts&quot;: [{&quot;x&quot;: 2, &quot;y&quot;: 2.14, &quot;s&quot;: &quot;2&quot;}, {&quot;x&quot;: 0.19999999999999996, &quot;y&quot;: 1.14, &quot;s&quot;: &quot;1&quot;, &quot;c&quot;: &quot;r&quot;}], &quot;xl&quot;: &quot;τ&quot;}"></svg><div class="f" style="margin-top:14px"><div class="M" style="font-size:38px;margin:0">t\gt 0\ \text{ and }\ t-1\le 0\;\Rightarrow\;0\lt t\le 1</div></div><div style="margin-top:14px"><div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:38px;margin:0">y(t)=\int_{0}^{t}\underbrace{h(\tau)}_{\B{=\tau}}\,\underbrace{x(t-\tau)}_{\B{=1}}\,d\tau</div></div></div><div class="nstep f" style="margin-top:10px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0">\R{y(t)=\tfrac12\,t^{2}}</div></div></div></div>
+  </div>
+ </div>
+ <aside>Notes p.38.</aside>
+</section>
+
+<section class="slide tint" data-p="38">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Linear Time-Invariant Systems</p><p class="eb">The Convolution Integral</p></div><h2>A rectangular pulse and a ramp</h2><p class="st">Example · case III: 1 < t ≤ 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div>
+   <p class="gx" style="margin-top:0px"><span class="m">x(t)=\begin{cases}1,&amp;0\lt t\lt 1\\0,&amp;\text{otherwise}\end{cases}</span></p><p class="gx" style="margin-top:12px"><span class="m">h(t)=\begin{cases}t,&amp;0\lt t\lt 2\\0,&amp;\text{otherwise}\end{cases}</span></p><p class="q on">Determine and plot <span class="m">y(t)=x(t)*h(t)</span>.</p>
+  </div>
+  <div class="solv">
+   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>STEP 4 · CASE III</p></div>
+<svg class="fig" style="display:block;flex:none;" width="940" height="285" viewBox="0 0 940 285" aria-label="Ramp h of tau and pulse x of t minus tau drawn for t = 1.7" data-spec="{&quot;title&quot;: &quot;h(τ) (green),  x(t − τ) (red)&quot;, &quot;xr&quot;: [-2.2, 4.4], &quot;yr&quot;: [0, 2.6], &quot;xt&quot;: [[0, &quot;0&quot;], [0.7, &quot;t−1&quot;], [1.7, &quot;t&quot;], [2, &quot;2&quot;]], &quot;fills&quot;: [{&quot;p&quot;: [[0.7, 0], [0.7, 0.7], [1.7, 1.7], [1.7, 0]], &quot;c&quot;: &quot;g&quot;, &quot;o&quot;: 0.3}], &quot;lines&quot;: [{&quot;p&quot;: [[-2.2, 0], [0, 0], [2, 2], [2, 0], [4.4, 0]], &quot;c&quot;: &quot;g&quot;}, {&quot;p&quot;: [[0.7, 0], [0.7, 1], [1.7, 1], [1.7, 0]], &quot;c&quot;: &quot;r&quot;}], &quot;texts&quot;: [{&quot;x&quot;: 2, &quot;y&quot;: 2.14, &quot;s&quot;: &quot;2&quot;}, {&quot;x&quot;: 1.2, &quot;y&quot;: 1.14, &quot;s&quot;: &quot;1&quot;, &quot;c&quot;: &quot;r&quot;}], &quot;xl&quot;: &quot;τ&quot;}"></svg><div class="f" style="margin-top:14px"><div class="M" style="font-size:38px;margin:0">t-1\gt 0\ \text{ and }\ t\le 2\;\Rightarrow\;1\lt t\le 2</div></div><div style="margin-top:14px"><div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:38px;margin:0">y(t)=\int_{t-1}^{t}\tau\,d\tau=\tfrac12\big(t^{2}-(t-1)^{2}\big)</div></div></div><div class="nstep f" style="margin-top:10px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0">\R{y(t)=t-\tfrac12}</div></div></div></div>
+  </div>
+ </div>
+ <aside>Notes p.38.</aside>
+</section>
+
+<section class="slide tint" data-p="38">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Linear Time-Invariant Systems</p><p class="eb">The Convolution Integral</p></div><h2>A rectangular pulse and a ramp</h2><p class="st">Example · case IV: 2 < t ≤ 3</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div>
+   <p class="gx" style="margin-top:0px"><span class="m">x(t)=\begin{cases}1,&amp;0\lt t\lt 1\\0,&amp;\text{otherwise}\end{cases}</span></p><p class="gx" style="margin-top:12px"><span class="m">h(t)=\begin{cases}t,&amp;0\lt t\lt 2\\0,&amp;\text{otherwise}\end{cases}</span></p><p class="q on">Determine and plot <span class="m">y(t)=x(t)*h(t)</span>.</p>
+  </div>
+  <div class="solv">
+   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>STEP 4 · CASE IV</p></div>
+<svg class="fig" style="display:block;flex:none;" width="940" height="285" viewBox="0 0 940 285" aria-label="Ramp h of tau and pulse x of t minus tau drawn for t = 2.6" data-spec="{&quot;title&quot;: &quot;h(τ) (green),  x(t − τ) (red)&quot;, &quot;xr&quot;: [-2.2, 4.4], &quot;yr&quot;: [0, 2.6], &quot;xt&quot;: [[0, &quot;0&quot;], [1.6, &quot;t−1&quot;], [2, &quot;2&quot;], [2.6, &quot;t&quot;]], &quot;fills&quot;: [{&quot;p&quot;: [[1.6, 0], [1.6, 1.6], [2, 2], [2, 0]], &quot;c&quot;: &quot;g&quot;, &quot;o&quot;: 0.3}], &quot;lines&quot;: [{&quot;p&quot;: [[-2.2, 0], [0, 0], [2, 2], [2, 0], [4.4, 0]], &quot;c&quot;: &quot;g&quot;}, {&quot;p&quot;: [[1.6, 0], [1.6, 1], [2.6, 1], [2.6, 0]], &quot;c&quot;: &quot;r&quot;}], &quot;texts&quot;: [{&quot;x&quot;: 2, &quot;y&quot;: 2.14, &quot;s&quot;: &quot;2&quot;}, {&quot;x&quot;: 2.1, &quot;y&quot;: 1.14, &quot;s&quot;: &quot;1&quot;, &quot;c&quot;: &quot;r&quot;}], &quot;xl&quot;: &quot;τ&quot;}"></svg><div class="f" style="margin-top:14px"><div class="M" style="font-size:38px;margin:0">t-1\le 2\ \text{ and }\ t\gt 2\;\Rightarrow\;2\lt t\le 3</div></div><div style="margin-top:14px"><div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:38px;margin:0">y(t)=\int_{t-1}^{2}\tau\,d\tau=\tfrac12\big(4-(t-1)^{2}\big)</div></div></div><div class="nstep f" style="margin-top:10px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0">\R{y(t)=-\tfrac12t^{2}+t+\tfrac32}</div></div></div></div>
+  </div>
+ </div>
+ <aside>Notes p.38.</aside>
+</section>
+
+<section class="slide tint" data-p="38">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Linear Time-Invariant Systems</p><p class="eb">The Convolution Integral</p></div><h2>A rectangular pulse and a ramp</h2><p class="st">Example · case V: t > 3</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div>
+   <p class="gx" style="margin-top:0px"><span class="m">x(t)=\begin{cases}1,&amp;0\lt t\lt 1\\0,&amp;\text{otherwise}\end{cases}</span></p><p class="gx" style="margin-top:12px"><span class="m">h(t)=\begin{cases}t,&amp;0\lt t\lt 2\\0,&amp;\text{otherwise}\end{cases}</span></p><p class="q on">Determine and plot <span class="m">y(t)=x(t)*h(t)</span>.</p>
+  </div>
+  <div class="solv">
+   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>STEP 4 · CASE V</p></div>
+<svg class="fig" style="display:block;flex:none;" width="940" height="285" viewBox="0 0 940 285" aria-label="Ramp h of tau and pulse x of t minus tau drawn for t = 3.7" data-spec="{&quot;title&quot;: &quot;h(τ) (green),  x(t − τ) (red)&quot;, &quot;xr&quot;: [-2.2, 4.4], &quot;yr&quot;: [0, 2.6], &quot;xt&quot;: [[0, &quot;0&quot;], [2, &quot;2&quot;], [2.7, &quot;t−1&quot;], [3.7, &quot;t&quot;]], &quot;fills&quot;: [], &quot;lines&quot;: [{&quot;p&quot;: [[-2.2, 0], [0, 0], [2, 2], [2, 0], [4.4, 0]], &quot;c&quot;: &quot;g&quot;}, {&quot;p&quot;: [[2.7, 0], [2.7, 1], [3.7, 1], [3.7, 0]], &quot;c&quot;: &quot;r&quot;}], &quot;texts&quot;: [{&quot;x&quot;: 2, &quot;y&quot;: 2.14, &quot;s&quot;: &quot;2&quot;}, {&quot;x&quot;: 3.2, &quot;y&quot;: 1.14, &quot;s&quot;: &quot;1&quot;, &quot;c&quot;: &quot;r&quot;}], &quot;xl&quot;: &quot;τ&quot;}"></svg><div class="f" style="margin-top:14px"><div class="M" style="font-size:38px;margin:0">t-1\gt 2\;\Rightarrow\;t\gt 3:\ \text{ the pulse has left the ramp}</div></div><div style="margin-top:14px"><div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:38px;margin:0">h(\tau)\,x(t-\tau)=0</div></div></div><div class="nstep f" style="margin-top:10px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0">\R{y(t)=0}</div></div></div></div>
+  </div>
+ </div>
+ <aside>Notes p.38.</aside>
+</section>
+
+<section class="slide tint" data-p="39">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Linear Time-Invariant Systems</p><p class="eb">The Convolution Integral</p></div><h2>A rectangular pulse and a ramp</h2><p class="st">Example · result</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div>
+   <p class="gx" style="margin-top:0px"><span class="m">x(t)=\begin{cases}1,&amp;0\lt t\lt 1\\0,&amp;\text{otherwise}\end{cases}</span></p><p class="gx" style="margin-top:12px"><span class="m">h(t)=\begin{cases}t,&amp;0\lt t\lt 2\\0,&amp;\text{otherwise}\end{cases}</span></p><p class="q on">Determine and plot <span class="m">y(t)=x(t)*h(t)</span>.</p>
+  </div>
+  <div class="solv">
+   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>RESULT</p></div>
+<div class="result" style="align-self:flex-start;padding:20px 36px"><div class="M" style="font-size:42px;margin:0">y(t)=\begin{cases}\frac12t^{2},&amp;0\lt t\le 1\\[4pt] t-\frac12,&amp;1\lt t\le 2\\[4pt] -\frac12t^{2}+t+\frac32,&amp;2\lt t\le 3\\[4pt] 0,&amp;t\le 0\ \text{or}\ t\gt 3\end{cases}</div></div><div class="M f" style="font-size:42px;margin:28px 0 0">y(1)=\tfrac12,\qquad y(2)=\tfrac32,\qquad y(3)=0</div><p class="ann f" style="font-size:30px;margin-top:14px">Neighbouring expressions give the same value at each breakpoint, so <span class="m">y(t)</span> is continuous.</p>
+  </div>
+ </div>
+ <aside>Notes p.39.</aside>
+</section>
+
+<section class="slide tint" data-p="39">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Linear Time-Invariant Systems</p><p class="eb">The Convolution Integral</p></div><h2>A rectangular pulse and a ramp</h2><p class="st">Example · plots</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div>
+   <p class="gx" style="margin-top:0px"><span class="m">x(t)=\begin{cases}1,&amp;0\lt t\lt 1\\0,&amp;\text{otherwise}\end{cases}</span></p><p class="gx" style="margin-top:12px"><span class="m">h(t)=\begin{cases}t,&amp;0\lt t\lt 2\\0,&amp;\text{otherwise}\end{cases}</span></p><p class="q on">Determine and plot <span class="m">y(t)=x(t)*h(t)</span>.</p>
+  </div>
+  <div class="solv">
+   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>PLOTS</p></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;"><svg class="fig" style="display:block;flex:none;" width="470" height="250" viewBox="0 0 470 250" aria-label="x of t" data-spec="{&quot;title&quot;: &quot;x(t)&quot;, &quot;xr&quot;: [0, 3], &quot;yr&quot;: [0, 1.3], &quot;xt&quot;: [[0, &quot;0&quot;], [1, &quot;1&quot;], [2, &quot;2&quot;], [3, &quot;3&quot;]], &quot;yt&quot;: [[0, &quot;0&quot;], [1, &quot;1&quot;]], &quot;lines&quot;: [{&quot;p&quot;: [[0, 1], [1, 1], [1, 0], [3, 0]]}]}"></svg><svg class="fig" style="display:block;flex:none;" width="470" height="250" viewBox="0 0 470 250" aria-label="h of t" data-spec="{&quot;title&quot;: &quot;h(t)&quot;, &quot;xr&quot;: [0, 3], &quot;yr&quot;: [0, 2.5], &quot;xt&quot;: [[0, &quot;0&quot;], [1, &quot;1&quot;], [2, &quot;2&quot;], [3, &quot;3&quot;]], &quot;yt&quot;: [[0, &quot;0&quot;], [2, &quot;2&quot;]], &quot;lines&quot;: [{&quot;p&quot;: [[0, 0], [2, 2], [2, 0], [3, 0]], &quot;c&quot;: &quot;g&quot;}]}"></svg></div><div class="f" style="margin-top:20px"><svg class="fig" style="display:block;flex:none;" width="960" height="290" viewBox="0 0 960 290" aria-label="y of t: parabola up to 0.5, line up to 1.5, then a falling parabola to zero at 3" data-spec="{&quot;title&quot;: &quot;y(t)&quot;, &quot;xr&quot;: [0, 3.3], &quot;yr&quot;: [0, 1.85], &quot;xt&quot;: [[0, &quot;0&quot;], [1, &quot;1&quot;], [2, &quot;2&quot;], [3, &quot;3&quot;]], &quot;yt&quot;: [[0, &quot;0&quot;], [0.5, &quot;0.5&quot;], [1, &quot;1&quot;], [1.5, &quot;1.5&quot;]], &quot;curves&quot;: [{&quot;f&quot;: &quot;t&lt;=0||t&gt;3?0:t&lt;=1?t*t/2:t&lt;=2?t-0.5:-t*t/2+t+1.5&quot;, &quot;a&quot;: 0, &quot;b&quot;: 3.3, &quot;c&quot;: &quot;r&quot;}]}"></svg></div><p class="ann f" style="font-size:28px;margin-top:12px">In a hand solution the piecewise result is enough; drawing this curve is not required.</p>
+  </div>
+ </div>
+ <aside>Notes p.39.</aside>
+</section>
+
+<section class="slide tint" data-p="39">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Linear Time-Invariant Systems</p><p class="eb">The Convolution Integral</p></div><h2>A longer pulse and the same ramp</h2><p class="st">Home exercise · set-up</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">HOME EXERCISE</p></div>
+   <p class="gx" style="margin-top:0px"><span class="m">x(t)=\begin{cases}1,&amp;0\lt t\lt 3\\0,&amp;\text{otherwise}\end{cases}</span></p><p class="gx" style="margin-top:12px"><span class="m">h(t)=\begin{cases}t,&amp;0\lt t\lt 2\\0,&amp;\text{otherwise}\end{cases}</span></p><p class="q on">Determine and plot <span class="m">y(t)=x(t)*h(t)</span>.</p>
+  </div>
+  <div class="solv">
+   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION · THE WINDOW</p></div>
+<div class="M" style="font-size:40px;margin:0">y(t)=\int_{-\infty}^{\infty}h(\tau)\,x(t-\tau)\,d\tau</div><div class="M" style="font-size:36px;margin:10px 0 0">x(t-\tau)=1\ \text{ for }\ t-3\lt\tau\lt t</div><svg class="fig" style="display:block;flex:none;margin-top:18px" width="960" height="280" viewBox="0 0 960 280" aria-label="Ramp h of tau and a pulse of width 3 drawn for t = 2.5" data-spec="{&quot;title&quot;: &quot;h(τ) (green),  x(t − τ) (red)&quot;, &quot;xr&quot;: [-2.2, 5.4], &quot;yr&quot;: [0, 2.6], &quot;xt&quot;: [[-0.5, &quot;t−3&quot;], [2, &quot;2&quot;], [2.5, &quot;t&quot;]], &quot;fills&quot;: [{&quot;p&quot;: [[0, 0], [2, 2], [2, 0]], &quot;c&quot;: &quot;g&quot;, &quot;o&quot;: 0.3}], &quot;lines&quot;: [{&quot;p&quot;: [[-2.2, 0], [0, 0], [2, 2], [2, 0], [5.4, 0]], &quot;c&quot;: &quot;g&quot;}, {&quot;p&quot;: [[-0.5, 0], [-0.5, 1], [2.5, 1], [2.5, 0]], &quot;c&quot;: &quot;r&quot;}], &quot;xl&quot;: &quot;τ&quot;}"></svg><p class="ann f" style="font-size:32px;margin-top:20px">The pulse is wider than the ramp, so for some <span class="m">t</span> the whole ramp is inside the window.</p>
+  </div>
+ </div>
+ <aside>Notes p.39.</aside>
+</section>
+
+<section class="slide tint" data-p="39">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Linear Time-Invariant Systems</p><p class="eb">The Convolution Integral</p></div><h2>A longer pulse and the same ramp</h2><p class="st">Home exercise · solution</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">HOME EXERCISE</p></div>
+   <p class="gx" style="margin-top:0px"><span class="m">x(t)=\begin{cases}1,&amp;0\lt t\lt 3\\0,&amp;\text{otherwise}\end{cases}</span></p><p class="gx" style="margin-top:12px"><span class="m">h(t)=\begin{cases}t,&amp;0\lt t\lt 2\\0,&amp;\text{otherwise}\end{cases}</span></p><p class="q on">Determine and plot <span class="m">y(t)=x(t)*h(t)</span>.</p>
+  </div>
+  <div class="solv">
+   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+<div class="M" style="font-size:40px;margin:0">\begin{aligned}0\lt t\le 2:&amp;\quad y=\int_{0}^{t}\tau\,d\tau=\tfrac12t^{2}\\ 2\lt t\le 3:&amp;\quad y=\int_{0}^{2}\tau\,d\tau=2\\ 3\lt t\le 5:&amp;\quad y=\int_{t-3}^{2}\tau\,d\tau=\tfrac12\big(4-(t-3)^{2}\big)\end{aligned}</div>
+  </div>
+ </div>
+ <aside>Notes p.39, home exercise. The solution is added.</aside>
+</section>
+
+<section class="slide tint" data-p="39">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Linear Time-Invariant Systems</p><p class="eb">The Convolution Integral</p></div><h2>A longer pulse and the same ramp</h2><p class="st">Home exercise · result</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">HOME EXERCISE</p></div>
+   <p class="gx" style="margin-top:0px"><span class="m">x(t)=\begin{cases}1,&amp;0\lt t\lt 3\\0,&amp;\text{otherwise}\end{cases}</span></p><p class="gx" style="margin-top:12px"><span class="m">h(t)=\begin{cases}t,&amp;0\lt t\lt 2\\0,&amp;\text{otherwise}\end{cases}</span></p><p class="q on">Determine and plot <span class="m">y(t)=x(t)*h(t)</span>.</p>
+  </div>
+  <div class="solv">
+   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>RESULT</p></div>
+<div class="M f" style="font-size:38px;margin:24px 0 0">\R{y(t)=\begin{cases}\frac12t^{2},&amp;0\lt t\le 2\\ 2,&amp;2\lt t\le 3\\ -\frac12t^{2}+3t-\frac52,&amp;3\lt t\le 5\\ 0,&amp;\text{otherwise}\end{cases}}</div><div class="f" style="margin-top:20px"><svg class="fig" style="display:block;flex:none;" width="960" height="300" viewBox="0 0 960 300" aria-label="y of t: rises to 2 at t = 2, flat until 3, falls to zero at 5" data-spec="{&quot;title&quot;: &quot;y(t)&quot;, &quot;xr&quot;: [0, 5.6], &quot;yr&quot;: [0, 2.5], &quot;xt&quot;: [[0, &quot;0&quot;], [2, &quot;2&quot;], [3, &quot;3&quot;], [5, &quot;5&quot;]], &quot;yt&quot;: [[0, &quot;0&quot;], [2, &quot;2&quot;]], &quot;curves&quot;: [{&quot;f&quot;: &quot;t&lt;=0||t&gt;5?0:t&lt;=2?t*t/2:t&lt;=3?2:(4-(t-3)*(t-3))/2&quot;, &quot;a&quot;: 0, &quot;b&quot;: 5.6, &quot;c&quot;: &quot;r&quot;}]}"></svg></div>
+  </div>
+ </div>
+ <aside>Notes p.39, home exercise. The solution is added.</aside>
+</section>
+
+<section class="slide tint" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Linear Time-Invariant Systems</p><p class="eb">The Convolution Integral</p></div><h2>Step into a decaying exponential</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
+   <p class="gx" style="margin-top:0px"><span class="m">x(t)=u(t)</span>,</p><p class="gx" style="margin-top:12px"><span class="m">h(t)=e^{-t}\,u(t)</span>.</p><p class="q on">Find <span class="m">y(t)=x(t)*h(t)</span>.</p>
+  </div>
+  <div class="solv">
+   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+<div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:42px;margin:0">y(t)=\int_{-\infty}^{\infty}h(\tau)\,u(t-\tau)\,d\tau</div></div></div><div class="nstep f" style="margin-top:26px"><span class="n">2</span><div><div class="M" style="font-size:42px;margin:0">t\gt 0:\quad y(t)=\int_{0}^{t}e^{-\tau}\,d\tau=1-e^{-t}</div></div></div><div class="nstep f" style="margin-top:26px"><span class="n">3</span><div><div class="M" style="font-size:46px;margin:0">\R{y(t)=(1-e^{-t})\,u(t)}</div></div></div><div class="f" style="margin-top:30px"><svg class="fig" style="display:block;flex:none;" width="960" height="240" viewBox="0 0 960 240" aria-label="y of t rising from 0 towards 1" data-spec="{&quot;title&quot;: &quot;y(t)&quot;, &quot;xr&quot;: [-1, 6], &quot;yr&quot;: [0, 1.3], &quot;xt&quot;: [[0, &quot;0&quot;], [1, &quot;1&quot;], [3, &quot;3&quot;], [5, &quot;5&quot;]], &quot;yt&quot;: [[0, &quot;0&quot;], [1, &quot;1&quot;]], &quot;curves&quot;: [{&quot;f&quot;: &quot;t&lt;0?0:1-Math.exp(-t)&quot;, &quot;a&quot;: -1, &quot;b&quot;: 6, &quot;c&quot;: &quot;r&quot;}], &quot;lines&quot;: [{&quot;p&quot;: [[-1, 1], [6, 1]], &quot;c&quot;: &quot;g&quot;, &quot;dash&quot;: 1, &quot;w&quot;: 2}]}"></svg></div>
+  </div>
+ </div>
+ <aside>Extra example, added.</aside>
+</section>
+
+<section class="slide tint" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Linear Time-Invariant Systems</p><p class="eb">The Convolution Integral</p></div><h2>Two pulses of different widths</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
+   <p class="gx" style="margin-top:0px"><span class="m">x(t)=u(t)-u(t-1)</span>,</p><p class="gx" style="margin-top:12px"><span class="m">h(t)=u(t)-u(t-2)</span>.</p><p class="q on">Find <span class="m">y(t)=x(t)*h(t)</span>.</p>
+  </div>
+  <div class="solv">
+   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+<div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:36px;margin:0">y(t)=\int_{t-1}^{t}h(\tau)\,d\tau=\text{length of }[t-1,t]\cap[0,2]</div></div></div><div class="nstep f" style="margin-top:16px"><span class="n">2</span><div><div class="M" style="font-size:36px;margin:0">\R{y(t)=\begin{cases}t,&amp;0\lt t\le 1\\ 1,&amp;1\lt t\le 2\\ 3-t,&amp;2\lt t\le 3\\ 0,&amp;\text{otherwise}\end{cases}}</div></div></div><div class="f" style="margin-top:30px"><svg class="fig" style="display:block;flex:none;" width="960" height="210" viewBox="0 0 960 210" aria-label="y of t: a trapezoid from 0 to 3 with flat top 1" data-spec="{&quot;title&quot;: &quot;y(t)&quot;, &quot;xr&quot;: [-0.5, 4], &quot;yr&quot;: [0, 1.45], &quot;xt&quot;: [[0, &quot;0&quot;], [1, &quot;1&quot;], [2, &quot;2&quot;], [3, &quot;3&quot;]], &quot;yt&quot;: [[0, &quot;0&quot;], [1, &quot;1&quot;]], &quot;lines&quot;: [{&quot;p&quot;: [[-0.5, 0], [0, 0], [1, 1], [2, 1], [3, 0], [4, 0]], &quot;c&quot;: &quot;r&quot;}]}"></svg></div>
+  </div>
+ </div>
+ <aside>Extra example, added.</aside>
+</section>
+
+<section class="slide tint" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Linear Time-Invariant Systems</p><p class="eb">The Convolution Integral</p></div><h2>Two decaying exponentials</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
+   <p class="gx" style="margin-top:0px"><span class="m">x(t)=e^{-t}\,u(t)</span>,</p><p class="gx" style="margin-top:12px"><span class="m">h(t)=e^{-2t}\,u(t)</span>.</p><p class="q on">Find <span class="m">y(t)=x(t)*h(t)</span>.</p>
+  </div>
+  <div class="solv">
+   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+<div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:42px;margin:0">t\gt 0:\quad y(t)=\int_{0}^{t}e^{-\tau}\,e^{-2(t-\tau)}\,d\tau</div></div></div><div class="nstep f" style="margin-top:26px"><span class="n">2</span><div><div class="M" style="font-size:42px;margin:0">y(t)=e^{-2t}\int_{0}^{t}e^{\tau}\,d\tau=e^{-2t}(e^{t}-1)</div></div></div><div class="nstep f" style="margin-top:26px"><span class="n">3</span><div><div class="M" style="font-size:46px;margin:0">\R{y(t)=(e^{-t}-e^{-2t})\,u(t)}</div></div></div><div class="f" style="margin-top:30px"><svg class="fig" style="display:block;flex:none;" width="960" height="240" viewBox="0 0 960 240" aria-label="y of t: starts at 0, peaks at 0.25, decays to zero" data-spec="{&quot;title&quot;: &quot;y(t)&quot;, &quot;xr&quot;: [-0.5, 6], &quot;yr&quot;: [0, 0.34], &quot;xt&quot;: [[0, &quot;0&quot;], [0.693, &quot;ln 2&quot;], [3, &quot;3&quot;], [6, &quot;6&quot;]], &quot;yt&quot;: [[0, &quot;0&quot;], [0.25, &quot;0.25&quot;]], &quot;curves&quot;: [{&quot;f&quot;: &quot;t&lt;0?0:Math.exp(-t)-Math.exp(-2*t)&quot;, &quot;a&quot;: -0.5, &quot;b&quot;: 6, &quot;c&quot;: &quot;r&quot;}], &quot;lines&quot;: [{&quot;p&quot;: [[0.693, 0], [0.693, 0.25]], &quot;c&quot;: &quot;n&quot;, &quot;dash&quot;: 1, &quot;w&quot;: 2}]}"></svg></div>
+  </div>
+ </div>
+ <aside>Extra example, added.</aside>
+</section>
+
+<section class="slide dark" data-p="34–39">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Linear Time-Invariant Systems</p><p class="eb">The Convolution Integral</p></div><h2>Summary</h2><p class="st">The convolution integral</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:stretch;"><div class="card" style=""><h3>Sifting</h3><div class="M" style="font-size:46px;margin:0">x(t)=\int x(\tau)\,\delta(t-\tau)\,d\tau</div></div><div class="card" style=""><h3>Convolution integral</h3><div class="M" style="font-size:29px;margin:0">y(t)=\int x(\tau)\,h(t-\tau)\,d\tau=\int h(\tau)\,x(t-\tau)\,d\tau</div></div><div class="card" style=""><h3>Procedure</h3><p class="lead" style="font-size:34px;">Draw both signals against <span class="m">\tau</span>. Flip the simpler one, slide it by <span class="m">t</span>, and integrate the product over the overlap.</p></div><div class="card" style=""><h3>Cases</h3><p class="lead" style="font-size:34px;">A new case starts whenever an edge of one signal crosses an edge of the other. Check that neighbouring results agree there.</p></div></div>
+ </div>
+ <aside>Summary of the continuous-time section.</aside>
+</section>

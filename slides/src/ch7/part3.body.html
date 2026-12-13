@@ -1,0 +1,222 @@
+<section class="slide dark" data-p="142–144">
+ <div class="hd"><p class="eb" style="display:none">The Sampling Theorem and the Nyquist Rate</p></div>
+ <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
+  <div>
+   <p class="op-eb">CHAPTER 7 &nbsp;•&nbsp; Sampling</p>
+   <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
+   <p class="op-n">Section 3</p>
+   <p class="op-t" style="margin-top:20px;font-size:96px">The Sampling Theorem and the Nyquist Rate</p>
+   <div class="gvs" style="margin-top:44px"><span class="gv">Sampling theorem</span><span class="gv">Nyquist rate</span><span class="gv">sinc² example</span><span class="gv">Five signals</span><span class="gv">Guard band</span></div>
+  </div>
+  <p class="bignum">3</p>
+ </div>
+ <aside>Notes p.142–144.</aside>
+</section>
+
+<section class="slide" data-p="142">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">The Sampling Theorem and the Nyquist Rate</p></div><h2>Sampling theorem</h2><p class="st">When do the samples keep everything?</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <p class="lead" style="font-size:40px;">Let <span class="m">x(t)</span> be <span class="term">band-limited</span>: <span class="m">X(j\omega)=0</span> for <span class="m">|\omega|\gt\omega_M</span>.</p><p class="lead f" style="font-size:40px;margin-top:30px">Then <span class="m">x(t)</span> is uniquely determined by its samples <span class="m">x(nT),\ n=0,\pm1,\pm2,\ldots</span>, if</p><div style="display:flex;flex-direction:column;align-items:center"><div class="result f M" style="font-size:60px;margin:0;padding:18px 40px;margin-top:34px;">\omega_s\gt2\omega_M,\qquad\omega_s=\frac{2\pi}{T}</div></div><p class="lead f" style="font-size:40px;margin-top:34px">Given these samples, we can reconstruct <span class="m">x(t)</span> completely.</p><p class="lead f" style="font-size:40px;margin-top:34px"><span class="term">Nyquist rate</span> = <span class="m">2\omega_M</span>: the bound that the sampling frequency must exceed. It is the lower limit of the sampling rates that the theorem allows.</p>
+ </div>
+ <aside>Notes p.142. The theorem and the Nyquist rate.</aside>
+</section>
+
+<section class="slide" data-p="142">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">The Sampling Theorem and the Nyquist Rate</p></div><h2>Why the inequality is strict</h2><p class="st">A sinusoid sampled at exactly 2ω<sub>M</sub></p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:980px 1fr;gap:50px;align-items:center;"><div><svg id="f7-sin" width="960" height="400" viewBox="0 0 960 400" aria-label="A sine of frequency omega_M sampled at its zero crossings: every sample is zero" style="display:block;flex:none;max-width:100%;height:auto;"></svg></div><div><div class="nstep" style="margin-top:0px"><span class="n">1</span><div><p class="ann" style="margin:0 0 6px">take x(t) = sin(ω<sub>M</sub> t) and ω<sub>s</sub> = 2ω<sub>M</sub></p><div class="M" style="font-size:40px;margin:0;">T=\frac{2\pi}{2\omega_M}=\frac{\pi}{\omega_M}</div></div></div><div class="nstep f" style="margin-top:24px"><span class="n">2</span><div><p class="ann" style="margin:0 0 6px">every sample falls on a zero</p><div class="M" style="font-size:40px;margin:0;">x(nT)=\sin(\pi n)=\R{0}</div></div></div><div class="nstep f" style="margin-top:24px"><span class="n">3</span><div><p class="ann" style="margin:0 0 6px">the signal x(t) = 0 has the same samples, so they do not determine x(t)</p><div class="M" style="font-size:40px;margin:0;">\Rightarrow\ \omega_s\gt2\omega_M</div></div></div></div></div>
+ </div>
+ <aside>Added example. It shows why the condition is written with a strict inequality for signals that have impulses at the band edge.</aside>
+</section>
+
+<section class="slide" data-p="142">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">The Sampling Theorem and the Nyquist Rate</p></div><h2>Example: a squared sinc</h2><p class="st">Find the spectrum first</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div class="M" style="font-size:38px;margin:0;">x(t)=\Big(\frac{\sin\pi t}{\pi t}\Big)^{2}=\frac{\sin\pi t}{\pi t}\cdot\frac{\sin\pi t}{\pi t}</div><div class="nstep" data-s="1" style="margin-top:0px"><span class="n">1</span><div><p class="ann" style="margin:0 0 6px">each factor has a rectangular spectrum of height 1 on |ω| &lt; π; multiply in time, convolve in frequency</p><div class="M" style="font-size:34px;margin:0;">X(j\omega)=\frac1{2\pi}\,\text{rect}*\text{rect}</div></div></div><div class="nstep f" style="margin-top:8px"><span class="n">2</span><div><p class="ann" style="margin:0 0 6px">the result is a triangle of half-width 2π with peak (1/2π)·2π = 1</p><div class="M" style="font-size:34px;margin:0;">\R{\omega_M=2\pi},\qquad\omega_s\gt4\pi\;\Leftrightarrow\;T\lt0.5</div></div></div><svg id="f7-sq" width="1664" height="310" viewBox="0 0 1664 310" aria-label="The squared sinc signal and its triangular spectrum from minus 2 pi to 2 pi" style="display:block;flex:none;max-width:100%;height:auto;"></svg>
+ </div>
+ <aside>Notes p.142.</aside>
+</section>
+
+<section class="slide" data-p="142">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">The Sampling Theorem and the Nyquist Rate</p></div><h2>Squared sinc, T = 0.4: oversampling</h2><p class="st">ω<sub>s</sub> = 2π/0.4 = 5π &gt; 4π</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <svg id="f7-t1" width="1664" height="480" viewBox="0 0 1664 480" aria-label="Left: the signal with its samples. Right: replicas of the triangular spectrum" style="display:block;flex:none;max-width:100%;height:auto;"></svg><p class="lead f" style="font-size:36px;margin-top:26px">Guard band ω<sub>g</sub> = 5π − 4π = π. The copies have height 1/T = 2.5.</p>
+ </div>
+ <aside>Notes p.142. Redrawn plots.</aside>
+</section>
+
+<section class="slide" data-p="142">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">The Sampling Theorem and the Nyquist Rate</p></div><h2>Squared sinc, T = 0.5: the limit</h2><p class="st">ω<sub>s</sub> = 2π/0.5 = 4π = 2ω<sub>M</sub></p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <svg id="f7-t2" width="1664" height="480" viewBox="0 0 1664 480" aria-label="Left: the signal with its samples. Right: replicas of the triangular spectrum" style="display:block;flex:none;max-width:100%;height:auto;"></svg><p class="lead f" style="font-size:36px;margin-top:26px">The copies touch. X(jω) has no impulse at ±2π, so x(t) is still recovered with ω<sub>c</sub> = 2π.</p>
+ </div>
+ <aside>Notes p.142. Redrawn plots.</aside>
+</section>
+
+<section class="slide" data-p="142">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">The Sampling Theorem and the Nyquist Rate</p></div><h2>Squared sinc, T = 2/3: undersampling</h2><p class="st">ω<sub>s</sub> = 3π &lt; 4π</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <svg id="f7-t3" width="1664" height="480" viewBox="0 0 1664 480" aria-label="Left: the signal with its samples. Right: replicas of the triangular spectrum" style="display:block;flex:none;max-width:100%;height:auto;"></svg><p class="lead f" style="font-size:36px;margin-top:26px">The copies overlap for π &lt; |ω − kω<sub>s</sub>| &lt; 2π; the sum is flat at 0.5 · 1.5 = 0.75 there. x(t) cannot be recovered.</p>
+ </div>
+ <aside>Notes p.142. Redrawn plots.</aside>
+</section>
+
+<section class="slide tint" data-p="143">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">The Sampling Theorem and the Nyquist Rate</p></div><h2>Nyquist rates</h2><p class="st">Part (a): two tones and a constant</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div>
+   <p class="gx" style="">Find the <span class="hlg">Nyquist rate</span> of each signal.</p>
+   <p class="q on"><b>(a)</b> <span class="m">x_1(t)=3+\cos(3000\pi t)+\sin(7000\pi t)</span></p><p class="q"><b>(b)</b> <span class="m">x_2(t)=\dfrac{\sin(5000\pi t)}{\pi t}</span></p><p class="q"><b>(c)</b> <span class="m">x_3(t)=\Big(\dfrac{\sin(3000\pi t)}{\pi t}\Big)^{2}</span></p><p class="q"><b>(d)</b> <span class="m">x_4(t)=x_2(t)\cos(16000\pi t)</span></p><p class="q"><b>(e)</b> <span class="m">x_5(t)=\dfrac{\sin(3000\pi t)}{\pi t}\cdot\dfrac{\sin(8000\pi t)}{\pi t}</span></p>
+  </div>
+  <div class="solv">
+   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION (a)</p></div>
+   <div class="nstep" style="margin-top:0px"><span class="n">1</span><div><p class="ann" style="margin:0 0 6px">1 → 2πδ(ω), cos → π at ±3000π, sin → ±π/j at ±7000π; the constant 3 gives 6πδ(ω)</p><div class="M" style="font-size:36px;margin:0;">\omega_M=7000\pi,\qquad\text{Nyquist rate }\R{14000\pi}\ \text{rad/s}</div></div></div><svg id="f7-qa" width="1000" height="390" viewBox="0 0 1000 390" aria-label="Impulses at 0, plus and minus 3 k pi and plus and minus 7 k pi" style="display:block;flex:none;max-width:100%;height:auto;margin-top:12px"></svg>
+  </div>
+ </div>
+ <aside>Notes p.142–143, with own signals. Sampling must be strictly faster than the Nyquist rate here: at 14000π all samples of the sine term are zero.</aside>
+</section>
+
+<section class="slide tint" data-p="143">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">The Sampling Theorem and the Nyquist Rate</p></div><h2>Nyquist rates</h2><p class="st">Part (b): a sinc</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div>
+   <p class="gx" style="">Find the <span class="hlg">Nyquist rate</span> of each signal.</p>
+   <p class="q"><b>(a)</b> <span class="m">x_1(t)=3+\cos(3000\pi t)+\sin(7000\pi t)</span></p><p class="q on"><b>(b)</b> <span class="m">x_2(t)=\dfrac{\sin(5000\pi t)}{\pi t}</span></p><p class="q"><b>(c)</b> <span class="m">x_3(t)=\Big(\dfrac{\sin(3000\pi t)}{\pi t}\Big)^{2}</span></p><p class="q"><b>(d)</b> <span class="m">x_4(t)=x_2(t)\cos(16000\pi t)</span></p><p class="q"><b>(e)</b> <span class="m">x_5(t)=\dfrac{\sin(3000\pi t)}{\pi t}\cdot\dfrac{\sin(8000\pi t)}{\pi t}</span></p>
+  </div>
+  <div class="solv">
+   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION (b)</p></div>
+   <div class="nstep" style="margin-top:0px"><span class="n">1</span><div><p class="ann" style="margin:0 0 6px">sin(Wt)/(πt) has a rectangular spectrum on |ω| &lt; W</p><div class="M" style="font-size:38px;margin:0;">\omega_M=5000\pi,\qquad\text{Nyquist rate }\R{10000\pi}</div></div></div><svg id="f7-qb" width="1000" height="340" viewBox="0 0 1000 340" aria-label="A rectangular spectrum of height 1 on plus or minus 5 k pi" style="display:block;flex:none;max-width:100%;height:auto;margin-top:12px"></svg>
+  </div>
+ </div>
+ <aside>Notes p.142–143, with own signals.</aside>
+</section>
+
+<section class="slide tint" data-p="143">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">The Sampling Theorem and the Nyquist Rate</p></div><h2>Nyquist rates</h2><p class="st">Part (c): a squared sinc</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div>
+   <p class="gx" style="">Find the <span class="hlg">Nyquist rate</span> of each signal.</p>
+   <p class="q"><b>(a)</b> <span class="m">x_1(t)=3+\cos(3000\pi t)+\sin(7000\pi t)</span></p><p class="q"><b>(b)</b> <span class="m">x_2(t)=\dfrac{\sin(5000\pi t)}{\pi t}</span></p><p class="q on"><b>(c)</b> <span class="m">x_3(t)=\Big(\dfrac{\sin(3000\pi t)}{\pi t}\Big)^{2}</span></p><p class="q"><b>(d)</b> <span class="m">x_4(t)=x_2(t)\cos(16000\pi t)</span></p><p class="q"><b>(e)</b> <span class="m">x_5(t)=\dfrac{\sin(3000\pi t)}{\pi t}\cdot\dfrac{\sin(8000\pi t)}{\pi t}</span></p>
+  </div>
+  <div class="solv">
+   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION (c)</p></div>
+   <div class="nstep" style="margin-top:0px"><span class="n">1</span><div><p class="ann" style="margin:0 0 6px">two rectangles of half-width 3000π convolved</p><div class="M" style="font-size:36px;margin:0;">X_3(j0)=\frac{1}{2\pi}\int_{-3000\pi}^{3000\pi}1\cdot1\,d\theta=3000</div></div></div><div class="nstep f" style="margin-top:16px"><span class="n">2</span><div><p class="ann" style="margin:0 0 6px">widths add</p><div class="M" style="font-size:36px;margin:0;">\omega_M=6000\pi,\qquad\text{Nyquist rate }\R{12000\pi}</div></div></div><svg id="f7-qc" width="1000" height="340" viewBox="0 0 1000 340" aria-label="A triangular spectrum of peak 3000 on plus or minus 6 k pi" style="display:block;flex:none;max-width:100%;height:auto;margin-top:12px"></svg>
+  </div>
+ </div>
+ <aside>Notes p.142–143, with own signals.</aside>
+</section>
+
+<section class="slide tint" data-p="143">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">The Sampling Theorem and the Nyquist Rate</p></div><h2>Nyquist rates</h2><p class="st">Part (d): a modulated sinc</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div>
+   <p class="gx" style="">Find the <span class="hlg">Nyquist rate</span> of each signal.</p>
+   <p class="q"><b>(a)</b> <span class="m">x_1(t)=3+\cos(3000\pi t)+\sin(7000\pi t)</span></p><p class="q"><b>(b)</b> <span class="m">x_2(t)=\dfrac{\sin(5000\pi t)}{\pi t}</span></p><p class="q"><b>(c)</b> <span class="m">x_3(t)=\Big(\dfrac{\sin(3000\pi t)}{\pi t}\Big)^{2}</span></p><p class="q on"><b>(d)</b> <span class="m">x_4(t)=x_2(t)\cos(16000\pi t)</span></p><p class="q"><b>(e)</b> <span class="m">x_5(t)=\dfrac{\sin(3000\pi t)}{\pi t}\cdot\dfrac{\sin(8000\pi t)}{\pi t}</span></p>
+  </div>
+  <div class="solv">
+   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION (d)</p></div>
+   <div class="nstep" style="margin-top:0px"><span class="n">1</span><div><p class="ann" style="margin:0 0 6px">cos(ω₀t) moves half of the spectrum to +ω₀ and half to −ω₀</p><div class="M" style="font-size:38px;margin:0;">\omega_M=16000\pi+5000\pi=21000\pi</div></div></div><div class="nstep f" style="margin-top:12px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0;">\text{Nyquist rate }\R{42000\pi}</div></div></div><svg id="f7-qd" width="1000" height="340" viewBox="0 0 1000 340" aria-label="Two rectangles of height one half centred at plus and minus 16 k pi" style="display:block;flex:none;max-width:100%;height:auto;margin-top:12px"></svg>
+  </div>
+ </div>
+ <aside>Added variation in the spirit of the notes.</aside>
+</section>
+
+<section class="slide tint" data-p="143">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">The Sampling Theorem and the Nyquist Rate</p></div><h2>Nyquist rates</h2><p class="st">Part (e): product of two sincs</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div>
+   <p class="gx" style="">Find the <span class="hlg">Nyquist rate</span> of each signal.</p>
+   <p class="q"><b>(a)</b> <span class="m">x_1(t)=3+\cos(3000\pi t)+\sin(7000\pi t)</span></p><p class="q"><b>(b)</b> <span class="m">x_2(t)=\dfrac{\sin(5000\pi t)}{\pi t}</span></p><p class="q"><b>(c)</b> <span class="m">x_3(t)=\Big(\dfrac{\sin(3000\pi t)}{\pi t}\Big)^{2}</span></p><p class="q"><b>(d)</b> <span class="m">x_4(t)=x_2(t)\cos(16000\pi t)</span></p><p class="q on"><b>(e)</b> <span class="m">x_5(t)=\dfrac{\sin(3000\pi t)}{\pi t}\cdot\dfrac{\sin(8000\pi t)}{\pi t}</span></p>
+  </div>
+  <div class="solv">
+   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION (e)</p></div>
+   <div class="nstep" style="margin-top:0px"><span class="n">1</span><div><p class="ann" style="margin:0 0 6px">rectangles of half-widths 3000π and 8000π convolve to a trapezoid: flat for |ω| ≤ 5000π, zero beyond 11000π</p><div class="M" style="font-size:36px;margin:0;">\omega_M=3000\pi+8000\pi,\qquad\text{Nyquist rate }\R{22000\pi}</div></div></div><svg id="f7-qe" width="1000" height="340" viewBox="0 0 1000 340" aria-label="A trapezoidal spectrum, flat at 3000 up to 5 k pi and reaching zero at 11 k pi" style="display:block;flex:none;max-width:100%;height:auto;margin-top:12px"></svg>
+  </div>
+ </div>
+ <aside>Added variation in the spirit of the notes.</aside>
+</section>
+
+<section class="slide tint" data-p="144">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">The Sampling Theorem and the Nyquist Rate</p></div><h2>Sampling with a guard band</h2><p class="st">Home exercise</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">HOME EXERCISE</p></div>
+   <p class="gx" style="">For each of the signals <span class="m">x_1,\ldots,x_5</span>, find the smallest sampling frequency that leaves a <span class="hlg">guard band ω<sub>g</sub> = 1000π rad/s</span> between neighbouring replicas.</p>
+   <p class="q"><b>(a)</b> <span class="m">x_1(t)=3+\cos(3000\pi t)+\sin(7000\pi t)</span></p><p class="q"><b>(b)</b> <span class="m">x_2(t)=\dfrac{\sin(5000\pi t)}{\pi t}</span></p><p class="q"><b>(c)</b> <span class="m">x_3(t)=\Big(\dfrac{\sin(3000\pi t)}{\pi t}\Big)^{2}</span></p><p class="q"><b>(d)</b> <span class="m">x_4(t)=x_2(t)\cos(16000\pi t)</span></p><p class="q"><b>(e)</b> <span class="m">x_5(t)=\dfrac{\sin(3000\pi t)}{\pi t}\cdot\dfrac{\sin(8000\pi t)}{\pi t}</span></p>
+  </div>
+  <div class="solv">
+   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>HOW TO START</p></div>
+   <div class="nstep" style="margin-top:0px"><span class="n">1</span><div><p class="ann" style="margin:0 0 6px">the gap between two copies</p><div class="M" style="font-size:46px;margin:0;">\omega_g=\omega_s-2\omega_M</div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><p class="ann" style="margin:0 0 6px">solve for the sampling frequency</p><div class="M" style="font-size:46px;margin:0;">\R{\omega_s=2\omega_M+\omega_g}</div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">3</span><div><p class="ann" style="margin:0 0 6px">use ω<sub>M</sub> of each signal from parts (a) to (e)</p><div class="M" style="font-size:46px;margin:0;">\omega_{s}=2\omega_M+1000\pi</div></div></div>
+  </div>
+ </div>
+ <aside>Notes p.144. Home exercise.</aside>
+</section>
+
+<section class="slide" data-p="144">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">The Sampling Theorem and the Nyquist Rate</p></div><h2>Sampling with a guard band</h2><p class="st">Home exercise · check your answers</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <table class="tbl" style="font-size:34px;line-height:1.35"><tr><th>Signal</th><th>ω<sub>M</sub> (rad/s)</th><th>ω<sub>s</sub> = 2ω<sub>M</sub> + 1000π (rad/s)</th></tr><tr><td>x<sub>1</sub></td><td>7000π</td><td><b>15000π</b></td></tr><tr><td>x<sub>2</sub></td><td>5000π</td><td><b>11000π</b></td></tr><tr><td>x<sub>3</sub></td><td>6000π</td><td><b>13000π</b></td></tr><tr><td>x<sub>4</sub></td><td>21000π</td><td><b>43000π</b></td></tr><tr><td>x<sub>5</sub></td><td>11000π</td><td><b>23000π</b></td></tr></table><svg id="f7-gbx" width="1664" height="260" viewBox="0 0 1664 260" aria-label="Two rectangular copies of half-width 5000 pi, centred at 0 and 11000 pi, with a gap of 1000 pi" style="display:block;flex:none;max-width:100%;height:auto;margin-top:30px"></svg>
+ </div>
+ <aside>Notes p.143–144. Answers for the five signals.</aside>
+</section>
+
+<section class="slide tint" data-p="142">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">The Sampling Theorem and the Nyquist Rate</p></div><h2>Product of two cosines</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
+   <p class="gx" style="">Find the Nyquist rate of <span class="m">x(t)=\cos(2000\pi t)\cos(5000\pi t)</span>.</p>
+   
+  </div>
+  <div class="solv">
+   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+   <div class="nstep" style="margin-top:0px"><span class="n">1</span><div><p class="ann" style="margin:0 0 6px">product to sum</p><div class="M" style="font-size:44px;margin:0;">x(t)=\tfrac12\cos(3000\pi t)+\tfrac12\cos(7000\pi t)</div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><p class="ann" style="margin:0 0 6px">the highest frequency decides</p><div class="M" style="font-size:44px;margin:0;">\omega_M=7000\pi</div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">3</span><div><div class="M" style="font-size:44px;margin:0;">\text{Nyquist rate }\R{14000\pi}\ \text{rad/s}\ (7\ \text{kHz})</div></div></div>
+  </div>
+ </div>
+ <aside>Extra example, added.</aside>
+</section>
+
+<section class="slide tint" data-p="142">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">The Sampling Theorem and the Nyquist Rate</p></div><h2>Operations and the Nyquist rate</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
+   <p class="gx" style="">The Nyquist rate of <span class="m">x(t)</span> is <span class="hlg">ω<sub>0</sub></span>, and X(jω) is zero beyond ω<sub>M</sub> = ω<sub>0</sub>/2. Find the Nyquist rate of:</p>
+   <p class="q on"><b>(a)</b> x(t − 1)</p><p class="q on"><b>(b)</b> dx(t)/dt</p><p class="q on"><b>(c)</b> x(2t)</p><p class="q on"><b>(d)</b> x²(t)</p>
+  </div>
+  <div class="solv">
+   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+   <div class="nstep" style="margin-top:0px"><span class="n">1</span><div><p class="ann" style="margin:0 0 6px">(a) a delay changes only the phase: e<sup>−jω</sup>X(jω)</p><div class="M" style="font-size:40px;margin:0;">\R{\omega_0}</div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><p class="ann" style="margin:0 0 6px">(b) multiplying by jω adds no new frequencies</p><div class="M" style="font-size:40px;margin:0;">\R{\omega_0}</div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">3</span><div><p class="ann" style="margin:0 0 6px">(c) (1/2)X(jω/2) is twice as wide</p><div class="M" style="font-size:40px;margin:0;">\R{2\omega_0}</div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">4</span><div><p class="ann" style="margin:0 0 6px">(d) X ∗ X/(2π) has bandwidth 2ω<sub>M</sub></p><div class="M" style="font-size:40px;margin:0;">\R{2\omega_0}</div></div></div>
+  </div>
+ </div>
+ <aside>Extra example, added.</aside>
+</section>
+
+<section class="slide tint" data-p="142">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">The Sampling Theorem and the Nyquist Rate</p></div><h2>Audio sampling</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
+   <p class="gx" style="">Audio band-limited to <span class="hlg">20 kHz</span> is sampled at <span class="hlg">44.1 kHz</span>.</p>
+   <p class="q on"><b>(a)</b> Find the Nyquist rate.</p><p class="q on"><b>(b)</b> Find the guard band.</p><p class="q on"><b>(c)</b> Which cut-off frequencies can the ideal filter have?</p>
+  </div>
+  <div class="solv">
+   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+   <div class="nstep" style="margin-top:0px"><span class="n">1</span><div><p class="ann" style="margin:0 0 6px">(a) ω<sub>M</sub> = 2π · 20000</p><div class="M" style="font-size:42px;margin:0;">2\omega_M=2\pi\cdot40000:\ \ \R{40\ \text{kHz}}</div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><p class="ann" style="margin:0 0 6px">(b) f<sub>s</sub> − 2f<sub>M</sub></p><div class="M" style="font-size:42px;margin:0;">44.1-40=\R{4.1\ \text{kHz}}</div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">3</span><div><p class="ann" style="margin:0 0 6px">(c) f<sub>M</sub> &lt; f<sub>c</sub> &lt; f<sub>s</sub> − f<sub>M</sub></p><div class="M" style="font-size:42px;margin:0;">\R{20\ \text{kHz}\lt f_c\lt24.1\ \text{kHz}}</div></div></div>
+  </div>
+ </div>
+ <aside>Extra example, added.</aside>
+</section>
+
+<section class="slide" data-p="142–144">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">The Sampling Theorem and the Nyquist Rate</p></div><h2>Summary</h2><p class="st">The sampling theorem</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px"><div class="card red"><h3>Theorem</h3><div class="M" style="font-size:38px;margin:0;">X(j\omega)=0\ (|\omega|\gt\omega_M),\ \omega_s\gt2\omega_M</div></div><div class="card"><h3>Nyquist rate</h3><div class="M" style="font-size:52px;margin:0;">2\omega_M</div></div><div class="card gold"><h3>With a guard band</h3><div class="M" style="font-size:46px;margin:0;">\omega_s=2\omega_M+\omega_g</div></div><div class="card"><h3>Finding ω<sub>M</sub></h3><p class="lead" style="font-size:34px;">Tones: highest frequency. Sinc: half-width W. Product in time: ω<sub>M</sub> is at most the sum.</p></div></div>
+ </div>
+ <aside>Summary of the sampling theorem.</aside>
+</section>

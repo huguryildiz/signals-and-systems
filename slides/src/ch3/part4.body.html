@@ -1,0 +1,247 @@
+<section class="slide dark" data-p="62–66">
+ <div class="hd"><p class="eb" style="display:none">Properties of the Fourier Series Coefficients</p></div>
+ <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
+  <div>
+   <p class="op-eb">CHAPTER 3 &nbsp;•&nbsp; Fourier Series Representation of Periodic Signals</p>
+   <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
+   <p class="op-n">Section 4</p>
+   <p class="op-t" style="margin-top:20px;font-size:96px">Properties of the Fourier Series Coefficients</p>
+   <div class="gvs" style="margin-top:44px"><span class="gv">Linearity</span><span class="gv">Shift and reversal</span><span class="gv">Conjugation and symmetry</span><span class="gv">Multiplication</span><span class="gv">Parseval</span></div>
+  </div>
+  <p class="bignum">4</p>
+ </div>
+ <aside>Notes pp.62–66.</aside>
+</section>
+
+<section class="slide" data-p="62">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Properties of the Fourier Series Coefficients</p></div><h2>Linearity</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="align-items:center">
+  <div class="ctl" style="display:flex;flex-direction:column;align-items:center;margin:0;width:100%;gap:0"><p class="lead" style="font-size:40px;margin:0px 0 0 0px">Let <span class="m">x_1\leftrightarrow a_k</span> and <span class="m">x_2\leftrightarrow b_k</span>, both with the same period.</p><div class="result M" style="font-size:50px;margin:24px 0 0">A\,x_1(t)+B\,x_2(t)\ \overset{FS}{\longleftrightarrow}\ A\,a_k+B\,b_k</div><div class="result M" style="font-size:50px;margin:20px 0 0">A\,x_1[n]+B\,x_2[n]\ \overset{FS}{\longleftrightarrow}\ A\,a_k+B\,b_k</div></div><div class="f"><p class="lead" style="font-size:40px;margin:44px 0 0 0px"><b>Proof.</b> The analysis formula is an integral (a sum), so it is linear:</p><div class="M" style="font-size:46px;margin:16px 0 0">\frac1T\int_T\big(Ax_1+Bx_2\big)e^{-jk\omega_0t}dt=A\,a_k+B\,b_k</div></div>
+ </div>
+ <aside>Notes p.62.</aside>
+</section>
+
+<section class="slide" data-p="62">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Properties of the Fourier Series Coefficients</p></div><h2>Time shift</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="align-items:center">
+  <div class="ctl" style="display:flex;flex-direction:column;align-items:center;margin:0;width:100%;gap:0"><p class="lead" style="font-size:40px;margin:0px 0 0 0px">Let <span class="m">x\leftrightarrow a_k</span>, with <span class="m">\omega_0=2\pi/T</span> (CT) or <span class="m">\omega_0=2\pi/N</span> (DT).</p><div class="result M" style="font-size:52px;margin:24px 0 0">x(t\pm t_0)\ \overset{FS}{\longleftrightarrow}\ a_k\,e^{\pm jk\omega_0t_0}</div><div class="result M" style="font-size:52px;margin:20px 0 0">x[n\pm n_0]\ \overset{FS}{\longleftrightarrow}\ a_k\,e^{\pm jk\omega_0n_0}</div></div><p class="lead f" style="font-size:40px;margin:44px 0 0 0px">A shift changes only the phase: <span class="m">|b_k|=|a_k|</span>.</p>
+ </div>
+ <aside>Notes p.62.</aside>
+</section>
+
+<section class="slide" data-p="62">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Properties of the Fourier Series Coefficients</p></div><h2>Time shift: proof</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="align-items:center">
+  <p class="lead" style="font-size:40px;margin:0px 0 0 0px">Let <span class="m">y(t)=x(t-t_0)\leftrightarrow b_k</span>. Substitute <span class="m">\tau=t-t_0</span>, so <span class="m">d\tau=dt</span>:</p><div class="M f" style="font-size:46px;margin:24px 0 0">\begin{aligned}b_k&amp;=\frac1T\int_Ty(t)\,e^{-jk\omega_0t}dt=\frac1T\int_Tx(t-t_0)\,e^{-jk\omega_0t}dt\\[6pt]&amp;=\frac1T\int_Tx(\tau)\,e^{-jk\omega_0(\tau+t_0)}d\tau\\[6pt]&amp;=\underbrace{\Big\{\frac1T\int_Tx(\tau)\,e^{-jk\omega_0\tau}d\tau\Big\}}_{\B{=a_k}}e^{-jk\omega_0t_0}\end{aligned}</div><div class="result M f" style="font-size:52px;margin:30px 0 0">b_k=a_k\,e^{-jk\omega_0t_0}\qquad\blacksquare</div>
+ </div>
+ <aside>Notes p.62.</aside>
+</section>
+
+<section class="slide" data-p="62–63">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Properties of the Fourier Series Coefficients</p></div><h2>Time reversal</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="align-items:center">
+  <div class="result M" style="font-size:50px;margin:0px 0 0">x(-t)\ \overset{FS}{\longleftrightarrow}\ a_{-k},\qquad x[-n]\ \overset{FS}{\longleftrightarrow}\ a_{-k}</div><div class="f"><p class="lead" style="font-size:40px;margin:44px 0 0 0px"><b>Proof.</b> Replace <span class="m">t</span> by <span class="m">-t</span> in the series, then let <span class="m">k=-m</span>:</p><div class="M" style="font-size:46px;margin:20px 0 0">\begin{aligned}x(-t)&amp;=\sum_{k=-\infty}^{\infty}a_k\,e^{jk\omega_0(-t)}\\&amp;=\sum_{m=-\infty}^{\infty}a_{-m}\,e^{j(-m)\omega_0(-t)}=\sum_{m=-\infty}^{\infty}\R{a_{-m}}\,e^{jm\omega_0t}\qquad\blacksquare\end{aligned}</div><p class="ann" style="font-size:32px;margin:20px 0 0 0px">the coefficient of <span class="m">e^{jm\omega_0t}</span> in <span class="m">x(-t)</span> is <span class="m">a_{-m}</span></p></div>
+ </div>
+ <aside>Notes p.62–63.</aside>
+</section>
+
+<section class="slide" data-p="63">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Properties of the Fourier Series Coefficients</p></div><h2>Even and odd signals</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div class="ctl" style="display:flex;flex-direction:column;align-items:stretch;margin:0;width:100%;gap:0"><div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:0px;align-items:stretch"><div class="card"><h3>Even symmetry</h3><div class="ctl" style="display:block;margin:0"><p class="lead" style="font-size:46px;margin:8px 0 0 0px"><span class="m">x(t)=x(-t)</span></p><div class="M" style="font-size:56px;margin:20px 0 0">\Rightarrow\ a_k=a_{-k}</div></div></div><div class="card red"><h3>Odd symmetry</h3><div class="ctl" style="display:block;margin:0"><p class="lead" style="font-size:46px;margin:8px 0 0 0px"><span class="m">x(t)=-x(-t)</span></p><div class="M" style="font-size:56px;margin:20px 0 0">\Rightarrow\ a_k=-a_{-k}</div></div></div></div></div><p class="lead f" style="font-size:38px;margin:44px 0 0 0px">Both follow from time reversal and linearity: the two sides are the same signal, so their coefficients agree.</p>
+ </div>
+ <aside>Notes p.63.</aside>
+</section>
+
+<section class="slide" data-p="63">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Properties of the Fourier Series Coefficients</p></div><h2>Conjugation</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="align-items:center">
+  <div class="result M" style="font-size:50px;margin:0px 0 0">x^{*}(t)\ \overset{FS}{\longleftrightarrow}\ a_{-k}^{*},\qquad x^{*}[n]\ \overset{FS}{\longleftrightarrow}\ a_{-k}^{*}</div><div class="f"><p class="lead" style="font-size:40px;margin:40px 0 0 0px"><b>Proof.</b> Conjugate both sides of the analysis formula:</p><div class="M" style="font-size:46px;margin:16px 0 0">a_k^{*}=\Big(\frac1T\int_Tx(t)\,e^{-jk\omega_0t}dt\Big)^{*}=\frac1T\int_Tx^{*}(t)\,e^{jk\omega_0t}dt</div><p class="lead" style="font-size:40px;margin:30px 0 0 0px">Replace <span class="m">k</span> by <span class="m">-k</span>:</p><div class="M" style="font-size:46px;margin:16px 0 0">a_{-k}^{*}=\frac1T\int_Tx^{*}(t)\,e^{-jk\omega_0t}dt\qquad\blacksquare</div></div>
+ </div>
+ <aside>Notes p.63.</aside>
+</section>
+
+<section class="slide" data-p="63">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Properties of the Fourier Series Coefficients</p></div><h2>Real signals: conjugate symmetry</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div class="ctl" style="display:flex;flex-direction:column;align-items:stretch;margin:0;width:100%;gap:0"><p class="lead" style="font-size:40px;margin:0px 0 0 0px">If <span class="m">x(t)</span> is real, then <span class="m">x(t)=x^{*}(t)</span>, so <span class="m">a_k=a_{-k}^{*}</span>:</p><div class="result M" style="font-size:60px;margin:24px 0 0">a_k^{*}=a_{-k}</div></div><p class="lead f" style="font-size:40px;margin:40px 0 0 0px">Writing both sides in rectangular and polar form:</p><div class="ctl" style="display:flex;flex-direction:column;align-items:stretch;margin:0;width:100%;gap:0"><div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:20px;align-items:stretch"><div class="card"><h3>Rectangular</h3><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:46px;margin:0px 0 0">\mathrm{Re}\{a_{-k}\}=\mathrm{Re}\{a_k\}</div><div class="M" style="font-size:46px;margin:14px 0 0">\mathrm{Im}\{a_{-k}\}=-\mathrm{Im}\{a_k\}</div></div></div><div class="card red"><h3>Polar</h3><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:46px;margin:0px 0 0">|a_{-k}|=|a_k|</div><div class="M" style="font-size:46px;margin:14px 0 0">\angle a_{-k}=-\angle a_k</div></div></div></div></div><p class="ann f" style="font-size:34px;margin:30px 0 0 0px">magnitude spectrum even, phase spectrum odd (phases where <span class="m">a_k\neq0</span>, modulo <span class="m">2\pi</span>)</p>
+ </div>
+ <aside>Notes p.63.</aside>
+</section>
+
+<section class="slide" data-p="64">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Properties of the Fourier Series Coefficients</p></div><h2>Real and even, real and odd</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:0px;align-items:stretch"><div class="card"><h3>Real and even</h3><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:46px;margin:6px 0 0">x(t)=x^{*}(t)=x(-t)</div><div class="M" style="font-size:44px;margin:24px 0 0">a_k=a_{-k}^{*}\quad\text{(real)}</div><div class="M" style="font-size:44px;margin:14px 0 0">a_k=a_{-k}\quad\text{(even)}</div><p class="lead" style="font-size:38px;margin:30px 0 0 0px">The FS coefficients are <b>real and even</b>.</p></div></div><div class="card red f"><h3>Real and odd</h3><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:46px;margin:6px 0 0">x(t)=x^{*}(t)=-x(-t)</div><div class="M" style="font-size:44px;margin:24px 0 0">a_k=a_{-k}^{*}\quad\text{(real)}</div><div class="M" style="font-size:44px;margin:14px 0 0">a_k=-a_{-k}\quad\text{(odd)}</div><p class="lead" style="font-size:38px;margin:30px 0 0 0px">The FS coefficients are <b>purely imaginary and odd</b>.</p></div></div></div>
+ </div>
+ <aside>Notes p.64.</aside>
+</section>
+
+<section class="slide" data-p="64">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Properties of the Fourier Series Coefficients</p></div><h2>Real and odd: why purely imaginary</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="align-items:center">
+  <div class="ctl" style="display:flex;flex-direction:column;align-items:center;margin:0;width:100%;gap:0"><p class="lead" style="font-size:40px;margin:0px 0 0 0px">Write <span class="m">a_k=\mathrm{Re}\{a_k\}+j\,\mathrm{Im}\{a_k\}</span>.</p><div class="M" style="font-size:46px;margin:30px 0 0">\text{odd: }\ a_{-k}=-a_k=-\mathrm{Re}\{a_k\}-j\,\mathrm{Im}\{a_k\}</div></div><div class="M f" style="font-size:46px;margin:30px 0 0">\text{so }\ a_{-k}^{*}=-\mathrm{Re}\{a_k\}+j\,\mathrm{Im}\{a_k\}</div><div class="M f" style="font-size:46px;margin:30px 0 0">\text{real: }\ a_k=a_{-k}^{*}:\quad\mathrm{Re}\{a_k\}+j\,\mathrm{Im}\{a_k\}=-\mathrm{Re}\{a_k\}+j\,\mathrm{Im}\{a_k\}</div><div class="M f" style="font-size:46px;margin:30px 0 0">\mathrm{Re}\{a_k\}=-\mathrm{Re}\{a_k\}=0</div><div class="result M f" style="font-size:52px;margin:30px 0 0">a_k=j\,\mathrm{Im}\{a_k\}\qquad\blacksquare</div>
+ </div>
+ <aside>Notes p.64.</aside>
+</section>
+
+<section class="slide" data-p="64">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Properties of the Fourier Series Coefficients</p></div><h2>Multiplication</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="align-items:center">
+  <div class="ctl" style="display:flex;flex-direction:column;align-items:center;margin:0;width:100%;gap:0"><p class="lead" style="font-size:40px;margin:0px 0 0 0px">Let <span class="m">x\leftrightarrow a_k</span> and <span class="m">y\leftrightarrow b_k</span>, both with the same period.</p><div class="result M" style="font-size:52px;margin:30px 0 0">x(t)\,y(t)\ \overset{FS}{\longleftrightarrow}\ \sum_{l=-\infty}^{\infty}a_l\,b_{k-l}</div><div class="result M" style="font-size:52px;margin:24px 0 0">x[n]\,y[n]\ \overset{FS}{\longleftrightarrow}\ \sum_{l=\langle N\rangle}a_l\,b_{k-l}</div></div><p class="lead f" style="font-size:38px;margin:40px 0 0 0px"><b>Multiplication in time</b> is <b>convolution of the coefficients</b>: a discrete convolution in CT, a periodic one in DT.</p>
+ </div>
+ <aside>Notes p.64.</aside>
+</section>
+
+<section class="slide" data-p="64">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Properties of the Fourier Series Coefficients</p></div><h2>Multiplication: why</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="align-items:center">
+  <div class="ctl" style="display:flex;flex-direction:column;align-items:center;margin:0;width:100%;gap:0"><p class="lead" style="font-size:40px;margin:0px 0 0 0px">Multiply the two series and collect the terms with the same frequency, <span class="m">k=l+m</span>:</p><div class="M" style="font-size:48px;margin:40px 0 0">\begin{aligned}x(t)\,y(t)&amp;=\sum_{l}a_l\,e^{jl\omega_0t}\sum_{m}b_m\,e^{jm\omega_0t}=\sum_l\sum_ma_l\,b_m\,e^{j(l+m)\omega_0t}\\[8pt]&amp;=\sum_k\Big[\underbrace{\sum_la_l\,b_{k-l}}_{\R{c_k}}\Big]e^{jk\omega_0t}\end{aligned}</div></div><p class="lead f" style="font-size:38px;margin:40px 0 0 0px">In discrete time the indices are taken over one period, because <span class="m">a_l</span>, <span class="m">b_l</span> and <span class="m">e^{jl\omega_0n}</span> all repeat every <span class="m">N</span>.</p><p class="ann f" style="font-size:30px;margin:20px 0 0 0px">the regrouping is valid when the coefficients are absolutely summable</p>
+ </div>
+ <aside>Notes p.64.</aside>
+</section>
+
+<section class="slide" data-p="65">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Properties of the Fourier Series Coefficients</p></div><h2>Parseval’s relation</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div class="ctl" style="display:flex;flex-direction:column;align-items:stretch;margin:0;width:100%;gap:0"><div class="result M" style="font-size:54px;margin:0px 0 0">\frac1T\int_T|x(t)|^2dt=\sum_{k=-\infty}^{\infty}|a_k|^2</div><div class="result M" style="font-size:54px;margin:24px 0 0">\frac1N\sum_{n=\langle N\rangle}|x[n]|^2=\sum_{k=\langle N\rangle}|a_k|^2</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:40px;align-items:stretch"><div class="card"><h3>Left side</h3><p class="lead" style="font-size:38px;margin:0px 0 0 0px">average power of the signal over one period</p></div><div class="card red"><h3>Right side</h3><p class="lead" style="font-size:38px;margin:0px 0 0 0px"><span class="m">|a_k|^2</span> is the average power in the <span class="m">k</span>th harmonic</p></div></div></div>
+ </div>
+ <aside>Notes p.65.</aside>
+</section>
+
+<section class="slide" data-p="65">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Properties of the Fourier Series Coefficients</p></div><h2>Parseval’s relation: proof</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="align-items:center">
+  <div class="ctl" style="display:flex;flex-direction:column;align-items:center;margin:0;width:100%;gap:0"><p class="lead" style="font-size:40px;margin:0px 0 0 0px">Use <span class="m">|x|^2=x\,x^{*}</span> and expand only <span class="m">x^{*}</span> in its series:</p><div class="M" style="font-size:46px;margin:36px 0 0">\begin{aligned}\frac1T\int_Tx(t)\,x^{*}(t)\,dt&amp;=\frac1T\int_Tx(t)\sum_ka_k^{*}\,e^{-jk\omega_0t}dt\\[8pt]&amp;=\sum_ka_k^{*}\underbrace{\Big[\frac1T\int_Tx(t)\,e^{-jk\omega_0t}dt\Big]}_{\B{a_k}}=\sum_k|a_k|^2\qquad\blacksquare\end{aligned}</div></div><p class="lead f" style="font-size:38px;margin:36px 0 0 0px">The DT proof is the same, with sums over one period.</p>
+ </div>
+ <aside>Notes p.65.</aside>
+</section>
+
+<section class="slide" data-p="65">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Properties of the Fourier Series Coefficients</p></div><h2>Example: where the power sits</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="align-items:center">
+  <div class="ctl" style="display:flex;flex-direction:column;align-items:center;margin:0;width:100%;gap:0"><p class="lead" style="font-size:40px;margin:0px 0 0 0px">For <span class="m">x(t)=1+\tfrac12\cos(2\pi t)+\sin(3\pi t)</span>: <span class="m">a_0=1</span>, <span class="m">a_{\pm2}=\tfrac14</span>, <span class="m">|a_{\pm3}|=\tfrac12</span>.</p><div class="M" style="font-size:52px;margin:40px 0 0">\sum_k|a_k|^2=1+2\Big(\tfrac14\Big)^2+2\Big(\tfrac12\Big)^2=1+\tfrac18+\tfrac12=\frac{13}{8}</div></div><p class="lead f" style="font-size:40px;margin:40px 0 0 0px">Share of the average power carried by the DC term:</p><div class="result M f" style="font-size:52px;margin:24px 0 0">\frac{|a_0|^2}{\sum_k|a_k|^2}=\frac{1}{13/8}=\frac{8}{13}\approx62\%</div><p class="ann f" style="font-size:32px;margin:24px 0 0 0px">count both <span class="m">+k</span> and <span class="m">-k</span>: each sinusoid owns two coefficients</p>
+ </div>
+ <aside>Notes p.49 and p.65.</aside>
+</section>
+
+<section class="slide" data-p="65">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Properties of the Fourier Series Coefficients</p></div><h2>Table: CT Fourier series (1)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <p class="lead" style="font-size:30px;margin:0px 0 0 0px"><span class="m">x(t)=\sum_ka_ke^{jk\omega_0t}</span>, <span class="m">a_k=\frac1T\int_Tx(t)e^{-jk\omega_0t}dt</span>, <span class="m">\omega_0=2\pi/T</span>; <span class="m">y\leftrightarrow b_k</span>. <span class="m">e^{\pm j\theta}=\cos\theta\pm j\sin\theta</span>. Provided in the exams.</p><table class="tbl" style="font-size:32px;line-height:1.3;background:#FFFFFF"><tr><th>Property</th><th>Signal</th><th>FS coefficients</th></tr><tr><td>Linearity</td><td><span class="m">Ax(t)+By(t)</span></td><td><span class="m">Aa_k+Bb_k</span></td></tr><tr><td>Time shift</td><td><span class="m">x(t-t_0)</span></td><td><span class="m">a_k\,e^{-jk\omega_0t_0}</span></td></tr><tr><td>Frequency shift</td><td><span class="m">e^{jM\omega_0t}x(t)</span>, integer <span class="m">M</span></td><td><span class="m">a_{k-M}</span></td></tr><tr><td>Conjugation</td><td><span class="m">x^{*}(t)</span></td><td><span class="m">a_{-k}^{*}</span></td></tr><tr><td>Time reversal</td><td><span class="m">x(-t)</span></td><td><span class="m">a_{-k}</span></td></tr><tr><td>Time scaling</td><td><span class="m">x(\alpha t)</span>, <span class="m">\alpha&gt;0</span>, period <span class="m">T/\alpha</span></td><td><span class="m">a_k</span></td></tr><tr><td>Periodic convolution</td><td><span class="m">\int_Tx(\tau)\,y(t-\tau)\,d\tau</span></td><td><span class="m">T\,a_kb_k</span></td></tr><tr><td>Multiplication</td><td><span class="m">x(t)\,y(t)</span></td><td><span class="m">\sum_la_l\,b_{k-l}</span></td></tr><tr><td>Differentiation <span class="ann" style="color:#6b7280;font-size:24px">not covered</span></td><td><span class="m">dx(t)/dt</span></td><td><span class="m">jk\omega_0\,a_k</span></td></tr><tr><td>Integration <span class="ann" style="color:#6b7280;font-size:24px">not covered</span></td><td><span class="m">z(t)</span> with <span class="m">dz/dt=x(t)</span>, needs <span class="m">a_0=0</span></td><td><span class="m">a_k/(jk\omega_0)</span>, <span class="m">k\neq0</span></td></tr></table>
+ </div>
+ <aside>Notes p.65. The property tables are provided in the exams. Rows labelled not covered are outside this term’s syllabus.</aside>
+</section>
+
+<section class="slide" data-p="65">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Properties of the Fourier Series Coefficients</p></div><h2>Table: CT Fourier series (2)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <table class="tbl" style="font-size:32px;line-height:1.3;background:#FFFFFF"><tr><th>Property</th><th>Signal</th><th>FS coefficients</th></tr><tr><td>Real signal</td><td><span class="m">x(t)</span> real</td><td><span class="m">a_k=a_{-k}^{*}</span>, <span class="m">|a_k|=|a_{-k}|</span>, <span class="m">\angle a_k=-\angle a_{-k}</span></td></tr><tr><td></td><td></td><td><span class="m">\mathrm{Re}\{a_k\}</span> even in <span class="m">k</span>, <span class="m">\mathrm{Im}\{a_k\}</span> odd in <span class="m">k</span></td></tr><tr><td>Real and even</td><td><span class="m">x(t)</span> real and even</td><td><span class="m">a_k</span> real and even</td></tr><tr><td>Real and odd</td><td><span class="m">x(t)</span> real and odd</td><td><span class="m">a_k</span> imaginary and odd</td></tr><tr><td>Even part of a real signal</td><td><span class="m">\tfrac12[x(t)+x(-t)]</span></td><td><span class="m">\mathrm{Re}\{a_k\}</span></td></tr><tr><td>Odd part of a real signal</td><td><span class="m">\tfrac12[x(t)-x(-t)]</span></td><td><span class="m">j\,\mathrm{Im}\{a_k\}</span></td></tr></table><div class="result M" style="font-size:46px;margin:36px 0 0">\text{Parseval:}\quad\frac1T\int_T|x(t)|^2dt=\sum_{k=-\infty}^{\infty}|a_k|^2</div>
+ </div>
+ <aside>Notes p.65. The property tables are provided in the exams.</aside>
+</section>
+
+<section class="slide" data-p="66">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Properties of the Fourier Series Coefficients</p></div><h2>Table: DT Fourier series (1)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <p class="lead" style="font-size:30px;margin:0px 0 0 0px"><span class="m">x[n]=\sum_{\langle N\rangle}a_ke^{jk\omega_0n}</span>, <span class="m">a_k=\frac1N\sum_{\langle N\rangle}x[n]e^{-jk\omega_0n}</span>, <span class="m">\omega_0=2\pi/N</span>; <span class="m">y\leftrightarrow b_k</span>. Provided in the exams.</p><table class="tbl" style="font-size:32px;line-height:1.3;background:#FFFFFF"><tr><th>Property</th><th>Signal</th><th>FS coefficients</th></tr><tr><td>Linearity</td><td><span class="m">Ax[n]+By[n]</span></td><td><span class="m">Aa_k+Bb_k</span></td></tr><tr><td>Time shift</td><td><span class="m">x[n-n_0]</span></td><td><span class="m">a_k\,e^{-jk\omega_0n_0}</span></td></tr><tr><td>Frequency shift</td><td><span class="m">e^{jM\omega_0n}x[n]</span>, integer <span class="m">M</span></td><td><span class="m">a_{k-M}</span></td></tr><tr><td>Conjugation</td><td><span class="m">x^{*}[n]</span></td><td><span class="m">a_{-k}^{*}</span></td></tr><tr><td>Time reversal</td><td><span class="m">x[-n]</span></td><td><span class="m">a_{-k}</span></td></tr><tr><td>Time scaling</td><td><span class="m">x[n/m]</span> if <span class="m">m</span> divides <span class="m">n</span>, else 0; integer <span class="m">m&gt;0</span></td><td><span class="m">a_k/m</span>, period <span class="m">mN</span></td></tr><tr><td>Periodic convolution</td><td><span class="m">\sum_{r=\langle N\rangle}x[r]\,y[n-r]</span></td><td><span class="m">N\,a_kb_k</span></td></tr><tr><td>Multiplication</td><td><span class="m">x[n]\,y[n]</span></td><td><span class="m">\sum_{l=\langle N\rangle}a_l\,b_{k-l}</span></td></tr><tr><td>First difference <span class="ann" style="color:#6b7280;font-size:24px">not covered</span></td><td><span class="m">x[n]-x[n-1]</span></td><td><span class="m">(1-e^{-jk\omega_0})\,a_k</span></td></tr><tr><td>Running sum <span class="ann" style="color:#6b7280;font-size:24px">not covered</span></td><td><span class="m">z[n]</span> with <span class="m">z[n]-z[n-1]=x[n]</span>, needs <span class="m">a_0=0</span></td><td><span class="m">a_k/(1-e^{-jk\omega_0})</span>, <span class="m">k\neq mN</span></td></tr></table>
+ </div>
+ <aside>Notes p.66. The property tables are provided in the exams. Rows labelled not covered are outside this term’s syllabus.</aside>
+</section>
+
+<section class="slide" data-p="66">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Properties of the Fourier Series Coefficients</p></div><h2>Table: DT Fourier series (2)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <table class="tbl" style="font-size:32px;line-height:1.3;background:#FFFFFF"><tr><th>Property</th><th>Signal</th><th>FS coefficients</th></tr><tr><td>Real signal</td><td><span class="m">x[n]</span> real</td><td><span class="m">a_k=a_{-k}^{*}</span>, <span class="m">|a_k|=|a_{-k}|</span>, <span class="m">\angle a_k=-\angle a_{-k}</span></td></tr><tr><td></td><td></td><td><span class="m">\mathrm{Re}\{a_k\}</span> even in <span class="m">k</span>, <span class="m">\mathrm{Im}\{a_k\}</span> odd in <span class="m">k</span></td></tr><tr><td>Real and even</td><td><span class="m">x[n]</span> real and even</td><td><span class="m">a_k</span> real and even</td></tr><tr><td>Real and odd</td><td><span class="m">x[n]</span> real and odd</td><td><span class="m">a_k</span> imaginary and odd</td></tr><tr><td>Even part of a real signal</td><td><span class="m">\tfrac12(x[n]+x[-n])</span></td><td><span class="m">\mathrm{Re}\{a_k\}</span></td></tr><tr><td>Odd part of a real signal</td><td><span class="m">\tfrac12(x[n]-x[-n])</span></td><td><span class="m">j\,\mathrm{Im}\{a_k\}</span></td></tr></table><div class="result M" style="font-size:46px;margin:36px 0 0">\text{Parseval:}\quad\frac1N\sum_{n=\langle N\rangle}|x[n]|^2=\sum_{k=\langle N\rangle}|a_k|^2</div>
+ </div>
+ <aside>Notes p.66. The property tables are provided in the exams.</aside>
+</section>
+
+<section class="slide" data-p="65">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Properties of the Fourier Series Coefficients</p></div><h2>Frequency shift and time scaling</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div class="ctl" style="display:flex;flex-direction:column;align-items:stretch;margin:0;width:100%;gap:0"><p class="lead" style="font-size:40px;margin:0px 0 0 0px"><b>Frequency shift.</b> Multiply the series by <span class="m">e^{jM\omega_0t}</span> and rename the index:</p><div class="M" style="font-size:48px;margin:24px 0 0">e^{jM\omega_0t}x(t)=\sum_ka_k\,e^{j(k+M)\omega_0t}=\sum_k\R{a_{k-M}}\,e^{jk\omega_0t}</div></div><p class="lead f" style="font-size:40px;margin:60px 0 0 0px"><b>Time scaling.</b> Replace <span class="m">t</span> by <span class="m">\alpha t</span>, <span class="m">\alpha&gt;0</span>:</p><div class="M f" style="font-size:48px;margin:24px 0 0">x(\alpha t)=\sum_ka_k\,e^{jk(\alpha\omega_0)t}</div><p class="ann f" style="font-size:32px;margin:20px 0 0 0px">the coefficients stay <span class="m">a_k</span>; the fundamental frequency becomes <span class="m">\alpha\omega_0</span> and the period <span class="m">T/\alpha</span></p>
+ </div>
+ <aside>Notes p.65.</aside>
+</section>
+
+<section class="slide" data-p="65">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Properties of the Fourier Series Coefficients</p></div><h2>Periodic convolution</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="align-items:center">
+  <div class="ctl" style="display:flex;flex-direction:column;align-items:center;margin:0;width:100%;gap:0"><p class="lead" style="font-size:40px;margin:0px 0 0 0px">Let <span class="m">z(t)=\int_Tx(\tau)\,y(t-\tau)\,d\tau</span> and insert the series of <span class="m">y</span>:</p><div class="M" style="font-size:48px;margin:30px 0 0">\begin{aligned}z(t)&amp;=\int_Tx(\tau)\sum_kb_k\,e^{jk\omega_0(t-\tau)}d\tau\\[6pt]&amp;=\sum_kb_k\underbrace{\Big[\int_Tx(\tau)\,e^{-jk\omega_0\tau}d\tau\Big]}_{\B{T\,a_k}}e^{jk\omega_0t}\end{aligned}</div></div><div class="result M f" style="font-size:52px;margin:36px 0 0">z(t)\ \overset{FS}{\longleftrightarrow}\ T\,a_k\,b_k</div><p class="ann f" style="font-size:34px;margin:24px 0 0 0px">in discrete time the same steps give <span class="m">N\,a_kb_k</span></p>
+ </div>
+ <aside>Notes p.65.</aside>
+</section>
+
+<section class="slide" data-p="65">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Properties of the Fourier Series Coefficients</p></div><h2>Differentiation and integration</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div class="ctl" style="display:flex;flex-direction:column;align-items:stretch;margin:0;width:100%;gap:0"><p class="lead" style="font-size:40px;margin:0px 0 0 0px"><b>Differentiation.</b> Differentiate the series term by term (allowed for a smooth enough <span class="m">x</span>):</p><div class="M" style="font-size:48px;margin:24px 0 0">\frac{dx(t)}{dt}=\sum_kjk\omega_0\,a_k\,e^{jk\omega_0t}\quad\Rightarrow\quad\R{jk\omega_0\,a_k}</div></div><p class="lead f" style="font-size:40px;margin:60px 0 0 0px"><b>Integration.</b> Let <span class="m">z(t)=C+\int_{0}^{t}x(\tau)\,d\tau\leftrightarrow c_k</span>. It is periodic only if <span class="m">a_0=0</span>; <span class="m">c_0</span> depends on <span class="m">C</span>. Since <span class="m">x=dz/dt</span>:</p><div class="M f" style="font-size:48px;margin:24px 0 0">a_k=jk\omega_0\,c_k\quad\Rightarrow\quad\R{c_k=\frac{a_k}{jk\omega_0}},\qquad k\neq0</div>
+ </div>
+ <aside>Notes p.65.</aside>
+</section>
+
+<section class="slide" data-p="66">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Properties of the Fourier Series Coefficients</p></div><h2>First difference and running sum</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div class="ctl" style="display:flex;flex-direction:column;align-items:stretch;margin:0;width:100%;gap:0"><p class="lead" style="font-size:40px;margin:0px 0 0 0px"><b>First difference.</b> Use linearity and the time shift with <span class="m">n_0=1</span>:</p><div class="M" style="font-size:48px;margin:24px 0 0">x[n]-x[n-1]\ \overset{FS}{\longleftrightarrow}\ a_k-a_k\,e^{-jk\omega_0}=\R{(1-e^{-jk\omega_0})\,a_k}</div></div><p class="lead f" style="font-size:40px;margin:60px 0 0 0px"><b>Running sum.</b> Let <span class="m">z[n]-z[n-1]=x[n]</span>, <span class="m">z\leftrightarrow c_k</span>. A periodic running sum <span class="m">z</span> exists only if <span class="m">a_0=0</span>; <span class="m">c_0</span> is its free constant. Then:</p><div class="M f" style="font-size:48px;margin:24px 0 0">a_k=(1-e^{-jk\omega_0})\,c_k\quad\Rightarrow\quad\R{c_k=\frac{a_k}{1-e^{-jk\omega_0}}},\qquad k\neq0,\pm N,\dots</div>
+ </div>
+ <aside>Notes p.66.</aside>
+</section>
+
+<section class="slide" data-p="66">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Properties of the Fourier Series Coefficients</p></div><h2>Time scaling in discrete time</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="align-items:center">
+  <div class="ctl" style="display:flex;flex-direction:column;align-items:center;margin:0;width:100%;gap:0"><p class="lead" style="font-size:40px;margin:0px 0 0 0px">For an integer <span class="m">m&gt;0</span>, let <span class="m">x_{(m)}[n]=x[n/m]</span> when <span class="m">m</span> divides <span class="m">n</span>, and 0 otherwise. Its period is <span class="m">mN</span>, and only <span class="m">n=rm</span> contributes:</p><div class="M" style="font-size:50px;margin:36px 0 0">\begin{aligned}c_k&amp;=\frac{1}{mN}\sum_{n=\langle mN\rangle}x_{(m)}[n]\,e^{-jk\frac{2\pi}{mN}n}\\[6pt]&amp;=\frac{1}{mN}\sum_{r=\langle N\rangle}x[r]\,e^{-jk\frac{2\pi}{N}r}=\R{\frac{a_k}{m}}\end{aligned}</div></div><p class="ann f" style="font-size:34px;margin:30px 0 0 0px"><span class="m">a_k</span> repeats every <span class="m">N</span>, so <span class="m">c_k</span> can be viewed as periodic with period <span class="m">mN</span></p>
+ </div>
+ <aside>Notes p.66.</aside>
+</section>
+
+<section class="slide" data-p="65">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Properties of the Fourier Series Coefficients</p></div><h2>Even and odd parts of a real signal</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div class="ctl" style="display:flex;flex-direction:column;align-items:stretch;margin:0;width:100%;gap:0"><p class="lead" style="font-size:40px;margin:0px 0 0 0px">For real <span class="m">x(t)</span>, time reversal and conjugate symmetry give <span class="m">x(-t)\leftrightarrow a_{-k}=a_k^{*}</span>. By linearity:</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:50px;align-items:stretch"><div class="card"><h3>Even part</h3><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:46px;margin:6px 0 0">x_e(t)=\tfrac12[x(t)+x(-t)]</div><div class="M" style="font-size:46px;margin:30px 0 0">\tfrac12(a_k+a_k^{*})=\R{\mathrm{Re}\{a_k\}}</div></div></div><div class="card red"><h3>Odd part</h3><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:46px;margin:6px 0 0">x_o(t)=\tfrac12[x(t)-x(-t)]</div><div class="M" style="font-size:46px;margin:30px 0 0">\tfrac12(a_k-a_k^{*})=\R{j\,\mathrm{Im}\{a_k\}}</div></div></div></div></div>
+ </div>
+ <aside>Notes p.65.</aside>
+</section>
+
+<section class="slide tint" data-p="62">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Properties of the Fourier Series Coefficients</p></div><h2>Shift a known series</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div><div class="ctl" style="display:block;margin:0"><p class="gx">The rectangular wave <span class="m">x(t)</span> with <span class="m">T=4</span>, <span class="m">T_1=1</span> has <span class="m">a_0=\tfrac12</span> and <span class="m">a_k=\sin(\pi k/2)/(\pi k)</span> for <span class="m">k\neq0</span></p><p class="q on"><b>(a)</b> Find the coefficients of <span class="m">y(t)=x(t-1)</span></p><p class="q on"><b>(b)</b> Find the coefficients of <span class="m">z(t)=2y(t)-1</span></p></div></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:48px;margin:0px 0 0">\omega_0=\frac{2\pi}{4}=\frac{\pi}{2},\qquad t_0=1</div><div class="M" style="font-size:48px;margin:10px 0 0">\R{b_k=a_k\,e^{-jk\pi/2}=a_k(-j)^k}</div><p class="ann" style="margin-top:6px">time shift</p></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:40px;margin:0px 0 0">c_0=2b_0-1=0,\qquad c_k=2b_k\quad(k\neq0)</div><p class="ann" style="margin-top:6px">linearity; the constant touches only <span class="m">k=0</span></p></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">3</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:46px;margin:0px 0 0">\R{c_k=\frac{2}{j\pi k}\ (k\text{ odd}),\qquad c_k=0\ (k\text{ even})}</div><p class="ann" style="margin-top:6px"><span class="m">\sin(\pi k/2)(-j)^k=-j</span> for odd <span class="m">k</span></p></div></div></div>
+  </div>
+ </div>
+ <aside>Extra example, added.</aside>
+</section>
+
+<section class="slide tint" data-p="65">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Properties of the Fourier Series Coefficients</p></div><h2>A series from four clues</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div><div class="ctl" style="display:block;margin:0"><p class="gx"><span class="m">x(t)</span> is real and odd with period 4, <span class="m">a_k=0</span> for <span class="m">|k|&gt;1</span>, and <span class="m">\frac14\int_0^4|x(t)|^2dt=\tfrac12</span>.</p><p class="q on">Find <span class="m">x(t)</span>.</p></div></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:48px;margin:0px 0 0">a_0=0,\qquad a_1=j\beta,\qquad a_{-1}=-j\beta</div><p class="ann" style="margin-top:6px">real and odd: purely imaginary and odd, <span class="m">\beta</span> real</p></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="M" style="font-size:48px;margin:0px 0 0">|a_{-1}|^2+|a_1|^2=2\beta^2=\tfrac12\ \Rightarrow\ \beta=\pm\tfrac12</div><p class="ann" style="margin-top:6px">Parseval</p></div></div><div class="nstep f" style="margin-top:30px"><span class="n">3</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:40px;margin:0px 0 0">x(t)=j\beta\,e^{j\pi t/2}-j\beta\,e^{-j\pi t/2}=-2\beta\sin\tfrac{\pi t}{2}</div><div class="M" style="font-size:52px;margin:10px 0 0">\R{x(t)=\pm\sin\!\Big(\frac{\pi t}{2}\Big)}</div><p class="ann" style="margin-top:6px">two signals fit all the clues</p></div></div></div>
+  </div>
+ </div>
+ <aside>Extra example, added.</aside>
+</section>
+
+<section class="slide tint" data-p="65">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Properties of the Fourier Series Coefficients</p></div><h2>Parseval sums a series</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div><div class="ctl" style="display:block;margin:0"><p class="gx">Apply Parseval’s relation to the rectangular wave with <span class="m">T=4T_1</span>.</p><p class="q on">Find <span class="m">\sum_{k\ \mathrm{odd},\,k&gt;0}1/k^2</span>.</p></div></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:48px;margin:0px 0 0">\frac1T\int_T|x(t)|^2dt=\frac{2T_1}{T}=\frac12</div><div class="M" style="font-size:32px;margin:10px 0 0">a_0=\tfrac12,\qquad |a_k|=\frac{1}{\pi|k|}\ (k\text{ odd}),\qquad a_k=0\ (k\neq0\text{ even})</div></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:48px;margin:0px 0 0">\frac12=\frac14+2\sum_{k\ \mathrm{odd},\,k&gt;0}\frac{1}{\pi^2k^2}</div><div class="M" style="font-size:50px;margin:10px 0 0">\R{\sum_{k\ \mathrm{odd},\,k&gt;0}\frac{1}{k^2}=\frac{\pi^2}{8}}</div></div></div></div>
+  </div>
+ </div>
+ <aside>Extra example, added.</aside>
+</section>
+
+<section class="slide dark" data-p="62–66">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Properties of the Fourier Series Coefficients</p></div><h2>Summary</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:0px;align-items:stretch"><div class="card"><h3>Shift and reversal</h3><div class="M" style="font-size:42px;margin:0px 0 0">x(t-t_0)\to a_ke^{-jk\omega_0t_0},\quad x(-t)\to a_{-k}</div></div><div class="card red"><h3>Real signals</h3><div class="M" style="font-size:42px;margin:0px 0 0">a_{-k}=a_k^{*};\ \text{even}\to\text{real},\ \text{odd}\to\text{imag.}</div></div><div class="card gold"><h3>Product and convolution</h3><div class="M" style="font-size:42px;margin:0px 0 0">xy\to a_k*b_k,\quad\text{conv.}\to T a_kb_k</div></div><div class="card"><h3>Parseval</h3><div class="M" style="font-size:42px;margin:0px 0 0">\tfrac1T\int_T|x|^2dt=\sum_k|a_k|^2</div></div></div>
+ </div>
+ <aside>Section summary.</aside>
+</section>

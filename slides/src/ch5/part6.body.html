@@ -1,0 +1,169 @@
+<section class="slide dark" data-p="134">
+ <div class="hd"><p class="eb" style="display:none">System Analysis<br>with the DTFT</p></div>
+ <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
+  <div>
+   <p class="op-eb">CHAPTER 5 &nbsp;•&nbsp; Discrete-Time Fourier Transform</p>
+   <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
+   <p class="op-n">Section 5</p>
+   <p class="op-t" style="margin-top:20px">System Analysis<br>with the DTFT</p>
+   <div class="gvs" style="margin-top:44px"><span class="gv">Difference equations</span><span class="gv">Frequency response</span><span class="gv">Partial fractions</span><span class="gv">Residue method</span><span class="gv">Output of a system</span></div>
+  </div>
+  <p class="bignum">5</p>
+ </div>
+ <aside>Notes p.134–138.</aside>
+</section>
+
+<section class="slide" data-p="134">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">System Analysis with the DTFT</p></div><h2>Frequency response of a difference equation</h2><p class="st">Difference equations</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:32px;margin:0;">\sum_{k=0}^{N}a_k\,y[n-k]=\sum_{k=0}^{M}b_k\,x[n-k]</div><p class="ann" style="margin-top:8px;font-size:30px">an LTI system</p></div></div>
+<div class="nstep f" style="margin-top:4px"><span class="n">2</span><div><div class="M" style="font-size:32px;margin:0;">\sum_{k=0}^{N}a_k\,e^{-j\omega k}\,Y(e^{j\omega})=\sum_{k=0}^{M}b_k\,e^{-j\omega k}\,X(e^{j\omega})</div><p class="ann" style="margin-top:8px;font-size:30px">DTFT of both sides: <span class="m">y[n-k]\leftrightarrow e^{-j\omega k}Y</span></p></div></div>
+<div class="nstep f" style="margin-top:4px"><span class="n">3</span><div><div class="M" style="font-size:32px;margin:0;">y=x*h\;\Rightarrow\;Y=HX\;\Rightarrow\;H(e^{j\omega})=\frac{Y(e^{j\omega})}{X(e^{j\omega})}</div><p class="ann" style="margin-top:8px;font-size:30px">convolution property; stable system, <span class="m">X\ne0</span> and <span class="m">\sum_k a_ke^{{-j\omega k}}\ne0</span></p></div></div><div class="f"><div class="result M" style="font-size:36px;margin:0;margin-top:6px;align-self:center">H(e^{j\omega})=\frac{\sum_{k=0}^{M}b_k\,e^{-j\omega k}}{\sum_{k=0}^{N}a_k\,e^{-j\omega k}}</div></div>
+ </div>
+ <aside>Notes p.134. The frequency response exists when the system is stable.</aside>
+</section>
+
+<section class="slide" data-p="135">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">System Analysis with the DTFT</p></div><h2>A second-order system</h2><p class="st">Example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div><p class="gx" style="margin-top:0px">A causal LTI system obeys <span class="m">y[n]-\tfrac34y[n-1]+\tfrac18y[n-2]=2x[n]</span>.</p><p class="gx" style="margin-top:10px">Find its impulse response.</p></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:38px;margin:0;">Y\big(1-\tfrac34e^{-j\omega}+\tfrac18e^{-j2\omega}\big)=2X</div><p class="ann" style="margin-top:8px;font-size:30px">DTFT of both sides</p></div></div>
+<div class="nstep f" style="margin-top:12px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0;">H(e^{j\omega})=\frac{Y}{X}=\frac{2}{1-\frac34e^{-j\omega}+\frac18e^{-j2\omega}}</div><p class="ann" style="margin-top:8px;font-size:30px">take x = δ[n], so X = 1</p></div></div>
+<div class="nstep f" style="margin-top:12px"><span class="n">3</span><div><div class="M" style="font-size:38px;margin:0;">=\frac{2}{\big(1-\frac12e^{-j\omega}\big)\big(1-\frac14e^{-j\omega}\big)}</div><p class="ann" style="margin-top:8px;font-size:30px">factor the denominator</p></div></div>
+<div class="nstep f" style="margin-top:12px"><span class="n">4</span><div><div class="M" style="font-size:38px;margin:0;">=\frac{A}{1-\frac12e^{-j\omega}}+\frac{B}{1-\frac14e^{-j\omega}}</div><p class="ann" style="margin-top:8px;font-size:30px">partial fractions</p></div></div>
+  </div>
+ </div>
+ <aside>Notes p.135.</aside>
+</section>
+
+<section class="slide" data-p="136">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">System Analysis with the DTFT</p></div><h2>A second-order system: h[n]</h2><p class="st">Example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div><p class="gx" style="margin-top:0px">A causal LTI system obeys <span class="m">y[n]-\tfrac34y[n-1]+\tfrac18y[n-2]=2x[n]</span>.</p><p class="gx" style="margin-top:10px">Find its impulse response.</p></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:42px;margin:0;">A=\big(1-\tfrac12z\big)H\Big|_{z=2}=\frac{2}{1-\frac14\cdot2}=4</div><p class="ann" style="margin-top:8px;font-size:30px">residue method; <span class="m">z</span> stands for <span class="m">e^{-j\omega}</span>, as a free variable</p></div></div>
+<div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="M" style="font-size:42px;margin:0;">B=\big(1-\tfrac14z\big)H\Big|_{z=4}=\frac{2}{1-\frac12\cdot4}=-2</div></div></div>
+<div class="nstep f" style="margin-top:18px"><span class="n">3</span><div><div class="M" style="font-size:42px;margin:0;">H(e^{j\omega})=\frac{4}{1-\frac12e^{-j\omega}}-\frac{2}{1-\frac14e^{-j\omega}}</div></div></div>
+<div class="nstep f" style="margin-top:18px"><span class="n">4</span><div><div class="result M" style="font-size:44px;margin:0">h[n]=4\big(\tfrac12\big)^nu[n]-2\big(\tfrac14\big)^nu[n]</div><p class="ann" style="margin-top:8px;font-size:30px">inverse DTFT, term by term</p></div></div>
+  </div>
+ </div>
+ <aside>Notes p.136.</aside>
+</section>
+
+<section class="slide" data-p="136">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">System Analysis with the DTFT</p></div><h2>Impulse response and magnitude response</h2><p class="st">Example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<svg data-fig="sys" width="1664" height="460" viewBox="0 0 1664 460" aria-label="The impulse response h and the magnitude of the frequency response, a low-pass shape" style="flex:none;display:block;margin:0 auto;"></svg><div class="f"><p class="ann" style="font-size:32px;margin-top:30px;text-align:center">Checks: <span class="m">h[0]=2</span> as the difference equation requires, and <span class="m">H(e^{j0})=\dfrac{2}{1-3/4+1/8}=\dfrac{16}{3}=\sum_n h[n]</span>. The system is a low-pass filter.</p></div>
+ </div>
+ <aside>Added plot and checks.</aside>
+</section>
+
+<section class="slide" data-p="136">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">System Analysis with the DTFT</p></div><h2>Output of the system</h2><p class="st">Example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div><p class="gx" style="margin-top:0px">The input <span class="m">x[n]=(\tfrac14)^nu[n]</span> drives the system with <span class="m">h[n]=4(\tfrac12)^nu[n]-2(\tfrac14)^nu[n]</span>.</p><p class="gx" style="margin-top:10px">Find <span class="m">y[n]</span>.</p></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:34px;margin:0;">X=\frac{1}{1-\frac14e^{-j\omega}},\qquad H=\frac{2}{\big(1-\frac12e^{-j\omega}\big)\big(1-\frac14e^{-j\omega}\big)}</div><p class="ann" style="margin-top:8px;font-size:30px">H from the previous example</p></div></div>
+<div class="nstep f" style="margin-top:34px"><span class="n">2</span><div><div class="M" style="font-size:34px;margin:0;">Y=XH=\frac{2}{\big(1-\frac12e^{-j\omega}\big)\big(1-\frac14e^{-j\omega}\big)^{2}}</div><p class="ann" style="margin-top:8px;font-size:30px">convolution property</p></div></div>
+<div class="nstep f" style="margin-top:34px"><span class="n">3</span><div><div class="M" style="font-size:34px;margin:0;">Y=\frac{A}{1-\frac14e^{-j\omega}}+\frac{B}{\big(1-\frac14e^{-j\omega}\big)^{2}}+\frac{C}{1-\frac12e^{-j\omega}}</div><p class="ann" style="margin-top:8px;font-size:30px">a double factor needs two terms</p></div></div>
+  </div>
+ </div>
+ <aside>Notes p.136–137.</aside>
+</section>
+
+<section class="slide" data-p="137">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">System Analysis with the DTFT</p></div><h2>Output of the system: B and C</h2><p class="st">Example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div><p class="gx" style="margin-top:0px">The input <span class="m">x[n]=(\tfrac14)^nu[n]</span> drives the system with <span class="m">h[n]=4(\tfrac12)^nu[n]-2(\tfrac14)^nu[n]</span>.</p><p class="gx" style="margin-top:10px">Find <span class="m">y[n]</span>.</p></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:40px;margin:0;">B=\big(1-\tfrac14z\big)^2Y\Big|_{z=4}=\frac{2}{1-\frac12\cdot4}=\R{-2}</div><p class="ann" style="margin-top:8px;font-size:30px">residue method, highest power; <span class="m">z=e^{-j\omega}</span> as a free variable</p></div></div>
+<div class="nstep f" style="margin-top:48px"><span class="n">2</span><div><div class="M" style="font-size:40px;margin:0;">C=\big(1-\tfrac12z\big)Y\Big|_{z=2}=\frac{2}{\big(1-\frac14\cdot2\big)^2}=\R{8}</div></div></div>
+  </div>
+ </div>
+ <aside>Notes p.137.</aside>
+</section>
+
+<section class="slide" data-p="137">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">System Analysis with the DTFT</p></div><h2>Output of the system: A</h2><p class="st">Example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div><p class="gx" style="margin-top:0px">The input <span class="m">x[n]=(\tfrac14)^nu[n]</span> drives the system with <span class="m">h[n]=4(\tfrac12)^nu[n]-2(\tfrac14)^nu[n]</span>.</p><p class="gx" style="margin-top:10px">Find <span class="m">y[n]</span>.</p></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:36px;margin:0;">2=A(1-\tfrac14z)(1-\tfrac12z)-2(1-\tfrac12z)+8(1-\tfrac14z)^2</div><p class="ann" style="margin-top:8px;font-size:30px"><span class="m">z=e^{-j\omega}</span>; multiply by the common denominator</p></div></div>
+<div class="nstep f" style="margin-top:48px"><span class="n">2</span><div><div class="M" style="font-size:36px;margin:0;">\text{set }z=0:\quad 2=A-2+8</div><p class="ann" style="margin-top:8px;font-size:30px">the identity holds for every z</p></div></div>
+<div class="nstep f" style="margin-top:48px"><span class="n">3</span><div><div class="M" style="font-size:36px;margin:0;">\R{A=-4}</div></div></div>
+  </div>
+ </div>
+ <aside>Notes p.137–138.</aside>
+</section>
+
+<section class="slide" data-p="138">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">System Analysis with the DTFT</p></div><h2>Output of the system: y[n]</h2><p class="st">Example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div><p class="gx" style="margin-top:0px">The input <span class="m">x[n]=(\tfrac14)^nu[n]</span> drives the system with <span class="m">h[n]=4(\tfrac12)^nu[n]-2(\tfrac14)^nu[n]</span>.</p><p class="gx" style="margin-top:10px">Find <span class="m">y[n]</span>.</p></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:40px;margin:0;">Y=\frac{-4}{1-\frac14e^{-j\omega}}-\frac{2}{\big(1-\frac14e^{-j\omega}\big)^2}+\frac{8}{1-\frac12e^{-j\omega}}</div></div></div>
+<div class="nstep f" style="margin-top:26px"><span class="n">2</span><div><div class="M" style="font-size:40px;margin:0;">(n+1)a^nu[n]\;\leftrightarrow\;\frac{1}{(1-ae^{-j\omega})^2}</div><p class="ann" style="margin-top:8px;font-size:30px">the middle term; |a| &lt; 1</p></div></div>
+<div class="nstep f" style="margin-top:26px"><span class="n">3</span><div><div class="result M" style="font-size:34px;margin:0;padding-left:24px;padding-right:24px">y[n]=\Big[-4\big(\tfrac14\big)^n-2(n+1)\big(\tfrac14\big)^n+8\big(\tfrac12\big)^n\Big]u[n]</div></div></div>
+<div class="nstep f" style="margin-top:26px"><span class="n">4</span><div><div class="M" style="font-size:40px;margin:0;">\text{check: }y[0]=-4-2+8=2=h[0]\,x[0]\ \checkmark</div></div></div>
+  </div>
+ </div>
+ <aside>Notes p.138.</aside>
+</section>
+
+<section class="slide" data-p="138">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">System Analysis with the DTFT</p></div><h2>Input, impulse response and output</h2><p class="st">Example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<svg data-fig="xhy" width="1664" height="560" viewBox="0 0 1664 560" aria-label="Stem plots of x, h and y; y starts 2, 2, 11/8 and then decays" style="flex:none;display:block;margin:0 auto;"></svg>
+ </div>
+ <aside>Added plot of the result: y[0] = 2, y[1] = 2.</aside>
+</section>
+
+<section class="slide tint" data-p="138">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">System Analysis with the DTFT</p></div><h2>A sinusoid at the highest frequency</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div><p class="gx" style="margin-top:0px">The stable system <span class="m">y[n]-\tfrac12y[n-1]=x[n]</span> is driven by <span class="m">x[n]=(-1)^n</span>. Find <span class="m">y[n]</span>.</p></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:44px;margin:0;">H(e^{j\omega})=\frac{1}{1-\frac12e^{-j\omega}}</div></div></div>
+<div class="nstep f" style="margin-top:28px"><span class="n">2</span><div><div class="M" style="font-size:44px;margin:0;">(-1)^n=e^{j\pi n}\;\text{is an eigenfunction}</div><p class="ann" style="margin-top:8px;font-size:30px">LTI systems only scale it</p></div></div>
+<div class="nstep f" style="margin-top:28px"><span class="n">3</span><div><div class="M" style="font-size:44px;margin:0;">y[n]=H(e^{j\pi})\,e^{j\pi n}</div></div></div>
+<div class="nstep f" style="margin-top:28px"><span class="n">4</span><div><div class="M" style="font-size:44px;margin:0;">\R{y[n]=\tfrac23(-1)^n}</div><p class="ann" style="margin-top:8px;font-size:30px"><span class="m">H(e^{j\pi})=1/(1+\frac12)</span></p></div></div>
+  </div>
+ </div>
+ <aside>Extra example.</aside>
+</section>
+
+<section class="slide tint" data-p="138">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">System Analysis with the DTFT</p></div><h2>A two-point average</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div><p class="gx" style="margin-top:0px">Find <span class="m">H(e^{j\omega})</span> for <span class="m">y[n]=\tfrac12\big(x[n]+x[n-1]\big)</span>.</p></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:44px;margin:0;">H(e^{j\omega})=\tfrac12\big(1+e^{-j\omega}\big)</div></div></div>
+<div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="M" style="font-size:44px;margin:0;">=\tfrac12e^{-j\omega/2}\big(e^{j\omega/2}+e^{-j\omega/2}\big)</div></div></div>
+<div class="nstep f" style="margin-top:30px"><span class="n">3</span><div><div class="M" style="font-size:44px;margin:0;">\R{H(e^{j\omega})=e^{-j\omega/2}\cos(\omega/2)}</div></div></div>
+<div class="nstep f" style="margin-top:30px"><span class="n">4</span><div><div class="M" style="font-size:44px;margin:0;">|H(e^{j0})|=1,\qquad|H(e^{j\pi})|=0</div><p class="ann" style="margin-top:8px;font-size:30px">low-pass, with a delay of half a sample</p></div></div>
+  </div>
+ </div>
+ <aside>Extra example.</aside>
+</section>
+
+<section class="slide tint" data-p="138">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">System Analysis with the DTFT</p></div><h2>From impulse response to equation</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div><p class="gx" style="margin-top:0px">Find a difference equation for <span class="m">h[n]=\big[(\tfrac12)^n+(\tfrac13)^n\big]u[n]</span>.</p></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:44px;margin:0;">H=\frac{1}{1-\frac12e^{-j\omega}}+\frac{1}{1-\frac13e^{-j\omega}}</div></div></div>
+<div class="nstep f" style="margin-top:36px"><span class="n">2</span><div><div class="M" style="font-size:44px;margin:0;">=\frac{2-\frac56e^{-j\omega}}{1-\frac56e^{-j\omega}+\frac16e^{-j2\omega}}</div><p class="ann" style="margin-top:8px;font-size:30px">common denominator</p></div></div>
+<div class="nstep f" style="margin-top:36px"><span class="n">3</span><div><div class="result M" style="font-size:32px;margin:0;padding-left:24px;padding-right:24px">y[n]-\tfrac56y[n-1]+\tfrac16y[n-2]=2x[n]-\tfrac56x[n-1]</div><p class="ann" style="margin-top:8px;font-size:30px">each <span class="m">e^{-j\omega k}</span> is a delay of k samples</p></div></div>
+  </div>
+ </div>
+ <aside>Extra example.</aside>
+</section>
+
+<section class="slide dark" data-p="134–138">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">System Analysis with the DTFT</p></div><h2>Summary</h2><p class="st">Solving an LTI system in four steps</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px"><div class="card"><h3>1. Transform</h3><p class="ann" style="font-size:32px;">Take the DTFT of the difference equation; each delay becomes <span class="m">e^{-j\omega k}</span>.</p></div><div class="card"><h3>2. Frequency response</h3><div class="M" style="font-size:40px;margin:0;">H=\frac{Y}{X}\ (X\ne0),\qquad Y=HX</div></div><div class="card"><h3>3. Partial fractions</h3><p class="ann" style="font-size:32px;">Residue method; a factor of power r needs r terms.</p></div><div class="card"><h3>4. Invert (|a| &lt; 1)</h3><div class="M" style="font-size:34px;margin:0;">\frac{1}{1-ae^{-j\omega}}\to a^nu[n]</div><div class="M" style="font-size:34px;margin:0;margin-top:12px">\frac{1}{(1-ae^{-j\omega})^2}\to(n+1)a^nu[n]</div></div></div>
+ </div>
+ <aside>Summary of Section 5.</aside>
+</section>

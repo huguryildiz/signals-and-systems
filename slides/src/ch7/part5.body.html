@@ -1,0 +1,94 @@
+<section class="slide dark" data-p="146">
+ <div class="hd"><p class="eb" style="display:none">Aliasing</p></div>
+ <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
+  <div>
+   <p class="op-eb">CHAPTER 7 &nbsp;•&nbsp; Sampling</p>
+   <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
+   <p class="op-n">Section 5</p>
+   <p class="op-t" style="margin-top:20px;font-size:112px">Aliasing</p>
+   <div class="gvs" style="margin-top:44px"><span class="gv">Overlapping replicas</span><span class="gv">False low frequencies</span><span class="gv">Alias frequency</span></div>
+  </div>
+  <p class="bignum">5</p>
+ </div>
+ <aside>Notes p.146.</aside>
+</section>
+
+<section class="slide" data-p="146">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Aliasing</p></div><h2>A signal with two tones</h2><p class="st">x(t) = cos(πt) + cos(3πt), ω<sub>M</sub> = 3π</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <svg id="f7-al0" width="1664" height="430" viewBox="0 0 1664 430" aria-label="The signal and its spectrum: impulses at plus and minus pi and 3 pi" style="display:block;flex:none;max-width:100%;height:auto;"></svg><p class="lead f" style="font-size:38px;margin-top:36px">The Nyquist rate is <span class="m">2\omega_M=6\pi</span> rad/s. We compare two sampling periods.</p>
+ </div>
+ <aside>Notes p.146.</aside>
+</section>
+
+<section class="slide" data-p="146">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Aliasing</p></div><h2>Fast enough: T<sub>1</sub> = 1/4</h2><p class="st">ω<sub>s</sub> = 2π/T<sub>1</sub> = 8π &gt; 6π</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <svg id="f7-al1" width="1664" height="430" viewBox="0 0 1664 430" aria-label="Samples every quarter second; the replicas of the four impulses do not mix and the filter keeps the original ones" style="display:block;flex:none;max-width:100%;height:auto;"></svg><p class="lead f" style="font-size:38px;margin-top:36px">The copies do not mix. A low-pass filter with <span class="m">\omega_c=4\pi</span> keeps ±π and ±3π, so <span class="m">x_r(t)=x(t)</span>.</p>
+ </div>
+ <aside>Notes p.146.</aside>
+</section>
+
+<section class="slide" data-p="146">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Aliasing</p></div><h2>Too slow: T<sub>2</sub> = 2/5</h2><p class="st">ω<sub>s</sub> = 5π &lt; 6π</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <svg id="f7-al2" width="1664" height="430" viewBox="0 0 1664 430" aria-label="Samples every 0.4 seconds; a second curve, dashed, passes through the same samples; copies fall inside the filter band" style="display:block;flex:none;max-width:100%;height:auto;"></svg><div style="display:flex;flex-direction:column;align-items:center"><div class="f M" style="font-size:46px;margin:0;margin:30px 0 0;">x_r(t)=\cos(\pi t)+\R{\cos(2\pi t)}\qquad(\omega_c=2.5\pi)</div></div><p class="ann f" style="margin-top:20px">The tone at 3π reappears at ω<sub>s</sub> − 3π = 2π. It has taken a false name, an <b>alias</b>.</p>
+ </div>
+ <aside>Notes p.146.</aside>
+</section>
+
+<section class="slide" data-p="146">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Aliasing</p></div><h2>Same samples, different signals</h2><p class="st">Derivation</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div class="nstep" style="margin-top:0px"><span class="n">1</span><div><p class="ann" style="margin:0 0 6px">samples of the fast tone at t = nT₂ = 2n/5</p><div class="M" style="font-size:46px;margin:0;">\cos(3\pi nT_2)=\cos\Big(\frac{6\pi n}{5}\Big)</div></div></div><div class="nstep f" style="margin-top:36px"><span class="n">2</span><div><p class="ann" style="margin:0 0 6px">cosine is unchanged by 2πn and by a sign change of its argument</p><div class="M" style="font-size:46px;margin:0;">=\cos\Big(2\pi n-\frac{6\pi n}{5}\Big)=\cos\Big(\frac{4\pi n}{5}\Big)</div></div></div><div class="nstep f" style="margin-top:36px"><span class="n">3</span><div><p class="ann" style="margin:0 0 6px">these are the samples of a 2π rad/s tone</p><div class="M" style="font-size:46px;margin:0;">\R{\cos(3\pi nT_2)=\cos(2\pi nT_2)}</div></div></div><p class="ann f" style="margin-top:40px">From the samples alone, the two tones cannot be told apart.</p>
+ </div>
+ <aside>Derivation, added.</aside>
+</section>
+
+<section class="slide" data-p="146">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Aliasing</p></div><h2>The alias frequency</h2><p class="st">Where does a tone ω<sub>0</sub> appear?</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:880px 1fr;gap:30px;align-items:center;"><div><div class="nstep" style="margin-top:0px"><span class="n">1</span><div><p class="ann" style="margin:0 0 6px">for any integer k, with ω<sub>s</sub> T = 2π</p><div class="M" style="font-size:32px;margin:0;">\cos\big((\omega_0-k\omega_s)nT\big)=\cos(\omega_0nT-2\pi kn)</div></div></div><div class="nstep f" style="margin-top:24px"><span class="n">2</span><div><p class="ann" style="margin:0 0 6px">so all these frequencies give the same samples</p><div class="M" style="font-size:32px;margin:0;">=\cos(\omega_0 nT)</div></div></div><div class="nstep f" style="margin-top:24px"><span class="n">3</span><div><p class="ann" style="margin:0 0 6px">the filter keeps the one below ω<sub>s</sub>/2 (at exactly ω<sub>s</sub>/2 recovery is not guaranteed)</p><div class="M" style="font-size:32px;margin:0;">\R{\omega_a=|\omega_0-k\omega_s|},\ \ k=\text{integer nearest }\tfrac{\omega_0}{\omega_s}</div></div></div></div><div><svg id="f7-al-fold" width="920" height="400" viewBox="0 0 920 400" aria-label="Recovered frequency against input frequency: a zig-zag between 0 and half the sampling frequency" style="display:block;flex:none;max-width:100%;height:auto;"></svg></div></div>
+ </div>
+ <aside>Derivation, added. For omega_0 = 3 pi and omega_s = 5 pi the alias is 2 pi.</aside>
+</section>
+
+<section class="slide tint" data-p="146">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Aliasing</p></div><h2>A 7 kHz tone</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
+   <p class="gx" style="">A tone <span class="m">\cos(2\pi\cdot7000t)</span> is sampled at <span class="hlg">10 kHz</span> and reconstructed with an ideal filter of cut-off 5 kHz.</p>
+   <p class="q on"><b>(a)</b> What is the output?</p><p class="q on"><b>(b)</b> What if the tone is at 12 kHz?</p>
+  </div>
+  <div class="solv">
+   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+   <div class="nstep" style="margin-top:0px"><span class="n">1</span><div><p class="ann" style="margin:0 0 6px">(a) 7 &gt; 5: aliasing, |7 − 10| = 3 kHz</p><div class="M" style="font-size:40px;margin:0;">x_r(t)=\R{\cos(2\pi\cdot3000t)}</div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><p class="ann" style="margin:0 0 6px">(b) |12 − 10| = 2 kHz</p><div class="M" style="font-size:40px;margin:0;">x_r(t)=\R{\cos(2\pi\cdot2000t)}</div></div></div><svg id="f7-al-7k" width="960" height="340" viewBox="0 0 960 340" aria-label="A 7 kHz cosine and a 3 kHz cosine share the same samples" style="display:block;flex:none;max-width:100%;height:auto;margin-top:14px"></svg>
+  </div>
+ </div>
+ <aside>Extra example, added.</aside>
+</section>
+
+<section class="slide tint" data-p="146">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Aliasing</p></div><h2>Aliasing can flip the sign</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
+   <p class="gx" style="">The tone <span class="m">\sin(2\pi\cdot7000t)</span> is sampled at <span class="hlg">10 kHz</span>. Find the signal recovered with an ideal filter of cut-off 5 kHz.</p>
+   
+  </div>
+  <div class="solv">
+   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+   <div class="nstep" style="margin-top:0px"><span class="n">1</span><div><p class="ann" style="margin:0 0 6px">samples at t = n/10000</p><div class="M" style="font-size:42px;margin:0;">\sin(1.4\pi n)=\sin(1.4\pi n-2\pi n)=-\sin(0.6\pi n)</div></div></div><div class="nstep f" style="margin-top:22px"><span class="n">2</span><div><p class="ann" style="margin:0 0 6px">0.6πn = 2π · 3000 · n/10000</p><div class="M" style="font-size:42px;margin:0;">x_r(t)=\R{-\sin(2\pi\cdot3000t)}</div></div></div><svg id="f7-al-sin" width="960" height="340" viewBox="0 0 960 340" aria-label="A 7 kHz sine and the negative of a 3 kHz sine share the same samples" style="display:block;flex:none;max-width:100%;height:auto;margin-top:14px"></svg>
+  </div>
+ </div>
+ <aside>Extra example, added.</aside>
+</section>
+
+<section class="slide" data-p="146">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Aliasing</p></div><h2>Summary</h2><p class="st">Aliasing</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px"><div class="card red"><h3>Cause</h3><div class="M" style="font-size:34px;margin:0;">\omega_s\lt2\omega_M:\ \ \text{copies reach into the baseband}</div></div><div class="card"><h3>Effect</h3><p class="lead" style="font-size:36px;">A high frequency is recovered as a lower one that has the same samples.</p></div><div class="card gold"><h3>Alias frequency</h3><div class="M" style="font-size:44px;margin:0;">\omega_a=|\omega_0-k\omega_s|\le\tfrac{\omega_s}{2}</div></div><div class="card"><h3>Remedy</h3><p class="lead" style="font-size:36px;">Sample faster than the Nyquist rate, or low-pass filter before sampling.</p></div></div>
+ </div>
+ <aside>Summary of aliasing.</aside>
+</section>

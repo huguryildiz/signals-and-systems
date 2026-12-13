@@ -1,0 +1,86 @@
+
+
+<div class="ft"><span id="pn"></span></div>
+</div>
+</div>
+
+<div id="bar" role="toolbar" aria-label="Slide controls">
+ <button id="bPrev" aria-label="Previous step">‹</button>
+ <span id="num" aria-live="polite"></span>
+ <button id="bNext" aria-label="Next step">›</button>
+ <button id="bFs" aria-label="Full screen">⛶</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script>
+{
+/* ---------- maths rendering ---------- */
+const macros={"\\R":"\\htmlClass{cr}{#1}","\\B":"\\htmlClass{cb}{#1}","\\G":"\\htmlClass{cg}{#1}"};
+function tex(el,display){const src=el.textContent;
+  try{katex.render(src,el,{displayMode:display,throwOnError:false,trust:true,strict:false,macros})}catch(e){el.textContent=src}}
+if(window.katex){document.querySelectorAll('.M').forEach(e=>tex(e,true));document.querySelectorAll('.m').forEach(e=>tex(e,false))}
+
+/* ---------- small SVG plotting kit ---------- */
+const NS='http://www.w3.org/2000/svg';let clipN=0;
+const PI=Math.PI,range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+function mk(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function txt(p,x,y,s,cls,anchor,extra){const e=mk('text',Object.assign({x,y,class:cls,'text-anchor':anchor||'middle'},extra||{}),p);
+  const m=/^(.*)_(\w)(.*)$/.exec(s);if(m){e.textContent=m[1];const t=mk('tspan',{'baseline-shift':'sub','font-size':'0.75em'},e);t.textContent=m[2];const r=mk('tspan',{},e);r.textContent=m[3]}else e.textContent=s;return e}
+function axes(svg,o){
+  const g=mk('g',{},svg);
+  const X=v=>o.x+(v-o.xr[0])/(o.xr[1]-o.xr[0])*o.w, Y=v=>o.y+o.h-(v-o.yr[0])/(o.yr[1]-o.yr[0])*o.h;
+  (o.xt||[]).forEach(t=>{const x=X(t[0]);if(o.grid)mk('line',{x1:x,x2:x,y1:o.y,y2:o.y+o.h,class:'gl'},g);txt(g,x,o.y+o.h+28,t[1],t[2]||'tk')});
+  (o.yt||[]).forEach(t=>{const y=Y(t[0]);if(o.grid)mk('line',{x1:o.x,x2:o.x+o.w,y1:y,y2:y,class:'gl'},g);txt(g,o.x-10,y+8,t[1],'tk','end')});
+  if(o.zero!==false&&o.yr[0]<0&&o.yr[1]>0)mk('line',{x1:o.x,x2:o.x+o.w,y1:Y(0),y2:Y(0),class:'zl'},g);
+  mk('rect',{x:o.x,y:o.y,width:o.w,height:o.h,class:'frame'},g);
+  if(o.xl)txt(g,o.x+o.w/2,o.y+o.h+58,o.xl,'lb');
+  const yo=o.ylOff||70;if(o.yl)txt(g,o.x-yo,o.y+o.h/2,o.yl,'lb','middle',{transform:`rotate(-90 ${o.x-yo} ${o.y+o.h/2})`});
+  if(o.title)txt(g,o.x+o.w/2,o.y-12,o.title,'ttl');
+  const id='c'+(++clipN);const cp=mk('clipPath',{id},g);mk('rect',{x:o.x,y:o.y-3,width:o.w,height:o.h+6},cp);
+  return {X,Y,g,clip:`url(#${id})`,o};
+}
+function curve(ax,f,a,b,n,cls){let d='';for(let i=0;i<=n;i++){const t=a+(b-a)*i/n;d+=(i?'L':'M')+ax.X(t).toFixed(1)+' '+ax.Y(f(t)).toFixed(1)}
+  return mk('path',{d,class:cls||'ln','clip-path':ax.clip},ax.g)}
+function pts(ax,P,cls){const d=P.map((p,i)=>(i?'L':'M')+ax.X(p[0]).toFixed(1)+' '+ax.Y(p[1]).toFixed(1)).join('');return mk('path',{d,class:cls||'ln','clip-path':ax.clip},ax.g)}
+function stems(ax,ks,vals,r){const g=mk('g',{},ax.g);const out={};
+  ks.forEach((k,i)=>{const s=mk('g',{class:'stem'},g);const x=ax.X(k);mk('line',{x1:x,x2:x,y1:ax.Y(0),y2:ax.Y(vals[i])},s);mk('circle',{cx:x,cy:ax.Y(vals[i]),r:r||6},s);out[k]=s});return out}
+function vlabels(ax,ks,vals,shown){ks.forEach((k,i)=>{const v=vals[i];const s=shown?shown[i]:v.toFixed(2);if(s===null)return;txt(ax.g,ax.X(k)+(Math.abs(v)<1e-9?0:4),ax.Y(v)+(v<0?24:-10),s,'vl')})}
+const kt=(a,b,step)=>range(a,b).filter(k=>k%(step||1)===0).map(k=>[k,k<0?'−'+(-k):String(k)]);
+const piT=[[-PI,'−π'],[-PI/2,'−π/2'],[0,'0'],[PI/2,'π/2'],[PI,'π']];
+const piH=[[-PI/2,'−π/2'],[0,'0'],[PI/2,'π/2']];
+const wT=[[-6*PI,'−6π'],[-3*PI,'−3π'],[0,'0'],[3*PI,'3π'],[6*PI,'6π']];
+function chooser(ctl,vals,fmt,init,on){let cur=init;vals.forEach(v=>{const b=document.createElement('button');b.className='chip';b.textContent=fmt(v);b.setAttribute('aria-pressed',v===init);
+  b.addEventListener('click',()=>{cur=v;ctl.querySelectorAll('.chip.ch').forEach(c=>c.setAttribute('aria-pressed',c===b));on(v)});b.classList.add('ch');ctl.appendChild(b)});on(init)}
+const $=id=>document.getElementById(id);
+
+/*FIGS*/
+/* ---------- deck engine ---------- */
+const stage=$('stage'),S=[...document.querySelectorAll('.slide')],vp=$('vp');
+const num=$('num'),pn=$('pn'),bar=$('bar');
+let cur=0,step=0;
+const frags=s=>[...s.querySelectorAll('.f')];
+function fit(){const k=Math.min(vp.clientWidth/1920,vp.clientHeight/1080);stage.style.transform=`translate(${-960*k}px,${-540*k}px) scale(${k})`}
+function show(i,st){cur=Math.max(0,Math.min(S.length-1,i));
+  S.forEach((s,j)=>s.classList.toggle('cur',j===cur));
+  const F=frags(S[cur]);step=st<0?F.length:Math.min(st,F.length);F.forEach((f,j)=>f.classList.toggle('on',j<step));
+  num.textContent=`${cur+1} / ${S.length}`;pn.textContent=cur?String(cur+1):'';
+  const h='#slide-'+(cur+1);if(location.hash!==h)history.replaceState(null,'',h)}
+function next(){const F=frags(S[cur]);if(step<F.length){F[step].classList.add('on');step++}else if(cur<S.length-1)show(cur+1,0)}
+function prev(){if(step>0){step--;frags(S[cur])[step].classList.remove('on')}else if(cur>0)show(cur-1,-1)}
+function fromHash(){const m=/^#slide-(\d+)$/.exec(location.hash);show(m?+m[1]-1:0,m?-1:0)}
+addEventListener('keydown',e=>{const onBtn=e.target&&e.target.tagName==='BUTTON';
+  if(['ArrowRight','PageDown'].includes(e.key)||(!onBtn&&[' ','Enter'].includes(e.key))){e.preventDefault();next()}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+  else if(e.key==='ArrowDown'){e.preventDefault();show(cur+1,0)}else if(e.key==='ArrowUp'){e.preventDefault();show(cur-1,-1)}
+  else if(e.key==='Home')show(0,0);else if(e.key==='End')show(S.length-1,-1)});
+$('bNext').addEventListener('click',next);$('bPrev').addEventListener('click',prev);
+$('bFs').addEventListener('click',()=>{const d=document.documentElement;try{(document.fullscreenElement?document.exitFullscreen():d.requestFullscreen()).catch(()=>{})}catch(e){}});
+let sx=null;stage.addEventListener('pointerdown',e=>{sx=e.target.closest('button')?null:e.clientX});
+stage.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(dx<-60)next();else if(dx>60)prev()});
+let idle;const wake=()=>{bar.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>bar.classList.add('idle'),2500)};
+addEventListener('mousemove',wake);addEventListener('keydown',wake);addEventListener('resize',fit);addEventListener('hashchange',fromHash);
+fit();fromHash();wake();
+}
+</script>
+</body>
+</html>

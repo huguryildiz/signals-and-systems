@@ -1,0 +1,274 @@
+<section class="slide cover" data-p="">
+ <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
+  <div>
+   <p class="cv-eb">EE 311 &nbsp;•&nbsp; Signals and Systems</p>
+   <svg width="200" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 52px"><rect width="200" height="8" fill="#C8102E"/></svg>
+   <p class="cv-ch">CHAPTER 5</p>
+   <p class="cv-t" style="margin-top:18px">Discrete-Time<br>Fourier Transform</p>
+  </div>
+  <p class="bignum">5</p>
+ </div>
+ <div class="cv-band"><p><b>Lecture Notes</b> &nbsp;·&nbsp; Chapter 5</p></div>
+ <aside>Cover of the Chapter 5 deck.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Contents</p></div><h2>What this chapter covers</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div class="toc"><p><b>1</b>The Discrete-Time Fourier Transform</p><p><b>2</b>DTFT of Periodic Signals</p><p><b>3</b>Properties of the DTFT</p><p><b>4</b>Tables and Duality</p><p><b>5</b>System Analysis with the DTFT</p></div>
+ </div>
+ <aside>Sections of Chapter 5, in the order of the notes.</aside>
+</section>
+
+<section class="slide dark" data-p="112">
+ <div class="hd"><p class="eb" style="display:none">The Discrete-Time<br>Fourier Transform</p></div>
+ <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
+  <div>
+   <p class="op-eb">CHAPTER 5 &nbsp;•&nbsp; Discrete-Time Fourier Transform</p>
+   <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
+   <p class="op-n">Section 1</p>
+   <p class="op-t" style="margin-top:20px">The Discrete-Time<br>Fourier Transform</p>
+   <div class="gvs" style="margin-top:44px"><span class="gv">Transform pair</span><span class="gv">2π periodicity</span><span class="gv">Shifted impulse</span><span class="gv">aⁿu[n]</span><span class="gv">Rectangular pulse</span><span class="gv">Ideal low-pass</span></div>
+  </div>
+  <p class="bignum">1</p>
+ </div>
+ <aside>Notes p.112–117.</aside>
+</section>
+
+<section class="slide" data-p="112">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">The Discrete-Time Fourier Transform</p></div><h2>The DTFT pair</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:stretch;"><div class="card"><h3>Analysis equation</h3><div class="M" style="font-size:52px;margin:0;">X(e^{j\omega})=\sum_{n=-\infty}^{\infty}x[n]\,e^{-j\omega n}</div><p class="ann" style="font-size:30px;margin-top:22px">forward DTFT: from the signal to its spectrum</p></div><div class="card"><h3>Synthesis equation</h3><div class="M" style="font-size:52px;margin:0;">x[n]=\frac{1}{2\pi}\int_{2\pi}X(e^{j\omega})\,e^{j\omega n}\,d\omega</div><p class="ann" style="font-size:30px;margin-top:22px">inverse DTFT: the integral covers any interval of length 2π</p></div></div><div class="f"><p class="lead" style="font-size:40px;margin-top:56px"><span class="m">n</span> is a discrete index, but <span class="m">X(e^{j\omega})</span> is a function of the <span class="term">continuous</span> frequency <span class="m">\omega</span> (rad/sample).</p></div><div class="f"><p class="ann" style="font-size:32px;margin-top:28px">The sum converges, for example, when <span class="m">\sum_n|x[n]|\lt\infty</span> (absolute summability).</p></div>
+ </div>
+ <aside>Notes p.112. The sum analyses the signal; the integral synthesises it back.</aside>
+</section>
+
+<section class="slide" data-p="112">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">The Discrete-Time Fourier Transform</p></div><h2>Where the pair comes from</h2><p class="st">Derivation</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:38px;margin:0;">\text{Take one finite pulse }x[n]\text{ and repeat it with period }N:\ \tilde x[n]</div><p class="ann" style="margin-top:8px;font-size:30px">the periodic signal has a Fourier series</p></div></div>
+<div class="nstep f" style="margin-top:14px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0;">a_k=\frac1N\sum_{n=\langle N\rangle}\tilde x[n]e^{-jk\omega_0 n}=\frac1N\sum_{n=-\infty}^{\infty}x[n]e^{-jk\omega_0 n}=\frac1N X(e^{jk\omega_0}),\quad\omega_0=\tfrac{2\pi}{N}</div><p class="ann" style="margin-top:8px;font-size:30px">one period holds the whole pulse</p></div></div>
+<div class="nstep f" style="margin-top:14px"><span class="n">3</span><div><div class="M" style="font-size:38px;margin:0;">\tilde x[n]=\sum_{k=\langle N\rangle}a_ke^{jk\omega_0 n}=\frac{1}{2\pi}\sum_{k=\langle N\rangle}X(e^{jk\omega_0})e^{jk\omega_0 n}\,\omega_0</div><p class="ann" style="margin-top:8px;font-size:30px">use 1/N = ω₀/2π</p></div></div>
+<div class="nstep f" style="margin-top:14px"><span class="n">4</span><div><div class="M" style="font-size:38px;margin:0;">N\to\infty:\quad \tilde x[n]\to x[n],\qquad \sum_{k=\langle N\rangle}(\cdot)\,\omega_0\to\int_{2\pi}(\cdot)\,d\omega</div><p class="ann" style="margin-top:8px;font-size:30px">the N samples of width ω₀ fill an interval of length 2π</p></div></div>
+ </div>
+ <aside>Added derivation: the DTFT as the limit of the discrete-time Fourier series, as in Chapter 4 for continuous time.</aside>
+</section>
+
+<section class="slide" data-p="112">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">The Discrete-Time Fourier Transform</p></div><h2>The inverse formula recovers x[n]</h2><p class="st">Derivation</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:40px;margin:0;">\frac{1}{2\pi}\int_{2\pi}X(e^{j\omega})e^{j\omega n}d\omega=\frac{1}{2\pi}\int_{2\pi}\Big(\sum_{m=-\infty}^{\infty}x[m]e^{-j\omega m}\Big)e^{j\omega n}d\omega</div><p class="ann" style="margin-top:8px;font-size:30px">insert the analysis sum, with its own index m</p></div></div>
+<div class="nstep f" style="margin-top:12px"><span class="n">2</span><div><div class="M" style="font-size:40px;margin:0;">=\sum_{m=-\infty}^{\infty}x[m]\;\frac{1}{2\pi}\int_{2\pi}e^{j\omega(n-m)}d\omega</div><p class="ann" style="margin-top:8px;font-size:30px">exchange sum and integral, allowed when <span class="m">\sum_m|x[m]|\lt\infty</span></p></div></div>
+<div class="nstep f" style="margin-top:12px"><span class="n">3</span><div><div class="M" style="font-size:40px;margin:0;">\frac{1}{2\pi}\int_{2\pi}e^{j\omega(n-m)}d\omega=\delta[n-m]</div><p class="ann" style="margin-top:8px;font-size:30px">for n ≠ m the integral covers whole periods and vanishes</p></div></div>
+<div class="nstep f" style="margin-top:12px"><span class="n">4</span><div><div class="M" style="font-size:40px;margin:0;">\sum_{m}x[m]\,\delta[n-m]=\R{x[n]}</div></div></div>
+ </div>
+ <aside>Added derivation.</aside>
+</section>
+
+<section class="slide" data-p="112">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">The Discrete-Time Fourier Transform</p></div><h2>The DTFT is periodic with period 2π</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<p class="lead" style="font-size:44px;">We need to check: <span class="m">X(e^{j\omega})\overset{?}{=}X(e^{j(\omega+2\pi)})</span></p><div class="f"><div class="M" style="font-size:52px;margin:0;margin-top:44px">X(e^{j(\omega+2\pi)})=\sum_{n=-\infty}^{\infty}x[n]e^{-j(\omega+2\pi)n}</div></div><div class="f"><div class="M" style="font-size:52px;margin:0;margin-top:30px">=\sum_{n=-\infty}^{\infty}x[n]e^{-j\omega n}\;\underbrace{e^{-j2\pi n}}_{\B{=1,\ \forall n\in\mathbb Z}}</div></div><div class="f"><div class="result M" style="font-size:56px;margin:0;margin-top:40px;align-self:flex-start">X(e^{j(\omega+2\pi)})=X(e^{j\omega})</div></div>
+ </div>
+ <aside>Notes p.112.</aside>
+</section>
+
+<section class="slide" data-p="112">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">The Discrete-Time Fourier Transform</p></div><h2>Compare with continuous time</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:stretch;"><div class="card"><h3>CTFT: in general aperiodic</h3><div class="M" style="font-size:42px;margin:0;">X(j(\omega+2\pi))=\int_{-\infty}^{\infty}x(t)e^{-j\omega t}\,\underbrace{e^{-j2\pi t}}_{\B{\ne1}}dt</div><p class="ann" style="font-size:30px;margin-top:20px">t is real, so <span class="m">e^{-j2\pi t}\ne1</span> when t is not an integer</p></div><div class="card"><h3>DTFT: always periodic</h3><div class="M" style="font-size:42px;margin:0;">X(e^{j(\omega+2\pi)})=\sum_{n}x[n]e^{-j\omega n}\,\underbrace{e^{-j2\pi n}}_{\B{=1}}</div><p class="ann" style="font-size:30px;margin-top:20px">n is an integer</p></div></div><div class="f"><p class="lead" style="font-size:40px;margin-top:56px">It is therefore enough to plot a DTFT on one period, usually <span class="m">[-\pi,\pi]</span>. Frequencies near <span class="m">0</span> are low; frequencies near <span class="m">\pm\pi</span> are high.</p></div>
+ </div>
+ <aside>Notes p.112–113.</aside>
+</section>
+
+<section class="slide" data-p="113">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">The Discrete-Time Fourier Transform</p></div><h2>Shifted impulse</h2><p class="st">Example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div><p class="gx" style="margin-top:0px">Determine and plot the DTFT of <span class="m">x[n]=\delta[n-n_0]</span>.</p></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:46px;margin:0;">X(e^{j\omega})=\sum_{n=-\infty}^{\infty}\delta[n-n_0]\,e^{-j\omega n}</div></div></div>
+<div class="nstep f" style="margin-top:34px"><span class="n">2</span><div><div class="M" style="font-size:46px;margin:0;">\text{only }n=n_0\text{ survives:}\quad \R{X(e^{j\omega})=e^{-j\omega n_0}}</div></div></div>
+<div class="nstep f" style="margin-top:34px"><span class="n">3</span><div><div class="M" style="font-size:46px;margin:0;">n_0=0:\quad \delta[n]\;\longleftrightarrow\;1</div><p class="ann" style="margin-top:8px;font-size:30px">a single impulse holds every frequency equally</p></div></div>
+<div class="nstep f" style="margin-top:34px"><span class="n">4</span><div><div class="M" style="font-size:46px;margin:0;">|X(e^{j\omega})|=1,\qquad\angle X(e^{j\omega})=-\omega n_0</div><p class="ann" style="margin-top:8px;font-size:30px">the delay appears only in the phase</p></div></div>
+  </div>
+ </div>
+ <aside>Notes p.113.</aside>
+</section>
+
+<section class="slide" data-p="113">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">The Discrete-Time Fourier Transform</p></div><h2>Shifted impulse: magnitude and phase</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<svg data-fig="impulse" width="1664" height="620" viewBox="0 0 1664 620" aria-label="Two rows of plots: x[n] = delta[n] and delta[n-2], each with flat unit magnitude on -pi to pi; phase is zero for n0=0 and a wrapped line of slope -2 for n0=2" style="flex:none;display:block;margin:0 auto;"></svg>
+ </div>
+ <aside>Notes p.113. The phase of δ[n−2] is −2ω, drawn wrapped to (−π, π].</aside>
+</section>
+
+<section class="slide" data-p="113">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">The Discrete-Time Fourier Transform</p></div><h2>One-sided exponential</h2><p class="st">Example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div><p class="gx" style="margin-top:0px">Determine and plot the DTFT of <span class="m">x[n]=a^n u[n]</span>, where <span class="m">|a|\lt1</span>.</p></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:31px;margin:0;">X(e^{j\omega})=\sum_{n=0}^{\infty}a^n e^{-j\omega n}=\sum_{n=0}^{\infty}\big(ae^{-j\omega}\big)^n</div><p class="ann" style="margin-top:8px;font-size:30px">u[n] keeps n ≥ 0</p></div></div>
+<div class="nstep f" style="margin-top:6px"><span class="n">2</span><div><div class="M" style="font-size:31px;margin:0;">\sum_{n=0}^{\infty}r^n=\frac{1}{1-r}\quad\text{for }|r|\lt1</div><p class="ann" style="margin-top:8px;font-size:30px">infinite geometric series</p></div></div>
+<div class="nstep f" style="margin-top:6px"><span class="n">3</span><div><div class="M" style="font-size:31px;margin:0;">|ae^{-j\omega}|=|a|\,\underbrace{|e^{-j\omega}|}_{\B{=1}}\lt 1</div><p class="ann" style="margin-top:8px;font-size:30px">so the series converges at every ω</p></div></div>
+<div class="nstep f" style="margin-top:6px"><span class="n">4</span><div><div class="result M" style="font-size:40px;margin:0">X(e^{j\omega})=\dfrac{1}{1-ae^{-j\omega}}</div></div></div>
+  </div>
+ </div>
+ <aside>Notes p.113.</aside>
+</section>
+
+<section class="slide" data-p="114">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">The Discrete-Time Fourier Transform</p></div><h2>Magnitude, for real a</h2><p class="st">One-sided exponential</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:46px;margin:0;">|X(e^{j\omega})|=\frac{1}{|1-ae^{-j\omega}|}=\frac{1}{|1-a(\cos\omega-j\sin\omega)|}</div></div></div>
+<div class="nstep f" style="margin-top:22px"><span class="n">2</span><div><div class="M" style="font-size:46px;margin:0;">=\frac{1}{|\underbrace{1-a\cos\omega}_{\B{\text{Re}}}+j\,\underbrace{a\sin\omega}_{\B{\text{Im}}}|}=\frac{1}{\sqrt{(1-a\cos\omega)^2+(a\sin\omega)^2}}</div></div></div>
+<div class="nstep f" style="margin-top:22px"><span class="n">3</span><div><div class="M" style="font-size:46px;margin:0;">=\frac{1}{\sqrt{1-2a\cos\omega+a^2\cos^2\omega+a^2\sin^2\omega}}</div></div></div><div class="f"><div class="result M" style="font-size:48px;margin:0;margin-top:24px;align-self:center">|X(e^{j\omega})|=\frac{1}{\sqrt{1-2a\cos\omega+a^2}}</div></div>
+ </div>
+ <aside>Notes p.114.</aside>
+</section>
+
+<section class="slide" data-p="114">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">The Discrete-Time Fourier Transform</p></div><h2>Phase, for real a</h2><p class="st">One-sided exponential</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:52px;margin:0;">\angle X(e^{j\omega})=\underbrace{\angle 1}_{\B{=0}}-\angle\big(1-ae^{-j\omega}\big)</div><p class="ann" style="margin-top:8px;font-size:30px">the angle of a ratio is a difference of angles</p></div></div>
+<div class="nstep f" style="margin-top:50px"><span class="n">2</span><div><div class="M" style="font-size:52px;margin:0;">1-ae^{-j\omega}=\underbrace{(1-a\cos\omega)}_{\B{\text{Re}\,&gt;\,0}}+j\,\underbrace{a\sin\omega}_{\B{\text{Im}}}</div><p class="ann" style="margin-top:8px;font-size:30px">the real part is positive because |a| < 1</p></div></div><div class="f"><div class="result M" style="font-size:54px;margin:0;margin-top:50px;align-self:center">\angle X(e^{j\omega})=-\tan^{-1}\!\left(\frac{a\sin\omega}{1-a\cos\omega}\right)</div></div>
+ </div>
+ <aside>Notes p.114.</aside>
+</section>
+
+<section class="slide" data-p="114">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">The Discrete-Time Fourier Transform</p></div><h2>Exponentials with a = 1/2 and a = 1/8</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<svg data-fig="expo" width="1664" height="640" viewBox="0 0 1664 640" aria-label="For a=1/2 and a=1/8: stem plot of a^n u[n], magnitude of the DTFT periodic with period 2 pi with peaks at multiples of 2 pi, and the odd periodic phase" style="flex:none;display:block;margin:0 auto;"></svg>
+ </div>
+ <aside>Notes p.114. Peaks 1/(1−a) at ω = 2πk; minima 1/(1+a) at odd multiples of π; the largest phase is sin⁻¹|a|.</aside>
+</section>
+
+<section class="slide" data-p="115">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">The Discrete-Time Fourier Transform</p></div><h2>Two-sided exponential</h2><p class="st">Home exercise</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">HOME EXERCISE</p></div><p class="gx" style="margin-top:0px">Determine and plot the DTFT of <span class="m">x[n]=a^{|n|}</span>, where <span class="m">|a|\lt1</span>.</p></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:30px;margin:0;">X(e^{j\omega})=\sum_{n=-\infty}^{-1}a^{-n}e^{-j\omega n}+\underbrace{1}_{\B{n=0}}+\sum_{n=1}^{\infty}a^{n}e^{-j\omega n}</div></div></div>
+<div class="nstep f" style="margin-top:4px"><span class="n">2</span><div><div class="M" style="font-size:30px;margin:0;">=\underbrace{\sum_{m=1}^{\infty}\big(ae^{j\omega}\big)^m}_{\B{m=-n}}+1+\sum_{n=1}^{\infty}\big(ae^{-j\omega}\big)^n</div></div></div>
+<div class="nstep f" style="margin-top:4px"><span class="n">3</span><div><div class="M" style="font-size:30px;margin:0;">=\frac{ae^{j\omega}}{1-ae^{j\omega}}+1+\frac{ae^{-j\omega}}{1-ae^{-j\omega}}</div><p class="ann" style="margin-top:8px;font-size:30px">each series starts at its first power</p></div></div>
+<div class="nstep f" style="margin-top:4px"><span class="n">4</span><div><div class="result M" style="font-size:46px;margin:0">X(e^{j\omega})=\dfrac{1-a^2}{1-2a\cos\omega+a^2}</div><p class="ann" style="margin-top:8px;font-size:30px">for real a: real and even, as x[n] is</p></div></div>
+  </div>
+ </div>
+ <aside>Notes p.115, home exercise.</aside>
+</section>
+
+<section class="slide" data-p="115">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">The Discrete-Time Fourier Transform</p></div><h2>Two-sided exponential with a = 1/2 and a = 1/4</h2><p class="st">Home exercise</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<svg data-fig="twosided" width="1664" height="620" viewBox="0 0 1664 620" aria-label="For a=1/2 and a=1/4: two-sided decaying stems and their real positive periodic DTFT" style="flex:none;display:block;margin:0 auto;"></svg>
+ </div>
+ <aside>Notes p.115. Peak (1+a)/(1−a), minimum (1−a)/(1+a).</aside>
+</section>
+
+<section class="slide" data-p="115">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">The Discrete-Time Fourier Transform</p></div><h2>Rectangular pulse</h2><p class="st">Example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div><p class="gx" style="margin-top:0px">Determine and plot the DTFT of the pulse <span class="m">x[n]=1</span> for <span class="m">|n|\le N_1</span>, and <span class="m">0</span> otherwise; <span class="m">N_1\ge0</span> is an integer.</p><svg data-fig="rectdef" width="560" height="220" viewBox="0 0 560 220" aria-label="Pulse of ones for n from minus N1 to N1" style="flex:none;display:block;margin:0 auto;margin-top:30px"></svg></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:38px;margin:0;">X(e^{j\omega})=\sum_{n}x[n]e^{-j\omega n}=\sum_{n=-N_1}^{N_1}e^{-j\omega n}</div></div></div>
+<div class="nstep f" style="margin-top:12px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0;">\sum_{n=a}^{b}r^n=\frac{r^a-r^{b+1}}{1-r},\qquad r\ne1</div><p class="ann" style="margin-top:8px;font-size:30px">finite geometric series (r ≠ 0 if a &lt; 0)</p></div></div>
+<div class="nstep f" style="margin-top:12px"><span class="n">3</span><div><div class="M" style="font-size:38px;margin:0;">X(e^{j\omega})=\frac{(e^{-j\omega})^{-N_1}-(e^{-j\omega})^{N_1+1}}{1-e^{-j\omega}}</div><p class="ann" style="margin-top:8px;font-size:30px"><span class="m">r=e^{-j\omega},\ a=-N_1,\ b=N_1</span></p></div></div>
+<div class="nstep f" style="margin-top:12px"><span class="n">4</span><div><div class="M" style="font-size:38px;margin:0;">=\frac{e^{j\omega N_1}-e^{-j\omega(N_1+1)}}{1-e^{-j\omega}}</div></div></div>
+  </div>
+ </div>
+ <aside>Notes p.115.</aside>
+</section>
+
+<section class="slide" data-p="115">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">The Discrete-Time Fourier Transform</p></div><h2>The finite geometric sum</h2><p class="st">Derivation</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:50px;margin:0;">S=r^a+r^{a+1}+\cdots+r^{b}</div></div></div>
+<div class="nstep f" style="margin-top:34px"><span class="n">2</span><div><div class="M" style="font-size:50px;margin:0;">rS=r^{a+1}+\cdots+r^{b}+r^{b+1}</div><p class="ann" style="margin-top:8px;font-size:30px">multiply by r</p></div></div>
+<div class="nstep f" style="margin-top:34px"><span class="n">3</span><div><div class="M" style="font-size:50px;margin:0;">S-rS=r^a-r^{b+1}</div><p class="ann" style="margin-top:8px;font-size:30px">all middle terms cancel</p></div></div>
+<div class="nstep f" style="margin-top:34px"><span class="n">4</span><div><div class="M" style="font-size:50px;margin:0;">S=\frac{r^a-r^{b+1}}{1-r}\quad(r\ne1),\qquad S=b-a+1\quad(r=1)</div><p class="ann" style="margin-top:8px;font-size:30px">a negative power also needs r ≠ 0. For |r| &lt; 1, rᵇ⁺¹ → 0 as b → ∞: the sum from n = 0 is 1/(1 − r)</p></div></div>
+ </div>
+ <aside>Added derivation.</aside>
+</section>
+
+<section class="slide" data-p="116">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">The Discrete-Time Fourier Transform</p></div><h2>Rectangular pulse: a ratio of sines</h2><p class="st">Example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:46px;margin:0;">e^{j\omega N_1}-e^{-j\omega N_1}e^{-j\omega}=e^{-j\omega/2}\big(e^{j\omega(N_1+\frac12)}-e^{-j\omega(N_1+\frac12)}\big)</div><p class="ann" style="margin-top:8px;font-size:30px">numerator: take out half of the angle</p></div></div>
+<div class="nstep f" style="margin-top:26px"><span class="n">2</span><div><div class="M" style="font-size:46px;margin:0;">=e^{-j\omega/2}\;2j\sin\!\big(\omega(N_1+\tfrac12)\big)</div></div></div>
+<div class="nstep f" style="margin-top:26px"><span class="n">3</span><div><div class="M" style="font-size:46px;margin:0;">1-e^{-j\omega}=e^{-j\omega/2}\big(e^{j\omega/2}-e^{-j\omega/2}\big)=e^{-j\omega/2}\;2j\sin(\omega/2)</div><p class="ann" style="margin-top:8px;font-size:30px">denominator</p></div></div><div class="f"><div class="result M" style="font-size:52px;margin:0;margin-top:30px;align-self:center">X(e^{j\omega})=\frac{\sin\!\big(\omega(N_1+\frac12)\big)}{\sin(\omega/2)}</div></div><div class="f"><p class="ann" style="font-size:30px;margin-top:22px;text-align:center">Real and periodic with period 2π. It is not a sinc: the denominator is sin(ω/2), not ω/2. At ω = 2πk it equals 2N₁ + 1.</p></div>
+ </div>
+ <aside>Notes p.116.</aside>
+</section>
+
+<section class="slide" data-p="116">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">The Discrete-Time Fourier Transform</p></div><h2>Rectangular pulse with N₁ = 2 and N₁ = 4</h2><p class="st">Example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<svg data-fig="rect" width="1664" height="620" viewBox="0 0 1664 620" aria-label="Pulses of length 5 and 9 and their periodic DTFTs with peaks 5 and 9" style="flex:none;display:block;margin:0 auto;"></svg>
+ </div>
+ <aside>Notes p.116. A wider pulse gives a narrower main lobe.</aside>
+</section>
+
+<section class="slide" data-p="117">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">The Discrete-Time Fourier Transform</p></div><h2>Ideal low-pass spectrum</h2><p class="st">Example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div><p class="gx" style="margin-top:0px">Over one period, <span class="m">X(e^{j\omega})=1</span> for <span class="m">|\omega|\le W</span> and <span class="m">0</span> for <span class="m">W\lt|\omega|\le\pi</span>. It repeats with period <span class="m">2\pi</span>; <span class="m">0\lt W\lt\pi</span>.</p><p class="gx" style="margin-top:10px">Find <span class="m">x[n]</span>.</p></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:40px;margin:0;">x[n]=\frac{1}{2\pi}\int_{2\pi}X(e^{j\omega})e^{j\omega n}d\omega=\frac{1}{2\pi}\int_{-W}^{W}e^{j\omega n}d\omega</div><p class="ann" style="margin-top:8px;font-size:30px">integrate over the period around ω = 0</p></div></div>
+<div class="nstep f" style="margin-top:24px"><span class="n">2</span><div><div class="M" style="font-size:40px;margin:0;">=\frac{1}{2\pi}\,\frac{1}{jn}\Big[e^{j\omega n}\Big]_{-W}^{W}=\frac{e^{jWn}-e^{-jWn}}{2\pi jn}</div><p class="ann" style="margin-top:8px;font-size:30px">n ≠ 0</p></div></div>
+<div class="nstep f" style="margin-top:24px"><span class="n">3</span><div><div class="result M" style="font-size:48px;margin:0">x[n]=\dfrac{\sin(Wn)}{\pi n}=\dfrac{W}{\pi}\,\mathrm{sinc}\!\Big(\dfrac{Wn}{\pi}\Big)</div><p class="ann" style="margin-top:8px;font-size:30px">sinc(θ) = sin(πθ)/(πθ); at n = 0 the integral gives W/π</p></div></div>
+  </div>
+ </div>
+ <aside>Notes p.117.</aside>
+</section>
+
+<section class="slide" data-p="117">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">The Discrete-Time Fourier Transform</p></div><h2>The spectrum in the frequency domain</h2><p class="st">Example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<svg data-fig="lpfdef" width="1664" height="460" viewBox="0 0 1664 460" aria-label="Ideal low-pass spectrum of height 1 and half width W, repeated around -2 pi, 0 and 2 pi, with one period boxed" style="flex:none;display:block;margin:0 auto;"></svg><p class="ann" style="font-size:34px;text-align:center;margin-top:30px">One period, here −π to π, fixes the whole spectrum.</p>
+ </div>
+ <aside>Notes p.117.</aside>
+</section>
+
+<section class="slide" data-p="117">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">The Discrete-Time Fourier Transform</p></div><h2>Sinc sequences for W = π/4 and W = π/2</h2><p class="st">Example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<svg data-fig="lpf" width="1664" height="640" viewBox="0 0 1664 640" aria-label="For W = pi/4 and pi/2: the sequence sin(Wn)/(pi n) and its periodic rectangular spectrum" style="flex:none;display:block;margin:0 auto;"></svg>
+ </div>
+ <aside>Notes p.117. A wider band gives a sequence that is more concentrated around n = 0.</aside>
+</section>
+
+<section class="slide tint" data-p="117">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">The Discrete-Time Fourier Transform</p></div><h2>Three impulses</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div><p class="gx" style="margin-top:0px">Find the DTFT of <span class="m">x[n]=\delta[n+1]+\delta[n]+\delta[n-1]</span> and its zeros in <span class="m">[-\pi,\pi]</span>.</p></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:40px;margin:0;">X(e^{j\omega})=e^{j\omega}+1+e^{-j\omega}</div><p class="ann" style="margin-top:8px;font-size:30px">each impulse gives one exponential</p></div></div>
+<div class="nstep f" style="margin-top:22px"><span class="n">2</span><div><div class="M" style="font-size:40px;margin:0;">\R{X(e^{j\omega})=1+2\cos\omega}</div></div></div>
+<div class="nstep f" style="margin-top:22px"><span class="n">3</span><div><div class="M" style="font-size:40px;margin:0;">X=0\iff\cos\omega=-\tfrac12\iff\omega=\pm\tfrac{2\pi}{3}</div></div></div>
+<div class="nstep f" style="margin-top:22px"><span class="n">4</span><div><svg data-fig="three" width="800" height="300" viewBox="0 0 800 300" aria-label="Plot of 1 plus 2 cos omega on -pi to pi with zeros at plus minus 2 pi over 3" style="flex:none;display:block;margin:0 auto;"></svg></div></div>
+  </div>
+ </div>
+ <aside>Extra example.</aside>
+</section>
+
+<section class="slide tint" data-p="117">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">The Discrete-Time Fourier Transform</p></div><h2>An inverse transform by inspection</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div><p class="gx" style="margin-top:0px">Find <span class="m">x[n]</span> for <span class="m">X(e^{j\omega})=\cos^2\omega</span>.</p></div>
+  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:40px;margin:0;">\cos^2\omega=\tfrac14\big(e^{j\omega}+e^{-j\omega}\big)^{2}=\tfrac14e^{j2\omega}+\tfrac12+\tfrac14e^{-j2\omega}</div><p class="ann" style="margin-top:8px;font-size:30px">write X as a sum of exponentials</p></div></div>
+<div class="nstep f" style="margin-top:40px"><span class="n">2</span><div><div class="M" style="font-size:40px;margin:0;">\text{compare with }\sum_n x[n]e^{-j\omega n}</div><p class="ann" style="margin-top:8px;font-size:30px">x[n] is the coefficient of the exponential with index −n</p></div></div>
+<div class="nstep f" style="margin-top:40px"><span class="n">3</span><div><div class="M" style="font-size:40px;margin:0;">\R{x[n]=\tfrac12\delta[n]+\tfrac14\delta[n-2]+\tfrac14\delta[n+2]}</div><p class="ann" style="margin-top:8px;font-size:30px">no integral is needed</p></div></div>
+  </div>
+ </div>
+ <aside>Extra example.</aside>
+</section>
+
+<section class="slide dark" data-p="112–117">
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">The Discrete-Time Fourier Transform</p></div><h2>Summary</h2><p class="st">The transform pair and four basic signals</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px"><div class="card"><h3>Pair</h3><div class="M" style="font-size:38px;margin:0;">X(e^{j\omega})=\sum_n x[n]e^{-j\omega n}</div><div class="M" style="font-size:38px;margin:0;margin-top:10px">x[n]=\tfrac{1}{2\pi}\int_{2\pi}X(e^{j\omega})e^{j\omega n}d\omega</div><p class="ann" style="font-size:28px;">X has period 2π</p></div><div class="card"><h3>Impulse and exponential</h3><div class="M" style="font-size:40px;margin:0;">\delta[n-n_0]\leftrightarrow e^{-j\omega n_0}</div><div class="M" style="font-size:40px;margin:0;margin-top:14px">a^nu[n]\leftrightarrow\frac{1}{1-ae^{-j\omega}},\ |a|\lt1</div></div><div class="card"><h3>Rectangular pulse, |n| ≤ N₁</h3><div class="M" style="font-size:42px;margin:0;">\frac{\sin\big(\omega(N_1+\frac12)\big)}{\sin(\omega/2)}</div><p class="ann" style="font-size:28px;">value 2N₁ + 1 at ω = 2πk</p></div><div class="card"><h3>Ideal low-pass, |ω| ≤ W</h3><div class="M" style="font-size:42px;margin:0;">x[n]=\frac{\sin Wn}{\pi n}</div><p class="ann" style="font-size:28px;">x[0] = W/π</p></div></div>
+ </div>
+ <aside>Summary of Section 1.</aside>
+</section>
