@@ -5,6 +5,8 @@ type: software
 authors:
   - family-names: "Yıldız"
     given-names: "Hüseyin Uğur"
+    orcid: "https://orcid.org/0000-0002-1556-2634"
+    affiliation: "TED University"
 url: "https://signals-and-systems.huguryildiz.com/"
 repository-code: "https://github.com/huguryildiz/signals-and-systems"
 license: CC-BY-NC-SA-4.0
