@@ -1,6 +1,6 @@
 #!/bin/sh
 # Contact sheet of preview PNGs via Chrome: sheet.sh ch12 FIRST LAST  (3x3 grid, 1920 wide)
-S=${TMPDIR:-/tmp}/slides_prev_$1
+S=${TMPDIR:-/tmp}/slides_prev_ee311_$1
 pdftoppm -r 54 -f $2 -l $3 -png $S/deck.pdf $S/m >/dev/null
 H="<html><body style='margin:0;background:#555;display:grid;grid-template-columns:repeat(3,640px);gap:0'>"
 for f in $(ls $S/m-*.png | sort); do n=$(basename $f .png | sed 's/m-0*//'); H="$H<div style='position:relative'><img src='$f' width=640><b style='position:absolute;left:4px;top:2px;background:#ff0;font:16px sans-serif'>$n</b></div>"; done

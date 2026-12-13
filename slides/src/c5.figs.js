@@ -89,7 +89,7 @@ FIG.cosspec=svg=>{const w0=1.1,c=[-2*PI,0,2*PI],a=freq(svg,{x:20,y:40,w:1440,h:1
 const sqw=(N,N1)=>n=>{const r=((n%N)+N)%N;return (r<=N1||r>=N-N1)?1:0};
 const coef=(N,N1)=>k=>{const v=sinc0(2*PI*k/N*(N1+0.5),PI*k/N);return (v===null?2*N1+1:v)/N};
 FIG.sqdef=svg=>{const a=A(svg,{x:20,y:40,w:500,h:130,xr:[-13,13],yr:[0,1.2],xt:[[-10,'−N'],[-2,'−N_{1}'],[2,'N_{1}'],[10,'N']],title:'x[n]',xl:'n'});stem(a,ks(-12,12),sqw(10,2),{r:3.5})};
-FIG.square=svg=>{[10,20,30].forEach((N,i)=>{const y=50+i*220,xm=N===10?14:N===20?30:40,c=coef(N,2),km=2*N;
+FIG.square=svg=>{[10,20,30].forEach((N,i)=>{const y=45+i*207,xm=N===10?14:N===20?30:40,c=coef(N,2),km=2*N;
   const p=A(svg,{x:50,y,w:440,h:130,xr:[-xm-0.5,xm+0.5],yr:[0,1.15],xt:nt(-xm,xm,N),yt:[[1,'1']],title:'x[n],  N = '+N,xl:'n'});stem(p,ks(-xm,xm),sqw(N,2),{r:3,w:2});
   const q=A(svg,{x:600,y,w:440,h:130,xr:[-km-0.5,km+0.5],yr:[-0.3*c(0),1.15*c(0)],xt:nt(-km,km,N),yt:[[c(0),N===10?'0.5':N===20?'0.25':'0.17']],title:'a_{k}',xl:'k'});stem(q,ks(-km,km),c,{r:3,w:2});
   const m=2*PI*c(0),r=A(svg,{x:1160,y,w:450,h:130,xr:[-4*PI-0.1,4*PI+0.1],yr:[-0.3*m,1.2*m],xt:T4,yt:[[m,N===10?'π':N===20?'π/2':'π/3']],title:'X(e^{jω})',xl:'ω'});
@@ -111,7 +111,7 @@ FIG.twocosk=svg=>{const x1=n=>2*Math.cos(PI*n/3),x2=n=>Math.cos(PI*n/4);
    const p=A(svg,{x:50,y,w:440,h:125,xr:[-xm-0.5,xm+0.5],yr:[-am*1.15,am*1.15],xt:nt(-xm,xm,xm/2),yt:[[am,String(am)],[-am,'−'+am]],title:t,xl:'n'});stem(p,ks(-xm,xm),f,{r:2.8,w:2});
    const ak=k=>{const r=((k%N)+N)%N;return a1[r]||a1[N-r]||0};
    const q=A(svg,{x:600,y,w:440,h:125,xr:[-24.5,24.5],yr:[0,1.15],xt:nt(-24,24,12),yt:[[0.5,'0.5'],[1,'1']],title:'a_{k},  N = '+N,xl:'k'});stem(q,ks(-24,24),ak,{r:2.8,w:2});
-   const r=A(svg,{x:1160,y,w:450,h:125,xr:[-3*PI,3*PI],yr:[0,7.5],xt:pT([[-2,'−2π'],[0,'0'],[2,'2π']]),yt:[[PI,'π'],[2*PI,'2π']],title:'X(e^{jω})',xl:'ω'});
+   const r=A(svg,{x:1160,y,w:450,h:125,xr:[-3*PI,3*PI],yr:[0,7.5],xt:pT([[-2,'−2π'],[0,'0'],[2,'2π']]),yt:[[PI,'π'],[2*PI,'2π']],title:['X_{1}(e^{jω})','X_{2}(e^{jω})','X(e^{jω})'][i],xl:'ω'});
    const list=[];ks(-36,36).forEach(k=>{const v=2*PI*ak(k),w=2*PI*k/N;if(v&&Math.abs(w)<3*PI)list.push([w,v])});imp(r,list,{w:2.2,head:8})})};
 
 /* ---- section 3 ---- */
