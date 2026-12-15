@@ -57,7 +57,7 @@ const xr4=N=>t=>{let v=.5;for(let k=1;k<=N;k+=2)v+=2*(((k-1)/2)%2?-1:1)/(k*PI)*M
 function psRows(s,list,H,gap,o,f0){list.forEach((it,i)=>{const a=row(s,34+i*(H+gap),H,Object.assign({title:it[1],yl:it[2],ylOff:70,xl:i===list.length-1?'t':''},o));it[0]===0?f0(a):line(a,it[0],2400,'ln thin')})}
 const R4={xr:[-6,6],yr:[-.18,1.22],xt:tk(range(-6,6)),yt:tk([0,.5,1])};
 F('f-ps1',s=>psRows(s,[[0,'T_1 = 1, T = 4','x(t)'],[xr4(3),'N = 3,   MSE = 0.025','x_3(t)'],[xr4(9),'N = 9,   MSE = 0.010','x_9(t)']],150,72,R4,a=>steps(a,4,1)));
-F('f-ps2',s=>psRows(s,[[xr4(27),'N = 27,   MSE = 0.004',''],[xr4(81),'N = 81,   MSE = 0.001','']],220,92,R4));
+F('f-ps2',s=>psRows(s,[[xr4(27),'N = 27,   MSE = 0.004',''],[xr4(81),'N = 81,   MSE = 0.001','']],220,86,R4));
 F('f-gibbs',s=>{const a=ax(s,{x:100,y:40,w:760,h:500,xr:[-1.3,-.5],yr:[-.15,1.2],xt:tk([-1.2,-1,-.8,-.6]),yt:tk([0,.5,1,1.09]),xl:'t',yl:'x_N(t)',ylOff:76});
   pts(a,[[-1.3,0],[-1,0],[-1,1],[-.5,1]],'ln ref');
   [[9,'#8A8FA8',830],[27,'#1f6fb8',860],[81,'#C8102E',890]].forEach(([N,c],i)=>{const p=line(a,xr4(N),1500,'ln thin');p.style.stroke=c;const t=txt(a.g,640,400+i*36,'N = '+N,'tk','start');t.style.fill=c})});
@@ -70,7 +70,7 @@ F('f-saw-x',s=>{const a=row(s,20,150,Object.assign({xl:'t',yl:'x(t)',ylOff:70},R
 F('f-saw-m',s=>{const a=half(s,{xr:[-11,11],yr:[0,.19],xt:kt(-10,10,2),yt:tk([0,.08,.16]),xl:'k',yl:'|a_k|'});st(a,range(-10,10),k=>k?1/(2*PI*Math.abs(k)):0)});
 F('f-saw-p',s=>{const a=half(s,{xr:[-11,11],yr:[-2,2],xt:kt(-10,10,2),yt:PH,xl:'k',yl:'∠a_k'});stp(a,range(-10,10),k=>k?[0,(k%2?-1:1)/k]:[0,0])});
 F('f-sps1',s=>psRows(s,[[sawN(3),'N = 3,   MSE = 0.014','x_3(t)'],[sawN(9),'N = 9,   MSE = 0.005','x_9(t)']],200,92,R5));
-F('f-sps2',s=>psRows(s,[[sawN(27),'N = 27,   MSE = 0.002',''],[sawN(81),'N = 81,   MSE = 0.001','']],220,92,R5));
+F('f-sps2',s=>psRows(s,[[sawN(27),'N = 27,   MSE = 0.002',''],[sawN(81),'N = 81,   MSE = 0.001','']],220,86,R5));
 /* ---- impulse train ---- */
 function arrows(a,ks,h,lab){ks.forEach(k=>{const x=a.X(k);mk('line',{x1:x,x2:x,y1:a.Y(0),y2:a.Y(h)+14,class:'ln'},a.g);const p=mk('path',{d:`M${x-11} ${a.Y(h)+18}L${x} ${a.Y(h)-4}L${x+11} ${a.Y(h)+18}Z`},a.g);p.style.fill='#1f6fb8';txt(a.g,x+34,a.Y(h)+6,lab,'tk')})}
 F('f-comb-x',s=>{const a=ax(s,{x:60,y:30,w:660,h:210,xr:[-2.6,2.6],yr:[0,1.4],xt:[[-2,'−2T'],[-1,'−T'],[0,'0'],[1,'T'],[2,'2T']],yt:[],xl:'t',title:'x(t)'});arrows(a,range(-2,2),1,'(1)')});
@@ -124,7 +124,9 @@ const K3=range(-3,3);
 const ain=k=>k===0?[1,0]:Math.abs(k)===1?[.5,0]:k===2?[0,-.5]:k===-2?[0,.5]:k===3?pol(.5,PI/3):pol(.5,-PI/3);
 const blp=k=>cmul(ain(k),Hlp(k*PI)),bhp=k=>cmul(ain(k),Hhp(k*PI));
 function spec(id,title,f,o,z){F(id,s=>{const H=+s.getAttribute('height');const a=ax(s,Object.assign({x:110,y:36,w:680,h:H-110,ylOff:80,xl:'k',title},o));const ks=range(Math.ceil(o.xr[0]),Math.floor(o.xr[1])).filter(k=>!z||mag(z(k))>1e-9);
-  st(a,ks,f,7);ks.forEach(k=>{const v=f(k);txt(a.g,a.X(k)+28,a.Y(v)+(v<-1e-9?22:-8),v.toFixed(2).replace('-','−'),'vl')})})}
+  st(a,ks,f,7);ks.forEach(k=>{const v=f(k),y=a.Y(v);let dy=v<-1e-9?22:-8;               // value label beside its dot
+    if(y+dy-22<a.o.y)dy=22;else if(y+dy+2>a.o.y+a.o.h)dy=-8;                      // flip it inside the frame near an edge
+    txt(a.g,a.X(k)+28,y+dy,v.toFixed(2).replace('-','−'),'vl')})})}
 const SM=m=>({xr:[-3.6,3.6],yr:[0,m],xt:kt(-3,3),yt:tk([0,.5,1].filter(v=>v<=m))});
 const SP={xr:[-3.6,3.6],yr:[-PI-.5,PI+.5],xt:kt(-3,3),yt:PT};
 spec('f-lpa-m','|a_k|',k=>mag(ain(k)),SM(1.2));spec('f-lpa-p','∠a_k',k=>ang(ain(k)),SP,ain);
@@ -161,7 +163,7 @@ dsig('f-dlp-y',n=>.5*imp(n)+.5*imp(n-1),[0,.65],[0,.5],'y[n]');
 /* ---- small sketches ---- */
 const train=(P,o)=>n=>mod(n-o,P)===0?1:0;
 F('f-lcm',s=>{const A=train(2,0),C=train(3,2),list=[[A,'period 2'],[n=>2*C(n),'period 3'],[n=>A(n)+2*C(n),'sum: period 6']];
-  list.forEach((it,i)=>{const a=row(s,34+i*180,104,{xr:[-6.8,12.8],yr:[0,3.6],xt:kt(-6,12),yt:tk([0,1,2,3]),title:it[1],xl:i===2?'n':''});const K=range(-6,12).filter(n=>it[0](n));st(a,K,it[0],7)})});
+  list.forEach((it,i)=>{const a=row(s,34+i*168,100,{xr:[-6.8,12.8],yr:[0,3.6],xt:kt(-6,12),yt:tk([0,1,2,3]),title:it[1],xl:i===2?'n':''});const K=range(-6,12).filter(n=>it[0](n));st(a,K,it[0],7)})});
 function cplane(s,x,y,w,h,xr,yr){const a=ax(s,{x,y,w,h,xr,yr,xt:[],yt:[]});mk('line',{x1:a.X(0),x2:a.X(0),y1:y,y2:y+h,class:'zl'},a.g);
   return {a,vec:(px,py,lab,dx)=>{mk('line',{x1:a.X(0),y1:a.Y(0),x2:a.X(px),y2:a.Y(py),class:'ln'},a.g);const c=mk('circle',{cx:a.X(px),cy:a.Y(py),r:8},a.g);c.style.fill='#1f6fb8';txt(a.g,a.X(px)+(dx||36),a.Y(py)-12,lab,'lb')}}}
 F('f-cplane',s=>{const p=cplane(s,60,10,580,250,[-2.5,4],[-.5,2.4]);p.vec(1,0,'1');p.vec(0,2,'2j');txt(p.a.g,p.a.X(.42),p.a.Y(1.05),'π/2','tk');txt(p.a.g,p.a.X(3.6),p.a.Y(0)-12,'Re','tk');txt(p.a.g,p.a.X(0)-26,p.a.Y(2.15),'Im','tk')});

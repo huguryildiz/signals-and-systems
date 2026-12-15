@@ -19,7 +19,19 @@ function panel(svg,o){const ax=axes(svg,{x:o.x,y:o.y,w:o.w,h:o.h,xr:o.xr,yr:o.yr
   if(o.title)T(ax.g,o.x+o.w/2,o.y-14,o.title,{s:24,b:1});
   if(o.xl)T(ax.g,o.x+o.w+18,o.y+o.h+8,o.xl,{a:'start',s:25});
   return ax}
-const path=(ax,P,c,w,dash)=>{const e=pts(ax,P,'ln');e.setAttribute('style',`stroke:${c};stroke-width:${w||3}`+(dash?`;stroke-dasharray:${dash}`:''));return e};
+/* cut a polyline to the panel's x range: a list of runs, so nothing is drawn outside the frame */
+function cutx(ax,P){const [a,b]=ax.o.xr,R=[];let run=null;
+  const at=(p,q,x)=>[x,p[1]+(q[1]-p[1])*(x-p[0])/(q[0]-p[0])];                 // point of segment p-q at abscissa x
+  P.forEach((q,i)=>{const p=P[i-1],inq=q[0]>=a&&q[0]<=b;
+    if(p){const inp=p[0]>=a&&p[0]<=b;
+      if(!inp){const c=[a,b].map(x=>(p[0]-x)*(q[0]-x)<0?at(p,q,x):null).filter(Boolean).sort((u,v)=>Math.abs(u[0]-p[0])-Math.abs(v[0]-p[0]));
+        if(c.length){run=[c[0]];R.push(run);if(!inq&&c[1])run.push(c[1])}}
+      else if(!inq){const x=q[0]<a?a:b;run.push(at(p,q,x));run=null}}
+    else if(inq){run=[];R.push(run)}
+    if(inq){if(!run){run=[];R.push(run)}run.push(q)}});
+  return R.filter(r=>r.length>1)}
+const path=(ax,P,c,w,dash)=>{const R=cutx(ax,P),e=pts(ax,R.flat(),'ln');           // one path, a moveto per run
+  e.setAttribute('d',R.map(r=>r.map((q,i)=>(i?'L':'M')+ax.X(q[0]).toFixed(1)+' '+ax.Y(q[1]).toFixed(1)).join('')).join(''));e.setAttribute('style',`stroke:${c};stroke-width:${w||3}`+(dash?`;stroke-dasharray:${dash}`:''));return e};
 const fn=(ax,f,c,w,n,dash)=>{const [a,b]=ax.o.xr,P=[];n=n||500;for(let i=0;i<=n;i++){const t=a+(b-a)*i/n;P.push([t,f(t)])}return path(ax,P,c,w,dash)};
 const seg=(ax,x1,y1,x2,y2,c,w,dash)=>mk('line',{x1:ax.X(x1),y1:ax.Y(y1),x2:ax.X(x2),y2:ax.Y(y2),style:`stroke:${c};stroke-width:${w||3}`+(dash?`;stroke-dasharray:${dash}`:'')},ax.g);
 const dot=(ax,x,y,c,r)=>mk('circle',{cx:ax.X(x),cy:ax.Y(y),r:r||6,style:`fill:${c||RED}`},ax.g);
@@ -41,7 +53,7 @@ run('f7-train',s=>{
   const a=panel(s,{x:90,y:36,w:1480,h:150,xr:[-4.3,4.3],yr:[0,2.3],xt:kt(-4,4),yt:[[1,'1'],[2,'2']],title:'x(t)',xl:'t'});fn(a,sig,NAVY,3,800);
   const b=panel(s,{x:90,y:256,w:1480,h:110,xr:[-4.3,4.3],yr:[0,1.3],xt:Tt,yt:[[1,'1']],title:'p(t)',xl:'t'});nT.forEach(n=>imp(b,n,1,NAVY));
   const c=panel(s,{x:90,y:436,w:1480,h:170,xr:[-4.3,4.3],yr:[0,2.5],xt:Tt,yt:[[1,'1'],[2,'2']],title:'x_p(t)',xl:'t'});
-  fn(c,sig,GREY,2,800,'7 6');nT.forEach(n=>{imp(c,n,sig(n),RED);T(c.g,c.X(n)+12,c.Y(sig(n))-4,sig(n).toFixed(2),{a:'start',s:20,c:RED})})});
+  fn(c,sig,GREY,2,800,'7 6');nT.forEach(n=>{imp(c,n,sig(n),RED);T(c.g,c.X(n),c.Y(sig(n))-12,sig(n).toFixed(2),{s:20,c:RED})})});   // value label centred above its arrow
 run('f7-ctdt',s=>{
   const a=panel(s,{x:70,y:50,w:700,h:330,xr:[-4.5,4.5],yr:[0,2.3],xt:Tt,yt:[[1,'1'],[2,'2']],title:'x_p(t): impulses, areas x(nT)',xl:'t',ts:21});nT.forEach(n=>imp(a,n,sig(n),NAVY));
   const b=panel(s,{x:880,y:50,w:700,h:330,xr:[-4.5,4.5],yr:[0,2.3],xt:kt(-4,4),yt:[[1,'1'],[2,'2']],title:'x_p[n] = x(nT): numbers',xl:'n'});nT.forEach(n=>stem(b,n,sig(n),RED,7))});

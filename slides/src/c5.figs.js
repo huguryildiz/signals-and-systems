@@ -71,7 +71,7 @@ FIG.lpfdef=svg=>{const a=A(svg,{x:40,y:80,w:1560,h:240,xr:[-3*PI,3*PI],yr:[0,1.3
 FIG.lpf=svg=>{[[PI/4,'π/4',[-0.09,0.3],[[0.25,'0.25']]],[PI/2,'π/2',[-0.18,0.6],[[0.5,'0.5']]]].forEach((d,i)=>{const [W,s,yr,yt]=d,y=60+i*325;
   const p=A(svg,{x:80,y,w:640,h:190,xr:[-10.5,10.5],yr,xt:nt(-10,10,5),yt,title:'x[n] = sin('+s+' n) / (πn)',xl:'n'});stem(p,ks(-10,10),k=>k?Math.sin(W*k)/(PI*k):W/PI,{r:4.5});
   const q=A(svg,{x:860,y,w:730,h:190,xr:[-3*PI,3*PI],yr:[0,1.25],xt:[[-2*PI,'−2π'],[-W,'−'+s],[W,s],[2*PI,'2π']],yt:[[1,'1']],title:'X(e^{jω})',xl:'ω'});bands(q,W,1,[-2*PI,0,2*PI])})};
-FIG.three=svg=>{const a=A(svg,{x:40,y:40,w:720,h:200,xr:[-PI,PI],yr:[-1.3,3.4],xt:pT([[-1,'−π'],[-2/3,'−2π/3'],[0,'0'],[2/3,'2π/3'],[1,'π']]),yt:[[-1,'−1'],[3,'3']],title:'X(e^{jω})',xl:'ω'});fn(a,w=>1+2*Math.cos(w));
+FIG.three=svg=>{const a=A(svg,{x:40,y:46,w:720,h:200,xr:[-PI,PI],yr:[-1.3,3.4],xt:pT([[-1,'−π'],[-2/3,'−2π/3'],[0,'0'],[2/3,'2π/3'],[1,'π']]),yt:[[-1,'−1'],[3,'3']],title:'X(e^{jω})',xl:'ω'});fn(a,w=>1+2*Math.cos(w));
   [-2*PI/3,2*PI/3].forEach(w=>mk('circle',{cx:a.X(w),cy:a.Y(0),r:8,fill:C.red},a.g))};
 
 /* ---- section 2 ---- */
@@ -90,9 +90,9 @@ const sqw=(N,N1)=>n=>{const r=((n%N)+N)%N;return (r<=N1||r>=N-N1)?1:0};
 const coef=(N,N1)=>k=>{const v=sinc0(2*PI*k/N*(N1+0.5),PI*k/N);return (v===null?2*N1+1:v)/N};
 FIG.sqdef=svg=>{const a=A(svg,{x:20,y:40,w:500,h:130,xr:[-13,13],yr:[0,1.2],xt:[[-10,'−N'],[-2,'−N_{1}'],[2,'N_{1}'],[10,'N']],title:'x[n]',xl:'n'});stem(a,ks(-12,12),sqw(10,2),{r:3.5})};
 FIG.square=svg=>{[10,20,30].forEach((N,i)=>{const y=45+i*207,xm=N===10?14:N===20?30:40,c=coef(N,2),km=2*N;
-  const p=A(svg,{x:50,y,w:440,h:130,xr:[-xm-0.5,xm+0.5],yr:[0,1.15],xt:nt(-xm,xm,N),yt:[[1,'1']],title:'x[n],  N = '+N,xl:'n'});stem(p,ks(-xm,xm),sqw(N,2),{r:3,w:2});
-  const q=A(svg,{x:600,y,w:440,h:130,xr:[-km-0.5,km+0.5],yr:[-0.3*c(0),1.15*c(0)],xt:nt(-km,km,N),yt:[[c(0),N===10?'0.5':N===20?'0.25':'0.17']],title:'a_{k}',xl:'k'});stem(q,ks(-km,km),c,{r:3,w:2});
-  const m=2*PI*c(0),r=A(svg,{x:1160,y,w:450,h:130,xr:[-4*PI-0.1,4*PI+0.1],yr:[-0.3*m,1.2*m],xt:T4,yt:[[m,N===10?'π':N===20?'π/2':'π/3']],title:'X(e^{jω})',xl:'ω'});
+  const p=A(svg,{x:50,y,w:440,h:118,xr:[-xm-0.5,xm+0.5],yr:[0,1.15],xt:nt(-xm,xm,N),yt:[[1,'1']],title:'x[n],  N = '+N,xl:'n'});stem(p,ks(-xm,xm),sqw(N,2),{r:3,w:2});
+  const q=A(svg,{x:600,y,w:440,h:118,xr:[-km-0.5,km+0.5],yr:[-0.3*c(0),1.15*c(0)],xt:nt(-km,km,N),yt:[[c(0),N===10?'0.5':N===20?'0.25':'0.17']],title:'a_{k}',xl:'k'});stem(q,ks(-km,km),c,{r:3,w:2});
+  const m=2*PI*c(0),r=A(svg,{x:1160,y,w:450,h:118,xr:[-4*PI-0.1,4*PI+0.1],yr:[-0.3*m,1.2*m],xt:T4,yt:[[m,N===10?'π':N===20?'π/2':'π/3']],title:'X(e^{jω})',xl:'ω'});
   imp(r,ks(-2*N,2*N).filter(k=>Math.abs(2*PI*c(k))>1e-6).map(k=>[2*PI*k/N,2*PI*c(k)]),{w:1.8,head:N===30?6:8})})};
 FIG.traindef=svg=>{const a=A(svg,{x:20,y:50,w:500,h:120,xr:[-7,7],yr:[0,1.25],xt:[[-4,'−N'],[0,'0'],[4,'N']],title:'x[n]',xl:'n'});stem(a,ks(-6,6),k=>k%4===0?1:0,{r:4.5});
   const b=freq(svg,{x:20,y:270,w:500,h:110,xr:[-1.8,1.8],top:1.4,title:'X(e^{jω})',ticks:[[-1,'−2π/N'],[0,'0'],[1,'2π/N']],size:24});imp(b,[[-1,1,'(2π/N)'],[0,1,'(2π/N)'],[1,1,'(2π/N)']],{size:22})};
@@ -102,16 +102,16 @@ FIG.train=svg=>{[5,10,15].forEach((N,i)=>{const y=50+i*220;
   const r=A(svg,{x:880,y,w:720,h:130,xr:[-4*PI-0.3,4*PI+0.3],yr:[0,1.2],xt:T4,yt:[[1,'2π/'+N]],title:'X(e^{jω})',xl:'ω'});imp(r,ks(-2*N,2*N).map(k=>[2*PI*k/N,1]),{w:1.8,head:N===15?7:9})})};
 FIG.twocos=svg=>{const c=[-2*PI,0,2*PI];const rows=[['X_{1}(e^{jω})',[[PI/3,2,'(2π)']]],['X_{2}(e^{jω})',[[PI/4,1,'(π)']]],['X(e^{jω}) = X_{1} + X_{2}',[[PI/4,1,'(π)'],[PI/3,2,'(2π)']]]];
   rows.forEach(([t,L0],i)=>{const tk=i===2?[[0,'0'],[-PI,'−π'],[PI,'π'],[-2*PI,'−2π'],[2*PI,'2π']]:i?[[-9*PI/4,'−9π/4'],[-7*PI/4,'−7π/4'],[-PI,'−π'],[-PI/4,'−π/4'],[0,'0'],[PI/4,'π/4'],[PI,'π'],[7*PI/4,'7π/4'],[9*PI/4,'9π/4']]:[[-7*PI/3,'−7π/3'],[-5*PI/3,'−5π/3'],[-PI,'−π'],[-PI/3,'−π/3'],[0,'0'],[PI/3,'π/3'],[PI,'π'],[5*PI/3,'5π/3'],[7*PI/3,'7π/3']];
-    const a=freq(svg,{x:20,y:60+i*220,w:1600,h:110,xr:[-2.8*PI,2.8*PI],top:2.3,title:t,size:24,ticks:tk});boxp(a,-PI,PI);
+    const a=freq(svg,{x:20,y:60+i*220,w:1600,h:110,xr:[-2.8*PI,2.8*PI],top:2.7,title:t,size:24,ticks:tk});boxp(a,-PI,PI);
     c.forEach(k=>L0.forEach(([w,h,lab])=>imp(a,[[k-w,h,i===2?null:lab],[k+w,h,i===2?null:lab]])));
     if(i===2)[[-PI/3,'−π/3',-34],[-PI/4,'−π/4',34],[PI/4,'π/4',-34],[PI/3,'π/3',34]].forEach(([w,s,dx])=>{L(a.g,a.X(w),a.base-6,a.X(w),a.base+6);T(a.g,a.X(w)+dx,a.base+34,s,{size:22})});
     if(i===2)[[-PI/3,'(2π)',-44],[-PI/4,'(π)',34],[PI/4,'(π)',-34],[PI/3,'(2π)',44]].forEach(([w,s,dx])=>T(a.g,a.X(w)+dx,a.Y(Math.abs(w)>0.9?1.9:0.9),s,{fill:C.blue,size:24}))})};
 FIG.twocosk=svg=>{const x1=n=>2*Math.cos(PI*n/3),x2=n=>Math.cos(PI*n/4);
   [[x1,6,{1:1},'x_{1}[n]',12,2,'2π'],[x2,8,{1:0.5},'x_{2}[n]',16,1,'π'],[n=>x1(n)+x2(n),24,{4:1,3:0.5},'x[n]',24,3,null]].forEach(([f,N,a1,t,xm,am,pl],i)=>{const y=50+i*205;
-   const p=A(svg,{x:50,y,w:440,h:125,xr:[-xm-0.5,xm+0.5],yr:[-am*1.15,am*1.15],xt:nt(-xm,xm,xm/2),yt:[[am,String(am)],[-am,'−'+am]],title:t,xl:'n'});stem(p,ks(-xm,xm),f,{r:2.8,w:2});
+   const p=A(svg,{x:50,y,w:440,h:112,xr:[-xm-0.5,xm+0.5],yr:[-am*1.15,am*1.15],xt:nt(-xm,xm,xm/2),yt:[[am,String(am)],[-am,'−'+am]],title:t,xl:'n'});stem(p,ks(-xm,xm),f,{r:2.8,w:2});
    const ak=k=>{const r=((k%N)+N)%N;return a1[r]||a1[N-r]||0};
-   const q=A(svg,{x:600,y,w:440,h:125,xr:[-24.5,24.5],yr:[0,1.15],xt:nt(-24,24,12),yt:[[0.5,'0.5'],[1,'1']],title:'a_{k},  N = '+N,xl:'k'});stem(q,ks(-24,24),ak,{r:2.8,w:2});
-   const r=A(svg,{x:1160,y,w:450,h:125,xr:[-3*PI,3*PI],yr:[0,7.5],xt:pT([[-2,'−2π'],[0,'0'],[2,'2π']]),yt:[[PI,'π'],[2*PI,'2π']],title:['X_{1}(e^{jω})','X_{2}(e^{jω})','X(e^{jω})'][i],xl:'ω'});
+   const q=A(svg,{x:600,y,w:440,h:112,xr:[-24.5,24.5],yr:[0,1.15],xt:nt(-24,24,12),yt:[[0.5,'0.5'],[1,'1']],title:'a_{k},  N = '+N,xl:'k'});stem(q,ks(-24,24),ak,{r:2.8,w:2});
+   const r=A(svg,{x:1160,y,w:450,h:112,xr:[-3*PI,3*PI],yr:[0,7.5],xt:pT([[-2,'−2π'],[0,'0'],[2,'2π']]),yt:[[PI,'π'],[2*PI,'2π']],title:['X_{1}(e^{jω})','X_{2}(e^{jω})','X(e^{jω})'][i],xl:'ω'});
    const list=[];ks(-36,36).forEach(k=>{const v=2*PI*ak(k),w=2*PI*k/N;if(v&&Math.abs(w)<3*PI)list.push([w,v])});imp(r,list,{w:2.2,head:8})})};
 
 /* ---- section 3 ---- */
@@ -160,7 +160,7 @@ FIG.overlap=svg=>{const xt=[[-2*PI,'−2π'],[-5*PI/4,'−5π/4'],[-3*PI/4,'−3
   [-3*PI/4-2*PI*0,3*PI/4].forEach(v=>mk('rect',{x:a.X(v<0?-5*PI/4:3*PI/4),y:a.o.y,width:a.X(PI/2-2*PI)-a.X(-2*PI),height:a.base-a.o.y,fill:C.gold,opacity:0.6},a.g));
   [-2*PI,0,2*PI].forEach((c,i)=>fn(a,w=>trap(w-c),{col:cols[i],n:320}));
   const b=A(svg,Object.assign({y:370,title:'sum: Z(e^{jω})'},base));fn(b,w=>trap(w)+trap(w-2*PI)+trap(w+2*PI),{n:320})};
-FIG.zfinal=svg=>{const a=A(svg,{x:60,y:40,w:1260,h:150,xr:[-3*PI,3*PI],yr:[0,0.62],xt:pT([[-2,'−2π'],[-1,'−π'],[-0.25,'−π/4'],[0.25,'π/4'],[1,'π'],[2,'2π']]),yt:[[0.25,'1/4'],[0.5,'1/2']],title:'Z(e^{jω})',xl:'ω'});
+FIG.zfinal=svg=>{const a=A(svg,{x:60,y:46,w:1260,h:150,xr:[-3*PI,3*PI],yr:[0,0.62],xt:pT([[-2,'−2π'],[-1,'−π'],[-0.25,'−π/4'],[0.25,'π/4'],[1,'π'],[2,'2π']]),yt:[[0.25,'1/4'],[0.5,'1/2']],title:'Z(e^{jω})',xl:'ω'});
   fn(a,w=>trap(w)+trap(w-2*PI)+trap(w+2*PI)+trap(w-4*PI)+trap(w+4*PI),{n:480})};
 const tri=w=>0.5*(1-Math.abs(w-2*PI*Math.round(w/(2*PI)))/PI);
 FIG.tri=svg=>{const sp=(W,title)=>(y)=>level(svg,y,title,[[W,1]],1);

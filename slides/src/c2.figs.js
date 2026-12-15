@@ -4,8 +4,13 @@ const RED='#C8102E',NAVY='#292E6F',GOLD='#F6E3A1',BLUE='#1f6fb8',GREEN='#1E7B4F'
 const col=c=>({r:RED,n:NAVY,y:GOLD,b:BLUE,g:GREEN})[c]||c||BLUE;           // short colour names
 const fn=s=>new Function('t','const u=v=>v>=0?1:0;return '+s);             // curve given as an expression in t
 document.querySelectorAll('svg.fig').forEach(svg=>{
-  const d=JSON.parse(svg.dataset.spec),W=+svg.getAttribute('width'),H=+svg.getAttribute('height');
+  const d=JSON.parse(svg.dataset.spec),vb=svg.viewBox.baseVal,W=vb.width,H=vb.height;   // lay out in viewBox units
   const top=d.title?44:16,bot=d.nox?16:44,left=d.yt?62:18;                  // margins around the frame
+  const h=H-top-bot,lv=(d.stems||[]).flatMap(s=>s.v.filter((v,i)=>s.lab&&s.lab[i]));   // frame height, labelled stem values
+  const hi=Math.max(0,...lv),lo=Math.min(0,...lv);                          // highest and lowest labelled values
+  for(let r=0;r<2;r++){                                                      // keep 34 units above and 36 below for value labels
+    if(hi>0&&(d.yr[1]-hi)/(d.yr[1]-d.yr[0])*h<34)d.yr[1]=(hi*h-34*d.yr[0])/(h-34);
+    if(lo<0&&(lo-d.yr[0])/(d.yr[1]-d.yr[0])*h<36)d.yr[0]=(lo*h-36*d.yr[1])/(h-36)}
   const ax=axes(svg,{x:left,y:top,w:W-left-18,h:H-top-bot,xr:d.xr,yr:d.yr,xt:d.xt,yt:d.yt});
   const P=p=>p.map((q,i)=>(i?'L':'M')+ax.X(q[0]).toFixed(1)+' '+ax.Y(q[1]).toFixed(1)).join('');
   const sample=c=>Array.from({length:161},(_,i)=>{const t=c.a+(c.b-c.a)*i/160;return [t,fn(c.f)(t)]});
