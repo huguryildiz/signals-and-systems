@@ -140,7 +140,7 @@ function textBlock(el) {                          // all children inline and som
 function inlineHTML(el) {                         // inline content as Slides text, or null
   const base = cs(el); let h = '';
   for (const n of el.childNodes) {
-    if (n.nodeType === 3) { h += esc(n.textContent.replace(/\s+/g, ' ')); continue; }
+    if (n.nodeType === 3) { h += esc(n.textContent.replace(/[^\S\u00a0]+/g, ' ')).replace(/\u00a0/g, '&nbsp;'); continue; }  // a no-break space stays one
     if (n.nodeType !== 1) continue;
     if (n.tagName === 'BR') { h += '<br>'; continue; }
     const st = cs(n);
@@ -301,16 +301,32 @@ function graphicInline(li) {                      // the words of an item, drawn
   span.style.display = 'inline-block';           // hug the content so the drawing is tight
   return graphic(span, labelOf(span), ['flex:none']);
 }
+function cellStyle(c) {                           // a cell's own box: padding, alignment, rules, weight
+  const st = cs(c), s = [];
+  const pad = [st.paddingTop, st.paddingRight, st.paddingBottom, st.paddingLeft].map(v => Math.round(px(v)));
+  if (pad.some(v => v > 0)) s.push(`padding:${pad.join('px ')}px`);         // the gap between neighbouring cells
+  if (/center|right|end/.test(st.textAlign)) s.push(`text-align:${st.textAlign === 'end' ? 'right' : st.textAlign}`);
+  if (st.verticalAlign !== 'baseline') s.push(`vertical-align:${st.verticalAlign}`);
+  for (const side of ['Top', 'Bottom']) {                                    // horizontal rules of the table
+    const w = px(st[`border${side}Width`]);
+    if (w > 0 && st[`border${side}Style`] !== 'none') s.push(`border-${side.toLowerCase()}:${w}px solid ${hex(st[`border${side}Color`])}`);
+  }
+  if (px(st.fontWeight) >= 600 && px(cs(c.closest('table')).fontWeight) < 600) s.push('font-weight:700');  // header cells stay bold
+  const bg = hex(st.backgroundColor); if (bg) s.push(`background:${bg}`);
+  return s;
+}
 function tableHTML(t) {                           // a table of plain cells, else null
   const rows = [...t.rows]; let h = '';
   for (const r of rows) {
     let row = '';
     for (const c of r.cells) { if (!textBlock(c) && c.childNodes.length && c.textContent.trim()) return null;
       const inner = c.childNodes.length ? inlineHTML(c) : ''; if (inner == null) return null;
-      const tag = c.tagName.toLowerCase(); row += `<${tag}>${inner.trim()}</${tag}>`; }
+      const tag = c.tagName.toLowerCase(); row += `<${tag} style="${cellStyle(c).join(';')}">${inner.trim()}</${tag}>`; }
     h += `<tr>${row}</tr>`;
   }
   const st = cs(t), s = []; typeStyle(st, s);
+  if (st.borderCollapse === 'collapse') s.push('border-collapse:collapse');   // ruled rows meet without gaps
+  if (/width/.test(t.getAttribute('style') || '') || /\btbl\b/.test(t.className)) s.push('width:100%');  // full-width tables stay full width
   return `<table style="${s.join(';')}">${h}</table>`;
 }
 
