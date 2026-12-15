@@ -64,7 +64,7 @@ F('f-gibbs',s=>{const a=ax(s,{x:100,y:40,w:760,h:500,xr:[-1.3,-.5],yr:[-.15,1.2]
 /* ---- sawtooth ---- */
 const saw=t=>t-Math.round(t);
 const sawN=N=>t=>{let v=0;for(let k=1;k<=N;k++)v+=(k%2?1:-1)*Math.sin(2*PI*k*t)/(PI*k);return v};
-function sawSig(a){[-2,-1,0,1,2].forEach(m=>{pts(a,[[m-.5,-.5],[m+.5,.5]]);pts(a,[[m+.5,.5],[m+.5,-.5]],'ln thin')})}
+function sawSig(a){[-1,0,1].forEach(m=>{pts(a,[[m-.5,-.5],[m+.5,.5]]);pts(a,[[m+.5,.5],[m+.5,-.5]],'ln thin')})}
 const R5={xr:[-1.5,1.5],yr:[-.68,.68],xt:tk([-1.5,-1,-.5,0,.5,1,1.5]),yt:tk([-.5,0,.5])};
 F('f-saw-x',s=>{const a=row(s,20,150,Object.assign({xl:'t',yl:'x(t)',ylOff:70},R5));sawSig(a)});
 F('f-saw-m',s=>{const a=half(s,{xr:[-11,11],yr:[0,.19],xt:kt(-10,10,2),yt:tk([0,.08,.16]),xl:'k',yl:'|a_k|'});st(a,range(-10,10),k=>k?1/(2*PI*Math.abs(k)):0)});

@@ -46,7 +46,7 @@
 </section>
 
 <section class="slide" data-p="141">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Sampling in the Frequency Domain</p></div><h2>Oversampling</h2><p class="st">ω<sub>s</sub> = 3ω<sub>M</sub>: the replicas stay apart</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Sampling in the Frequency Domain</p></div><h2>Oversampling</h2><p class="st"><span class="m">\omega_s=3\omega_M</span>: the replicas stay apart</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
   <svg id="f7-over" width="1664" height="590" viewBox="0 0 1664 590" aria-label="A triangular spectrum of bandwidth omega_M and its replicas spaced 3 omega_M apart, with guard bands and an ideal low-pass filter around the centre copy" style="display:block;flex:none;max-width:100%;height:auto;"></svg><p class="ann" style="margin-top:6px"><span class="m">\omega_M</span> is the bandwidth of <span class="m">x(t)</span>: <span class="m">X(j\omega)=0</span> for <span class="m">|\omega|&gt;\omega_M</span>. Here <span class="m">T=T_1=2\pi/(3\omega_M)</span>.</p>
  </div>
@@ -62,7 +62,7 @@
 </section>
 
 <section class="slide" data-p="141">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Sampling in the Frequency Domain</p></div><h2>Sampling at twice the bandwidth</h2><p class="st">ω<sub>s</sub> = 2ω<sub>M</sub>: the replicas just touch</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Sampling in the Frequency Domain</p></div><h2>Sampling at twice the bandwidth</h2><p class="st"><span class="m">\omega_s=2\omega_M</span>: the replicas just touch</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
   <svg id="f7-nyq" width="1664" height="450" viewBox="0 0 1664 450" aria-label="Triangular replicas spaced 2 omega_M apart, touching at zero value, with a filter of cut-off omega_M" style="display:block;flex:none;max-width:100%;height:auto;"></svg><p class="lead f" style="font-size:36px;margin-top:18px">This is the limit between the two cases. The only possible cut-off is <span class="m">\omega_c=\omega_M</span>, and no guard band is left.</p><p class="ann f" style="margin-top:18px">It works for this triangle because <span class="m">X(j\omega)</span> is already zero at <span class="m">\pm\omega_M</span>. A sinusoid at <span class="m">\omega_M</span> behaves differently (Section 3).</p>
  </div>
@@ -70,7 +70,7 @@
 </section>
 
 <section class="slide" data-p="141">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Sampling in the Frequency Domain</p></div><h2>Undersampling</h2><p class="st">ω<sub>s</sub> = 1.5ω<sub>M</sub>: the replicas overlap</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Sampling in the Frequency Domain</p></div><h2>Undersampling</h2><p class="st"><span class="m">\omega_s=1.5\,\omega_M</span>: the replicas overlap</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
   <svg id="f7-under" width="1664" height="590" viewBox="0 0 1664 590" aria-label="Replicas spaced 1.5 omega_M apart overlap between 0.5 omega_M and omega_M; the sum is flat there and the filtered output differs from X" style="display:block;flex:none;max-width:100%;height:auto;"></svg><p class="ann f" style="margin-top:6px">Overlapping copies add. The original shape cannot be separated again: this is <b>aliasing</b>.</p>
  </div>
