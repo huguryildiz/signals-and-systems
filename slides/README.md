@@ -19,6 +19,15 @@ The published artifact is the copy students open. This folder is the master copy
 
 Generated files (`out/`, `src/cN.body.html`, `pdf/`) are not tracked. `NOTE_ERRORS.md`, the list of errors found in the handwritten notes, is kept locally and not tracked.
 
+## Scope
+
+A deck transfers the course's own lecture notes into this format. Errors in the notes are corrected and logged in `NOTE_ERRORS.md`, and figures are redrawn. A deck adds no worked example, derivation, proof or topic that the notes do not contain; a result the notes state without proof stays without proof. A notes page is split over several slides only when it does not fit on one.
+
+Each chapter meets two targets, measured again after every change to its deck:
+
+- Content: at least 75 % of the content slides (all slides except the cover, contents, section openers and summaries) have a direct counterpart on a notes page.
+- Coverage: every notes page in the chapter's range has at least one slide.
+
 ## Build one chapter
 
 Run from this folder. Replace `3` with the chapter.
