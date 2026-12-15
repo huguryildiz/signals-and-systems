@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this course material, please cite it as below."
 title: "Signals and Systems"
+doi: "10.5281/zenodo.25146769"
 type: software
 authors:
   - family-names: "Yıldız"
