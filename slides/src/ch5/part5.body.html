@@ -89,34 +89,6 @@
  <aside>Notes p.133. The square wave is 1 for |t| &lt; π/2; its coefficients are a₀ = 1/2 and sin(kπ/2)/(kπ) otherwise.</aside>
 </section>
 
-<section class="slide tint" data-p="133">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Tables and Duality</p></div><h2>A cosine read both ways</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div><p class="gx" style="margin-top:0px">Start from the Fourier series of <span class="m">x(t)=\cos t</span> and find a DTFT pair.</p></div>
-  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:44px;margin:0;">\cos t=\tfrac12e^{jt}+\tfrac12e^{-jt}\;\Rightarrow\;a_{1}=a_{-1}=\tfrac12</div><p class="ann" style="margin-top:8px;font-size:30px">period <span class="m">2\pi</span></p></div></div>
-<div class="nstep f" style="margin-top:34px"><span class="n">2</span><div><div class="M" style="font-size:44px;margin:0;">y[n]=a[n]=\tfrac12\delta[n-1]+\tfrac12\delta[n+1]</div></div></div>
-<div class="nstep f" style="margin-top:34px"><span class="n">3</span><div><div class="M" style="font-size:44px;margin:0;">\R{Y(e^{j\omega})=x(-\omega)=\cos\omega}</div></div></div>
-<div class="nstep f" style="margin-top:34px"><span class="n">4</span><div><div class="M" style="font-size:44px;margin:0;">\text{direct: }\tfrac12e^{-j\omega}+\tfrac12e^{j\omega}=\cos\omega\ \checkmark</div></div></div>
-  </div>
- </div>
- <aside>Extra example.</aside>
-</section>
-
-<section class="slide tint" data-p="133">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Tables and Duality</p></div><h2>A series from a transform</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div><p class="gx" style="margin-top:0px">Find the Fourier series coefficients of <span class="m">x(t)=\frac{1}{1-\frac12e^{jt}}</span>.</p></div>
-  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:42px;margin:0;">x(-\omega)=\frac{1}{1-\frac12e^{-j\omega}}</div><p class="ann" style="margin-top:8px;font-size:30px">period <span class="m">2\pi</span></p></div></div>
-<div class="nstep f" style="margin-top:20px"><span class="n">2</span><div><div class="M" style="font-size:42px;margin:0;">\text{this is the DTFT of }\big(\tfrac12\big)^nu[n]</div></div></div>
-<div class="nstep f" style="margin-top:20px"><span class="n">3</span><div><div class="M" style="font-size:42px;margin:0;">\R{a_k=\big(\tfrac12\big)^ku[k]}</div><p class="ann" style="margin-top:8px;font-size:30px">duality, read backwards</p></div></div>
-<div class="nstep f" style="margin-top:20px"><span class="n">4</span><div><div class="M" style="font-size:42px;margin:0;">x(t)=\sum_{k=0}^{\infty}\big(\tfrac12e^{jt}\big)^k\ \checkmark</div><p class="ann" style="margin-top:8px;font-size:30px">the geometric series</p></div></div>
-  </div>
- </div>
- <aside>Extra example.</aside>
-</section>
-
 <section class="slide" data-p="134">
  <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Tables and Duality</p></div><h2>Four Fourier representations</h2><p class="st">Summary of series and transforms</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">

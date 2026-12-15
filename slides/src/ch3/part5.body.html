@@ -248,28 +248,6 @@
  <aside>Notes p.74. Check: y[n] = 0.5x[n] + 0.5x[n−1].</aside>
 </section>
 
-<section class="slide tint" data-p="67">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Fourier Series and LTI Systems</p></div><h2>A three-point average</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div><div class="ctl" style="display:block;margin:0"><p class="gx">Let <span class="m">h[n]=\tfrac13(\delta[n]+\delta[n-1]+\delta[n-2])</span> and <span class="m">x[n]=2+\cos\tfrac{2\pi n}{3}+3(-1)^n</span>.</p><p class="q on"><b>(a)</b> Find <span class="m">H(e^{j\omega})</span> at the input frequencies.</p><p class="q on"><b>(b)</b> Find <span class="m">y[n]</span>.</p></div></div>
-  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:46px;margin:0px 0 0">H(e^{j\omega})=\tfrac13\big(1+e^{-j\omega}+e^{-j2\omega}\big)</div><div class="M" style="font-size:46px;margin:10px 0 0">H(e^{j0})=1,\qquad H(e^{\pm j2\pi/3})=0</div><p class="ann" style="margin-top:6px">three equally spaced phasors add to zero</p></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:46px;margin:0px 0 0">H(e^{j\pi})=\tfrac13(1-1+1)=\tfrac13</div><div class="M" style="font-size:50px;margin:10px 0 0">\R{y[n]=2+(-1)^n}</div><p class="ann" style="margin-top:6px">the component with period 3 is removed completely</p></div></div></div>
-  </div>
- </div>
- <aside>Extra example, added.</aside>
-</section>
-
-<section class="slide tint" data-p="67">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Fourier Series and LTI Systems</p></div><h2>An ideal low-pass filter</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div><div class="ctl" style="display:block;margin:0"><p class="gx">The rectangular wave with <span class="m">T=4</span>, <span class="m">T_1=1</span> drives <span class="m">H(j\omega)=1</span> for <span class="m">|\omega|&lt;2\pi</span> and 0 otherwise.</p><p class="q on"><b>(a)</b> Which harmonics pass?</p><p class="q on"><b>(b)</b> Find <span class="m">y(t)</span>.</p></div></div>
-  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:46px;margin:0px 0 0">\omega_0=\frac{\pi}{2},\qquad|k\omega_0|&lt;2\pi\ \Leftrightarrow\ |k|\le3</div><div class="M" style="font-size:41px;margin:10px 0 0">a_0=\tfrac12,\ \ a_{\pm1}=\tfrac1\pi,\ \ a_{\pm2}=0,\ \ a_{\pm3}=-\tfrac{1}{3\pi}</div></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:46px;margin:0px 0 0">\R{y(t)=\frac12+\frac2\pi\cos\frac{\pi t}{2}-\frac{2}{3\pi}\cos\frac{3\pi t}{2}}</div><p class="ann" style="margin-top:6px">this is the partial sum <span class="m">x_3(t)</span>: an ideal low-pass filter truncates the series</p></div></div></div>
-  </div>
- </div>
- <aside>Extra example, added.</aside>
-</section>
-
 <section class="slide dark" data-p="67–74">
  <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Fourier Series and LTI Systems</p></div><h2>Summary</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">

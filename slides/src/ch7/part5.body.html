@@ -53,38 +53,6 @@
  <aside>Derivation, added. For omega_0 = 3 pi and omega_s = 5 pi the alias is 2 pi.</aside>
 </section>
 
-<section class="slide tint" data-p="146">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Aliasing</p></div><h2>A 7 kHz tone</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx" style="">A tone <span class="m">\cos(2\pi\cdot7000t)</span> is sampled at <span class="hlg">10 kHz</span> and reconstructed with an ideal filter of cut-off 5 kHz.</p>
-   <p class="q on"><b>(a)</b> What is the output?</p><p class="q on"><b>(b)</b> What if the tone is at 12 kHz?</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep" style="margin-top:0px"><span class="n">1</span><div><p class="ann" style="margin:0 0 6px">(a) <span class="m">7&gt;5</span>: aliasing, <span class="m">|7-10|=3</span> kHz</p><div class="M" style="font-size:40px;margin:0;">x_r(t)=\R{\cos(2\pi\cdot3000t)}</div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><p class="ann" style="margin:0 0 6px">(b) <span class="m">|12-10|=2</span> kHz</p><div class="M" style="font-size:40px;margin:0;">x_r(t)=\R{\cos(2\pi\cdot2000t)}</div></div></div><svg id="f7-al-7k" width="960" height="340" viewBox="0 0 960 340" aria-label="A 7 kHz cosine and a 3 kHz cosine share the same samples" style="display:block;flex:none;max-width:100%;height:auto;margin-top:14px"></svg>
-  </div>
- </div>
- <aside>Extra example, added.</aside>
-</section>
-
-<section class="slide tint" data-p="146">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Aliasing</p></div><h2>Aliasing can flip the sign</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx" style="">The tone <span class="m">\sin(2\pi\cdot7000t)</span> is sampled at <span class="hlg">10 kHz</span>. Find the signal recovered with an ideal filter of cut-off 5 kHz.</p>
-   
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep" style="margin-top:0px"><span class="n">1</span><div><p class="ann" style="margin:0 0 6px">samples at <span class="m">t=n/10000</span></p><div class="M" style="font-size:38px;margin:0;">\sin(1.4\pi n)=\sin(1.4\pi n-2\pi n)=-\sin(0.6\pi n)</div></div></div><div class="nstep f" style="margin-top:22px"><span class="n">2</span><div><p class="ann" style="margin:0 0 6px"><span class="m">0.6\pi n=2\pi\cdot3000\cdot n/10000</span></p><div class="M" style="font-size:38px;margin:0;">x_r(t)=\R{-\sin(2\pi\cdot3000t)}</div></div></div><svg id="f7-al-sin" width="960" height="340" viewBox="0 0 960 340" aria-label="A 7 kHz sine and the negative of a 3 kHz sine share the same samples" style="display:block;flex:none;max-width:100%;height:auto;margin-top:14px"></svg>
-  </div>
- </div>
- <aside>Extra example, added.</aside>
-</section>
-
 <section class="slide" data-p="146">
  <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Aliasing</p></div><h2>Summary</h2><p class="st">Aliasing</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">

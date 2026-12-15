@@ -166,28 +166,6 @@
  <aside>Notes p.61.</aside>
 </section>
 
-<section class="slide tint" data-p="56">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Discrete-Time Fourier Series</p></div><h2>Reading off DT coefficients</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div><div class="ctl" style="display:block;margin:0"><p class="gx">Let <span class="m">x[n]=1+\cos\!\big(\tfrac{\pi}{3}n\big)+2\sin\!\big(\tfrac{\pi}{2}n\big)</span>.</p><p class="q on"><b>(a)</b> Find the period <span class="m">N</span>.</p><p class="q on"><b>(b)</b> Find <span class="m">a_k</span> for one period.</p></div></div>
-  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:43px;margin:0px 0 0">N_1=6,\quad N_2=4,\quad \R{N=\mathrm{LCM}(6,4)=12}</div><div class="M" style="font-size:48px;margin:10px 0 0">\tfrac{\pi}{3}=2\cdot\tfrac{2\pi}{12},\qquad\tfrac{\pi}{2}=3\cdot\tfrac{2\pi}{12}</div></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:32px;margin:0px 0 0">x[n]=1+\tfrac12\big(e^{j2\omega_0n}+e^{-j2\omega_0n}\big)+\tfrac1j\big(e^{j3\omega_0n}-e^{-j3\omega_0n}\big)</div><p class="ann" style="margin-top:6px"><span class="m">\omega_0=2\pi/12</span></p></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">3</span><div><div class="M" style="font-size:40px;margin:0px 0 0">\R{a_0=1,\ \ a_{\pm2}=\tfrac12,\ \ a_3=-j,\ \ a_{-3}=j}</div></div></div>
-  </div>
- </div>
- <aside>Extra example, added.</aside>
-</section>
-
-<section class="slide tint" data-p="56">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Discrete-Time Fourier Series</p></div><h2>Four samples, four coefficients</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div><div class="ctl" style="display:block;margin:0"><p class="gx"><span class="m">x[n]</span> has period 4 with <span class="m">x[0],x[1],x[2],x[3]=2,1,0,1</span>.</p><p class="q on"><b>(a)</b> Find <span class="m">a_0,a_1,a_2,a_3</span>.</p><p class="q on"><b>(b)</b> Write <span class="m">x[n]</span> as a series.</p></div></div>
-  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:42px;margin:0px 0 0">a_k=\tfrac14\sum_{n=0}^{3}x[n]\,(-j)^{kn}</div><p class="ann" style="margin-top:6px"><span class="m">e^{-j2\pi/4}=-j</span></p></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:34px;margin:0px 0 0">a_0=\tfrac14(2+1+0+1)=1,\qquad a_1=\tfrac14(2-j+j)=\tfrac12</div><div class="M" style="font-size:34px;margin:10px 0 0">a_2=\tfrac14(2-1-1)=0,\qquad a_3=\tfrac14(2+j-j)=\tfrac12</div></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">3</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:42px;margin:0px 0 0">\R{x[n]=1+\tfrac12e^{j\pi n/2}+\tfrac12e^{j3\pi n/2}=1+\cos\tfrac{\pi n}{2}}</div><p class="ann" style="margin-top:6px"><span class="m">e^{j3\pi n/2}=e^{-j\pi n/2}</span></p></div></div></div>
-  </div>
- </div>
- <aside>Extra example, added.</aside>
-</section>
-
 <section class="slide dark" data-p="56–61">
  <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Discrete-Time Fourier Series</p></div><h2>Summary</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">

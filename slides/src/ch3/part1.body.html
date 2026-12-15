@@ -129,28 +129,6 @@
  <aside>Notes p.47.</aside>
 </section>
 
-<section class="slide tint" data-p="46">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Eigenfunctions of LTI Systems</p></div><h2>Is a cosine an eigenfunction?</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div><div class="ctl" style="display:block;margin:0"><p class="gx">Take <span class="m">h(t)=e^{-t}u(t)</span>.</p><p class="q on"><b>(a)</b> Find <span class="m">H(j\omega)</span> for this system.</p><p class="q on"><b>(b)</b> Find the output for <span class="m">x(t)=\cos t</span>. Is <span class="m">\cos t</span> an eigenfunction?</p></div></div>
-  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:42px;margin:0px 0 0">H(j\omega)=\int_0^{\infty}e^{-(1+j\omega)\tau}d\tau=\frac{1}{1+j\omega}</div><div class="M" style="font-size:42px;margin:10px 0 0">H(\pm j1)=\frac{1}{1\pm j}=\tfrac{1}{\sqrt2}e^{\mp j\pi/4}</div></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:38px;margin:0px 0 0">y(t)=\tfrac12H(j)e^{jt}+\tfrac12H(-j)e^{-jt}=\R{\tfrac{1}{\sqrt2}\cos\!\big(t-\tfrac{\pi}{4}\big)}</div><p class="lead" style="font-size:34px;margin:10px 0 0 0px"><b>No.</b> <span class="m">y(t)</span> is not a constant times <span class="m">\cos t</span>: the two exponentials of the cosine get different eigenvalues.</p></div></div></div>
-  </div>
- </div>
- <aside>Extra example, added.</aside>
-</section>
-
-<section class="slide tint" data-p="45">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Eigenfunctions of LTI Systems</p></div><h2>Real exponentials in discrete time</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div><div class="ctl" style="display:block;margin:0"><p class="gx">An LTI system has<br><span class="m">h[n]=\delta[n]+\delta[n-1]</span>.</p><p class="q on"><b>(a)</b> Find <span class="m">H(z)</span>.</p><p class="q on"><b>(b)</b> Find the output for <span class="m">x[n]=(\tfrac12)^{n}</span>.</p><p class="q on"><b>(c)</b> Find the output for <span class="m">x[n]=(-1)^{n}</span>.</p></div></div>
-  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:46px;margin:0px 0 0">H(z)=\sum_kh[k]z^{-k}=1+z^{-1}</div><p class="ann" style="margin-top:6px">two nonzero samples</p></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:46px;margin:0px 0 0">z=\tfrac12:\ \ H(\tfrac12)=3,\qquad \R{y[n]=3\,(\tfrac12)^{n}}</div><p class="ann" style="margin-top:6px">check: <span class="m">x[n]+x[n-1]=(\tfrac12)^n(1+2)</span></p></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">3</span><div><div class="M" style="font-size:46px;margin:0px 0 0">z=-1:\ \ H(-1)=0,\qquad \R{y[n]=0}</div><p class="ann" style="margin-top:6px">an eigenvalue of zero removes the signal</p></div></div>
-  </div>
- </div>
- <aside>Extra example, added.</aside>
-</section>
-
 <section class="slide dark" data-p="43–47">
  <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Eigenfunctions of LTI Systems</p></div><h2>Summary</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">

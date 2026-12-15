@@ -160,32 +160,6 @@
  <aside>Notes p.122.</aside>
 </section>
 
-<section class="slide tint" data-p="122">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">DTFT of Periodic Signals</p></div><h2>The alternating signal</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div><p class="gx" style="margin-top:0px">Find the DTFT of <span class="m">x[n]=(-1)^n</span>.</p></div>
-  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:46px;margin:0;">(-1)^n=e^{j\pi n}</div><p class="ann" style="margin-top:8px;font-size:30px">the fastest oscillation in discrete time</p></div></div>
-<div class="nstep f" style="margin-top:44px"><span class="n">2</span><div><div class="M" style="font-size:46px;margin:0;">\R{X(e^{j\omega})=\sum_{k=-\infty}^{\infty}2\pi\,\delta(\omega-\pi-2\pi k)}</div></div></div>
-<div class="nstep f" style="margin-top:44px"><span class="n">3</span><div><div class="M" style="font-size:46px;margin:0;">\text{impulses at the odd multiples of }\pi</div><p class="ann" style="margin-top:8px;font-size:30px">compare with the constant: even multiples of <span class="m">\pi</span></p></div></div>
-  </div>
- </div>
- <aside>Extra example.</aside>
-</section>
-
-<section class="slide tint" data-p="122">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">DTFT of Periodic Signals</p></div><h2>A frequency above <span class="m">\pi</span></h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div><p class="gx" style="margin-top:0px">Find the DTFT of <span class="m">x[n]=1+\sin\big(\tfrac{3\pi}{2}n\big)</span> on <span class="m">-\pi\lt\omega\le\pi</span>.</p></div>
-  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:37px;margin:0;">\sin\tfrac{3\pi}{2}n=\sin\big(2\pi n-\tfrac{\pi}{2}n\big)=-\sin\tfrac{\pi}{2}n</div></div></div>
-<div class="nstep f" style="margin-top:40px"><span class="n">2</span><div><div class="M" style="font-size:37px;margin:0;">X(e^{j\omega})=2\pi\delta(\omega)-\frac{\pi}{j}\delta\big(\omega-\tfrac{\pi}{2}\big)+\frac{\pi}{j}\delta\big(\omega+\tfrac{\pi}{2}\big)</div></div></div>
-<div class="nstep f" style="margin-top:40px"><span class="n">3</span><div><div class="M" style="font-size:37px;margin:0;">=2\pi\delta(\omega)+j\pi\,\delta\big(\omega-\tfrac{\pi}{2}\big)-j\pi\,\delta\big(\omega+\tfrac{\pi}{2}\big)</div><p class="ann" style="margin-top:8px;font-size:30px">use <span class="m">1/j=-j</span></p></div></div>
-  </div>
- </div>
- <aside>Extra example.</aside>
-</section>
-
 <section class="slide dark" data-p="118–122">
  <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">DTFT of Periodic Signals</p></div><h2>Summary</h2><p class="st">Periodic signals become impulse trains</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">

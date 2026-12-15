@@ -208,51 +208,6 @@
  <aside>Notes p.39, home exercise. The solution is added.</aside>
 </section>
 
-<section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Linear Time-Invariant Systems</p><p class="eb">The Convolution Integral</p></div><h2>Step into a decaying exponential</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx" style="margin-top:0px"><span class="m">x(t)=u(t)</span>,</p><p class="gx" style="margin-top:6px"><span class="m">h(t)=e^{-t}\,u(t)</span>.</p><p class="q on">Find <span class="m">y(t)=x(t)*h(t)</span>.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-<div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:40px;margin:0">y(t)=\int_{-\infty}^{\infty}h(\tau)\,u(t-\tau)\,d\tau</div></div></div><div class="nstep f" style="margin-top:13px"><span class="n">2</span><div><div class="M" style="font-size:40px;margin:0">t\gt 0:\quad y(t)=\int_{0}^{t}e^{-\tau}\,d\tau=1-e^{-t}</div></div></div><div class="nstep f" style="margin-top:13px"><span class="n">3</span><div><div class="M" style="font-size:44px;margin:0">\R{y(t)=(1-e^{-t})\,u(t)}</div></div></div><div class="f" style="margin-top:15px"><svg class="fig" style="display:block;flex:none;" width="845" height="211" viewBox="0 0 960 240" aria-label="y of t rising from 0 towards 1" data-spec="{&quot;title&quot;: &quot;y(t)&quot;, &quot;xr&quot;: [-1, 6], &quot;yr&quot;: [0, 1.3], &quot;xt&quot;: [[0, &quot;0&quot;], [1, &quot;1&quot;], [3, &quot;3&quot;], [5, &quot;5&quot;]], &quot;yt&quot;: [[0, &quot;0&quot;], [1, &quot;1&quot;]], &quot;curves&quot;: [{&quot;f&quot;: &quot;t&lt;0?0:1-Math.exp(-t)&quot;, &quot;a&quot;: -1, &quot;b&quot;: 6, &quot;c&quot;: &quot;r&quot;}], &quot;lines&quot;: [{&quot;p&quot;: [[-1, 1], [6, 1]], &quot;c&quot;: &quot;g&quot;, &quot;dash&quot;: 1, &quot;w&quot;: 2}]}"></svg></div>
-  </div>
- </div>
- <aside>Extra example, added.</aside>
-</section>
-
-<section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Linear Time-Invariant Systems</p><p class="eb">The Convolution Integral</p></div><h2>Two pulses of different widths</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx" style="margin-top:0px"><span class="m">x(t)=u(t)-u(t-1)</span>,</p><p class="gx" style="margin-top:12px"><span class="m">h(t)=u(t)-u(t-2)</span>.</p><p class="q on">Find <span class="m">y(t)=x(t)*h(t)</span>.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-<div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:36px;margin:0">y(t)=\int_{t-1}^{t}h(\tau)\,d\tau=\text{length of }[t-1,t]\cap[0,2]</div></div></div><div class="nstep f" style="margin-top:16px"><span class="n">2</span><div><div class="M" style="font-size:36px;margin:0">\R{y(t)=\begin{cases}t,&amp;0\lt t\le 1\\ 1,&amp;1\lt t\le 2\\ 3-t,&amp;2\lt t\le 3\\ 0,&amp;\text{otherwise}\end{cases}}</div></div></div><div class="f" style="margin-top:30px"><svg class="fig" style="display:block;flex:none;" width="960" height="210" viewBox="0 0 960 210" aria-label="y of t: a trapezoid from 0 to 3 with flat top 1" data-spec="{&quot;title&quot;: &quot;y(t)&quot;, &quot;xr&quot;: [-0.5, 4], &quot;yr&quot;: [0, 1.45], &quot;xt&quot;: [[0, &quot;0&quot;], [1, &quot;1&quot;], [2, &quot;2&quot;], [3, &quot;3&quot;]], &quot;yt&quot;: [[0, &quot;0&quot;], [1, &quot;1&quot;]], &quot;lines&quot;: [{&quot;p&quot;: [[-0.5, 0], [0, 0], [1, 1], [2, 1], [3, 0], [4, 0]], &quot;c&quot;: &quot;r&quot;}]}"></svg></div>
-  </div>
- </div>
- <aside>Extra example, added.</aside>
-</section>
-
-<section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Linear Time-Invariant Systems</p><p class="eb">The Convolution Integral</p></div><h2>Two decaying exponentials</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx" style="margin-top:0px"><span class="m">x(t)=e^{-t}\,u(t)</span>,</p><p class="gx" style="margin-top:6px"><span class="m">h(t)=e^{-2t}\,u(t)</span>.</p><p class="q on">Find <span class="m">y(t)=x(t)*h(t)</span>.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-<div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:40px;margin:0">t\gt 0:\quad y(t)=\int_{0}^{t}e^{-\tau}\,e^{-2(t-\tau)}\,d\tau</div></div></div><div class="nstep f" style="margin-top:13px"><span class="n">2</span><div><div class="M" style="font-size:40px;margin:0">y(t)=e^{-2t}\int_{0}^{t}e^{\tau}\,d\tau=e^{-2t}(e^{t}-1)</div></div></div><div class="nstep f" style="margin-top:13px"><span class="n">3</span><div><div class="M" style="font-size:44px;margin:0">\R{y(t)=(e^{-t}-e^{-2t})\,u(t)}</div></div></div><div class="f" style="margin-top:15px"><svg class="fig" style="display:block;flex:none;" width="845" height="211" viewBox="0 0 960 240" aria-label="y of t: starts at 0, peaks at 0.25, decays to zero" data-spec="{&quot;title&quot;: &quot;y(t)&quot;, &quot;xr&quot;: [-0.5, 6], &quot;yr&quot;: [0, 0.34], &quot;xt&quot;: [[0, &quot;0&quot;], [0.693, &quot;ln 2&quot;], [3, &quot;3&quot;], [6, &quot;6&quot;]], &quot;yt&quot;: [[0, &quot;0&quot;], [0.25, &quot;0.25&quot;]], &quot;curves&quot;: [{&quot;f&quot;: &quot;t&lt;0?0:Math.exp(-t)-Math.exp(-2*t)&quot;, &quot;a&quot;: -0.5, &quot;b&quot;: 6, &quot;c&quot;: &quot;r&quot;}], &quot;lines&quot;: [{&quot;p&quot;: [[0.693, 0], [0.693, 0.25]], &quot;c&quot;: &quot;n&quot;, &quot;dash&quot;: 1, &quot;w&quot;: 2}]}"></svg></div>
-  </div>
- </div>
- <aside>Extra example, added.</aside>
-</section>
-
 <section class="slide dark" data-p="34–39">
  <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Linear Time-Invariant Systems</p><p class="eb">The Convolution Integral</p></div><h2>Summary</h2><p class="st">The convolution integral</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage" style="">

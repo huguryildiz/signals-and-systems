@@ -173,38 +173,6 @@
  <aside>Notes p.105.</aside>
 </section>
 
-<section class="slide tint" data-p="102">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 4 &nbsp;|&nbsp; Continuous-Time Fourier Transform</p><p class="eb">Multiplication and Modulation</p></div><h2>Getting the message back</h2><p class="st">Synchronous demodulation</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex" style="min-height:0">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <div class="gx"><p><span class="m">z(t)=x(t)\cos\omega_ct</span> with <span class="m">x</span> band-limited to <span class="m">W&lt;\omega_c</span>. Multiply by <span class="m">\cos\omega_ct</span> again and filter.</p></div>
-   
-  </div>
-  <div class="solv" style="min-height:0">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:40px;margin:0;">w(t)=x(t)\cos^2\omega_ct=\tfrac12x(t)+\tfrac12x(t)\cos 2\omega_ct</div></div></div><div class="nstep f" style="margin-top:44px"><span class="n">2</span><div><div class="M" style="font-size:36px;margin:0;">\begin{aligned}W(j\omega)=\tfrac12X(j\omega)&amp;+\tfrac14X\big(j(\omega-2\omega_c)\big)\\&amp;+\tfrac14X\big(j(\omega+2\omega_c)\big)\end{aligned}</div></div></div><div class="nstep f" style="margin-top:44px"><span class="n">3</span><div><div class="M" style="font-size:40px;margin:0;">\R{\text{low-pass, gain 2, cut-off}\ W\ \Rightarrow\ x(t)}</div><p class="ann" style="margin-top:6px;font-size:30px">the other copies occupy <span class="m">|\omega|\ge2\omega_c-W&gt;W</span></p></div></div>
-  </div>
- </div>
- <aside>Extra example, added.</aside>
-</section>
-
-<section class="slide tint" data-p="105">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 4 &nbsp;|&nbsp; Continuous-Time Fourier Transform</p><p class="eb">Multiplication and Modulation</p></div><h2>Bandwidth of a product</h2><p class="st">Band edges add</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex" style="min-height:0">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <div class="gx"><p><span class="m">x_1</span> contains frequencies up to 100 Hz and <span class="m">x_2</span> up to 300 Hz. What is the largest frequency that can appear in <span class="m">x_1x_2</span> and in <span class="m">x_1*x_2</span>?</p></div>
-   
-  </div>
-  <div class="solv" style="min-height:0">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:40px;margin:0;">x_1x_2\ \leftrightarrow\ \tfrac{1}{2\pi}X_1*X_2</div><p class="ann" style="margin-top:6px;font-size:30px">convolving the spectra adds the band edges: <span class="m">100+300</span></p></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="M" style="font-size:42px;margin:0;">\R{x_1x_2:\ \text{at most}\ 400\ \text{Hz}}</div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">3</span><div><div class="M" style="font-size:40px;margin:0;">x_1*x_2\ \leftrightarrow\ X_1X_2</div><p class="ann" style="margin-top:6px;font-size:30px">nonzero only where both spectra are nonzero</p></div></div><div class="nstep f" style="margin-top:30px"><span class="n">4</span><div><div class="M" style="font-size:42px;margin:0;">\R{x_1*x_2:\ \text{at most}\ 100\ \text{Hz}}</div></div></div>
-  </div>
- </div>
- <aside>Extra example, added.</aside>
-</section>
-
 <section class="slide dark" data-p="101–105">
  <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 4 &nbsp;|&nbsp; Continuous-Time Fourier Transform</p><p class="eb">Multiplication and Modulation</p></div><h2>Summary</h2><p class="st">Multiplication and modulation</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">

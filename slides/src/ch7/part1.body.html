@@ -91,38 +91,6 @@
  <aside>Notes p.140.</aside>
 </section>
 
-<section class="slide tint" data-p="140">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Impulse-Train Sampling</p></div><h2>Sampling a cosine</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx" style="">The signal <span class="m">x(t)=\cos(2\pi t)</span> is sampled with <span class="hlg"><span class="m">T=1/8</span> s</span>.</p>
-   <p class="q on"><b>(a)</b> Write <span class="m">x_p(t)</span>.</p><p class="q on"><b>(b)</b> Find <span class="m">x_p[n]</span> and its period.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep" style="margin-top:0px"><span class="n">1</span><div><p class="ann" style="margin:0 0 6px">(a) <span class="m">x(nT)=\cos(2\pi n/8)</span></p><div class="M" style="font-size:36px;margin:0;">x_p(t)=\sum_{n=-\infty}^{\infty}\cos\!\Big(\frac{\pi n}{4}\Big)\,\delta\!\Big(t-\frac{n}{8}\Big)</div></div></div><div class="nstep f" style="margin-top:10px"><span class="n">2</span><div><p class="ann" style="margin:0 0 6px">(b) keep the sample values</p><div class="M" style="font-size:36px;margin:0;">x_p[n]=\cos\!\Big(\frac{\pi n}{4}\Big),\qquad \R{N=8}</div></div></div><svg id="f7-ex1" width="940" height="290" viewBox="0 0 940 290" aria-label="One period of cos(2 pi t) with eight samples" style="display:block;flex:none;max-width:100%;height:auto;margin-top:14px"></svg>
-  </div>
- </div>
- <aside>Extra example, added.</aside>
-</section>
-
-<section class="slide tint" data-p="140">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Impulse-Train Sampling</p></div><h2>Sampling a one-sided exponential</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx" style="">The signal <span class="m">x(t)=e^{-2t}u(t)</span> is sampled with <span class="hlg"><span class="m">T=0.5</span> s</span>. Take <span class="m">x(0)=1</span>.</p>
-   <p class="q on"><b>(a)</b> Find <span class="m">x_p(t)</span> and <span class="m">x_p[n]</span>.</p><p class="q on"><b>(b)</b> Find the total area of the impulses in <span class="m">x_p(t)</span>.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep" style="margin-top:0px"><span class="n">1</span><div><p class="ann" style="margin:0 0 6px">(a) <span class="m">x(nT)=e^{-n}</span> for <span class="m">n\ge0</span>, and 0 for <span class="m">n&lt;0</span></p><div class="M" style="font-size:34px;margin:0;">x_p(t)=\sum_{n=0}^{\infty}e^{-n}\,\delta(t-0.5n),\quad x_p[n]=e^{-n}u[n]</div></div></div><div class="nstep f" style="margin-top:5px"><span class="n">2</span><div><p class="ann" style="margin:0 0 6px">(b) each impulse has area <span class="m">x(nT)</span>; geometric series</p><div class="M" style="font-size:34px;margin:0;">\sum_{n=0}^{\infty}e^{-n}=\frac{1}{1-e^{-1}}\approx\R{1.582}</div></div></div><svg id="f7-ex2" width="827" height="229" viewBox="0 0 940 260" aria-label="Exponential decay with impulses every half second" style="display:block;flex:none;max-width:100%;height:auto;margin-top:7px"></svg>
-  </div>
- </div>
- <aside>Extra example, added.</aside>
-</section>
-
 <section class="slide" data-p="139–140">
  <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Impulse-Train Sampling</p></div><h2>Summary</h2><p class="st">Sampling in the time domain</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">

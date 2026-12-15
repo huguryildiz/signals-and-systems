@@ -165,54 +165,6 @@
  <aside>Notes p.143–144. Answers for the five signals.</aside>
 </section>
 
-<section class="slide tint" data-p="142">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">The Sampling Theorem and the Nyquist Rate</p></div><h2>Product of two cosines</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx" style="">Find the Nyquist rate of <span class="m">x(t)=\cos(2000\pi t)\cos(5000\pi t)</span>.</p>
-   
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep" style="margin-top:0px"><span class="n">1</span><div><p class="ann" style="margin:0 0 6px">product to sum</p><div class="M" style="font-size:44px;margin:0;">x(t)=\tfrac12\cos(3000\pi t)+\tfrac12\cos(7000\pi t)</div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><p class="ann" style="margin:0 0 6px">the highest frequency decides</p><div class="M" style="font-size:44px;margin:0;">\omega_M=7000\pi</div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">3</span><div><div class="M" style="font-size:44px;margin:0;">\text{Nyquist rate }\R{14000\pi}\ \text{rad/s}\ (7\ \text{kHz})</div></div></div>
-  </div>
- </div>
- <aside>Extra example, added.</aside>
-</section>
-
-<section class="slide tint" data-p="142">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">The Sampling Theorem and the Nyquist Rate</p></div><h2>Operations and the Nyquist rate</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx" style="">The Nyquist rate of <span class="m">x(t)</span> is <span class="hlg"><span class="m">\omega_0</span></span>, and <span class="m">X(j\omega)</span> is zero beyond <span class="m">\omega_M=\omega_0/2</span>. Find the Nyquist rate of:</p>
-   <p class="q on"><b>(a)</b> <span class="m">x(t-1)</span></p><p class="q on"><b>(b)</b> <span class="m">dx(t)/dt</span></p><p class="q on"><b>(c)</b> <span class="m">x(2t)</span></p><p class="q on"><b>(d)</b> <span class="m">x^2(t)</span></p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep" style="margin-top:0px"><span class="n">1</span><div><p class="ann" style="margin:0 0 6px">(a) a delay changes only the phase: <span class="m">e^{-j\omega}X(j\omega)</span></p><div class="M" style="font-size:40px;margin:0;">\R{\omega_0}</div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><p class="ann" style="margin:0 0 6px">(b) multiplying by <span class="m">j\omega</span> adds no new frequencies</p><div class="M" style="font-size:40px;margin:0;">\R{\omega_0}</div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">3</span><div><p class="ann" style="margin:0 0 6px">(c) <span class="m">(1/2)X(j\omega/2)</span> is twice as wide</p><div class="M" style="font-size:40px;margin:0;">\R{2\omega_0}</div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">4</span><div><p class="ann" style="margin:0 0 6px">(d) <span class="m">X*X/(2\pi)</span> has bandwidth <span class="m">2\omega_M</span></p><div class="M" style="font-size:40px;margin:0;">\R{2\omega_0}</div></div></div>
-  </div>
- </div>
- <aside>Extra example, added.</aside>
-</section>
-
-<section class="slide tint" data-p="142">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">The Sampling Theorem and the Nyquist Rate</p></div><h2>Audio sampling</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx" style="">Audio band-limited to <span class="hlg">20 kHz</span> is sampled at <span class="hlg">44.1 kHz</span>.</p>
-   <p class="q on"><b>(a)</b> Find the Nyquist rate.</p><p class="q on"><b>(b)</b> Find the guard band.</p><p class="q on"><b>(c)</b> Which cut-off frequencies can the ideal filter have?</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep" style="margin-top:0px"><span class="n">1</span><div><p class="ann" style="margin:0 0 6px">(a) <span class="m">\omega_M=2\pi\cdot20000</span></p><div class="M" style="font-size:42px;margin:0;">2\omega_M=2\pi\cdot40000:\ \ \R{40\ \text{kHz}}</div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><p class="ann" style="margin:0 0 6px">(b) <span class="m">f_s-2f_M</span></p><div class="M" style="font-size:42px;margin:0;">44.1-40=\R{4.1\ \text{kHz}}</div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">3</span><div><p class="ann" style="margin:0 0 6px">(c) <span class="m">f_M&lt;f_c&lt;f_s-f_M</span></p><div class="M" style="font-size:42px;margin:0;">\R{20\ \text{kHz}\lt f_c\lt24.1\ \text{kHz}}</div></div></div>
-  </div>
- </div>
- <aside>Extra example, added.</aside>
-</section>
-
 <section class="slide" data-p="142–144">
  <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">The Sampling Theorem and the Nyquist Rate</p></div><h2>Summary</h2><p class="st">The sampling theorem</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">

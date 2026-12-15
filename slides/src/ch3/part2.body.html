@@ -255,28 +255,6 @@
  <aside>Notes p.55.</aside>
 </section>
 
-<section class="slide tint" data-p="49">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Continuous-Time Fourier Series</p></div><h2>Coefficients by inspection</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div><div class="ctl" style="display:block;margin:0"><p class="gx">Let <span class="m">x(t)=2\cos^2(2t)+\sin(6t)</span>.</p><p class="q on"><b>(a)</b> Find <span class="m">\omega_0</span>.</p><p class="q on"><b>(b)</b> Find the nonzero <span class="m">a_k</span>.</p></div></div>
-  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:48px;margin:0px 0 0">x(t)=1+\cos 4t+\sin 6t</div><p class="ann" style="margin-top:6px"><span class="m">2\cos^2\theta=1+\cos2\theta</span></p></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:46px;margin:0px 0 0">T_0=\mathrm{LCM}\Big(\tfrac{\pi}{2},\tfrac{\pi}{3}\Big)=\pi,\qquad \R{\omega_0=2}</div><div class="M" style="font-size:35px;margin:10px 0 0">x(t)=1+\tfrac12e^{j2\omega_0t}+\tfrac12e^{-j2\omega_0t}+\tfrac{1}{2j}e^{j3\omega_0t}-\tfrac{1}{2j}e^{-j3\omega_0t}</div></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">3</span><div><div class="M" style="font-size:44px;margin:0px 0 0">\R{a_0=1,\ \ a_{\pm2}=\tfrac12,\ \ a_3=\tfrac{1}{2j},\ \ a_{-3}=-\tfrac{1}{2j}}</div></div></div>
-  </div>
- </div>
- <aside>Extra example, added.</aside>
-</section>
-
-<section class="slide tint" data-p="51">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Continuous-Time Fourier Series</p></div><h2>A pulse that is not centred</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div><div class="ctl" style="display:block;margin:0"><p class="gx">Period <span class="m">T=3</span>, with <span class="m">x(t)=1</span> for <span class="m">0\le t&lt;1</span> and <span class="m">x(t)=0</span> for <span class="m">1\le t&lt;3</span>.</p><p class="q on"><b>(a)</b> Find <span class="m">a_0</span>.</p><p class="q on"><b>(b)</b> Find <span class="m">a_k</span> for <span class="m">k\neq0</span>.</p></div></div>
-  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl" style="display:block;margin:0"><div class="M" style="font-size:42px;margin:0px 0 0">a_0=\frac13\int_0^1dt=\frac13,\qquad\omega_0=\frac{2\pi}{3}</div><div class="M" style="font-size:42px;margin:10px 0 0">a_k=\frac13\int_0^1e^{-jk\omega_0t}dt=\frac{1-e^{-j2\pi k/3}}{j2\pi k}</div></div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="M" style="font-size:46px;margin:0px 0 0">=\frac{e^{-j\pi k/3}\big(e^{j\pi k/3}-e^{-j\pi k/3}\big)}{j2\pi k}</div><p class="ann" style="margin-top:6px">take out half of the exponent</p></div></div><div class="nstep f" style="margin-top:30px"><span class="n">3</span><div><div class="M" style="font-size:48px;margin:0px 0 0">\R{a_k=e^{-j\pi k/3}\,\frac{\sin(\pi k/3)}{\pi k}}</div><p class="ann" style="margin-top:6px">the centred pulse, delayed by <span class="m">1/2</span>: the delay changes only the phase</p></div></div>
-  </div>
- </div>
- <aside>Extra example, added.</aside>
-</section>
-
 <section class="slide dark" data-p="48–55">
  <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Fourier Series</p><p class="eb">Continuous-Time Fourier Series</p></div><h2>Summary</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">

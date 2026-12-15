@@ -186,51 +186,6 @@
  <aside>Notes p.34.</aside>
 </section>
 
-<section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Linear Time-Invariant Systems</p><p class="eb">The Convolution Sum</p></div><h2>Two short sequences</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx" style="margin-top:0px"><span class="m">x[n]</span>: values 1, 2, 3 at <span class="m">n=0,1,2</span>, zero elsewhere.</p><p class="gx" style="margin-top:6px"><span class="m">h[n]=\delta[n]-\delta[n-1]</span>.</p><p class="q on">Find <span class="m">y[n]=x[n]*h[n]</span>.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-<div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:36px;margin:0">y[n]=h[0]x[n]+h[1]x[n-1]=x[n]-x[n-1]</div><p class="ann" style="font-size:30px;margin-top:6px">this system takes the first difference</p></div></div><div class="nstep f" style="margin-top:15px"><span class="n">2</span><div><div class="M" style="font-size:42px;margin:0">\begin{aligned}y[0]&amp;=1-0=1, &amp; y[1]&amp;=2-1=1\\ y[2]&amp;=3-2=1, &amp; y[3]&amp;=0-3=-3\end{aligned}</div></div></div><div style="margin-top:15px"><svg class="fig f" style="display:block;flex:none;" width="792" height="282" viewBox="0 0 900 320" aria-label="Stem plot of y[n]" data-spec="{&quot;title&quot;: &quot;y[n]&quot;, &quot;xr&quot;: [-0.8, 3.8], &quot;yr&quot;: [-4.2, 2.4], &quot;xt&quot;: [[0, &quot;0&quot;], [1, &quot;1&quot;], [2, &quot;2&quot;], [3, &quot;3&quot;]], &quot;xl&quot;: &quot;n&quot;, &quot;stems&quot;: [{&quot;k&quot;: [0, 1, 2, 3], &quot;v&quot;: [1, 1, 1, -3], &quot;lab&quot;: [&quot;1&quot;, &quot;1&quot;, &quot;1&quot;, &quot;−3&quot;], &quot;c&quot;: &quot;r&quot;}], &quot;texts&quot;: [], &quot;fills&quot;: []}"></svg></div>
-  </div>
- </div>
- <aside>Extra example, added.</aside>
-</section>
-
-<section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Linear Time-Invariant Systems</p><p class="eb">The Convolution Sum</p></div><h2>Pulse with pulse</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx" style="margin-top:0px"><span class="m">x[n]=h[n]=u[n]-u[n-4]</span>:</p><p class="gx" style="margin-top:6px">four ones at <span class="m">n=0,1,2,3</span>.</p><p class="q on">Find and plot <span class="m">y[n]=x[n]*h[n]</span>.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-<div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:34px;margin:0">y[n]=\sum_{k=0}^{3}x[n-k]=\text{number of overlapping ones}</div></div></div><div class="nstep f" style="margin-top:8px"><span class="n">2</span><div><div class="M" style="font-size:34px;margin:0">y[n]=\begin{cases}n+1,&amp;0\le n\le 3\\ 7-n,&amp;4\le n\le 6\\ 0,&amp;\text{otherwise}\end{cases}</div></div></div><div style="margin-top:7px"><svg class="fig f" style="display:block;flex:none;" width="792" height="202" viewBox="0 0 900 230" aria-label="Stem plot of y[n]" data-spec="{&quot;title&quot;: &quot;y[n]&quot;, &quot;xr&quot;: [-1.6, 7.6], &quot;yr&quot;: [0, 5.2], &quot;xt&quot;: [[-1, &quot;−1&quot;], [0, &quot;0&quot;], [1, &quot;1&quot;], [2, &quot;2&quot;], [3, &quot;3&quot;], [4, &quot;4&quot;], [5, &quot;5&quot;], [6, &quot;6&quot;], [7, &quot;7&quot;]], &quot;xl&quot;: &quot;n&quot;, &quot;stems&quot;: [{&quot;k&quot;: [0, 1, 2, 3, 4, 5, 6], &quot;v&quot;: [1, 2, 3, 4, 3, 2, 1], &quot;lab&quot;: [&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;3&quot;, &quot;2&quot;, &quot;1&quot;], &quot;c&quot;: &quot;r&quot;}], &quot;texts&quot;: [], &quot;fills&quot;: []}"></svg></div><p class="ann f" style="font-size:28px;margin-top:7px">Two equal rectangular pulses give a triangle of length <span class="m">4+4-1=7</span>.</p>
-  </div>
- </div>
- <aside>Extra example, added.</aside>
-</section>
-
-<section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Linear Time-Invariant Systems</p><p class="eb">The Convolution Sum</p></div><h2>Two decaying exponentials</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx" style="margin-top:0px"><span class="m">x[n]=\left(\tfrac12\right)^{n}u[n]</span>,</p><p class="gx" style="margin-top:12px"><span class="m">h[n]=\left(\tfrac13\right)^{n}u[n]</span>.</p><p class="q on">Find <span class="m">y[n]=x[n]*h[n]</span>.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-<div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:36px;margin:0">n\ge 0:\quad y[n]=\sum_{k=0}^{n}\left(\tfrac12\right)^{k}\left(\tfrac13\right)^{n-k}=\left(\tfrac13\right)^{n}\sum_{k=0}^{n}\left(\tfrac32\right)^{k}</div></div></div><div class="nstep f" style="margin-top:36px"><span class="n">2</span><div><div class="M" style="font-size:40px;margin:0">\sum_{k=0}^{n}\left(\tfrac32\right)^{k}=\frac{1-(3/2)^{n+1}}{1-3/2}=2\left(\tfrac32\right)^{n+1}-2</div><p class="ann" style="font-size:32px;margin-top:8px">the ratio <span class="m">3/2</span> exceeds 1; the finite-sum formula still holds</p></div></div><div class="nstep f" style="margin-top:36px"><span class="n">3</span><div><div class="M" style="font-size:44px;margin:0">\R{y[n]=\Big(3\left(\tfrac12\right)^{n}-2\left(\tfrac13\right)^{n}\Big)u[n]}</div></div></div><div class="M f" style="font-size:38px;margin:40px 0 0">\text{check: }\;y[0]=1,\qquad y[1]=\tfrac56=\tfrac13+\tfrac12</div>
-  </div>
- </div>
- <aside>Extra example, added.</aside>
-</section>
-
 <section class="slide dark" data-p="27–33">
  <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Linear Time-Invariant Systems</p><p class="eb">The Convolution Sum</p></div><h2>Summary</h2><p class="st">The convolution sum</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage" style="">

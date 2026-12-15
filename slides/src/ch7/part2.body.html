@@ -101,38 +101,6 @@
  <aside>Notes p.141.</aside>
 </section>
 
-<section class="slide tint" data-p="141">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Sampling in the Frequency Domain</p></div><h2>Filter settings for a given spectrum</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx" style="">A signal has a triangular spectrum with <span class="hlg"><span class="m">\omega_M=4\pi</span> rad/s</span> and peak 1. It is sampled with <span class="hlg"><span class="m">T=0.2</span> s</span>.</p>
-   <p class="q on"><b>(a)</b> Find <span class="m">\omega_s</span>, the guard band and the peak of <span class="m">X_p</span>.</p><p class="q on"><b>(b)</b> Which ideal low-pass filters recover <span class="m">x(t)</span>?</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep" style="margin-top:0px"><span class="n">1</span><div><p class="ann" style="margin:0 0 6px">(a)</p><div class="M" style="font-size:36px;margin:0;">\omega_s=\tfrac{2\pi}{0.2}=10\pi,\quad\omega_g=10\pi-8\pi=2\pi,\quad\tfrac1T=5</div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><p class="ann" style="margin:0 0 6px">(b) <span class="m">X</span> is zero at its edges, so the end points are allowed</p><div class="M" style="font-size:36px;margin:0;">\text{gain }\R{0.2},\qquad\R{4\pi\le\omega_c\le6\pi}</div></div></div><svg id="f7-ex-sp" width="980" height="380" viewBox="0 0 980 380" aria-label="Three triangular copies of peak 5 centred at 0 and plus or minus 10 pi, with the filter cut-off at 5 pi" style="display:block;flex:none;max-width:100%;height:auto;margin-top:14px"></svg>
-  </div>
- </div>
- <aside>Extra example, added. The filter is drawn with its cut-off at 5π.</aside>
-</section>
-
-<section class="slide tint" data-p="141">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Sampling in the Frequency Domain</p></div><h2>Spectrum of a sampled cosine</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx" style="">The signal <span class="m">x(t)=\cos(4\pi t)</span> is sampled with <span class="hlg"><span class="m">T=1/6</span> s</span>.</p>
-   <p class="q on"><b>(a)</b> Find <span class="m">X_p(j\omega)</span>.</p><p class="q on"><b>(b)</b> What comes out of a low-pass filter with gain <span class="m">T</span> and cut-off <span class="m">6\pi</span>?</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep" style="margin-top:0px"><span class="n">1</span><div><p class="ann" style="margin:0 0 6px">(a) <span class="m">X=\pi[\delta(\omega-4\pi)+\delta(\omega+4\pi)]</span>, <span class="m">\omega_s=12\pi</span>, <span class="m">1/T=6</span></p><div class="M" style="font-size:31px;margin:0;">X_p(j\omega)=6\pi\sum_{k}\big[\delta(\omega-4\pi-12\pi k)+\delta(\omega+4\pi-12\pi k)\big]</div></div></div><div class="nstep f" style="margin-top:16px"><span class="n">2</span><div><p class="ann" style="margin:0 0 6px">(b) only <span class="m">\pm4\pi</span> pass; the area becomes <span class="m">6\pi T=\pi</span></p><div class="M" style="font-size:34px;margin:0;">\R{x_r(t)=\cos(4\pi t)}</div></div></div><svg id="f7-ex-cos" width="980" height="335" viewBox="0 0 980 335" aria-label="Impulses at plus and minus 4, 8 and 16 pi, with a filter passing only plus and minus 4 pi" style="display:block;flex:none;max-width:100%;height:auto;margin-top:14px"></svg>
-  </div>
- </div>
- <aside>Extra example, added.</aside>
-</section>
-
 <section class="slide" data-p="140–141">
  <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Sampling in the Frequency Domain</p></div><h2>Summary</h2><p class="st">Sampling in the frequency domain</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">

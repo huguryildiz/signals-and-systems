@@ -125,38 +125,6 @@
  <aside>Notes p.146.</aside>
 </section>
 
-<section class="slide tint" data-p="145">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Reconstruction from Samples</p></div><h2>One instant, three methods</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx" style="">The samples are <span class="hlg"><span class="m">x(0)=1</span>, <span class="m">x(T)=3</span>, <span class="m">x(2T)=2</span></span>; all other samples are 0.</p>
-   <p class="q on">Find the output at <b><span class="m">t=1.5T</span></b> with ZOH, FOH and band-limited interpolation (<span class="m">\omega_c=\pi/T</span>).</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep" style="margin-top:0px"><span class="n">1</span><div><p class="ann" style="margin:0 0 6px">ZOH keeps <span class="m">x(T)</span>; FOH takes the average of <span class="m">x(T)</span> and <span class="m">x(2T)</span></p><div class="M" style="font-size:38px;margin:0;">x_0=\R{3},\qquad x_1=\tfrac{3+2}{2}=\R{2.5}</div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><p class="ann" style="margin:0 0 6px">pulses <span class="m">\sin(\pi u)/(\pi u)</span> at <span class="m">u=1.5,0.5,-0.5</span></p><div class="M" style="font-size:38px;margin:0;">x_r=1\cdot\big(-\tfrac{2}{3\pi}\big)+3\cdot\tfrac{2}{\pi}+2\cdot\tfrac{2}{\pi}\approx\R{2.97}</div></div></div><svg id="f7-ex-hold" width="960" height="330" viewBox="0 0 960 330" aria-label="The three reconstructions of three samples, compared at t = 1.5T" style="display:block;flex:none;max-width:100%;height:auto;margin-top:14px"></svg><p class="ann" style="font-size:28px">grey: ZOH · green dashed: FOH · navy: band-limited</p>
-  </div>
- </div>
- <aside>Extra example, added.</aside>
-</section>
-
-<section class="slide tint" data-p="145">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Reconstruction from Samples</p></div><h2>How flat are the holds?</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx" style="">Compare ZOH and FOH with the ideal filter just inside the band edge <span class="hlg"><span class="m">\omega\to\omega_s/2=\pi/T</span></span>. Give <span class="m">|H(j\omega)|/T</span>.</p>
-   
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep" style="margin-top:0px"><span class="n">1</span><div><p class="ann" style="margin:0 0 6px">at <span class="m">\omega=\pi/T</span> we have <span class="m">\omega T/2=\pi/2</span></p><div class="M" style="font-size:33px;margin:0;">\frac{|H_0|}{T}=\frac{\sin(\pi/2)}{\pi/2}=\frac2\pi\approx\R{0.64},\quad\frac{|H_1|}{T}=\Big(\frac2\pi\Big)^{2}\approx\R{0.41}</div></div></div><svg id="f7-droop" width="980" height="360" viewBox="0 0 980 360" aria-label="Magnitude responses: ideal filter, zero-order hold and first-order hold" style="display:block;flex:none;max-width:100%;height:auto;margin-top:14px"></svg><p class="ann" style="font-size:28px">red: ideal · navy: ZOH · green: FOH. The holds weaken high frequencies and pass part of the replicas.</p>
-  </div>
- </div>
- <aside>Extra example, added.</aside>
-</section>
-
 <section class="slide" data-p="144–146">
  <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 7 &nbsp;|&nbsp; Sampling</p><p class="eb">Reconstruction from Samples</p></div><h2>Summary</h2><p class="st">Three reconstruction methods</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">

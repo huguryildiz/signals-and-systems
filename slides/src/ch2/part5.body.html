@@ -108,51 +108,6 @@
  <aside>Notes p.42 prove sufficiency; necessity is added.</aside>
 </section>
 
-<section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Linear Time-Invariant Systems</p><p class="eb">Properties of LTI Systems</p></div><h2>Reading the properties from <span class="m">h[n]</span></h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx" style="margin-top:0px"><span class="m">h[n]=\left(\tfrac12\right)^{n}u[n]</span>.</p><p class="q on"><b>(a)</b> Is the system memoryless, causal, stable?</p><p class="q on"><b>(b)</b> Show that <span class="m">g[n]=\delta[n]-\tfrac12\delta[n-1]</span> inverts it.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-<div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:40px;margin:0">h[1]=\tfrac12\neq 0\;\Rightarrow\;\text{has memory}</div></div></div><div class="nstep f" style="margin-top:36px"><span class="n">2</span><div><div class="M" style="font-size:40px;margin:0">h[n]=0\ \text{for}\ n\lt 0\;\Rightarrow\;\text{causal}</div></div></div><div class="nstep f" style="margin-top:36px"><span class="n">3</span><div><div class="M" style="font-size:40px;margin:0">\sum_{k=0}^{\infty}\left(\tfrac12\right)^{k}=2\lt\infty\;\Rightarrow\;\text{stable}</div></div></div><div class="nstep f" style="margin-top:36px"><span class="n">4</span><div><div class="M" style="font-size:40px;margin:0">\begin{aligned}h*g&amp;=h[n]-\tfrac12 h[n-1]\\ &amp;=\left(\tfrac12\right)^{n}\big(u[n]-u[n-1]\big)=\R{\delta[n]}\end{aligned}</div></div></div>
-  </div>
- </div>
- <aside>Extra example, added.</aside>
-</section>
-
-<section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Linear Time-Invariant Systems</p><p class="eb">Properties of LTI Systems</p></div><h2>Two continuous-time impulse responses</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx" style="margin-top:0px"><span class="m">h_1(t)=e^{t}\,u(-t)</span>,</p><p class="gx" style="margin-top:12px"><span class="m">h_2(t)=u(t-2)</span>.</p><p class="q on">Which system is causal? Which is stable?</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;"><svg class="fig" style="display:block;flex:none;" width="470" height="200" viewBox="0 0 470 200" aria-label="h1 of t: exponential on negative time" data-spec="{&quot;title&quot;: &quot;h_1(t)&quot;, &quot;xr&quot;: [-5, 4], &quot;yr&quot;: [0, 1.4], &quot;xt&quot;: [[0, &quot;0&quot;]], &quot;curves&quot;: [{&quot;f&quot;: &quot;Math.exp(t)&quot;, &quot;a&quot;: -5, &quot;b&quot;: 0}], &quot;lines&quot;: [{&quot;p&quot;: [[0, 1], [0, 0], [4, 0]]}]}"></svg><svg class="fig" style="display:block;flex:none;" width="470" height="200" viewBox="0 0 470 200" aria-label="h2 of t: step starting at 2" data-spec="{&quot;title&quot;: &quot;h_2(t)&quot;, &quot;xr&quot;: [-5, 4], &quot;yr&quot;: [0, 1.4], &quot;xt&quot;: [[0, &quot;0&quot;], [2, &quot;2&quot;]], &quot;lines&quot;: [{&quot;p&quot;: [[-5, 0], [2, 0], [2, 1], [4, 1]], &quot;c&quot;: &quot;g&quot;}]}"></svg></div><div style="margin-top:18px"><div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:40px;margin:0">h_1(t)\neq 0\ \text{for}\ t\lt 0\;\Rightarrow\;\text{not causal}</div></div></div><div class="nstep f" style="margin-top:14px"><span class="n">2</span><div><div class="M" style="font-size:40px;margin:0">\int_{-\infty}^{0}e^{t}\,dt=1\;\Rightarrow\;\R{h_1:\ \text{stable}}</div></div></div><div class="nstep f" style="margin-top:14px"><span class="n">3</span><div><div class="M" style="font-size:40px;margin:0">h_2(t)=0\ \text{for}\ t\lt 0\;\Rightarrow\;\text{causal}</div></div></div><div class="nstep f" style="margin-top:14px"><span class="n">4</span><div><div class="M" style="font-size:40px;margin:0">\int_{2}^{\infty}1\,dt=\infty\;\Rightarrow\;\R{h_2:\ \text{not stable}}</div></div></div></div>
-  </div>
- </div>
- <aside>Extra example, added.</aside>
-</section>
-
-<section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Linear Time-Invariant Systems</p><p class="eb">Properties of LTI Systems</p></div><h2>An interconnection</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx" style="margin-top:0px"><span class="m">h_1[n]=u[n]</span> and <span class="m">h_2[n]=-u[n-3]</span> in parallel,</p><p class="gx" style="margin-top:12px">followed by <span class="m">h_3[n]=\delta[n]-\delta[n-1]</span>.</p><p class="q on">Find the overall impulse response.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-<svg width="960" height="100" viewBox="0 0 960 100" aria-label="Cascade connection x[n] through h₁ + h₂ then h₃ to y[n]" style="display:block;flex:none;"><text x="90" y="62.0" text-anchor="end" style="font-size:36px;fill:#23264A;font-style:italic">x[n]</text><path d="M110 50.0L200 50.0" stroke="#23264A" stroke-width="3" fill="none"/><polygon points="200,50.0 183.6,57.3 183.6,42.7" fill="#23264A"/><rect x="200" y="10" width="220" height="80" fill="#FFFFFF" stroke="#292E6F" stroke-width="3.5"/><text x="310.0" y="62.24" text-anchor="middle" style="font-size:36px;fill:#23264A;font-style:italic">h₁ + h₂</text><path d="M420 50.0L510 50.0" stroke="#23264A" stroke-width="3" fill="none"/><polygon points="510,50.0 493.6,57.3 493.6,42.7" fill="#23264A"/><rect x="510" y="10" width="220" height="80" fill="#FFFFFF" stroke="#292E6F" stroke-width="3.5"/><text x="620.0" y="62.24" text-anchor="middle" style="font-size:36px;fill:#23264A;font-style:italic">h₃</text><path d="M730 50.0L820 50.0" stroke="#23264A" stroke-width="3" fill="none"/><polygon points="820,50.0 803.6,57.3 803.6,42.7" fill="#23264A"/><text x="840" y="62.0" text-anchor="start" style="font-size:36px;fill:#23264A;font-style:italic">y[n]</text></svg><div style="margin-top:40px"><div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:32px;margin:0">h_1+h_2=u[n]-u[n-3]=\delta[n]+\delta[n-1]+\delta[n-2]</div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="M" style="font-size:32px;margin:0">h=(h_1+h_2)*h_3=(h_1+h_2)[n]-(h_1+h_2)[n-1]</div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">3</span><div><div class="M" style="font-size:46px;margin:0">\R{h[n]=\delta[n]-\delta[n-3]}</div></div></div></div><p class="ann f" style="font-size:32px;margin-top:30px">causal and stable (<span class="m">\sum|h|=2</span>), with memory</p>
-  </div>
- </div>
- <aside>Extra example, added.</aside>
-</section>
-
 <section class="slide dark" data-p="39–42">
  <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Linear Time-Invariant Systems</p><p class="eb">Properties of LTI Systems</p></div><h2>Summary</h2><p class="st">Properties of LTI systems</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage" style="">

@@ -102,33 +102,6 @@
  <aside>Notes p.130.</aside>
 </section>
 
-<section class="slide tint" data-p="130">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>Shift and scale</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div><p class="gx" style="margin-top:0px">Find the DTFT of <span class="m">x[n]=(1/2)^n u[n-3]</span>.</p></div>
-  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:46px;margin:0;">x[n]=\big(\tfrac12\big)^3\,\big(\tfrac12\big)^{n-3}u[n-3]</div><p class="ann" style="margin-top:8px;font-size:30px">write it as a shifted basic signal</p></div></div>
-<div class="nstep f" style="margin-top:40px"><span class="n">2</span><div><div class="M" style="font-size:46px;margin:0;">\R{X(e^{j\omega})=\frac{\tfrac18\,e^{-j3\omega}}{1-\tfrac12e^{-j\omega}}}</div><p class="ann" style="margin-top:8px;font-size:30px">linearity and time shift with <span class="m">n_0=3</span></p></div></div>
-<div class="nstep f" style="margin-top:40px"><span class="n">3</span><div><div class="M" style="font-size:46px;margin:0;">X(e^{j0})=\tfrac14=\sum_{n=3}^{\infty}\big(\tfrac12\big)^n\ \checkmark</div><p class="ann" style="margin-top:8px;font-size:30px">check at <span class="m">\omega=0</span></p></div></div>
-  </div>
- </div>
- <aside>Extra example.</aside>
-</section>
-
-<section class="slide tint" data-p="130">
- <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>Energy by Parseval</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel"><div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div><p class="gx" style="margin-top:0px">Find <span class="m">E=\sum_n\big(\tfrac{\sin(\pi n/2)}{\pi n}\big)^2</span>.</p></div>
-  <div class="solv"><div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-<div class="nstep" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:42px;margin:0;">x[n]\leftrightarrow X=1\text{ for }|\omega|\le\pi/2</div><p class="ann" style="margin-top:8px;font-size:28px">the two jump points do not change the integral</p></div></div>
-<div class="nstep f" style="margin-top:15px"><span class="n">2</span><div><div class="M" style="font-size:42px;margin:0;">E=\frac1{2\pi}\int_{-\pi/2}^{\pi/2}1\,d\omega</div><p class="ann" style="margin-top:8px;font-size:28px">Parseval</p></div></div>
-<div class="nstep f" style="margin-top:15px"><span class="n">3</span><div><div class="M" style="font-size:42px;margin:0;">\R{E=\tfrac12}</div><p class="ann" style="margin-top:8px;font-size:28px">no infinite sum has to be evaluated</p></div></div>
-<div class="nstep f" style="margin-top:15px"><span class="n">4</span><div><div class="M" style="font-size:42px;margin:0;">\text{the same value: }\ x[0]=\tfrac12</div><p class="ann" style="margin-top:8px;font-size:28px">for an ideal low-pass the energy is <span class="m">W/\pi</span></p></div></div>
-  </div>
- </div>
- <aside>Extra example.</aside>
-</section>
-
 <section class="slide dark" data-p="123–130">
  <div class="hd"><div class="crumb"><p>EE 311 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Discrete-Time Fourier Transform</p><p class="eb">Properties of the DTFT</p></div><h2>Summary</h2><p class="st">Properties that do most of the work</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
