@@ -4617,10 +4617,10 @@ const LABS = (() => {
      y(t) = x(a t − b) built by the definition's "shift, then scale" method.
      ======================================================================= */
   const A = (() => {
-    /* prototype from 4: 0 (t<−2); 1 on [−2,0]; 2 on [0,2]; 2→0 linearly on [2,4] */
+    /* prototype from 4: 0 (t<−2); 1 on [−2,0]; 2 on [0,2]; 2→1 linearly on [2,4], then 0 */
     const protos = {
       p4: { name:'Example', sup:[-2,4], yr:[-0.4,2.6],
-            f:t=> t<-2?0 : t<0?1 : t<2?2 : t<4?2*(4-t)/2 : 0,
+            f:t=> t<-2?0 : t<0?1 : t<2?2 : t<4?(3-t/2) : 0,
             crit:[-2,0,2,4] },
       tri:{ name:'Triangular pulse', sup:[-1,1], yr:[-0.3,1.3],
             f:t=> Math.abs(t)<=1 ? 1-Math.abs(t) : 0, crit:[-1,0,1] },
@@ -15481,7 +15481,7 @@ plt.show()`},
   out:'corners land at t = 1.0000  1.6667  2.3333  3.0000',
   m:`% x(t), the dashed signal on the slide
 x = @(t) 1*(t >= -2 & t < 0) + 2*(t >= 0 & t < 2) ...
-       + (4 - t).*(t >= 2 & t < 4);
+       + (3 - t/2).*(t >= 2 & t < 4);
 
 t = linspace(-3, 10, 2601);
 y = x(3*t - 5);            % shift right by 5, then compress by 3
@@ -15499,7 +15499,7 @@ import matplotlib.pyplot as plt
 # x(t), the dashed signal on the slide
 def x(t):
     return (1*((t >= -2) & (t < 0)) + 2*((t >= 0) & (t < 2))
-            + (4 - t)*((t >= 2) & (t < 4)))
+            + (3 - t/2)*((t >= 2) & (t < 4)))
 
 t = np.linspace(-3, 10, 2601)
 y = x(3*t - 5)             # shift right by 5, then compress by 3
@@ -18685,7 +18685,7 @@ REAL_ENERGY,
       /* x(t) faded, v(t)=x(t-b) dashed, y(t)=x(at-b) solid. The t range starts
          at [-3,10] and widens to the right when 0<a<1 stretches y past it. */
       const b=v?v.b:5, k=v?v.a:3;
-      const x=t=> t<-2?0 : t<0?1 : t<2?2 : t<4?(4-t) : 0;
+      const x=t=> t<-2?0 : t<0?1 : t<2?2 : t<4?(3-t/2) : 0;
       const hi=Math.max(10, Math.ceil((4+b)/k)+1);
       /* projector: more room above for the three grown names, set a line apart
          in pixels, and below for the corner fractions under the tick row */
@@ -18706,7 +18706,7 @@ REAL_ENERGY,
         a.poly([[t,0],[t,2.2]],{color:C.out,width:.8,dash:'3 4'});
         a.note(t,PJ?-0.95:-0.68,l,{anchor:'middle',color:C.out,fs:16,tex:true,dy:PJ?30:0}); });
       return a.svg(); },
-      caption:'Zero for $t<-2$, height 1 on $[-2,0]$, height 2 on $[0,2]$, then a straight fall to 0 at $t=4$. Move $b$ to shift $x(t)$ right; move $a$ to scale the shifted signal about $t=0$: $a>1$ compresses, $0<a<1$ stretches, and the axis widens to follow it. The green numbers are the new corner times $(c+b)/a$.'}
+      caption:'Zero for $t<-2$, height 1 on $[-2,0]$, height 2 on $[0,2]$, then a straight fall to height 1 at $t=4$, where it drops to 0. Move $b$ to shift $x(t)$ right; move $a$ to scale the shifted signal about $t=0$: $a>1$ compresses, $0<a<1$ stretches, and the axis widens to follow it. The green numbers are the new corner times $(c+b)/a$.'}
   ], right:[
     {t:'eq', key:true, tex:'\\text{(1)}\\quad v(t)=x(t-b)\\qquad\\text{(2)}\\quad y(t)=v(at)=x(at-b)',
       label:'Shift, then scale', note:'Shift by $b$ first. Then scale the result by $a$.'},
@@ -18733,7 +18733,7 @@ REAL_ENERGY,
          faded x; frame 2 draws y(t)=x(3t-5) over a faded, dashed v, and x is gone.
          Before frame 2 the answer is the .sk-key group, hidden until asked for. */
       const st=v?Math.round(v.frame):0;
-      const x=t=> t<-2?0 : t<0?1 : t<2?2 : t<4?(4-t) : 0;
+      const x=t=> t<-2?0 : t<0?1 : t<2?2 : t<4?(3-t/2) : 0;
       const a=P.Axes({w:560,h:380,xr:[-3,10],yr:[-0.3,3],xlabel:'t',ylabel:'y(t)',pad:{l:48,r:24,t:18,b:32},xtarget:9,ytarget:3});
       a.raw(`<rect class="sk-area" x="${a.x0}" y="${a.y1}" width="${a.x1-a.x0}" height="${a.y0-a.y1}" fill="none"/>`);
       const dn=P.labelScale()>1?8:0;   /* projector: the grown names clear the frame's top edge */
@@ -18842,7 +18842,7 @@ REAL_TRANSFORM,
   {t:'title', text:'A Discrete-Time Period'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
-      const f=n=>{const u=((n%8)+8)%8; return [1,3,5,3,1,0,-1,0][u];};
+      const f=n=>{const u=((n%8)+8)%8; return [1,3,5,3,1,0,0,-1][u];};
       const a=P.Axes({w:560,h:460,xr:[-16,16],yr:[-1.8,7],xlabel:'n',ylabel:'y[n]',pad:{l:56,r:26,t:22,b:100},xtarget:9,ytarget:4});
       a.stem(disc(f,-16,16),{color:C.mid});
       a.span(0,8,5.4,'N_0=8',{color:C.coral,tex:true});
@@ -31582,7 +31582,7 @@ const SC = [
     {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Three cases', html:'$\\omega_s>2\\omega_M$: oversampling; the copies stand apart.<br>$\\omega_s=2\\omega_M$: the Nyquist rate; they touch at $\\pm\\omega_M$.<br>$\\omega_s<2\\omega_M$: undersampling; they overlap and add.'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'err', head:'Touching is already too late', html:'At $\\omega_s=2\\omega_M$ a filter edge at $\\omega_M$ drops a component there or takes the edge of the next copy. So $\\omega_s>2\\omega_M$, strictly.'}]},
+      {t:'note', kind:'err', head:'Touching needs no impulse at the edge', html:'At $\\omega_s=2\\omega_M$ a filter edge at $\\omega_M$ recovers $x(t)$ only if $X(j\\omega)$ has no impulse at $\\pm\\omega_M$, as for this triangle. A line at the edge is lost or changed. So the theorem asks for $\\omega_s>2\\omega_M$, strictly.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'$\\omega_M=3\\pi$ rad/s and $\\omega_s=8\\pi$ rad/s.<div class="nsep"></div>How wide is the guard band?',
         ask:{key:'m7-three', choices:['$2\\pi$ rad/s','$5\\pi$ rad/s','$-2\\pi$ rad/s'], answer:0,
@@ -31756,9 +31756,9 @@ codeScene({ id:'m7-code-sampler', nav:'The sampler', title:'The Sampler in Code'
     {t:'legend', items:[['in','baseband'],['mid','copies']]}
   ], right:[
     {t:'eq', tex:'\\omega_M<\\omega_c<\\underbrace{2\\omega_M-\\omega_M}_{\\omega_s-\\omega_M}=\\omega_M', label:'Set $\\omega_s=2\\omega_M$',
-      note:'No $\\omega_c$ satisfies $\\omega_M<\\omega_c<\\omega_M$, so there is no filter at the Nyquist rate itself.'},
+      note:'No $\\omega_c$ satisfies $\\omega_M<\\omega_c<\\omega_M$, so the theorem gives no filter at the Nyquist rate itself. The edge $\\omega_c=\\omega_M$ still works when $X(j\\omega)$ has no impulse at $\\pm\\omega_M$, as for the triangle.'},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'err', head:'Not $\\omega_s\\ge2\\omega_M$', html:'With $\\ge$ the theorem would promise a filter that its own cutoff condition rules out. A real filter also needs room to go from pass to stop, so choose a guard band above $2\\omega_M$.'}]},
+      {t:'note', kind:'err', head:'Not $\\omega_s\\ge2\\omega_M$', html:'With $\\ge$ the theorem would also cover a line at $\\omega_M$, and the next slide shows a sine there that is lost. A real filter also needs room to go from pass to stop, so choose a guard band above $2\\omega_M$.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'$\\omega_M=2\\pi$ rad/s, and the filter needs a gap of at least $\\pi$ rad/s.<div class="nsep"></div>What is the smallest usable $\\omega_s$?',
         ask:{key:'m7-theorem-b', choices:['$5\\pi$ rad/s','$4\\pi$ rad/s','$4.5\\pi$ rad/s'], answer:0,
@@ -31862,12 +31862,12 @@ codeScene({ id:'m7-code-sampler', nav:'The sampler', title:'The Sampler in Code'
     {t:'legend', items:[['in','baseband'],['mid','copies'],['err','overlap']]}
   ], right:[
     {t:'note', kind:'def', head:'Given', html:'$x(t)=\\bigl(\\tfrac{\\sin\\pi t}{\\pi t}\\bigr)^{2}$: a triangle spectrum of peak 1 with $\\omega_M=2\\pi$ rad/s. Periods $T_1=0.40$ s, $T_2=0.50$ s, $T_3=2/3$ s.<div class="nsep"></div>Which period lets $x(t)$ be recovered?',
-      ask:{key:'m7-ex-rates', choices:['$T_1$ only','$T_1$ and $T_2$','All three'], answer:0}},
+      ask:{key:'m7-ex-rates', choices:['$T_1$ and $T_2$','$T_1$ only','All three'], answer:0}},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'def', head:'Method', html:'<ol class="steps"><li>Rate: $\\omega_s=2\\pi/T$.</li><li>Guard band: $\\omega_s-2\\omega_M$, which must be positive.</li><li>Copy height: $1/T$ times the peak of $X$.</li></ol>'}]},
+      {t:'note', kind:'def', head:'Method', html:'<ol class="steps"><li>Rate: $\\omega_s=2\\pi/T$.</li><li>Guard band: $\\omega_s-2\\omega_M$. Zero is enough only if $X(j\\omega)$ has no impulse at $\\pm\\omega_M$.</li><li>Copy height: $1/T$ times the peak of $X$.</li></ol>'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', key:true, tex:'\\begin{aligned}T_1&:\\ \\omega_s=\\tfrac{2\\pi}{0.40}=5\\pi,\\ \\ \\text{guard}=5\\pi-4\\pi=+\\pi,\\ \\ \\tfrac{1}{T_1}=2.5\\\\T_2&:\\ \\omega_s=\\tfrac{2\\pi}{0.50}=4\\pi,\\ \\ \\text{guard}=4\\pi-4\\pi=0,\\ \\ \\tfrac{1}{T_2}=2\\\\T_3&:\\ \\omega_s=\\tfrac{2\\pi}{2/3}=3\\pi,\\ \\ \\text{guard}=3\\pi-4\\pi=-\\pi,\\ \\ \\tfrac{1}{T_3}=1.5\\end{aligned}', label:'Solution',
-        note:'Only $T_1$ is safe. $T_2$ sits on the boundary, and at $T_3$ the copies overlap by $\\pi$ rad/s.'}]}
+        note:'$T_1$ leaves a guard band of $\\pi$ rad/s. At $T_2$ the copies touch at $\\pm2\\pi$, where the triangle is zero, so an ideal filter with $\\omega_c=2\\pi$ still recovers $x(t)$, with no room for a real filter. At $T_3$ the copies overlap by $\\pi$ rad/s.'}]}
   ]}
 ]},
 
@@ -31889,7 +31889,7 @@ codeScene({ id:'m7-code-sampler', nav:'The sampler', title:'The Sampler in Code'
         a.point(T,2*PI/T,{color:c,r:6,ring:C.plate});
         a.note(T+0.025,2*PI/T+(T>0.6?-1.1:0.45)*PI,l,{anchor:'start',color:c,fs:15,tex:true,dy:T>0.6&&P.labelScale()>1?10:0}); });
       return a.svg(); },
-      caption:'$\\omega_s=2\\pi/T$ against $T$. A period is safe while its point lies above the coral line, in the green band.'}
+      caption:'$\\omega_s=2\\pi/T$ against $T$. A point above the coral line, in the green band, leaves a guard band. A point on the line works only for a spectrum with no impulse at $\\pm\\omega_M$.'}
   ], right:[
     {t:'note', kind:'def', head:'Check', html:'$\\omega_sT=2\\pi$ in each row: $5\\pi\\times0.4=2\\pi$, $4\\pi\\times0.5=2\\pi$, $3\\pi\\times\\tfrac23=2\\pi$. The curve is this product held at $2\\pi$.'},
     {t:'reveal', at:1, items:[
@@ -38979,13 +38979,13 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
 { id:'D7-01', module:'M7', type:'nyq-sum', src:'Final Q4',
   stem:'Find the Nyquist rate for $$x(t)=\\cos(40\\pi t)+\\cos(90\\pi t).$$',
   parts:['List the frequencies present and give $\\omega_M$.',
-         'Give the Nyquist rate in rad/s and in hertz, and the largest usable sampling period.'],
+         'Give the Nyquist rate in rad/s and in hertz, and the bound on the sampling period.'],
   sol:'<b>Given.</b> A sum of two cosines.<br>'
      +'<b>Find.</b> The Nyquist rate.<br>'
      +'<b>Method.</b> List the spectral lines because the highest line determines the bandwidth. The spectrum has impulses at $\\pm40\\pi$ and $\\pm90\\pi$; use the largest in the sampling theorem condition $\\omega_s>2\\omega_M$.<br>'
      +'<b>Solution — part (a).</b> The frequencies present are $40\\pi$ and $90\\pi$ rad/s, so$$\\omega_M=90\\pi\\;\\text{rad/s}\\qquad(f_M=45\\;\\text{Hz}).$$'
-     +'<b>Solution — part (b).</b>$$\\omega_s=2\\omega_M=180\\pi\\;\\text{rad/s},\\qquad f_s=90\\;\\text{Hz},\\qquad T_{\\max}=\\frac{1}{f_s}\\approx11.11\\;\\text{ms}.$$'
-     +'<b>Check.</b> Converting the rate the other way: $180\\pi$ rad/s divided by $2\\pi$ is $90$ Hz, and $T_{\\max}=\\pi/\\omega_M=\\pi/(90\\pi)=1/90$ s, the same number read as a period. The lower component imposes no separate condition of its own; only the highest frequency present decides the rate.',
+     +'<b>Solution — part (b).</b>$$2\\omega_M=180\\pi\\;\\text{rad/s},\\qquad \\frac{180\\pi}{2\\pi}=90\\;\\text{Hz},\\qquad T<\\frac{1}{90}\\;\\text{s}\\approx11.11\\;\\text{ms}.$$The spectrum has impulses at $\\pm\\omega_M$, so $\\omega_s$ must be strictly above $180\\pi$ rad/s. At $T=1/90$ s the samples of $\\cos(90\\pi t)$ are $(-1)^n$, and recovery is no longer unique.'
+     +'<b>Check.</b> Converting the rate the other way: $180\\pi$ rad/s divided by $2\\pi$ is $90$ Hz, and $\\pi/\\omega_M=\\pi/(90\\pi)=1/90$ s, the same bound read as a period. The lower component imposes no separate condition of its own; only the highest frequency present decides the rate.',
   err:'Adding the two frequencies and reporting $\\omega_M=130\\pi$. Frequencies present in a sum are not combined; the largest one is taken.',
   teach:'Require the frequency list before naming $\\omega_M$. This makes the bandwidth follow from identified spectral content rather than from a guess.' },
 

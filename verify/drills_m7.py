@@ -101,6 +101,8 @@ chk("D7-01 wM = 90 pi rad/s", wM01 == 90 * sp.pi)
 chk("D7-01 Nyquist rate = 180 pi rad/s = 90 Hz",
     close(2 * float(wM01), 180 * PI) and close(2 * float(wM01) / (2 * PI), 90))
 chk("D7-01 T_max = pi/wM = 1/90 s", close(PI / float(wM01), 1 / 90))
+_n01 = np.arange(-20, 21)
+chk("D7-01 at T = 1/90 s the samples of cos(90 pi t) are (-1)^n", np.allclose(np.cos(90*PI*_n01/90), (-1.0)**_n01))
 
 
 # ===========================================================================

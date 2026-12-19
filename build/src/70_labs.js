@@ -30,10 +30,10 @@ const LABS = (() => {
      y(t) = x(a t − b) built by the definition's "shift, then scale" method.
      ======================================================================= */
   const A = (() => {
-    /* prototype from 4: 0 (t<−2); 1 on [−2,0]; 2 on [0,2]; 2→0 linearly on [2,4] */
+    /* prototype from 4: 0 (t<−2); 1 on [−2,0]; 2 on [0,2]; 2→1 linearly on [2,4], then 0 */
     const protos = {
       p4: { name:'Example', sup:[-2,4], yr:[-0.4,2.6],
-            f:t=> t<-2?0 : t<0?1 : t<2?2 : t<4?2*(4-t)/2 : 0,
+            f:t=> t<-2?0 : t<0?1 : t<2?2 : t<4?(3-t/2) : 0,
             crit:[-2,0,2,4] },
       tri:{ name:'Triangular pulse', sup:[-1,1], yr:[-0.3,1.3],
             f:t=> Math.abs(t)<=1 ? 1-Math.abs(t) : 0, crit:[-1,0,1] },

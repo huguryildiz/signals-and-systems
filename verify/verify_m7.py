@@ -614,6 +614,11 @@ chk("M7 7.2 boundary-b: the tone sin(4000 pi t) is 2 kHz", abs(4000*PI/(2*PI) - 
 # m7-ex-rates, m7-ex-rates-b
 chk("M7 7.2 ex-rates: only T1 = 0.40 s leaves a positive guard band",
     [2*PI/T - 4*PI > 1e-12 for T in (0.4, 0.5, 2/3)] == [True, False, False])
+# at T2 = 0.5 s (w_s = 4 pi) the copies k = +-1 are zero on |w| < 2 pi, so w_c = 2 pi passes the triangle alone
+_w2 = np.linspace(-2*PI, 2*PI, 4001)
+_tri2 = lambda w: np.clip(1 - np.abs(w)/(2*PI), 0, None)
+chk("M7 7.2 ex-rates: at T2 = 0.50 s the triangle is zero at +-2 pi and w_c = 2 pi recovers it",
+    _tri2(2*PI) == 0 and np.allclose(_tri2(_w2 - 4*PI) + _tri2(_w2 + 4*PI), 0))
 chk("M7 7.2 ex-rates: at T3 = 2/3 s the copies overlap by pi rad/s",
     abs(_s2ov(3*PI)[2] - PI) < 1e-12)
 chk("M7 7.2 ex-rates-b: w_s T = 2 pi for 5 pi x 0.4, 4 pi x 0.5, 3 pi x 2/3",

@@ -111,17 +111,17 @@ run('f7-t3',s=>sampled(s,2/3,'2/3'));
 /* spectra of the worked signals: axis in units of 1000π rad/s */
 const kp=v=>v===0?'0':(v<0?'−':'')+Math.abs(v)+'kπ';
 function kspec(s,o){const a=panel(s,{x:84,y:o.y||40,w:850,h:o.h||250,xr:o.xr,yr:o.yr,xt:o.xt.map(v=>[v,kp(v)]),yt:o.yt||[],title:o.title||'X(jω)',xl:'ω',ts:21});return a}
-run('f7-qa',s=>{const a=kspec(s,{xr:[-9,9],yr:[-2.6,7.2],h:300,xt:[-7,-3,0,3,7]});
-  imp(a,0,6,NAVY,4);T(a.g,a.X(0),a.Y(6)-10,'6π δ',{s:24});[-3,3].forEach(w=>{imp(a,w,1,BLUE,4);T(a.g,a.X(w),a.Y(1)-10,'π',{s:26,c:BLUE})});
-  imp(a,7,1,RED,4);T(a.g,a.X(7),a.Y(1)-10,'π/j',{s:26,c:RED});imp(a,-7,-1,RED,4);T(a.g,a.X(-7),a.Y(-1)+30,'−π/j',{s:26,c:RED})});
-run('f7-qb',s=>{const a=kspec(s,{xr:[-8,8],yr:[0,1.4],xt:[-5,0,5],yt:[[1,'1']]});path(a,[[-8,0],[-5,0],[-5,1],[5,1],[5,0],[8,0]],NAVY,4)});
-run('f7-qc',s=>{const a=kspec(s,{xr:[-8,8],yr:[0,3600],xt:[-6,0,6],yt:[[3000,'3000']]});path(a,[[-8,0],[-6,0],[0,3000],[6,0],[8,0]],NAVY,4)});
-run('f7-qd',s=>{const a=kspec(s,{xr:[-25,25],yr:[0,0.75],xt:[-21,-11,0,11,21],yt:[[0.5,'1/2']]});[-16,16].forEach(c=>path(a,[[c-5,0],[c-5,0.5],[c+5,0.5],[c+5,0]],NAVY,4));path(a,[[-25,0],[25,0]],NAVY,2);
+run('f7-qa',s=>{const a=kspec(s,{xr:[-6,6],yr:[-2.6,3.4],h:300,xt:[-4,-2,0,2,4]});
+  imp(a,0,2,NAVY,4);T(a.g,a.X(0),a.Y(2)-10,'2π δ',{s:24});[-2,2].forEach(w=>{imp(a,w,1,BLUE,4);T(a.g,a.X(w),a.Y(1)-10,'π',{s:26,c:BLUE})});
+  imp(a,4,1,RED,4);T(a.g,a.X(4),a.Y(1)-10,'π/j',{s:26,c:RED});imp(a,-4,-1,RED,4);T(a.g,a.X(-4),a.Y(-1)+30,'−π/j',{s:26,c:RED})});
+run('f7-qb',s=>{const a=kspec(s,{xr:[-7,7],yr:[0,1.4],xt:[-4,0,4],yt:[[1,'1']]});path(a,[[-7,0],[-4,0],[-4,1],[4,1],[4,0],[7,0]],NAVY,4)});
+run('f7-qc',s=>{const a=kspec(s,{xr:[-10,10],yr:[0,4800],xt:[-8,0,8],yt:[[4000,'4000']]});path(a,[[-10,0],[-8,0],[0,4000],[8,0],[10,0]],NAVY,4)});
+run('f7-qd',s=>{const a=kspec(s,{xr:[-24,24],yr:[0,0.75],xt:[-20,-12,0,12,20],yt:[[0.5,'1/2']]});[-16,16].forEach(c=>path(a,[[c-4,0],[c-4,0.5],[c+4,0.5],[c+4,0]],NAVY,4));path(a,[[-24,0],[24,0]],NAVY,2);
   [-16,16].forEach(c=>T(a.g,a.X(c),a.Y(0.55),'around '+kp(c),{s:21,c:BLUE}))});
-run('f7-qe',s=>{const a=kspec(s,{xr:[-14,14],yr:[0,3900],xt:[-11,-5,0,5,11],yt:[[3000,'3000']]});path(a,[[-14,0],[-11,0],[-5,3000],[5,3000],[11,0],[14,0]],NAVY,4)});
-run('f7-gbx',s=>{const a=panel(s,{x:60,y:40,w:1500,h:150,xr:[-7,18],yr:[0,1.5],xt:[[-5,'−5kπ'],[0,'0'],[5,'5kπ'],[6,'6kπ'],[11,'11kπ'],[16,'16kπ']],title:'x_2: two neighbouring copies when ω_s = 11000π',xl:'ω',ts:21});
-  [0,11].forEach(c=>path(a,[[c-5,0],[c-5,1],[c+5,1],[c+5,0]],c?NAVY:BLUE,4));path(a,[[-7,0],[18,0]],NAVY,2);
-  mk('rect',{x:a.X(5),y:a.Y(1),width:a.X(6)-a.X(5),height:a.Y(0)-a.Y(1),style:`fill:${GOLD};opacity:.45`},a.g);T(a.g,a.X(5.5),a.Y(1.14),'1000π',{s:22,c:GREEN,b:1})});
+run('f7-qe',s=>{const a=kspec(s,{xr:[-15,15],yr:[0,5200],xt:[-12,-4,0,4,12],yt:[[4000,'4000']]});path(a,[[-15,0],[-12,0],[-4,4000],[4,4000],[12,0],[15,0]],NAVY,4)});
+run('f7-gbx',s=>{const a=panel(s,{x:60,y:40,w:1500,h:150,xr:[-6,15],yr:[0,1.5],xt:[[-4,'−4kπ'],[0,'0'],[4,'4kπ'],[5,'5kπ'],[9,'9kπ'],[13,'13kπ']],title:'x_2: two neighbouring copies when ω_s = 9000π',xl:'ω',ts:21});
+  [0,9].forEach(c=>path(a,[[c-4,0],[c-4,1],[c+4,1],[c+4,0]],c?NAVY:BLUE,4));path(a,[[-6,0],[15,0]],NAVY,2);
+  mk('rect',{x:a.X(4),y:a.Y(1),width:a.X(5)-a.X(4),height:a.Y(0)-a.Y(1),style:`fill:${GOLD};opacity:.45`},a.g);T(a.g,a.X(4.5),a.Y(1.14),'1000π',{s:22,c:GREEN,b:1})});
 run('f7-gb',s=>{const a=panel(s,{x:60,y:50,w:820,h:250,xr:[-2,13],yr:[0,1.4],xt:[[0,'0'],[4,'ω_M'],[5.4,'ω_s − ω_M'],[9.4,'ω_s']],title:'first two copies of the spectrum',xl:'ω'});
   [0,9.4].forEach(c=>path(a,[[c-4,0],[c-4,1],[c+4,1],[c+4,0]],c?NAVY:BLUE,4));
   mk('rect',{x:a.X(4),y:a.Y(1),width:a.X(5.4)-a.X(4),height:a.Y(0)-a.Y(1),style:`fill:${GOLD};opacity:.4`},a.g);T(a.g,a.X(4.7),a.Y(1.12),'ω_g',{s:28,c:GREEN,b:1})});

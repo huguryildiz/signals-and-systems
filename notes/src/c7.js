@@ -152,7 +152,7 @@ window.C7 = [
  '$\\omega_s=2\\omega_M$, <b>the Nyquist rate</b>: the gap is zero and the copies touch at $\\pm\\omega_M$.',
  '$\\omega_s<2\\omega_M$, <b>undersampling</b>: the gap is negative, and neighbouring copies overlap and add.'
 ]},
-{t:'box', kind:'err', hd:'Touching is already too late', html:'At $\\omega_s=2\\omega_M$ a filter edge placed at $\\omega_M$ either drops a component that sits exactly there or takes in the edge of the next copy. So the rate must satisfy $\\omega_s>2\\omega_M$, strictly. Example 7.1 shows a signal that loses a whole component at the boundary.'},
+{t:'box', kind:'err', hd:'Touching needs no impulse at the edge', html:'At $\\omega_s=2\\omega_M$ a filter edge placed at $\\omega_M$ recovers $x(t)$ only if $X(j\\omega)$ has no impulse at $\\pm\\omega_M$, as for the triangle here. A line that sits exactly at the edge is lost or changed. So the theorem asks for $\\omega_s>2\\omega_M$, strictly. Example 7.1 shows a signal that loses a whole component at the boundary.'},
 {t:'figrow', n:3, items:[
  {svg:()=>{ const ws=5*PI, pk=2.5;
    const a=ax3({xr:[-8*PI,8*PI],yr:[-0.2,3.5],xpi:4*PI,xlabel:'\\omega',ylabel:'X_p(j\\omega)'});
@@ -216,7 +216,7 @@ window.C7 = [
 {t:'h3', text:'Why the inequality is strict'},
 {t:'p', text:'Put $\\omega_s=2\\omega_M$ into the cutoff condition:'},
 {t:'eq', tex:'\\omega_M<\\omega_c<\\underbrace{2\\omega_M-\\omega_M}_{\\omega_s-\\omega_M}=\\omega_M.'},
-{t:'p', text:'No number $\\omega_c$ satisfies $\\omega_M<\\omega_c<\\omega_M$, so there is no admissible filter at the Nyquist rate itself. A statement with $\\omega_s\\ge2\\omega_M$ would promise a filter that its own cutoff condition rules out.'},
+{t:'p', text:'No number $\\omega_c$ satisfies $\\omega_M<\\omega_c<\\omega_M$, so the theorem gives no admissible filter at the Nyquist rate itself. The edge $\\omega_c=\\omega_M$ still works when $X(j\\omega)$ has no impulse at $\\pm\\omega_M$. A statement with $\\omega_s\\ge2\\omega_M$ would also cover a line at $\\omega_M$, and Example 7.1 shows such a line being lost.'},
 {t:'box', kind:'warn', hd:'A real filter needs a gap', html:'A real filter cannot jump from pass to stop; it needs room between the band edge and the first copy. So the rate is chosen with a guard band above $2\\omega_M$. If the filter needs a gap of at least $\\pi$ rad/s and $\\omega_M=2\\pi$ rad/s, then $\\omega_s-2\\omega_M\\ge\\pi$ gives $\\omega_s\\ge4\\pi+\\pi=5\\pi$ rad/s.'},
 
 {t:'ex', hd:'Example 7.1 — the Nyquist-rate boundary', rows:[
@@ -250,8 +250,8 @@ window.C7 = [
  ['Given','The running signal $x(t)=\\bigl(\\sin(\\pi t)/(\\pi t)\\bigr)^{2}$, whose transform is a triangle of peak 1 with $\\omega_M=2\\pi$ rad/s. The periods are $T_1=0.40$ s, $T_2=0.50$ s and $T_3=2/3$ s.'],
  ['Find','For each period: the rate, the guard band and the height of each copy. Which period lets $x(t)$ be recovered?'],
  ['Method','Use the three definitions of Section 7.1, because the question asks for the rate, the separation and the scale of the copies: $\\omega_s=2\\pi/T$, guard band $\\omega_s-2\\omega_M$ with $2\\omega_M=4\\pi$, and copy height $1/T$ times the peak of 1.'],
- ['Step 1','Find the rate, the guard band and $1/T$ for each period. With $\\omega_s$ and the guard band in rad/s, $$\\begin{aligned}T_1=0.40\\ \\text{s}:&\\quad\\omega_s=\\frac{2\\pi}{0.40}=5\\pi,&&\\text{guard}=5\\pi-4\\pi=+\\pi,&&\\frac{1}{T_1}=\\frac{1}{0.40}=2.5\\\\T_2=0.50\\ \\text{s}:&\\quad\\omega_s=\\frac{2\\pi}{0.50}=4\\pi,&&\\text{guard}=4\\pi-4\\pi=0,&&\\frac{1}{T_2}=\\frac{1}{0.50}=2\\\\T_3=2/3\\ \\text{s}:&\\quad\\omega_s=\\frac{2\\pi}{2/3}=3\\pi,&&\\text{guard}=3\\pi-4\\pi=-\\pi,&&\\frac{1}{T_3}=\\frac{3}{2}=1.5\\end{aligned}$$ Dividing by $2/3$ is multiplying by $3/2$, which gives the last row. Only $T_1$ is safe. $T_2$ sits on the boundary, and at $T_3$ the copies overlap by $\\pi$ rad/s on each side.'],
- ['Solution','The rates are $5\\pi$, $4\\pi$ and $3\\pi$ rad/s, the guard bands $+\\pi$, $0$ and $-\\pi$ rad/s, and the copy heights $2.5$, $2$ and $1.5$. Only $T_1=0.40$ s leaves a positive guard band. At $T_2$ the copies touch at $\\pm2\\pi$, where the triangle is zero, so there is no margin. At $T_3$ the copies overlap and $x(t)$ cannot be recovered.'],
+ ['Step 1','Find the rate, the guard band and $1/T$ for each period. With $\\omega_s$ and the guard band in rad/s, $$\\begin{aligned}T_1=0.40\\ \\text{s}:&\\quad\\omega_s=\\frac{2\\pi}{0.40}=5\\pi,&&\\text{guard}=5\\pi-4\\pi=+\\pi,&&\\frac{1}{T_1}=\\frac{1}{0.40}=2.5\\\\T_2=0.50\\ \\text{s}:&\\quad\\omega_s=\\frac{2\\pi}{0.50}=4\\pi,&&\\text{guard}=4\\pi-4\\pi=0,&&\\frac{1}{T_2}=\\frac{1}{0.50}=2\\\\T_3=2/3\\ \\text{s}:&\\quad\\omega_s=\\frac{2\\pi}{2/3}=3\\pi,&&\\text{guard}=3\\pi-4\\pi=-\\pi,&&\\frac{1}{T_3}=\\frac{3}{2}=1.5\\end{aligned}$$ Dividing by $2/3$ is multiplying by $3/2$, which gives the last row. Only $T_1$ leaves a guard band. $T_2$ sits on the boundary, where the triangle is zero, and at $T_3$ the copies overlap by $\\pi$ rad/s on each side.'],
+ ['Solution','The rates are $5\\pi$, $4\\pi$ and $3\\pi$ rad/s, the guard bands $+\\pi$, $0$ and $-\\pi$ rad/s, and the copy heights $2.5$, $2$ and $1.5$. Only $T_1=0.40$ s leaves a positive guard band. At $T_2$ the copies touch at $\\pm2\\pi$, where the triangle is zero, so an ideal filter with $\\omega_c=2\\pi$ still recovers $x(t)$, with no margin for a real filter. At $T_3$ the copies overlap and $x(t)$ cannot be recovered.'],
  ['Check','$\\omega_sT=2\\pi$ in each row: $5\\pi\\times0.4=2\\pi$, $4\\pi\\times0.5=2\\pi$, $3\\pi\\times\\frac23=2\\pi$. Also, from $T_1$ to $T_3$ the spacing falls from $5\\pi$ to $3\\pi$ and the height from $2.5$ to $1.5$: height and spacing move together, since both are proportional to $1/T$. A sketch with the same height at every rate hides half of what sampling does.']
 ]},
 {t:'fig', svg:()=>{ const a=ax({xr:[0,0.9],yr:[0,10.5*PI],xlabel:'T\\;[\\text{s}]',ylabel:'\\omega_s\\;[\\text{rad/s}]',
@@ -265,7 +265,7 @@ window.C7 = [
     if(T>0.6) a.note(T-0.02,2*PI/T-2.3*PI,l,{anchor:'end',color:c,fs:13,tex:true});
     else a.note(T+0.02,2*PI/T+0.5*PI,l,{anchor:'start',color:c,fs:13,tex:true}); });
   return a.svg(); },
- cap:'The rate $\\omega_s=2\\pi/T$ against the period $T$. A period is safe while its point lies above the coral line $2\\omega_M=4\\pi$ rad/s, in the green band.', short:'Sampling rate against sampling period for Example 7.2.'},
+ cap:'The rate $\\omega_s=2\\pi/T$ against the period $T$. A point above the coral line $2\\omega_M=4\\pi$ rad/s, in the green band, leaves a guard band. A point on the line works only for a spectrum with no impulse at $\\pm\\omega_M$.', short:'Sampling rate against sampling period for Example 7.2.'},
 
 {t:'ex', hd:'Example 7.3 — a line spectrum and its Nyquist rate', rows:[
  ['Given','$x(t)=1+\\cos(2000\\pi t)+\\sin(4000\\pi t)$.'],
@@ -1105,7 +1105,7 @@ window.C7 = [
  'For band-limited inputs, sample, process and rebuild acts as $H_{\\text{eff}}(j\\omega)=H_d(e^{j\\omega T})$ on $|\\omega|<\\omega_s/2$. Quantization adds a loss that only more bits reduce, about 6 dB per bit.',
  'Decimation stretches the spectrum by $N$ and needs a low-pass first; interpolation compresses it by $N$ and needs a low-pass after.'
 ]},
-{t:'box', kind:'err', hd:'The four traps, in one place', html:'Saying the copies disappear below the Nyquist rate: they never do, they overlap. Treating $\\omega_s=2\\omega_M$ as safe: the admissible cutoff interval is empty there. Reading $2\\pi/T$ in hertz: that is rad/s, and the error is a factor of $2\\pi$. Calling a hold output the reconstructed signal: a hold is an approximation with a measurable error.'},
+{t:'box', kind:'err', hd:'The four traps, in one place', html:'Saying the copies disappear below the Nyquist rate: they never do, they overlap. Treating $\\omega_s=2\\omega_M$ as always safe: the cutoff interval of the theorem is empty there, and a line at $\\pm\\omega_M$ is lost. Reading $2\\pi/T$ in hertz: that is rad/s, and the error is a factor of $2\\pi$. Calling a hold output the reconstructed signal: a hold is an approximation with a measurable error.'},
 {t:'p', text:'When a signal is band-limited and the sampling rate satisfies the strict condition, its samples determine it uniquely. This is the bridge from continuous to discrete time: the continuous-time operations of the earlier chapters can be carried out on the samples, and the result converted back.'},
 
 {t:'h3', text:'Exercises'},

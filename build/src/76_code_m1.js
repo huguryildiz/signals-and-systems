@@ -585,7 +585,7 @@ plt.show()`},
   out:'corners land at t = 1.0000  1.6667  2.3333  3.0000',
   m:`% x(t), the dashed signal on the slide
 x = @(t) 1*(t >= -2 & t < 0) + 2*(t >= 0 & t < 2) ...
-       + (4 - t).*(t >= 2 & t < 4);
+       + (3 - t/2).*(t >= 2 & t < 4);
 
 t = linspace(-3, 10, 2601);
 y = x(3*t - 5);            % shift right by 5, then compress by 3
@@ -603,7 +603,7 @@ import matplotlib.pyplot as plt
 # x(t), the dashed signal on the slide
 def x(t):
     return (1*((t >= -2) & (t < 0)) + 2*((t >= 0) & (t < 2))
-            + (4 - t)*((t >= 2) & (t < 4)))
+            + (3 - t/2)*((t >= 2) & (t < 4)))
 
 t = np.linspace(-3, 10, 2601)
 y = x(3*t - 5)             # shift right by 5, then compress by 3

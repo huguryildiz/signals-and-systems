@@ -807,7 +807,7 @@ const SC = [
     {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Three cases', html:'$\\omega_s>2\\omega_M$: oversampling; the copies stand apart.<br>$\\omega_s=2\\omega_M$: the Nyquist rate; they touch at $\\pm\\omega_M$.<br>$\\omega_s<2\\omega_M$: undersampling; they overlap and add.'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'err', head:'Touching is already too late', html:'At $\\omega_s=2\\omega_M$ a filter edge at $\\omega_M$ drops a component there or takes the edge of the next copy. So $\\omega_s>2\\omega_M$, strictly.'}]},
+      {t:'note', kind:'err', head:'Touching needs no impulse at the edge', html:'At $\\omega_s=2\\omega_M$ a filter edge at $\\omega_M$ recovers $x(t)$ only if $X(j\\omega)$ has no impulse at $\\pm\\omega_M$, as for this triangle. A line at the edge is lost or changed. So the theorem asks for $\\omega_s>2\\omega_M$, strictly.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'$\\omega_M=3\\pi$ rad/s and $\\omega_s=8\\pi$ rad/s.<div class="nsep"></div>How wide is the guard band?',
         ask:{key:'m7-three', choices:['$2\\pi$ rad/s','$5\\pi$ rad/s','$-2\\pi$ rad/s'], answer:0,
@@ -981,9 +981,9 @@ codeScene({ id:'m7-code-sampler', nav:'The sampler', title:'The Sampler in Code'
     {t:'legend', items:[['in','baseband'],['mid','copies']]}
   ], right:[
     {t:'eq', tex:'\\omega_M<\\omega_c<\\underbrace{2\\omega_M-\\omega_M}_{\\omega_s-\\omega_M}=\\omega_M', label:'Set $\\omega_s=2\\omega_M$',
-      note:'No $\\omega_c$ satisfies $\\omega_M<\\omega_c<\\omega_M$, so there is no filter at the Nyquist rate itself.'},
+      note:'No $\\omega_c$ satisfies $\\omega_M<\\omega_c<\\omega_M$, so the theorem gives no filter at the Nyquist rate itself. The edge $\\omega_c=\\omega_M$ still works when $X(j\\omega)$ has no impulse at $\\pm\\omega_M$, as for the triangle.'},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'err', head:'Not $\\omega_s\\ge2\\omega_M$', html:'With $\\ge$ the theorem would promise a filter that its own cutoff condition rules out. A real filter also needs room to go from pass to stop, so choose a guard band above $2\\omega_M$.'}]},
+      {t:'note', kind:'err', head:'Not $\\omega_s\\ge2\\omega_M$', html:'With $\\ge$ the theorem would also cover a line at $\\omega_M$, and the next slide shows a sine there that is lost. A real filter also needs room to go from pass to stop, so choose a guard band above $2\\omega_M$.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'$\\omega_M=2\\pi$ rad/s, and the filter needs a gap of at least $\\pi$ rad/s.<div class="nsep"></div>What is the smallest usable $\\omega_s$?',
         ask:{key:'m7-theorem-b', choices:['$5\\pi$ rad/s','$4\\pi$ rad/s','$4.5\\pi$ rad/s'], answer:0,
@@ -1087,12 +1087,12 @@ codeScene({ id:'m7-code-sampler', nav:'The sampler', title:'The Sampler in Code'
     {t:'legend', items:[['in','baseband'],['mid','copies'],['err','overlap']]}
   ], right:[
     {t:'note', kind:'def', head:'Given', html:'$x(t)=\\bigl(\\tfrac{\\sin\\pi t}{\\pi t}\\bigr)^{2}$: a triangle spectrum of peak 1 with $\\omega_M=2\\pi$ rad/s. Periods $T_1=0.40$ s, $T_2=0.50$ s, $T_3=2/3$ s.<div class="nsep"></div>Which period lets $x(t)$ be recovered?',
-      ask:{key:'m7-ex-rates', choices:['$T_1$ only','$T_1$ and $T_2$','All three'], answer:0}},
+      ask:{key:'m7-ex-rates', choices:['$T_1$ and $T_2$','$T_1$ only','All three'], answer:0}},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'def', head:'Method', html:'<ol class="steps"><li>Rate: $\\omega_s=2\\pi/T$.</li><li>Guard band: $\\omega_s-2\\omega_M$, which must be positive.</li><li>Copy height: $1/T$ times the peak of $X$.</li></ol>'}]},
+      {t:'note', kind:'def', head:'Method', html:'<ol class="steps"><li>Rate: $\\omega_s=2\\pi/T$.</li><li>Guard band: $\\omega_s-2\\omega_M$. Zero is enough only if $X(j\\omega)$ has no impulse at $\\pm\\omega_M$.</li><li>Copy height: $1/T$ times the peak of $X$.</li></ol>'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', key:true, tex:'\\begin{aligned}T_1&:\\ \\omega_s=\\tfrac{2\\pi}{0.40}=5\\pi,\\ \\ \\text{guard}=5\\pi-4\\pi=+\\pi,\\ \\ \\tfrac{1}{T_1}=2.5\\\\T_2&:\\ \\omega_s=\\tfrac{2\\pi}{0.50}=4\\pi,\\ \\ \\text{guard}=4\\pi-4\\pi=0,\\ \\ \\tfrac{1}{T_2}=2\\\\T_3&:\\ \\omega_s=\\tfrac{2\\pi}{2/3}=3\\pi,\\ \\ \\text{guard}=3\\pi-4\\pi=-\\pi,\\ \\ \\tfrac{1}{T_3}=1.5\\end{aligned}', label:'Solution',
-        note:'Only $T_1$ is safe. $T_2$ sits on the boundary, and at $T_3$ the copies overlap by $\\pi$ rad/s.'}]}
+        note:'$T_1$ leaves a guard band of $\\pi$ rad/s. At $T_2$ the copies touch at $\\pm2\\pi$, where the triangle is zero, so an ideal filter with $\\omega_c=2\\pi$ still recovers $x(t)$, with no room for a real filter. At $T_3$ the copies overlap by $\\pi$ rad/s.'}]}
   ]}
 ]},
 
@@ -1114,7 +1114,7 @@ codeScene({ id:'m7-code-sampler', nav:'The sampler', title:'The Sampler in Code'
         a.point(T,2*PI/T,{color:c,r:6,ring:C.plate});
         a.note(T+0.025,2*PI/T+(T>0.6?-1.1:0.45)*PI,l,{anchor:'start',color:c,fs:15,tex:true,dy:T>0.6&&P.labelScale()>1?10:0}); });
       return a.svg(); },
-      caption:'$\\omega_s=2\\pi/T$ against $T$. A period is safe while its point lies above the coral line, in the green band.'}
+      caption:'$\\omega_s=2\\pi/T$ against $T$. A point above the coral line, in the green band, leaves a guard band. A point on the line works only for a spectrum with no impulse at $\\pm\\omega_M$.'}
   ], right:[
     {t:'note', kind:'def', head:'Check', html:'$\\omega_sT=2\\pi$ in each row: $5\\pi\\times0.4=2\\pi$, $4\\pi\\times0.5=2\\pi$, $3\\pi\\times\\tfrac23=2\\pi$. The curve is this product held at $2\\pi$.'},
     {t:'reveal', at:1, items:[

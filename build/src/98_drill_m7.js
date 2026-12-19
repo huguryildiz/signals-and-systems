@@ -26,13 +26,13 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
 { id:'D7-01', module:'M7', type:'nyq-sum', src:'Final Q4',
   stem:'Find the Nyquist rate for $$x(t)=\\cos(40\\pi t)+\\cos(90\\pi t).$$',
   parts:['List the frequencies present and give $\\omega_M$.',
-         'Give the Nyquist rate in rad/s and in hertz, and the largest usable sampling period.'],
+         'Give the Nyquist rate in rad/s and in hertz, and the bound on the sampling period.'],
   sol:'<b>Given.</b> A sum of two cosines.<br>'
      +'<b>Find.</b> The Nyquist rate.<br>'
      +'<b>Method.</b> List the spectral lines because the highest line determines the bandwidth. The spectrum has impulses at $\\pm40\\pi$ and $\\pm90\\pi$; use the largest in the sampling theorem condition $\\omega_s>2\\omega_M$.<br>'
      +'<b>Solution — part (a).</b> The frequencies present are $40\\pi$ and $90\\pi$ rad/s, so$$\\omega_M=90\\pi\\;\\text{rad/s}\\qquad(f_M=45\\;\\text{Hz}).$$'
-     +'<b>Solution — part (b).</b>$$\\omega_s=2\\omega_M=180\\pi\\;\\text{rad/s},\\qquad f_s=90\\;\\text{Hz},\\qquad T_{\\max}=\\frac{1}{f_s}\\approx11.11\\;\\text{ms}.$$'
-     +'<b>Check.</b> Converting the rate the other way: $180\\pi$ rad/s divided by $2\\pi$ is $90$ Hz, and $T_{\\max}=\\pi/\\omega_M=\\pi/(90\\pi)=1/90$ s, the same number read as a period. The lower component imposes no separate condition of its own; only the highest frequency present decides the rate.',
+     +'<b>Solution — part (b).</b>$$2\\omega_M=180\\pi\\;\\text{rad/s},\\qquad \\frac{180\\pi}{2\\pi}=90\\;\\text{Hz},\\qquad T<\\frac{1}{90}\\;\\text{s}\\approx11.11\\;\\text{ms}.$$The spectrum has impulses at $\\pm\\omega_M$, so $\\omega_s$ must be strictly above $180\\pi$ rad/s. At $T=1/90$ s the samples of $\\cos(90\\pi t)$ are $(-1)^n$, and recovery is no longer unique.'
+     +'<b>Check.</b> Converting the rate the other way: $180\\pi$ rad/s divided by $2\\pi$ is $90$ Hz, and $\\pi/\\omega_M=\\pi/(90\\pi)=1/90$ s, the same bound read as a period. The lower component imposes no separate condition of its own; only the highest frequency present decides the rate.',
   err:'Adding the two frequencies and reporting $\\omega_M=130\\pi$. Frequencies present in a sum are not combined; the largest one is taken.',
   teach:'Require the frequency list before naming $\\omega_M$. This makes the bandwidth follow from identified spectral content rather than from a guess.' },
 

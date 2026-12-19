@@ -1082,7 +1082,7 @@ REAL_ENERGY,
       /* x(t) faded, v(t)=x(t-b) dashed, y(t)=x(at-b) solid. The t range starts
          at [-3,10] and widens to the right when 0<a<1 stretches y past it. */
       const b=v?v.b:5, k=v?v.a:3;
-      const x=t=> t<-2?0 : t<0?1 : t<2?2 : t<4?(4-t) : 0;
+      const x=t=> t<-2?0 : t<0?1 : t<2?2 : t<4?(3-t/2) : 0;
       const hi=Math.max(10, Math.ceil((4+b)/k)+1);
       /* projector: more room above for the three grown names, set a line apart
          in pixels, and below for the corner fractions under the tick row */
@@ -1103,7 +1103,7 @@ REAL_ENERGY,
         a.poly([[t,0],[t,2.2]],{color:C.out,width:.8,dash:'3 4'});
         a.note(t,PJ?-0.95:-0.68,l,{anchor:'middle',color:C.out,fs:16,tex:true,dy:PJ?30:0}); });
       return a.svg(); },
-      caption:'Zero for $t<-2$, height 1 on $[-2,0]$, height 2 on $[0,2]$, then a straight fall to 0 at $t=4$. Move $b$ to shift $x(t)$ right; move $a$ to scale the shifted signal about $t=0$: $a>1$ compresses, $0<a<1$ stretches, and the axis widens to follow it. The green numbers are the new corner times $(c+b)/a$.'}
+      caption:'Zero for $t<-2$, height 1 on $[-2,0]$, height 2 on $[0,2]$, then a straight fall to height 1 at $t=4$, where it drops to 0. Move $b$ to shift $x(t)$ right; move $a$ to scale the shifted signal about $t=0$: $a>1$ compresses, $0<a<1$ stretches, and the axis widens to follow it. The green numbers are the new corner times $(c+b)/a$.'}
   ], right:[
     {t:'eq', key:true, tex:'\\text{(1)}\\quad v(t)=x(t-b)\\qquad\\text{(2)}\\quad y(t)=v(at)=x(at-b)',
       label:'Shift, then scale', note:'Shift by $b$ first. Then scale the result by $a$.'},
@@ -1130,7 +1130,7 @@ REAL_ENERGY,
          faded x; frame 2 draws y(t)=x(3t-5) over a faded, dashed v, and x is gone.
          Before frame 2 the answer is the .sk-key group, hidden until asked for. */
       const st=v?Math.round(v.frame):0;
-      const x=t=> t<-2?0 : t<0?1 : t<2?2 : t<4?(4-t) : 0;
+      const x=t=> t<-2?0 : t<0?1 : t<2?2 : t<4?(3-t/2) : 0;
       const a=P.Axes({w:560,h:380,xr:[-3,10],yr:[-0.3,3],xlabel:'t',ylabel:'y(t)',pad:{l:48,r:24,t:18,b:32},xtarget:9,ytarget:3});
       a.raw(`<rect class="sk-area" x="${a.x0}" y="${a.y1}" width="${a.x1-a.x0}" height="${a.y0-a.y1}" fill="none"/>`);
       const dn=P.labelScale()>1?8:0;   /* projector: the grown names clear the frame's top edge */
@@ -1239,7 +1239,7 @@ REAL_TRANSFORM,
   {t:'title', text:'A Discrete-Time Period'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>{
-      const f=n=>{const u=((n%8)+8)%8; return [1,3,5,3,1,0,-1,0][u];};
+      const f=n=>{const u=((n%8)+8)%8; return [1,3,5,3,1,0,0,-1][u];};
       const a=P.Axes({w:560,h:460,xr:[-16,16],yr:[-1.8,7],xlabel:'n',ylabel:'y[n]',pad:{l:56,r:26,t:22,b:100},xtarget:9,ytarget:4});
       a.stem(disc(f,-16,16),{color:C.mid});
       a.span(0,8,5.4,'N_0=8',{color:C.coral,tex:true});
