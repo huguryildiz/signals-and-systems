@@ -180,6 +180,10 @@ The content is written from the course's own handwritten lecture notes. A standa
 only to cross-check transform conventions, convergence conditions and scale factors; it is never
 quoted, reproduced or redistributed.
 
+**Reference textbook**
+
+- A. V. Oppenheim and A. S. Willsky, with S. H. Nawab, *Signals and Systems*, 2nd ed. Upper Saddle River, NJ: Prentice Hall, 1997.
+
 ## Citing
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25146769.svg)](https://doi.org/10.5281/zenodo.25146769)
