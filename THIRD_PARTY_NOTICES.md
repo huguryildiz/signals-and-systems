@@ -15,12 +15,12 @@ Copyright (c) 2013–2020 Khan Academy and other contributors.
 The MIT license text is included in `LICENSE` and applies to this component
 under its original copyright notice.
 
-## Radiant Shaders #41, “Signal Decay”
+## Radiant Shaders, “Scream Wave”
 
-The public cover page uses the shader in `web/backdrop.js` under the upstream
-notice:
+The public cover page uses the shader in `web/backdrop.js`, adapted for this
+course. What was changed is written at the top of that file.
 
-Copyright (c) Paul Bakaus
+Copyright (c) 2025 Paul Bakaus
 
 Released under the MIT License. Source project:
 https://github.com/pbakaus/radiant

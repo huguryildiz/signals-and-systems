@@ -228,7 +228,8 @@ They were rendered with `pdftoppm -r 72 -jpeg -jpegopt quality=80 -singlefile -f
 earlier generated photographs and their prompt were removed, because they showed an ivory cover the
 PDFs do not have.
 
-The backdrop, `web/backdrop.js` (Radiant Shaders #41, "Signal Decay", MIT), sits inside the pinned
+The backdrop, `web/backdrop.js` (Radiant Shaders, "Scream Wave", MIT), is one waveform that gains
+harmonics until it clips close to a square, then decays back to a sine. It sits inside the pinned
 frame, blended with `screen` at opacity .22 and masked to the left third so it never runs through
 the figure. It renders at 0.6 of CSS resolution and 30 frames a second, starts after the page has
 loaded, pauses when the tab is hidden or the canvas is off screen, and draws one still frame under
