@@ -392,7 +392,9 @@ const APP = (() => {
      it is open, and the writing of the scene arrived at comes up. Closed, the
      writing stays on its slide, drawn on a canvas inside the stage that takes
      no clicks, until it is cleared or the page is reloaded. A finger writes
-     only until a pen has touched the glass, and then rests. What Copy keeps is
+     only until a pen has touched the glass, and then rests. Two fingers over
+     the slide belong to the browser, which pinches the whole page, glass and
+     slide together, so the writing stays on what it was drawn over. What Copy keeps is
      shared with the board, so strokes can be carried between the two. */
   const board = (() => {
     const INKS = [['ink','--ink','Black'],['red','--sig-err','Red'],['blue','--slate','Blue'],['green','--sig-out','Green']];
@@ -440,7 +442,9 @@ const APP = (() => {
     }
     function size(){
       const de = document.documentElement, w = de.clientWidth, h = de.clientHeight;
-      const k = Math.min(window.devicePixelRatio||1, 3);
+      /* the backing store follows a pinch, stepped by halves and capped, so zoomed-in ink stays sharp */
+      const v = window.visualViewport, z = (v && v.scale) || 1;
+      const k = Math.min(Math.round((window.devicePixelRatio||1)*z*2)/2, Math.sqrt(12e6/Math.max(1,w*h)));
       if(w===W && h===H && k===dpr) return;
       W = w; H = h; dpr = k;
       cv.style.width = W+'px'; cv.style.height = H+'px';
@@ -564,7 +568,21 @@ const APP = (() => {
       ring.style.transform = 'translate('+(q.x-rubr)+'px,'+(q.y-rubr)+'px)';
       ring.style.display = 'block';
     }
-    function save(){ past.push(strokes); if(past.length>UNDO) past.shift(); }
+    /* snap keeps the page as it was before the last change, and the oldest Undo step it pushed out */
+    let snap = null;
+    function save(){ past.push(strokes); snap = { s:strokes, d:past.length>UNDO ? past.shift() : null }; }
+    /* a finger's unfinished stroke, rub or move given up to the browser's pinch: the page goes back to before it */
+    function abandon(){
+      try{ cv.releasePointerCapture(id); }catch(_){}
+      if(mode!=='lasso' && (mode!=='move' || moved) && snap){
+        strokes = snap.s;
+        /* the Undo step is taken back only if it is still the top one, and the step it pushed out returns */
+        if(past[past.length-1]===snap.s){ past.pop(); if(snap.d) past.unshift(snap.d); }
+      }
+      if(mode==='move') sel = [];                             /* the selection held the moved copies */
+      id = null; cur = null; erasing = false; mode = ''; lasso = null; moved = false; grab = null; snap = null;
+      ring.style.display = 'none'; tick();
+    }
     /* the distance from q to the segment a–b, for the eraser */
     function near(q,a,b){
       const dx=b.x-a.x, dy=b.y-a.y, L=dx*dx+dy*dy;
@@ -589,7 +607,11 @@ const APP = (() => {
       if(e.pointerType==='touch'){
         if(id!==null && kind!=='touch') return;               /* a palm beside the writing pen */
         /* over the slide there is no paper to drag: a finger after a pen is a palm, and a second finger rests */
-        if(glass){ if(pen || tool==='laser' || id!==null){ e.preventDefault(); return; } }
+        if(glass){
+          /* a second finger beside a writing finger starts the browser's pinch: that stroke is dropped */
+          if(id!==null && kind==='touch'){ abandon(); return; }
+          if(pen || tool==='laser' || id!==null){ e.preventDefault(); return; }
+        }
         else if(pen || tool==='laser' || tool==='select' || fing.size || id!==null){
           e.preventDefault();
           /* a second finger turns the first one's stroke into a drag */
@@ -669,6 +691,8 @@ const APP = (() => {
     function up(e){
       if(fing.delete(e.pointerId)){ gest = null; return; }
       if(e.pointerId!==id) return;
+      /* over the slide a finger cancelled by the browser was taken for its pinch: what it drew is dropped */
+      if(glass && kind==='touch' && e.type==='pointercancel'){ abandon(); return; }
       if(mode){
         if(mode==='lasso'){
           /* a loop that hardly leaves its start is a tap: Paste goes there */
@@ -733,7 +757,12 @@ const APP = (() => {
       cv.addEventListener('pointerleave',e=>{ if(e.pointerId!==id) ring.style.display = 'none'; });
       /* touch-action alone does not keep iPadOS from taking a pencil's first
          contact for a tap, a long press or a scroll and cancelling it */
-      const hold = e=>{ if(e.cancelable) e.preventDefault(); };
+      const hold = e=>{
+        if(!e.cancelable) return;
+        /* over the slide a finger is left to touch-action, so two fingers can pinch the page */
+        if(glass && ![...e.touches].some(t=>t.touchType==='stylus')) return;
+        e.preventDefault();
+      };
       cv.addEventListener('touchstart',hold,{passive:false});
       cv.addEventListener('touchmove',hold,{passive:false});
       cv.addEventListener('wheel', e=>{
@@ -784,12 +813,14 @@ const APP = (() => {
       use(tool);
       draw();
       window.addEventListener('resize',refit);
+      if(window.visualViewport) visualViewport.addEventListener('resize',refit);
     }
     function hide(){
       stash();
       open = false; id = null; cur = null; erasing = false; fing.clear(); gest = null;
       mode = ''; lasso = null; moved = false; sel = []; spot = null;
       window.removeEventListener('resize',refit);
+      if(window.visualViewport) visualViewport.removeEventListener('resize',refit);
       if(TOP){ try{ el.hidePopover(); }catch(_){} }
       el.style.display = 'none';
       laser.clear(); laser.sync();
