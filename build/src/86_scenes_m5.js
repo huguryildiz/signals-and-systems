@@ -2423,7 +2423,7 @@ codeScene({ id:'m5-code-diffeq', nav:'Differential equations', title:'Differenti
       ['Cosine','$\\cos(\\omega_0t)\\;\\leftrightarrow\\;\\pi\\delta(\\omega-\\omega_0)+\\pi\\delta(\\omega+\\omega_0)$'],
       ['Sine','$\\sin(\\omega_0t)\\;\\leftrightarrow\\;\\frac{\\pi}{j}\\delta(\\omega-\\omega_0)-\\frac{\\pi}{j}\\delta(\\omega+\\omega_0)$'],
       ['Any periodic signal','$\\sum_k a_ke^{jk\\omega_0t}\\;\\leftrightarrow\\;\\sum_k 2\\pi a_k\\delta(\\omega-k\\omega_0)$'],
-      ['Square wave','$\\sum_k\\frac{2\\sin(k\\omega_0T_1)}{k}\\delta(\\omega-k\\omega_0)$'],
+      ['Square wave','$\\sum_{k\\neq0}\\frac{2\\sin(k\\omega_0T_1)}{k}\\delta(\\omega-k\\omega_0)+\\frac{4\\pi T_1}{T}\\delta(\\omega)$'],
       ['Impulse train','$\\sum_k\\delta(t-kT)\\;\\leftrightarrow\\;\\frac{2\\pi}{T}\\sum_k\\delta\\bigl(\\omega-\\frac{2\\pi k}{T}\\bigr)$']
     ]}
   ]},

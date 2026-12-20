@@ -237,7 +237,7 @@ const SC = [
         note:'$e^{st}$ does not depend on $\\tau$, so it leaves the integral. What is left depends on $s$ only.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', key:true, tex:'\\begin{aligned}H(s)&=\\int_{-\\infty}^{\\infty}h(\\tau)\\,e^{-s\\tau}\\,\\d\\tau\\\\H(j\\omega)&=H(s)\\big|_{s=j\\omega}=\\int_{-\\infty}^{\\infty}h(\\tau)\\,e^{-j\\omega\\tau}\\,\\d\\tau\\end{aligned}', label:'Transfer function and frequency response',
-        note:'$H(s)$ is the <b>transfer function</b> of the system. For $s=j\\omega$, $\\omega$ real, the input is the periodic complex exponential $e^{j\\omega t}$, and $H(j\\omega)$ is the <b>frequency response</b>: the continuous-time Fourier transform of $h(t)$.'}]}
+        note:'Where the integral converges, $H(s)$ is the <b>transfer function</b> of the system. For $s=j\\omega$, $\\omega$ real, the input is the periodic complex exponential $e^{j\\omega t}$, and $H(j\\omega)$ is the <b>frequency response</b>: the continuous-time Fourier transform of $h(t)$.'}]}
   ]}
 ]},
 
@@ -266,11 +266,11 @@ const SC = [
     ]}),
       caption:'The LTI system with impulse response $h[n]$ returns $z^{n}$ scaled by one complex constant. The form of the sequence does not change.'}
   ], right:[
-    {t:'eq', tex:'\\begin{aligned}y[n]&=h[n]*x[n]=\\sum_{k=-\\infty}^{\\infty}h[k]\\,x[n-k]\\\\&=\\sum_{k=-\\infty}^{\\infty}h[k]\\,z^{\\,n-k}=z^{n}\\underbrace{\\sum_{k=-\\infty}^{\\infty}h[k]\\,z^{-k}}_{H(z)}=H(z)\\,z^{n}\\end{aligned}', label:'Put $x[n]=z^{n}$, $z\\in\\mathbb{C}$, into the convolution sum',
+    {t:'eq', tex:'\\begin{aligned}y[n]&=h[n]*x[n]=\\sum_{k=-\\infty}^{\\infty}h[k]\\,x[n-k]\\\\&=\\sum_{k=-\\infty}^{\\infty}h[k]\\,z^{\\,n-k}=z^{n}\\underbrace{\\sum_{k=-\\infty}^{\\infty}h[k]\\,z^{-k}}_{H(z)}=H(z)\\,z^{n}\\end{aligned}', label:'Put $x[n]=z^{n}$, $z\\neq0$, into the convolution sum',
       note:'$z^{n}$ does not depend on $k$, so it leaves the sum.'},
     {t:'reveal', at:1, items:[
       {t:'eq', key:true, tex:'\\begin{aligned}H(z)&=\\sum_{k=-\\infty}^{\\infty}h[k]\\,z^{-k}\\\\H(e^{j\\omega})&=H(z)\\big|_{z=e^{j\\omega}}=\\sum_{k=-\\infty}^{\\infty}h[k]\\,e^{-j\\omega k}\\end{aligned}', label:'Transfer function and frequency response',
-        note:'$H(z)$ is the <b>transfer function</b> of the system. For $z=e^{j\\omega}$, $\\omega$ real, the input is $e^{j\\omega n}$ and $H(e^{j\\omega})$ is the <b>frequency response</b>, the discrete-time Fourier transform of $h[n]$. It repeats every $2\\pi$ in $\\omega$.'}]}
+        note:'Where the sum converges, $H(z)$ is the <b>transfer function</b> of the system. For $z=e^{j\\omega}$, $\\omega$ real, the input is $e^{j\\omega n}$ and $H(e^{j\\omega})$ is the <b>frequency response</b>, the discrete-time Fourier transform of $h[n]$. It repeats every $2\\pi$ in $\\omega$.'}]}
   ]}
 ]},
 
@@ -492,8 +492,8 @@ codeScene({ id:'m4-code-eigen', nav:'Eigenfunctions', title:'Eigenfunctions in C
       {t:'note', kind:'def', head:'Method', html:'<ol class="steps"><li>Find $T_0$, then $\\omega_0=2\\pi/T_0$.</li><li>Write each term with Euler’s relations.</li><li>Match each exponent with $jk\\omega_0t$ and read off $k$.</li></ol>'}]}
   ], right:[
     {t:'reveal', at:2, items:[
-      {t:'eq', tex:'\\begin{aligned}1&:\\quad T=\\frac{2\\pi}{0}\\ \\rightarrow\\ \\infty\\quad(\\text{left out})\\\\[6pt] \\cos(2\\pi t)&:\\quad T_1=\\frac{2\\pi}{2\\pi}=1\\ \\text{s}\\\\[6pt] \\sin(3\\pi t)&:\\quad T_2=\\frac{2\\pi}{3\\pi}=\\frac23\\ \\text{s}\\end{aligned}', label:'Solution · period of each term',
-        note:'A term $\\cos(\\omega t)$ or $\\sin(\\omega t)$ has period $2\\pi/\\omega$. The constant has $\\omega=0$ and no finite period, so it does not limit $T_0$.'}]},
+      {t:'eq', tex:'\\begin{aligned}1&:\\quad \\text{every }T>0\\text{ is a period}\\quad(\\text{left out})\\\\[6pt] \\cos(2\\pi t)&:\\quad T_1=\\frac{2\\pi}{2\\pi}=1\\ \\text{s}\\\\[6pt] \\sin(3\\pi t)&:\\quad T_2=\\frac{2\\pi}{3\\pi}=\\frac23\\ \\text{s}\\end{aligned}', label:'Solution · period of each term',
+        note:'A term $\\cos(\\omega t)$ or $\\sin(\\omega t)$ has period $2\\pi/\\omega$. The constant has $\\omega=0$: every $T>0$ is a period of it, so it has no fundamental period and does not limit $T_0$.'}]},
     {t:'reveal', at:3, items:[
       {t:'eq', tex:'\\begin{aligned}T_0&=\\operatorname{LCM}\\!\\left(1,\\tfrac23\\right)=\\operatorname{LCM}\\!\\left(\\tfrac33,\\tfrac23\\right)\\\\[6pt]&=\\frac{\\operatorname{LCM}(3,2)}{3}=\\frac{6}{3}=2\\ \\text{s}\\\\[6pt] \\omega_0&=\\frac{2\\pi}{T_0}=\\frac{2\\pi}{2}=\\pi\\ \\text{rad/s}\\end{aligned}', label:'Solution · least common multiple',
         note:'Over the common denominator $3$, take the LCM of the numerators. Check: $2\\div1=2$ and $2\\div\\tfrac23=3$ are whole numbers.'}]}
@@ -594,7 +594,7 @@ codeScene({ id:'m4-code-eigen', nav:'Eigenfunctions', title:'Eigenfunctions in C
     {t:'note', kind:'def', head:'When a sum is periodic', html:'A sum is periodic when each component period is a rational multiple of every other. Its period $T_0$ is the smallest positive time that is a whole number of each component period.'},
     {t:'reveal', at:1, items:[
       {t:'eq', key:true, tex:'T_0=\\operatorname{LCM}\\!\\left(\\frac{p_1}{q_1},\\frac{p_2}{q_2},\\dots\\right)=\\frac{\\operatorname{LCM}(p_1,p_2,\\dots)}{\\operatorname{GCD}(q_1,q_2,\\dots)}', label:'Period of a sum',
-        note:'Write each period in lowest terms first. A constant term has no period and is left out.'}]},
+        note:'Write each period in lowest terms first. A constant term repeats with every period, so it is left out.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'warn', head:'Not always an integer', html:'Periods $\\tfrac35$ s and $\\tfrac85$ s give $T_0=\\operatorname{LCM}(3,8)/\\operatorname{GCD}(5,5)=\\tfrac{24}{5}$ s.'}]},
     {t:'reveal', at:3, items:[
@@ -1696,7 +1696,7 @@ codeScene({ id:'m4-code-dtfs', nav:'Discrete-time series', title:'Discrete-Time 
     {t:'eq', key:true, tex:'\\frac{\\d x(t)}{\\d t}\\;\\longleftrightarrow\\;jk\\omega_0\\,a_k', label:'Differentiation',
       note:'Differentiate the synthesis equation term by term. The factor grows with $k$, so the high harmonics grow.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', tex:'\\int_{-\\infty}^{t}x(\\tau)\\,\\d\\tau\\;\\longleftrightarrow\\;\\frac{a_k}{jk\\omega_0},\\qquad\\text{only if }a_0=0', label:'Integration'}]},
+      {t:'eq', tex:'\\int_{0}^{t}x(\\tau)\\,\\d\\tau\\;\\longleftrightarrow\\;\\frac{a_k}{jk\\omega_0}\\ \\ (k\\neq0),\\qquad\\text{only if }a_0=0', label:'Integration'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'If $a_0\\neq0$', html:'The mean integrates to the ramp $a_0t$, which is not periodic. Remove the mean, integrate the rest, then add $a_0t$ back.'}]},
     {t:'reveal', at:3, items:[
@@ -1724,7 +1724,7 @@ codeScene({ id:'m4-code-dtfs', nav:'Discrete-time series', title:'Discrete-Time 
     {t:'eq', key:true, tex:'x[n]-x[n-1]\\;\\longleftrightarrow\\;\\bigl(1-e^{-jk(2\\pi/N)}\\bigr)\\,a_k', label:'First difference',
       note:'Linearity and the time shift by one sample.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', tex:'\\sum_{r=-\\infty}^{n}x[r]\\;\\longleftrightarrow\\;\\frac{a_k}{1-e^{-jk(2\\pi/N)}},\\qquad\\text{only if }a_0=0', label:'Running sum'}]},
+      {t:'eq', tex:'s[n]\\;\\longleftrightarrow\\;\\frac{a_k}{1-e^{-jk(2\\pi/N)}}\\ \\ (k\\neq0,\\pm N,\\dots),\\qquad\\text{only if }a_0=0', label:'Running sum $s[n]-s[n-1]=x[n]$'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'Same condition, same reason', html:'If $a_0\\neq0$, every period adds $Na_0$ to the total, so the sum never repeats.'}]},
     {t:'reveal', at:3, items:[
@@ -2326,7 +2326,7 @@ codeScene({ id:'m4-code-lti', nav:'Periodic input, LTI system', title:'Filtering
     {t:'sub', text:'Calculus, symmetry and power'},
     {t:'wex', rows:[
       ['Differentiation','$\\d x/\\d t\\;\\leftrightarrow\\;jk\\omega_0a_k$'],
-      ['Integration','$\\int_{-\\infty}^{t}x(\\tau)\\,\\d\\tau\\;\\leftrightarrow\\;a_k/(jk\\omega_0)$, only if $a_0=0$'],
+      ['Integration','$\\int_{0}^{t}x(\\tau)\\,\\d\\tau\\;\\leftrightarrow\\;a_k/(jk\\omega_0)$ for $k\\neq0$, only if $a_0=0$'],
       ['Real signal','$a_{-k}=a_k^{*}$: $|a_k|$ even, $\\angle a_k$ odd'],
       ['Real and even','$a_k$ real and even'],
       ['Real and odd','$a_k$ purely imaginary and odd'],
@@ -2361,7 +2361,7 @@ codeScene({ id:'m4-code-lti', nav:'Periodic input, LTI system', title:'Filtering
     {t:'sub', text:'Difference, sum, symmetry and power'},
     {t:'wex', rows:[
       ['First difference','$x[n]-x[n-1]\\;\\leftrightarrow\\;\\bigl(1-e^{-jk(2\\pi/N)}\\bigr)a_k$'],
-      ['Running sum','$\\sum_{r=-\\infty}^{n}x[r]\\;\\leftrightarrow\\;a_k/\\bigl(1-e^{-jk(2\\pi/N)}\\bigr)$, only if $a_0=0$'],
+      ['Running sum','$s[n]-s[n-1]=x[n]$: $s[n]\\;\\leftrightarrow\\;a_k/\\bigl(1-e^{-jk(2\\pi/N)}\\bigr)$ for $k\\neq0,\\pm N,\\dots$, only if $a_0=0$'],
       ['Real signal','$a_{-k}=a_k^{*}$: $|a_k|$ even, $\\angle a_k$ odd'],
       ['Real and even','$a_k$ real and even'],
       ['Real and odd','$a_k$ purely imaginary and odd'],

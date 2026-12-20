@@ -270,7 +270,7 @@ chk("D7-12 numerically: below 180pi the product's spectrum is non-negligible",
 chk("D7-12 numerically: above 180pi the product's spectrum is ~0",
     edge_ratio(fr_mul12, mg_mul12, 1.05 * wM12) < 0.01,
     f"ratio={edge_ratio(fr_mul12, mg_mul12, 1.05*wM12):.4f}")
-chk("D7-12 ideal minimum rate = 360pi rad/s = 180 Hz",
+chk("D7-12 ideal case: rate must exceed 360pi rad/s = 180 Hz",
     close(2 * wM12, 360 * PI) and close(2 * wM12 / (2 * PI), 180))
 chk("D7-12 with the guard band, minimum rate = 380pi rad/s = 190 Hz",
     close(2 * wM12 + wg12, 380 * PI) and close((2 * wM12 + wg12) / (2 * PI), 190))

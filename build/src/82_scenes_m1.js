@@ -1953,7 +1953,7 @@ REAL_IMPULSE,
       note:'The same holds for $e^{j2\\pi k}$ with any integer $k$, so $e^{j\\omega_0T}=1$ forces $\\omega_0T=2\\pi k$.'}
   ], right:[
     {t:'eq', key:true, tex:'\\begin{aligned}x(t+T)&=x(t)\\\\e^{j\\omega_0(t+T)}&=e^{j\\omega_0t}\\\\e^{j\\omega_0T}&=1\\\\\\omega_0T&=2\\pi k\\\\T&=\\dfrac{2\\pi k}{\\omega_0}\\end{aligned}', label:'Period condition',
-      note:'The smallest positive choice is $k=1$, so $T_0=2\\pi/\\omega_0$.'},
+      note:'For $\\omega_0>0$ the smallest positive choice is $k=1$, so $T_0=2\\pi/\\omega_0$. For any $\\omega_0\\neq0$, $T_0=2\\pi/|\\omega_0|$.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Given', html:'$x(t)=e^{j0.5\\pi t}$.<div class="nsep"></div>Find the fundamental period. Use $T_0=2\\pi/\\omega_0$.',
         ask:{key:'m1-ct-cexp-b', choices:['$T_0=2$ s','$T_0=4$ s','$T_0=0.5\\pi$ s'], answer:1}}]},
@@ -2042,7 +2042,7 @@ REAL_IMPULSE,
     {t:'eq', key:true, tex:'\\begin{aligned}\\alpha&=e^{\\beta}\\\\x[n]&=Ce^{\\beta n}=C\\bigl(e^{\\beta}\\bigr)^n=C\\alpha^n\\end{aligned}', label:'Power form',
       note:'A difference equation produces this form.'},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'def', head:'Real $\\alpha$', html:'If $0<\\alpha<1$ the sequence decreases. If $\\alpha>1$ it increases.'}]},
+      {t:'note', kind:'def', head:'Real $\\alpha$, $C>0$', html:'If $0<\\alpha<1$ the sequence decreases. If $\\alpha>1$ it increases.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'warn', head:'The boundary moved', html:'In continuous time the boundary is $\\operatorname{Re}\\{a\\}=0$. In discrete time it is $|\\alpha|=1$, the unit circle.'}]},
     {t:'reveal', at:3, items:[

@@ -191,15 +191,15 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
 { id:'D7-12', module:'M7', type:'nyq-op', src:'Final Q4',
   stem:'Two signals are band-limited: $X_1(j\\omega)=0$ for $|\\omega|>50\\pi$ and $X_2(j\\omega)=0$ for $|\\omega|>130\\pi$. Their product $w(t)=x_1(t)x_2(t)$ is to be sampled and reconstructed with a filter whose transition band is $\\omega_g=20\\pi$ rad/s wide.',
   parts:['Give $\\omega_M$ for $w(t)$.',
-         'Give the minimum sampling rate when an ideal reconstruction filter is assumed.',
+         'Give the rate that the sampling rate must exceed when an ideal reconstruction filter is assumed.',
          'Give the minimum sampling rate that leaves room for the stated guard band.'],
   sol:'<b>Given.</b> A product of two band-limited signals, and a practical reconstruction filter that cannot cut off instantly.<br>'
      +'<b>Find.</b> $\\omega_M$ for the product, then the sampling rate in both cases.<br>'
      +'<b>Method.</b> Separate the two tasks because the guard band depends on the bandwidth after multiplication. First find the bandwidth of $w(t)$ by the product rule, then apply the guard-band condition.<br>'
      +'<b>Solution — part (a).</b> Multiplication in time convolves the spectra, so bandwidths add:$$\\omega_M=50\\pi+130\\pi=180\\pi\\;\\text{rad/s}.$$'
-     +'<b>Solution — part (b).</b> With an ideal filter no gap is needed, so$$\\omega_s\\ge2\\omega_M=360\\pi\\;\\text{rad/s}\\qquad(f_s\\ge180\\;\\text{Hz}).$$'
+     +'<b>Solution — part (b).</b> With an ideal filter no gap is needed, but the rate must exceed the Nyquist rate:$$\\omega_s>2\\omega_M=360\\pi\\;\\text{rad/s}\\qquad(f_s>180\\;\\text{Hz}).$$'
      +'<b>Solution — part (c).</b> The gap between neighbouring copies is $\\omega_s-2\\omega_M$. Requiring it to be at least $\\omega_g$ gives$$\\omega_s\\ge2\\omega_M+\\omega_g=360\\pi+20\\pi=380\\pi\\;\\text{rad/s}\\qquad(f_s\\ge190\\;\\text{Hz}).$$'
-     +'<b>Check.</b> Setting $\\omega_g=0$ in part (c) recovers the ideal answer of part (b) exactly, so the two results are consistent. The extra $10$ Hz is the price of a buildable filter, once the bandwidth of the product itself — not of either factor alone — has been used as $\\omega_M$.',
+     +'<b>Check.</b> Setting $\\omega_g=0$ in part (c) recovers the Nyquist rate of part (b) exactly, so the two results are consistent. The extra $10$ Hz is the price of a buildable filter, once the bandwidth of the product itself — not of either factor alone — has been used as $\\omega_M$.',
   err:'Using $50\\pi$ or $130\\pi$ directly as $\\omega_M$, skipping the product rule entirely. The bandwidth of a product is neither factor\u2019s bandwidth; it is their sum.',
   teach:'Find the product bandwidth on its own line before applying the guard-band condition. This separates the support calculation from the rate calculation.' },
 

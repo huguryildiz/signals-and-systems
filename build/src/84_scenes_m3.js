@@ -944,7 +944,7 @@ REAL_CONVINT,
     ]}), caption:'Two systems in cascade act as one system with impulse response $h_1*h_2$.'}
   ], right:[
     {t:'eq', key:true, tex:'x*(h_1*h_2)=(x*h_1)*h_2', label:'Associative',
-      note:'With commutativity, the order of two LTI systems in cascade does not matter.'},
+      note:'This holds when the double sum or integral converges absolutely, as it does for stable systems and bounded inputs. With commutativity, the order of two LTI systems in cascade does not matter.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'err', head:'LTI systems only', html:'A saturating amplifier followed by a filter is not the filter followed by the amplifier. Reordering needs both systems to be LTI.'}]},
     {t:'reveal', at:2, items:[
@@ -1281,7 +1281,7 @@ REAL_DIFFEQ,
     {q:'Parallel and cascade', glyph:G.inter,
      a:'<b>Parallel:</b> $h_1+h_2$. <b>Cascade:</b> $h_1*h_2$, in either order, for LTI systems only.'},
     {q:'Memoryless and causal', glyph:G.caus,
-     a:'<b>Memoryless</b> if and only if $h=a\\,\\delta$. <b>Causal</b> if and only if $h=0$ for negative time.'},
+     a:'An LTI system is <b>memoryless</b> if and only if $h=a\\,\\delta$, and <b>causal</b> if and only if $h=0$ for negative time.'},
     {q:'BIBO stable', glyph:G.stab,
      a:'<b>BIBO stable</b> if and only if $\\sum_k|h[k]|<\\infty$, or $\\int|h(t)|\\,\\d t<\\infty$.'},
     {q:'When does a difference equation give an LTI system?', glyph:G.recur,

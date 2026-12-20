@@ -112,7 +112,7 @@ window.C23 = [
 {t:'p', text:'The result uses $x[n-k]$ for every $k\\ge0$, so the output depends on the whole input history. Output feedback gives the system memory. For the impulse input $x[n]=\\delta[n]$, the term $\\delta[n-k]$ is 1 only at $k=n$, and such a $k\\ge0$ exists only for $n\\ge0$:'},
 {t:'eq', tex:'y[n]=\\sum_{k=0}^{\\infty}\\delta[n-k]=\\begin{cases}1,&n\\ge0\\\\0,&n<0\\end{cases}\\;=\\;u[n].'},
 {t:'p', text:'The impulse enters once, and the feedback keeps it. So $y[3]=1$.'},
-{t:'box', kind:'ok', html:'<span class="t">Circuit examples</span>A resistor, $v(t)=R\\,i(t)$, is memoryless: the voltage at $t$ uses only the current at $t$. A capacitor is not memoryless, because $v(t)=\\frac{1}{C}\\int_{-\\infty}^{t}i(\\tau)\\,\\d\\tau$ uses the whole current history.'},
+{t:'box', kind:'ok', html:'<span class="t">Circuit examples</span>A resistor, $v(t)=R\\,i(t)$, is memoryless: the voltage at $t$ uses only the current at $t$. A capacitor is not memoryless, because $v(t)=\\frac{1}{C}\\int_{-\\infty}^{t}i(\\tau)\\,\\d\\tau$, with $v(-\\infty)=0$, uses the whole current history.'},
 
 {t:'h3', text:'Invertibility'},
 {t:'box', html:'<span class="t">Criterion</span>A system is <b>invertible</b> if distinct inputs always produce distinct outputs. The map from inputs to outputs must be one-to-one.'},
@@ -514,7 +514,7 @@ window.C23 = [
 {t:'table', cap:'Properties of convolution and what they mean for interconnections.', head:['Property','Statement','What it means for interconnections'], rows:[
  ['Commutative','$x*h=h*x$','The input and the impulse response play the same role in the algebra.'],
  ['Distributive','$x*(h_1+h_2)=x*h_1+x*h_2$','Two systems in <b>parallel</b>, outputs added, act as one system with impulse response $h_1+h_2$.'],
- ['Associative','$x*(h_1*h_2)=(x*h_1)*h_2$','Two systems in <b>cascade</b> act as one system with impulse response $h_1*h_2$.']
+ ['Associative','$x*(h_1*h_2)=(x*h_1)*h_2$, when the double sum converges absolutely','Two systems in <b>cascade</b> act as one system with impulse response $h_1*h_2$.']
 ]},
 {t:'p', text:'Commutativity was derived in Sections 3.2 and 3.3 by a change of variable. The distributive property follows because a sum of two sequences can be split term by term:'},
 {t:'eq', tex:'\\begin{aligned}\\bigl(x*(h_1+h_2)\\bigr)[n]&=\\sum_{k=-\\infty}^{\\infty}x[k]\\bigl(h_1[n-k]+h_2[n-k]\\bigr)\\\\&=\\sum_{k=-\\infty}^{\\infty}x[k]\\,h_1[n-k]+\\sum_{k=-\\infty}^{\\infty}x[k]\\,h_2[n-k]\\\\&=(x*h_1)[n]+(x*h_2)[n].\\end{aligned}'},
@@ -756,7 +756,7 @@ window.C23 = [
  ['Building $h[n-k]$','Flip, then shift. The sample $h[0]$ sits at $k=n$. Without the flip the sum is a correlation.'],
  ['Three checks','Continuity at each boundary. Supports add. Areas, or sums, multiply.'],
  ['Interconnections','Parallel: $h_1+h_2$. Cascade: $h_1*h_2$, in either order, for LTI systems only.'],
- ['Memoryless, causal','Memoryless if and only if $h=a\\,\\delta$. Causal if and only if $h=0$ for negative time.'],
+ ['Memoryless, causal','An LTI system is memoryless if and only if $h=a\\,\\delta$, and causal if and only if $h=0$ for negative time.'],
  ['BIBO stable','If and only if $\\sum_k|h[k]|<\\infty$, or $\\int|h(t)|\\,\\d t<\\infty$.'],
  ['Step response','$s=h*u$, the running sum or running integral of $h$. Back to $h$: $h[n]=s[n]-s[n-1]$ and $h(t)=s^{\\prime}(t)$.'],
  ['Difference equations','At initial rest the system is causal and LTI. $y[n]=a\\,y[n-1]+x[n]$ has $h[n]=a^{n}u[n]$.']
