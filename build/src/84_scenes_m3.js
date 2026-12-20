@@ -382,10 +382,11 @@ REAL_IMPULSE,
       return P.blocks({w:560,h:400,items}); },
       caption:'Each row applies one property to the row above it. The last row is the convolution sum.'}
   ], right:[
-    {t:'eq', tex:'\\begin{aligned}y[n]&=S\\Bigl\\{\\sum_{k}x[k]\\,\\delta[n-k]\\Bigr\\}\\\\&=\\sum_{k}S\\bigl\\{x[k]\\,\\delta[n-k]\\bigr\\}&&\\text{additivity}\\\\&=\\sum_{k}x[k]\\,S\\bigl\\{\\delta[n-k]\\bigr\\}&&\\text{homogeneity}\\\\&=\\sum_{k}x[k]\\,h[n-k]&&\\text{time invariance}\\end{aligned}', label:'Apply the system'},
+    {t:'eq', tex:'\\begin{aligned}y[n]&=S\\Bigl\\{\\sum_{k}x[k]\\,\\delta[n-k]\\Bigr\\}\\\\&=\\sum_{k}S\\bigl\\{x[k]\\,\\delta[n-k]\\bigr\\}&&\\text{additivity}\\\\&=\\sum_{k}x[k]\\,S\\bigl\\{\\delta[n-k]\\bigr\\}&&\\text{homogeneity}\\\\&=\\sum_{k}x[k]\\,h[n-k]&&\\text{time invariance}\\end{aligned}', label:'Apply the system',
+      note:'For infinitely many terms, assume $S$ carries the sum through.'},
     {t:'reveal', at:1, items:[
       {t:'eq', key:true, result:true, tex:'y[n]=\\sum_{k=-\\infty}^{\\infty}x[k]\\,h[n-k]=x[n]*h[n]', label:'Key result · Convolution sum',
-        note:'The symbol $*$ denotes convolution. It gives the output only when the system is LTI.'}]},
+        note:'The symbol $*$ denotes convolution. It gives the output only when the system is LTI, and only where the sum converges.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'A system is linear but not time invariant, and $\\delta[n]$ gives $h[n]$.<div class="nsep"></div>Does $x[n]*h[n]$ give its output?',
         ask:{key:'m3-convsum', choices:['Yes','No'], answer:1,
@@ -601,7 +602,7 @@ REAL_IMPULSE,
       caption:'The faint stems are $x[n]$. The output is the running sum of the input. Sketch it, then show the answer.'}
   ], right:[
     {t:'eq', side:true, tex:'\\sum_{k=m}^{n}a\\,r^{k}=\\frac{a\\bigl(r^{m}-r^{n+1}\\bigr)}{1-r}', label:'Finite geometric sum',
-      note:'This needs only $r\\neq1$.'},
+      note:'Here $m\\le n$ are integers, and $r\\neq0$ if $m<0$. Under these assumptions the closed form needs $r\\neq1$. For $r=1$ the sum is $a(n-m+1)$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', tex:'\\begin{aligned}y[n]&=\\frac{1-\\left(\\tfrac12\\right)^{n+1}}{1-\\tfrac12}\\\\&=2-2\\left(\\tfrac12\\right)^{n+1}\\\\&=2-\\left(\\tfrac12\\right)^{n}\\end{aligned}', label:'Case II, evaluated',
         note:'Here $a=1$, $m=0$ and $r=\\tfrac12$.'}]},
@@ -659,10 +660,10 @@ REAL_CONVSUM,
     {t:'legend', items:[['in','$x(\\tau)$'],['mid','$\\text{pulses of width }\\Delta$']]}
   ], right:[
     {t:'eq', tex:'x(t)=\\int_{-\\infty}^{\\infty}x(\\tau)\\,\\delta(t-\\tau)\\,\\d\\tau', label:'Represent the input',
-      note:'This is sifting with the names changed, and $\\delta(\\tau-t)=\\delta(t-\\tau)$.'},
+      note:'This is sifting with the names changed, and $\\delta(\\tau-t)=\\delta(t-\\tau)$. It holds where $x$ is continuous at $t$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', key:true, tex:'\\begin{aligned}y(t)&=\\int x(\\tau)\\,S\\bigl\\{\\delta(t-\\tau)\\bigr\\}\\,\\d\\tau\\\\&=\\int_{-\\infty}^{\\infty}x(\\tau)\\,h(t-\\tau)\\,\\d\\tau=x(t)*h(t)\\end{aligned}', label:'Convolution integral',
-        note:'Apply $S$ to both sides. Linearity takes the integral and the weight $x(\\tau)$ outside $S$. Time invariance gives $h(t-\\tau)$.'}]},
+        note:'Apply $S$ to both sides. Linearity takes the integral and the weight $x(\\tau)$ outside $S$. Time invariance gives $h(t-\\tau)$. This assumes $S$ carries the limit through, and $y(t)$ is defined where the integral converges.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'$h(t)=\\delta(t-2)$.<div class="nsep"></div>What is $x(t)*h(t)$?',
         ask:{key:'m3-convint', choices:['$x(t-2)$','$x(t+2)$','$x(2)$'], answer:0,
@@ -745,7 +746,7 @@ REAL_CONVSUM,
     {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Method', html:'<ol class="steps"><li>$x(\\tau)\\neq0$ for $\\tau\\le0$.</li><li>$h(t-\\tau)\\neq0$ for $\\tau\\le t-3$.</li><li>The overlap ends at $\\min(0,\\,t-3)$.</li></ol>'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', tex:'y(t)=\\int_{-\\infty}^{t-3}e^{2\\tau}\\,\\d\\tau=\\Bigl[\\tfrac12e^{2\\tau}\\Bigr]_{-\\infty}^{t-3}=\\tfrac12e^{2(t-3)}', label:'Case I · $t<3$'}]},
+      {t:'eq', tex:'y(t)=\\int_{-\\infty}^{t-3}e^{2\\tau}\\,\\d\\tau=\\Bigl[\\tfrac12e^{2\\tau}\\Bigr]_{-\\infty}^{t-3}=\\tfrac12e^{2(t-3)}', label:'Case I · $t\\le3$'}]},
     {t:'reveal', at:3, items:[
       {t:'eq', tex:'y(t)=\\int_{-\\infty}^{0}e^{2\\tau}\\,\\d\\tau=\\Bigl[\\tfrac12e^{2\\tau}\\Bigr]_{-\\infty}^{0}=\\tfrac12', label:'Case II · $t>3$'}]}
   ]}
@@ -770,7 +771,7 @@ REAL_CONVSUM,
       return a.svg(); },
       caption:'The dashed trace is $x(t)$. Sketch $y(t)$ from the two cases, then show the answer.'}
   ], right:[
-    {t:'eq', tex:'y(t)=\\begin{cases}\\tfrac12\\,e^{2(t-3)},& t<3\\\\[2pt] \\tfrac12,& t>3\\end{cases}', label:'Solution'},
+    {t:'eq', tex:'y(t)=\\begin{cases}\\tfrac12\\,e^{2(t-3)},& t\\le3\\\\[2pt] \\tfrac12,& t>3\\end{cases}', label:'Solution'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Check', html:'Both branches give $\\tfrac12$ at $t=3$. The final value is the area of $x$: $\\int_{-\\infty}^{0}e^{2\\tau}\\,\\d\\tau=\\tfrac12$.'}]},
     {t:'reveal', at:2, items:[
@@ -813,7 +814,7 @@ REAL_CONVSUM,
   {t:'title', text:'A Window Across a Ramp (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
-      frames:{labels:['$t<0$','$0<t<1$','$1<t<2$','$2<t<3$','$t>3$']},
+      frames:{labels:['$t\\le0$','$0<t\\le1$','$1<t\\le2$','$2<t\\le3$','$t>3$']},
       svg:v=>{
       const k=v?v.frame:0, T=[-0.3,0.6,1.55,2.5,3.6], j=Math.min(3,Math.floor(k)), t=T[j]+(T[j+1]-T[j])*(k-j), lo=Math.max(0,t-1), hi=Math.min(2,t);
       const a=P.Axes({w:560,h:470,xr:[-1.5,4],yr:[-0.75,2.4],xlabel:'\\tau',ylabel:'\\text{amplitude}',pad:{l:50,r:24,t:96,b:34},xtarget:7,ytarget:3,yticksOverride:[1,2]});
@@ -825,20 +826,20 @@ REAL_CONVSUM,
       [[t-1,'t-1'],[t,'t']].forEach(([z,s])=>{
         a.raw(`<line x1="${a.sx(z).toFixed(2)}" y1="${a.sy(0).toFixed(2)}" x2="${a.sx(z).toFixed(2)}" y2="${a.sy(P.labelScale()>1?-0.34:-0.42).toFixed(2)}" stroke="${C.in}" stroke-width="1" stroke-dasharray="3 3"/>`);
         a.note(z,-0.62,s,{anchor:'middle',color:C.in,fs:15,tex:true}); });
-      const conds=['t<0\\;\\Rightarrow\\;\\text{no overlap}','t>0\\;\\text{and}\\;t-1<0\\;\\Rightarrow\\;0<t<1','t-1>0\\;\\text{and}\\;t<2\\;\\Rightarrow\\;1<t<2','t-1<2\\;\\text{and}\\;t>2\\;\\Rightarrow\\;2<t<3','t-1>2\\;\\Rightarrow\\;t>3\\;\\;(\\text{no overlap})'];
+      const conds=['t\\le0\\;\\Rightarrow\\;\\text{no overlap}','t>0\\;\\text{and}\\;t-1\\le0\\;\\Rightarrow\\;0<t\\le1','t-1>0\\;\\text{and}\\;t\\le2\\;\\Rightarrow\\;1<t\\le2','t-1\\le2\\;\\text{and}\\;t>2\\;\\Rightarrow\\;2<t\\le3','t-1>2\\;\\Rightarrow\\;t>3\\;\\;(\\text{no overlap})'];
       const i=Math.min(4,Math.floor(k)), fr=k-i, cond=(s,o)=>fade(a,o,()=>a.note(-1.4,2.4,s,{anchor:'start',dy:-62,color:C.ink,fs:16,tex:true}));
       cond(conds[i],1-fr); if(i<4) cond(conds[i+1],fr);
       return a.svg(); },
       caption:'Step through the five cases. Compare the window edges $t-1$ and $t$ with the ramp edges $0$ and $2$. The shaded region is the interval of integration.'},
     {t:'legend', items:[['h','$h(\\tau)$'],['in','$x(t-\\tau)$']]}
   ], right:[
-    {t:'note', kind:'def', head:'No overlap', html:'For $t<0$ and for $t>3$ the window misses the ramp, so $y(t)=0$.'},
+    {t:'note', kind:'def', head:'No overlap', html:'For $t\\le0$ and for $t>3$ the window misses the ramp, so $y(t)=0$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', tex:'y(t)=\\int_{0}^{t}\\tau\\,\\d\\tau=\\Bigl[\\tfrac12\\tau^{2}\\Bigr]_{0}^{t}=\\tfrac12t^{2}', label:'Case II · $0<t<1$'}]},
+      {t:'eq', tex:'y(t)=\\int_{0}^{t}\\tau\\,\\d\\tau=\\Bigl[\\tfrac12\\tau^{2}\\Bigr]_{0}^{t}=\\tfrac12t^{2}', label:'Case II · $0<t\\le1$'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', tex:'\\begin{aligned}y(t)&=\\int_{t-1}^{t}\\tau\\,\\d\\tau=\\Bigl[\\tfrac12\\tau^{2}\\Bigr]_{t-1}^{t}=\\tfrac12t^{2}-\\tfrac12(t-1)^{2}\\\\&=\\tfrac12t^{2}-\\tfrac12\\bigl(t^{2}-2t+1\\bigr)=t-\\tfrac12\\end{aligned}', label:'Case III · $1<t<2$'}]},
+      {t:'eq', tex:'\\begin{aligned}y(t)&=\\int_{t-1}^{t}\\tau\\,\\d\\tau=\\Bigl[\\tfrac12\\tau^{2}\\Bigr]_{t-1}^{t}=\\tfrac12t^{2}-\\tfrac12(t-1)^{2}\\\\&=\\tfrac12t^{2}-\\tfrac12\\bigl(t^{2}-2t+1\\bigr)=t-\\tfrac12\\end{aligned}', label:'Case III · $1<t\\le2$'}]},
     {t:'reveal', at:3, items:[
-      {t:'eq', tex:'\\begin{aligned}y(t)&=\\int_{t-1}^{2}\\tau\\,\\d\\tau=\\Bigl[\\tfrac12\\tau^{2}\\Bigr]_{t-1}^{2}=\\tfrac12\\cdot2^{2}-\\tfrac12(t-1)^{2}\\\\&=2-\\tfrac12\\bigl(t^{2}-2t+1\\bigr)=-\\tfrac12t^{2}+t+\\tfrac32\\end{aligned}', label:'Case IV · $2<t<3$'}]}
+      {t:'eq', tex:'\\begin{aligned}y(t)&=\\int_{t-1}^{2}\\tau\\,\\d\\tau=\\Bigl[\\tfrac12\\tau^{2}\\Bigr]_{t-1}^{2}=\\tfrac12\\cdot2^{2}-\\tfrac12(t-1)^{2}\\\\&=2-\\tfrac12\\bigl(t^{2}-2t+1\\bigr)=-\\tfrac12t^{2}+t+\\tfrac32\\end{aligned}', label:'Case IV · $2<t\\le3$'}]}
   ]}
 ]},
 
@@ -862,7 +863,7 @@ REAL_CONVSUM,
       return a.svg(); },
       caption:'Drag $t$. The cursor reads the value of $y(t)$ on each of the five pieces.'}
   ], right:[
-    {t:'eq', tex:'y(t)=\\begin{cases}0,&t<0\\\\ \\tfrac12t^{2},&0<t<1\\\\ t-\\tfrac12,&1<t<2\\\\ -\\tfrac12t^{2}+t+\\tfrac32,&2<t<3\\\\ 0,&t>3\\end{cases}', label:'Solution'},
+    {t:'eq', tex:'y(t)=\\begin{cases}0,&t\\le0\\\\ \\tfrac12t^{2},&0<t\\le1\\\\ t-\\tfrac12,&1<t\\le2\\\\ -\\tfrac12t^{2}+t+\\tfrac32,&2<t\\le3\\\\ 0,&t>3\\end{cases}', label:'Solution'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Check', html:'The branches agree at $t=1,2,3$, where they give $\\tfrac12$, $\\tfrac32$ and $0$. The areas add to $\\tfrac16+1+\\tfrac56=2=\\bigl(\\int x\\bigr)\\bigl(\\int h\\bigr)$.'}]},
     {t:'reveal', at:2, items:[
@@ -917,7 +918,7 @@ REAL_CONVINT,
       note:'The input and the impulse response play the same role in the algebra.'},
     {t:'reveal', at:1, items:[
       {t:'eq', key:true, tex:'\\begin{aligned}x*(h_1+h_2)&=\\sum_k x[k]\\bigl(h_1[n-k]+h_2[n-k]\\bigr)\\\\&=x*h_1+x*h_2\\end{aligned}', label:'Distributive',
-        note:'Split the sum term by term. The same step works for the integral.'}]},
+        note:'Split the sum term by term, when both sums converge. The same step works for the integral.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'$h_1[n]=\\delta[n]$ and $h_2[n]=\\delta[n-1]$ are connected in parallel.<div class="nsep"></div>What is the combined impulse response?',
         ask:{key:'m3-props', choices:['$\\delta[n]+\\delta[n-1]$','$\\delta[n-1]$','$\\delta[n]\\,\\delta[n-1]$'], answer:0,
@@ -949,7 +950,7 @@ REAL_CONVINT,
       {t:'note', kind:'err', head:'LTI systems only', html:'A saturating amplifier followed by a filter is not the filter followed by the amplifier. Reordering needs both systems to be LTI.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', side:true, tex:'h*g=\\delta', label:'Inverse system',
-        note:'$g$ undoes $h$: the cascade returns the input unchanged.'}]},
+        note:'$g$ undoes $h$: the cascade returns the input unchanged, on a class of signals where these convolutions are defined and can be regrouped.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'$h_1[n]=\\delta[n]-\\delta[n-1]$ and $h_2[n]=u[n]$ are in cascade.<div class="nsep"></div>What is $h_1*h_2$?',
         ask:{key:'m3-props-b', choices:['$\\delta[n]$','$u[n]$','$\\delta[n-1]$'], answer:0,
@@ -1283,7 +1284,7 @@ REAL_DIFFEQ,
     {q:'Memoryless and causal', glyph:G.caus,
      a:'An LTI system is <b>memoryless</b> if and only if $h=a\\,\\delta$, and <b>causal</b> if and only if $h=0$ for negative time.'},
     {q:'BIBO stable', glyph:G.stab,
-     a:'<b>BIBO stable</b> if and only if $\\sum_k|h[k]|<\\infty$, or $\\int|h(t)|\\,\\d t<\\infty$.'},
+     a:'An LTI system is <b>BIBO stable</b> if and only if $\\sum_k|h[k]|<\\infty$, or $\\int|h(t)|\\,\\d t<\\infty$.'},
     {q:'When does a difference equation give an LTI system?', glyph:G.recur,
      a:'<b>At initial rest.</b> Then it is causal and LTI, and $y[n]=a\\,y[n-1]+x[n]$ has $h[n]=a^{n}u[n]$.'}
   ], {cols:2})},

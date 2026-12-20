@@ -361,7 +361,7 @@ window.C23 = [
 ]},
 {t:'p', text:'Write the three moves as one chain. Apply the system to the representation. Take the sum outside the system by additivity, take each weight outside by homogeneity, and replace each shifted impulse response by time invariance:'},
 {t:'eq', tex:'\\begin{aligned}y[n]&=S\\Bigl\\{\\sum_{k=-\\infty}^{\\infty}x[k]\\,\\delta[n-k]\\Bigr\\}\\\\&=\\sum_{k=-\\infty}^{\\infty}S\\bigl\\{x[k]\\,\\delta[n-k]\\bigr\\}&&\\text{(additivity)}\\\\&=\\sum_{k=-\\infty}^{\\infty}x[k]\\,S\\bigl\\{\\delta[n-k]\\bigr\\}&&\\text{(homogeneity)}\\\\&=\\sum_{k=-\\infty}^{\\infty}x[k]\\,h[n-k]&&\\text{(time invariance).}\\end{aligned}'},
-{t:'eqbox', cap:'Convolution sum', big:true, tex:'y[n]=\\sum_{k=-\\infty}^{\\infty}x[k]\\,h[n-k]\\;=\\;x[n]*h[n]', after:'The symbol $*$ denotes convolution.'},
+{t:'eqbox', cap:'Convolution sum', big:true, tex:'y[n]=\\sum_{k=-\\infty}^{\\infty}x[k]\\,h[n-k]\\;=\\;x[n]*h[n]', after:'The symbol $*$ denotes convolution. For infinitely many terms, the system is assumed to carry the sum through, and the sum defines $y[n]$ where it converges.'},
 {t:'box', kind:'err', html:'<span class="t">Check the system before using convolution</span>Convolution gives the system output only when the system is linear and time invariant. The derivation uses time invariance to shift $h$, and linearity to scale and add the responses. For a system that is linear but not time invariant, the step $\\delta[n-k]\\to h[n-k]$ fails, and $x*h$ is not its output.'},
 
 {t:'h3', text:'Either signal can be flipped'},
@@ -422,13 +422,13 @@ window.C23 = [
  ['Solution','Together, $y[n]=\\left(2-\\left(\\tfrac12\\right)^{n}\\right)u[n]$.'],
  ['Check','At $n=0$ the formula gives $2-1=1$, and direct substitution gives $x[0]h[0]=1\\cdot1=1$. As $n\\to\\infty$, $y[n]\\to2$, the total sum of the input: $\\sum_{k\\ge0}\\left(\\tfrac12\\right)^{k}=1/(1-\\tfrac12)=2$. This fits $h[n]=u[n]$, which forms the running sum of its input.']
 ]},
-{t:'box', html:'<span class="t">Geometric sum</span>$\\displaystyle\\sum_{k=m}^{n}a\\,r^{k}=\\frac{a\\bigl(r^{m}-r^{n+1}\\bigr)}{1-r}$. The finite sum needs only $r\\neq1$. The condition $|r|<1$ is needed only when the sum runs to infinity.'},
+{t:'box', html:'<span class="t">Geometric sum</span>$\\displaystyle\\sum_{k=m}^{n}a\\,r^{k}=\\frac{a\\bigl(r^{m}-r^{n+1}\\bigr)}{1-r}$. Here $m\\le n$ are integers, and $r\\neq0$ if $m<0$. Under these assumptions the closed form needs $r\\neq1$. For $r=1$ the sum is $a(n-m+1)$. The condition $|r|<1$ is needed only when the sum runs to infinity.'},
 {t:'box', kind:'warn', html:'<span class="t">The accumulator</span>In Example 3.2 the input has a finite sum, so the output stays bounded. The accumulator $h[n]=u[n]$ is still not BIBO stable: Example 2.6 gave it the bounded input $u[n]$ and an unbounded output.'},
 
 {t:'h2', num:'3.3', text:'The convolution integral'},
 {t:'p', text:'The continuous-time derivation has the same purpose and uses the same three LTI moves. First, the sifting property represents $x$ as a continuum of weighted impulses:'},
 {t:'eq', tex:'x(t)=\\int_{-\\infty}^{\\infty}x(\\tau)\\,\\delta(t-\\tau)\\,\\d\\tau.'},
-{t:'p', text:'This form comes from the sifting property of Chapter 1, $x(t_0)=\\int x(t)\\,\\delta(t-t_0)\\,\\d t$. Rename the integration variable $t$ as $\\tau$, and the instant $t_0$ as $t$. This gives $x(t)=\\int x(\\tau)\\,\\delta(\\tau-t)\\,\\d\\tau$. The impulse is even, $\\delta(\\tau-t)=\\delta(t-\\tau)$, which gives the form above.'},
+{t:'p', text:'This form comes from the sifting property of Chapter 1, $x(t_0)=\\int x(t)\\,\\delta(t-t_0)\\,\\d t$. Rename the integration variable $t$ as $\\tau$, and the instant $t_0$ as $t$. This gives $x(t)=\\int x(\\tau)\\,\\delta(\\tau-t)\\,\\d\\tau$. The impulse is even, $\\delta(\\tau-t)=\\delta(t-\\tau)$, which gives the form above. The form holds where $x$ is continuous at $t$.'},
 {t:'h3', text:'Pulses of width $\\Delta$'},
 {t:'p', text:'A staircase shows where the continuum of impulses comes from. Let $\\delta_\\Delta(t)$ be a pulse of height $1/\\Delta$ on $0\\le t<\\Delta$, so its area is 1. On the interval $k\\Delta\\le t<(k+1)\\Delta$, the staircase below keeps only its term $k$, which equals $x(k\\Delta)\\cdot\\frac{1}{\\Delta}\\cdot\\Delta=x(k\\Delta)$:'},
 {t:'eq', tex:'\\hat{x}(t)=\\sum_{k=-\\infty}^{\\infty}x(k\\Delta)\\,\\delta_\\Delta(t-k\\Delta)\\,\\Delta.'},
@@ -440,7 +440,7 @@ window.C23 = [
    const pts=[[0,0]]; for(let t=0;t<7-1e-9;t+=Dl){ a.rect(t,0,Math.min(t+Dl,7),x(t),{fill:'rgba(106,90,146,.16)'}); pts.push([t,x(t)],[Math.min(t+Dl,7),x(t)]); }
    pts.push([7,0]); a.poly(pts,{color:C.mid,width:1.4}); a.curve(x,{color:C.in,n:900}); return a.svg();},
   cap:Dl===1?'Pulses of width $\\Delta=1$.':'Pulses of width $\\Delta=0.25$: the staircase follows $x(\\tau)$ closely.'}))},
-{t:'p', text:'The direct derivation applies the system to the sifting form. Additivity takes the integral outside the system, because an integral is a limit of sums. Homogeneity takes the weight $x(\\tau)\\,\\d\\tau$ outside, because it does not depend on $t$. Time invariance replaces $S\\{\\delta(t-\\tau)\\}$ by $h(t-\\tau)$:'},
+{t:'p', text:'The direct derivation applies the system to the sifting form. Additivity takes the integral outside the system, because an integral is a limit of sums. This assumes that the system carries the limit through, and the integral defines $y(t)$ where it converges. Homogeneity takes the weight $x(\\tau)\\,\\d\\tau$ outside, because it does not depend on $t$. Time invariance replaces $S\\{\\delta(t-\\tau)\\}$ by $h(t-\\tau)$:'},
 {t:'eq', tex:'\\begin{aligned}y(t)&=S\\Bigl\\{\\int_{-\\infty}^{\\infty}x(\\tau)\\,\\delta(t-\\tau)\\,\\d\\tau\\Bigr\\}\\\\&=\\int_{-\\infty}^{\\infty}x(\\tau)\\,S\\bigl\\{\\delta(t-\\tau)\\bigr\\}\\,\\d\\tau&&\\text{(additivity, homogeneity)}\\\\&=\\int_{-\\infty}^{\\infty}x(\\tau)\\,h(t-\\tau)\\,\\d\\tau&&\\text{(time invariance).}\\end{aligned}'},
 {t:'eqbox', cap:'Convolution integral', big:true,
  tex:['y(t)=\\int_{-\\infty}^{\\infty}x(\\tau)\\,h(t-\\tau)\\,\\d\\tau\\;=\\;x(t)*h(t)',
@@ -458,16 +458,16 @@ window.C23 = [
  ['Find','$y(t)=x(t)*h(t)$.'],
  ['Method','Use the two support conditions to set the integration limit. $x(\\tau)$ is non-zero for $\\tau\\le0$, and $h(t-\\tau)=u(t-\\tau-3)$ is non-zero for $\\tau\\le t-3$. The overlap ends at $\\min(0,\\,t-3)$, so the upper limit changes at $t=3$.'],
  ['Step 1','Substitute the two signals into the convolution integral: $$y(t)=\\int_{-\\infty}^{\\infty}x(\\tau)\\,h(t-\\tau)\\,\\d\\tau=\\int_{-\\infty}^{\\infty}e^{2\\tau}u(-\\tau)\\,u(t-\\tau-3)\\,\\d\\tau.$$ The factor $u(-\\tau)$ is 1 only for $\\tau\\le0$. The factor $u(t-\\tau-3)$ is 1 only for $t-\\tau-3\\ge0$, that is for $\\tau\\le t-3$. Both must hold, so the integrand is $e^{2\\tau}$ for $\\tau\\le\\min(0,\\,t-3)$ and zero elsewhere. The antiderivative of $e^{2\\tau}$ is $\\tfrac12e^{2\\tau}$, and $e^{2\\tau}\\to0$ as $\\tau\\to-\\infty$, so the lower limit contributes zero.'],
- ['Step 2','<b>Case 1, $t<3$.</b> Here $t-3<0$, so the upper limit is $t-3$: $$\\begin{aligned}y(t)&=\\int_{-\\infty}^{t-3}e^{2\\tau}\\,\\d\\tau\\\\&=\\Bigl[\\tfrac12e^{2\\tau}\\Bigr]_{-\\infty}^{t-3}\\\\&=\\tfrac12e^{2(t-3)}-0=\\tfrac12e^{2(t-3)}.\\end{aligned}$$'],
+ ['Step 2','<b>Case 1, $t\\le3$.</b> Here $t-3\\le0$, so the upper limit is $t-3$: $$\\begin{aligned}y(t)&=\\int_{-\\infty}^{t-3}e^{2\\tau}\\,\\d\\tau\\\\&=\\Bigl[\\tfrac12e^{2\\tau}\\Bigr]_{-\\infty}^{t-3}\\\\&=\\tfrac12e^{2(t-3)}-0=\\tfrac12e^{2(t-3)}.\\end{aligned}$$'],
  ['Step 3','<b>Case 2, $t>3$.</b> Here $t-3>0$, so the upper limit is 0 and the whole of $x$ is covered: $$\\begin{aligned}y(t)&=\\int_{-\\infty}^{0}e^{2\\tau}\\,\\d\\tau\\\\&=\\Bigl[\\tfrac12e^{2\\tau}\\Bigr]_{-\\infty}^{0}\\\\&=\\tfrac12e^{0}-0=\\tfrac12.\\end{aligned}$$'],
- ['Solution','Together, $y(t)=\\tfrac12e^{2(t-3)}$ for $t<3$ and $y(t)=\\tfrac12$ for $t\\ge3$.'],
+ ['Solution','Together, $y(t)=\\tfrac12e^{2(t-3)}$ for $t\\le3$ and $y(t)=\\tfrac12$ for $t>3$.'],
  ['Check','At $t=3$ the first branch gives $\\tfrac12e^{0}=\\tfrac12$, the value of the second, so the branches join continuously. The final value is the area of $x$, $\\int_{-\\infty}^{0}e^{2\\tau}\\,\\d\\tau=\\tfrac12$. This fits the system: the delayed step adds up the area of $x$ until $t-3$, and after $t=3$ it holds all of it.']
 ]},
 {t:'figrow', items:[
  {svg:()=>{const a=sm({xr:[-6,8],yr:[-0.1,1.2],xlabel:'\\tau',ylabel:'\\text{amplitude}'});
    const t=1.2; a.area(x=>x<=Math.min(0,t-3)?Math.exp(2*x):0,-6,Math.min(0,t-3),{color:'rgba(20,112,127,.2)'});
    a.curve(x=>x<=0?Math.exp(2*x):0,{color:C.in}); a.curve(x=>x<=t-3?1:0,{color:C.h});
-   a.vline(t-3,{color:C.err}); return a.svg();}, cap:'Case 1, $t<3$: $x(\\tau)$ and $h(t-\\tau)$. The shaded area is $y(t)$.'},
+   a.vline(t-3,{color:C.err}); return a.svg();}, cap:'Case 1, $t\\le3$: $x(\\tau)$ and $h(t-\\tau)$. The shaded area is $y(t)$.'},
  {svg:()=>{const a=sm({xr:[-1,7],yr:[-0.05,0.62],xlabel:'t',ylabel:'y(t)',ytarget:3});
    a.curve(t=>t<3?0.5*Math.exp(2*(t-3)):0.5,{color:C.out}); a.point(3,0.5,{color:C.err}); return a.svg();},
   cap:'The result $y(t)$, continuous at $t=3$.'}
@@ -479,15 +479,15 @@ window.C23 = [
  ['Method','Use $y(t)=\\int h(\\tau)\\,x(t-\\tau)\\,\\d\\tau$. This form reverses the rectangle, whose constant height makes the overlap easy to read. Its support becomes the window $t-1<\\tau<t$, of width 1, which moves across the ramp on $0<\\tau<2$.'],
  ['Step 1','Substitute into the chosen form: $$y(t)=\\int_{-\\infty}^{\\infty}h(\\tau)\\,x(t-\\tau)\\,\\d\\tau.$$ Here $h(\\tau)=\\tau$ for $0<\\tau<2$. The factor $x(t-\\tau)$ equals 1 when $0<t-\\tau<1$. Solve this pair of inequalities for $\\tau$: subtract $t$ to get $-t<-\\tau<1-t$, then multiply by $-1$, which reverses both inequalities: $t-1<\\tau<t$. So the integrand is $\\tau$ on the overlap of $0<\\tau<2$ with $t-1<\\tau<t$, and zero elsewhere.'],
  ['Step 2','Find where the overlap changes. The window has the moving edges $t-1$ and $t$. The ramp has the fixed edges $0$ and $2$. Set each moving edge equal to each fixed edge: $t-1=0$, $t-1=2$, $t=0$ and $t=2$. This gives $t=0,1,2,3$, which divide the calculation into five cases. In every case the antiderivative of $\\tau$ is $\\tfrac12\\tau^{2}$.'],
- ['Step 3','Work out the first two cases. <b>$t<0$:</b> the window lies left of the ramp. There is no overlap, so $y=0$.<br><b>$0<t<1$:</b> the left edge $t-1$ is below 0, so the overlap is $0<\\tau<t$: $$y(t)=\\int_{0}^{t}\\tau\\,\\d\\tau=\\Bigl[\\tfrac12\\tau^{2}\\Bigr]_{0}^{t}=\\tfrac12t^{2}-0=\\tfrac12t^{2}.$$'],
- ['Step 4','Work out the middle case. <b>$1<t<2$:</b> the whole window lies on the ramp, so the overlap is $t-1<\\tau<t$: $$\\begin{aligned}y(t)&=\\int_{t-1}^{t}\\tau\\,\\d\\tau=\\Bigl[\\tfrac12\\tau^{2}\\Bigr]_{t-1}^{t}\\\\&=\\tfrac12t^{2}-\\tfrac12(t-1)^{2}\\\\&=\\tfrac12t^{2}-\\tfrac12\\bigl(t^{2}-2t+1\\bigr)\\\\&=t-\\tfrac12.\\end{aligned}$$'],
- ['Step 5','Work out the last two cases. <b>$2<t<3$:</b> the right edge $t$ is past 2, so the overlap is $t-1<\\tau<2$: $$\\begin{aligned}y(t)&=\\int_{t-1}^{2}\\tau\\,\\d\\tau=\\Bigl[\\tfrac12\\tau^{2}\\Bigr]_{t-1}^{2}\\\\&=\\tfrac12\\cdot4-\\tfrac12(t-1)^{2}\\\\&=2-\\tfrac12\\bigl(t^{2}-2t+1\\bigr)\\\\&=-\\tfrac12t^{2}+t+\\tfrac32.\\end{aligned}$$ <b>$t>3$:</b> the window lies right of the ramp. There is no overlap, so $y=0$.'],
- ['Solution','So $y(t)=0$ for $t<0$, $\\tfrac12t^{2}$ for $0<t<1$, $t-\\tfrac12$ for $1<t<2$, $-\\tfrac12t^{2}+t+\\tfrac32$ for $2<t<3$, and $0$ for $t>3$. At the boundaries $y(0)=y(3)=0$, $y(1)=\\tfrac12$ and $y(2)=\\tfrac32$.'],
+ ['Step 3','Work out the first two cases. <b>$t\\le0$:</b> the window lies left of the ramp. There is no overlap, so $y=0$.<br><b>$0<t\\le1$:</b> the left edge $t-1$ is at most 0, so the overlap is $0<\\tau<t$: $$y(t)=\\int_{0}^{t}\\tau\\,\\d\\tau=\\Bigl[\\tfrac12\\tau^{2}\\Bigr]_{0}^{t}=\\tfrac12t^{2}-0=\\tfrac12t^{2}.$$'],
+ ['Step 4','Work out the middle case. <b>$1<t\\le2$:</b> the whole window lies on the ramp, so the overlap is $t-1<\\tau<t$: $$\\begin{aligned}y(t)&=\\int_{t-1}^{t}\\tau\\,\\d\\tau=\\Bigl[\\tfrac12\\tau^{2}\\Bigr]_{t-1}^{t}\\\\&=\\tfrac12t^{2}-\\tfrac12(t-1)^{2}\\\\&=\\tfrac12t^{2}-\\tfrac12\\bigl(t^{2}-2t+1\\bigr)\\\\&=t-\\tfrac12.\\end{aligned}$$'],
+ ['Step 5','Work out the last two cases. <b>$2<t\\le3$:</b> the right edge $t$ is past 2, so the overlap is $t-1<\\tau<2$: $$\\begin{aligned}y(t)&=\\int_{t-1}^{2}\\tau\\,\\d\\tau=\\Bigl[\\tfrac12\\tau^{2}\\Bigr]_{t-1}^{2}\\\\&=\\tfrac12\\cdot4-\\tfrac12(t-1)^{2}\\\\&=2-\\tfrac12\\bigl(t^{2}-2t+1\\bigr)\\\\&=-\\tfrac12t^{2}+t+\\tfrac32.\\end{aligned}$$ <b>$t>3$:</b> the window lies right of the ramp. There is no overlap, so $y=0$.'],
+ ['Solution','So $y(t)=0$ for $t\\le0$, $\\tfrac12t^{2}$ for $0<t\\le1$, $t-\\tfrac12$ for $1<t\\le2$, $-\\tfrac12t^{2}+t+\\tfrac32$ for $2<t\\le3$, and $0$ for $t>3$. At the boundaries $y(0)=y(3)=0$, $y(1)=\\tfrac12$ and $y(2)=\\tfrac32$.'],
  ['Check','<b>Continuity.</b> At $t=1$: $\\tfrac12\\cdot1^{2}=\\tfrac12$ and $1-\\tfrac12=\\tfrac12$. At $t=2$: $2-\\tfrac12=\\tfrac32$ and $-\\tfrac12\\cdot4+2+\\tfrac32=\\tfrac32$. At $t=3$: $-\\tfrac12\\cdot9+3+\\tfrac32=0$. Every pair of branches agrees. <b>Support.</b> The supports $[0,1]$ and $[0,2]$ add to $[0,3]$. <b>Area.</b> The areas must multiply: $\\int y=\\bigl(\\int x\\bigr)\\bigl(\\int h\\bigr)=1\\times2=2$. Integrate each branch: $$\\begin{aligned}\\int_{0}^{1}\\tfrac12t^{2}\\,\\d t&=\\Bigl[\\tfrac16t^{3}\\Bigr]_{0}^{1}=\\tfrac16,\\\\\\int_{1}^{2}\\bigl(t-\\tfrac12\\bigr)\\,\\d t&=\\Bigl[\\tfrac12t^{2}-\\tfrac12t\\Bigr]_{1}^{2}=(2-1)-\\bigl(\\tfrac12-\\tfrac12\\bigr)=1,\\\\\\int_{2}^{3}\\bigl(-\\tfrac12t^{2}+t+\\tfrac32\\bigr)\\,\\d t&=\\Bigl[-\\tfrac16t^{3}+\\tfrac12t^{2}+\\tfrac32t\\Bigr]_{2}^{3}\\\\&=\\bigl(-\\tfrac{27}{6}+\\tfrac92+\\tfrac92\\bigr)-\\bigl(-\\tfrac86+2+3\\bigr)=\\tfrac92-\\tfrac{11}{3}=\\tfrac56.\\end{aligned}$$ The total is $\\tfrac16+1+\\tfrac56=2$, as required.']
 ]},
 {t:'box', kind:'ok', html:'<span class="t">Find the boundaries before integrating</span>List the moving edges and the fixed edges, then set each moving edge equal to each fixed edge. The resulting values divide the calculation into all the cases it needs.'},
 {t:'figrow', n:3, items:[
- [0.6,'$0<t<1$'],[1.5,'$1<t<2$'],[2.5,'$2<t<3$']
+ [0.6,'$0<t\\le1$'],[1.5,'$1<t\\le2$'],[2.5,'$2<t\\le3$']
 ].map(([tv,lab])=>({svg:()=>{
    const a=sm({xr:[-1.2,3.6],yr:[-0.15,2.3],xlabel:'\\tau',w:230,h:125,pad:{l:32,r:12,t:12,b:24},xtarget:3});
    const lo=Math.max(0,tv-1), hi=Math.min(2,tv);
@@ -516,7 +516,7 @@ window.C23 = [
  ['Distributive','$x*(h_1+h_2)=x*h_1+x*h_2$','Two systems in <b>parallel</b>, outputs added, act as one system with impulse response $h_1+h_2$.'],
  ['Associative','$x*(h_1*h_2)=(x*h_1)*h_2$, when the double sum converges absolutely','Two systems in <b>cascade</b> act as one system with impulse response $h_1*h_2$.']
 ]},
-{t:'p', text:'Commutativity was derived in Sections 3.2 and 3.3 by a change of variable. The distributive property follows because a sum of two sequences can be split term by term:'},
+{t:'p', text:'Commutativity was derived in Sections 3.2 and 3.3 by a change of variable. The distributive property follows because a sum of two sequences can be split term by term when both sums converge:'},
 {t:'eq', tex:'\\begin{aligned}\\bigl(x*(h_1+h_2)\\bigr)[n]&=\\sum_{k=-\\infty}^{\\infty}x[k]\\bigl(h_1[n-k]+h_2[n-k]\\bigr)\\\\&=\\sum_{k=-\\infty}^{\\infty}x[k]\\,h_1[n-k]+\\sum_{k=-\\infty}^{\\infty}x[k]\\,h_2[n-k]\\\\&=(x*h_1)[n]+(x*h_2)[n].\\end{aligned}'},
 {t:'p', text:'So parallel paths add their impulse responses. For example, $h_1[n]=\\delta[n]$ and $h_2[n]=\\delta[n-1]$ in parallel act as one system with $h[n]=\\delta[n]+\\delta[n-1]$. The same steps with integrals in place of sums give the continuous-time result.'},
 {t:'fig', svg:()=>P.blocks({w:900,h:150,items:[
@@ -537,7 +537,7 @@ window.C23 = [
 {t:'box', kind:'err', html:'<span class="t">LTI systems only</span>Reordering a cascade needs both systems to be linear and time invariant. A saturating amplifier followed by a filter is in general not the same system as the filter followed by the amplifier.'},
 
 {t:'h3', text:'Inverse systems'},
-{t:'p', text:'An LTI system with impulse response $g$ is the inverse of the system with impulse response $h$ when the cascade returns its input unchanged. The identity system has impulse response $\\delta$, so the condition is'},
+{t:'p', text:'An LTI system with impulse response $g$ is the inverse of the system with impulse response $h$ when the cascade returns its input unchanged, on a class of signals where these convolutions are defined and can be regrouped. The identity system has impulse response $\\delta$, so the condition is'},
 {t:'eq', tex:'h*g=\\delta.'},
 {t:'ex', hd:'Example 3.5', rows:[
  ['Given','$h_1[n]=\\delta[n]-\\delta[n-1]$ and $h_2[n]=u[n]$ are connected in cascade.'],
@@ -757,7 +757,7 @@ window.C23 = [
  ['Three checks','Continuity at each boundary. Supports add. Areas, or sums, multiply.'],
  ['Interconnections','Parallel: $h_1+h_2$. Cascade: $h_1*h_2$, in either order, for LTI systems only.'],
  ['Memoryless, causal','An LTI system is memoryless if and only if $h=a\\,\\delta$, and causal if and only if $h=0$ for negative time.'],
- ['BIBO stable','If and only if $\\sum_k|h[k]|<\\infty$, or $\\int|h(t)|\\,\\d t<\\infty$.'],
+ ['BIBO stable','An LTI system is BIBO stable if and only if $\\sum_k|h[k]|<\\infty$, or $\\int|h(t)|\\,\\d t<\\infty$.'],
  ['Step response','$s=h*u$, the running sum or running integral of $h$. Back to $h$: $h[n]=s[n]-s[n-1]$ and $h(t)=s^{\\prime}(t)$.'],
  ['Difference equations','At initial rest the system is causal and LTI. $y[n]=a\\,y[n-1]+x[n]$ has $h[n]=a^{n}u[n]$.']
 ]},

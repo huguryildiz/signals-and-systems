@@ -237,10 +237,10 @@ Object.assign(LABS, (function(){
   const NLab = convFactory({
     ct1:{ btn:'\\text{rect}(0,1)*\\text{ramp}(0,2)', name:'x(t)=1\\ \\text{on}\\ 0<t<1,\\ h(t)=t\\ \\text{on}\\ 0<t<2',
           xs:[0,1], hs:[0,2], x:t=>(t>0&&t<1)?1:0, h:t=>(t>0&&t<2)?t:0, kr:[-2,5], nr:[-1,4], yr:[-0.3,2.3],
-          exact:'y(t)=\\begin{cases}0,&t<0\\\\ \\tfrac12t^{2},&0<t<1\\\\ t-\\tfrac12,&1<t<2\\\\ -\\tfrac12t^{2}+t+\\tfrac32,&2<t<3\\\\ 0,&t>3\\end{cases}' },
+          exact:'y(t)=\\begin{cases}0,&t\\le0\\\\ \\tfrac12t^{2},&0<t\\le1\\\\ t-\\tfrac12,&1<t\\le2\\\\ -\\tfrac12t^{2}+t+\\tfrac32,&2<t\\le3\\\\ 0,&t>3\\end{cases}' },
     ct2:{ btn:'e^{2t}u(-t)*u(t-3)', name:'x(t)=e^{2t}u(-t),\\ h(t)=u(t-3)',
           xs:[-20,0], hs:[3,60], x:t=>t<=0?Math.exp(2*t):0, h:t=>t>=3?1:0, kr:[-5,7], nr:[-2,7], yr:[-0.1,0.75],
-          exact:'y(t)=\\begin{cases}\\tfrac12e^{2(t-3)},&t<3\\\\[2pt] \\tfrac12,&t>3\\end{cases}' },
+          exact:'y(t)=\\begin{cases}\\tfrac12e^{2(t-3)},&t\\le3\\\\[2pt] \\tfrac12,&t>3\\end{cases}' },
     ct3:{ btn:'\\text{rect}(0,1)*\\text{rect}(0,1)', name:'x(t)=h(t)=1\\ \\text{on}\\ 0<t<1',
           xs:[0,1], hs:[0,1], x:t=>(t>0&&t<1)?1:0, h:t=>(t>0&&t<1)?1:0, kr:[-2,4], nr:[-1,3], yr:[-0.2,1.3],
           exact:'y(t)=\\begin{cases}0,&t<0\\\\ t,&0<t<1\\\\ 2-t,&1<t<2\\\\ 0,&t>2\\end{cases}' }

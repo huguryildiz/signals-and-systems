@@ -4672,7 +4672,7 @@ const LABS = (() => {
         <div><dt>Support of y</dt><dd>${isFinite(lo)?`[${F(lo,3)}, ${F(hi,3)}]`:'—'}</dd></div>
         <div><dt>Mapped critical points</dt><dd>${critY.map(c=>F(c,3)).join(', ')}</dd></div>
         <div><dt>Effect</dt><dd class="${Math.abs(a)>1?'':'okv'}">${
-          Math.abs(a)>1?'decimation (compress)':Math.abs(a)<1?'expansion (stretch)':'no scaling'}${a<0?' + reversal':''}</dd></div>`;
+          Math.abs(a)>1?(st.dt?'decimation (compress)':'compression'):Math.abs(a)<1?'expansion (stretch)':'no scaling'}${a<0?' + reversal':''}</dd></div>`;
       root.querySelector('.lab-eq').innerHTML =
         T(`y(${st.dt?'n':'t'})=x\\!\\left(${F(a)}\\,${st.dt?'n':'t'}${b>=0?'-':'+'}${F(Math.abs(b))}\\right)`,true);
       root.querySelectorAll('[data-v]').forEach(s=>{ const k=s.dataset.v;
@@ -16793,10 +16793,10 @@ Object.assign(LABS, (function(){
   const NLab = convFactory({
     ct1:{ btn:'\\text{rect}(0,1)*\\text{ramp}(0,2)', name:'x(t)=1\\ \\text{on}\\ 0<t<1,\\ h(t)=t\\ \\text{on}\\ 0<t<2',
           xs:[0,1], hs:[0,2], x:t=>(t>0&&t<1)?1:0, h:t=>(t>0&&t<2)?t:0, kr:[-2,5], nr:[-1,4], yr:[-0.3,2.3],
-          exact:'y(t)=\\begin{cases}0,&t<0\\\\ \\tfrac12t^{2},&0<t<1\\\\ t-\\tfrac12,&1<t<2\\\\ -\\tfrac12t^{2}+t+\\tfrac32,&2<t<3\\\\ 0,&t>3\\end{cases}' },
+          exact:'y(t)=\\begin{cases}0,&t\\le0\\\\ \\tfrac12t^{2},&0<t\\le1\\\\ t-\\tfrac12,&1<t\\le2\\\\ -\\tfrac12t^{2}+t+\\tfrac32,&2<t\\le3\\\\ 0,&t>3\\end{cases}' },
     ct2:{ btn:'e^{2t}u(-t)*u(t-3)', name:'x(t)=e^{2t}u(-t),\\ h(t)=u(t-3)',
           xs:[-20,0], hs:[3,60], x:t=>t<=0?Math.exp(2*t):0, h:t=>t>=3?1:0, kr:[-5,7], nr:[-2,7], yr:[-0.1,0.75],
-          exact:'y(t)=\\begin{cases}\\tfrac12e^{2(t-3)},&t<3\\\\[2pt] \\tfrac12,&t>3\\end{cases}' },
+          exact:'y(t)=\\begin{cases}\\tfrac12e^{2(t-3)},&t\\le3\\\\[2pt] \\tfrac12,&t>3\\end{cases}' },
     ct3:{ btn:'\\text{rect}(0,1)*\\text{rect}(0,1)', name:'x(t)=h(t)=1\\ \\text{on}\\ 0<t<1',
           xs:[0,1], hs:[0,1], x:t=>(t>0&&t<1)?1:0, h:t=>(t>0&&t<1)?1:0, kr:[-2,4], nr:[-1,3], yr:[-0.2,1.3],
           exact:'y(t)=\\begin{cases}0,&t<0\\\\ t,&0<t<1\\\\ 2-t,&1<t<2\\\\ 0,&t>2\\end{cases}' }
@@ -18706,7 +18706,7 @@ REAL_ENERGY,
         a.poly([[t,0],[t,2.2]],{color:C.out,width:.8,dash:'3 4'});
         a.note(t,PJ?-0.95:-0.68,l,{anchor:'middle',color:C.out,fs:16,tex:true,dy:PJ?30:0}); });
       return a.svg(); },
-      caption:'Zero for $t<-2$, height 1 on $[-2,0]$, height 2 on $[0,2]$, then a straight fall to height 1 at $t=4$, where it drops to 0. Move $b$ to shift $x(t)$ right; move $a$ to scale the shifted signal about $t=0$: $a>1$ compresses, $0<a<1$ stretches, and the axis widens to follow it. The green numbers are the new corner times $(c+b)/a$.'}
+      caption:'Zero for $t<-2$, height 1 on $[-2,0)$, height 2 on $[0,2]$, then a straight fall to height 1 at $t=4$, where it drops to 0. Move $b$ to shift $x(t)$ right; move $a$ to scale the shifted signal about $t=0$: $a>1$ compresses, $0<a<1$ stretches, and the axis widens to follow it. The green numbers are the new corner times $(c+b)/a$.'}
   ], right:[
     {t:'eq', key:true, tex:'\\text{(1)}\\quad v(t)=x(t-b)\\qquad\\text{(2)}\\quad y(t)=v(at)=x(at-b)',
       label:'Shift, then scale', note:'Shift by $b$ first. Then scale the result by $a$.'},
@@ -19394,10 +19394,10 @@ REAL_PERIODIC,
     {t:'eq', tex:'\\begin{aligned}\\delta(t)&=\\dfrac{\\d}{\\d t}u(t)\\\\[6pt]u(t)&=\\int_{-\\infty}^{t}\\delta(\\tau)\\,\\d\\tau\\end{aligned}',
       label:'Step and impulse', note:'The pair $\\delta[n]=u[n]-u[n-1]$ is the discrete-time analogue.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', key:true, tex:'x(t)\\,\\delta(t-t_0)=x(t_0)\\,\\delta(t-t_0)', label:'Sampling'}]},
+      {t:'eq', key:true, tex:'x(t)\\,\\delta(t-t_0)=x(t_0)\\,\\delta(t-t_0)', label:'Sampling', note:'Valid where $x$ is continuous at $t_0$.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', key:true, result:true, tex:'x(t_0)=\\int_{-\\infty}^{\\infty}x(t)\\,\\delta(t-t_0)\\,\\d t', label:'Key result · Sifting',
-        note:'The discrete-time sum is an integral here.'}]},
+        note:'The discrete-time sum is an integral here. Valid where $x$ is continuous at $t_0$.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'$x(t)=\\cos t$ and $t_0=\\pi$.<div class="nsep"></div>What is $\\int_{-\\infty}^{\\infty}\\cos t\\,\\delta(t-\\pi)\\,\\d t$?',
         ask:{key:'m1-ct-impulse-c', choices:['$-1$','$0$','$1$'], answer:0,
@@ -19753,7 +19753,7 @@ REAL_IMPULSE,
     {t:'eq', key:true, tex:'\\begin{aligned}x[n+N]&=x[n]\\\\e^{j\\omega_0(n+N)}&=e^{j\\omega_0n}\\\\e^{j\\omega_0N}&=1\\\\\\omega_0N&=2\\pi k\\\\N&=\\dfrac{2\\pi k}{\\omega_0}\\end{aligned}', label:'Period condition'},
     {t:'reveal', at:1, items:[
       {t:'eq', tex:'\\dfrac{\\omega_0}{2\\pi}=\\dfrac{k}{N}\\in\\mathbb{Q}', label:'Integer requirement',
-        note:'Both $k$ and $N$ are integers. If the ratio is irrational, no integer period exists.'}]},
+        note:'For $\\omega_0\\neq0$, $k$ is an integer and $N$ a positive integer. If the ratio is irrational, no integer period exists.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'warn', head:'Continuous and discrete time', html:'<div class="cmp"><div><span class="cmp-h">Continuous time</span>$e^{j\\omega_0 t}$ is periodic for every $\\omega_0$, and each $\\omega_0$ gives a different signal.</div><div><span class="cmp-h">Discrete time</span>Periodic only if $\\omega_0/2\\pi$ is rational, and $e^{j(\\omega_0+2\\pi)n}=e^{j\\omega_0 n}$ for every integer $n$.</div></div>'}]},
     {t:'reveal', at:3, items:[
@@ -21485,10 +21485,11 @@ REAL_IMPULSE,
       return P.blocks({w:560,h:400,items}); },
       caption:'Each row applies one property to the row above it. The last row is the convolution sum.'}
   ], right:[
-    {t:'eq', tex:'\\begin{aligned}y[n]&=S\\Bigl\\{\\sum_{k}x[k]\\,\\delta[n-k]\\Bigr\\}\\\\&=\\sum_{k}S\\bigl\\{x[k]\\,\\delta[n-k]\\bigr\\}&&\\text{additivity}\\\\&=\\sum_{k}x[k]\\,S\\bigl\\{\\delta[n-k]\\bigr\\}&&\\text{homogeneity}\\\\&=\\sum_{k}x[k]\\,h[n-k]&&\\text{time invariance}\\end{aligned}', label:'Apply the system'},
+    {t:'eq', tex:'\\begin{aligned}y[n]&=S\\Bigl\\{\\sum_{k}x[k]\\,\\delta[n-k]\\Bigr\\}\\\\&=\\sum_{k}S\\bigl\\{x[k]\\,\\delta[n-k]\\bigr\\}&&\\text{additivity}\\\\&=\\sum_{k}x[k]\\,S\\bigl\\{\\delta[n-k]\\bigr\\}&&\\text{homogeneity}\\\\&=\\sum_{k}x[k]\\,h[n-k]&&\\text{time invariance}\\end{aligned}', label:'Apply the system',
+      note:'For infinitely many terms, assume $S$ carries the sum through.'},
     {t:'reveal', at:1, items:[
       {t:'eq', key:true, result:true, tex:'y[n]=\\sum_{k=-\\infty}^{\\infty}x[k]\\,h[n-k]=x[n]*h[n]', label:'Key result · Convolution sum',
-        note:'The symbol $*$ denotes convolution. It gives the output only when the system is LTI.'}]},
+        note:'The symbol $*$ denotes convolution. It gives the output only when the system is LTI, and only where the sum converges.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'A system is linear but not time invariant, and $\\delta[n]$ gives $h[n]$.<div class="nsep"></div>Does $x[n]*h[n]$ give its output?',
         ask:{key:'m3-convsum', choices:['Yes','No'], answer:1,
@@ -21704,7 +21705,7 @@ REAL_IMPULSE,
       caption:'The faint stems are $x[n]$. The output is the running sum of the input. Sketch it, then show the answer.'}
   ], right:[
     {t:'eq', side:true, tex:'\\sum_{k=m}^{n}a\\,r^{k}=\\frac{a\\bigl(r^{m}-r^{n+1}\\bigr)}{1-r}', label:'Finite geometric sum',
-      note:'This needs only $r\\neq1$.'},
+      note:'Here $m\\le n$ are integers, and $r\\neq0$ if $m<0$. Under these assumptions the closed form needs $r\\neq1$. For $r=1$ the sum is $a(n-m+1)$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', tex:'\\begin{aligned}y[n]&=\\frac{1-\\left(\\tfrac12\\right)^{n+1}}{1-\\tfrac12}\\\\&=2-2\\left(\\tfrac12\\right)^{n+1}\\\\&=2-\\left(\\tfrac12\\right)^{n}\\end{aligned}', label:'Case II, evaluated',
         note:'Here $a=1$, $m=0$ and $r=\\tfrac12$.'}]},
@@ -21762,10 +21763,10 @@ REAL_CONVSUM,
     {t:'legend', items:[['in','$x(\\tau)$'],['mid','$\\text{pulses of width }\\Delta$']]}
   ], right:[
     {t:'eq', tex:'x(t)=\\int_{-\\infty}^{\\infty}x(\\tau)\\,\\delta(t-\\tau)\\,\\d\\tau', label:'Represent the input',
-      note:'This is sifting with the names changed, and $\\delta(\\tau-t)=\\delta(t-\\tau)$.'},
+      note:'This is sifting with the names changed, and $\\delta(\\tau-t)=\\delta(t-\\tau)$. It holds where $x$ is continuous at $t$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', key:true, tex:'\\begin{aligned}y(t)&=\\int x(\\tau)\\,S\\bigl\\{\\delta(t-\\tau)\\bigr\\}\\,\\d\\tau\\\\&=\\int_{-\\infty}^{\\infty}x(\\tau)\\,h(t-\\tau)\\,\\d\\tau=x(t)*h(t)\\end{aligned}', label:'Convolution integral',
-        note:'Apply $S$ to both sides. Linearity takes the integral and the weight $x(\\tau)$ outside $S$. Time invariance gives $h(t-\\tau)$.'}]},
+        note:'Apply $S$ to both sides. Linearity takes the integral and the weight $x(\\tau)$ outside $S$. Time invariance gives $h(t-\\tau)$. This assumes $S$ carries the limit through, and $y(t)$ is defined where the integral converges.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'$h(t)=\\delta(t-2)$.<div class="nsep"></div>What is $x(t)*h(t)$?',
         ask:{key:'m3-convint', choices:['$x(t-2)$','$x(t+2)$','$x(2)$'], answer:0,
@@ -21848,7 +21849,7 @@ REAL_CONVSUM,
     {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Method', html:'<ol class="steps"><li>$x(\\tau)\\neq0$ for $\\tau\\le0$.</li><li>$h(t-\\tau)\\neq0$ for $\\tau\\le t-3$.</li><li>The overlap ends at $\\min(0,\\,t-3)$.</li></ol>'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', tex:'y(t)=\\int_{-\\infty}^{t-3}e^{2\\tau}\\,\\d\\tau=\\Bigl[\\tfrac12e^{2\\tau}\\Bigr]_{-\\infty}^{t-3}=\\tfrac12e^{2(t-3)}', label:'Case I · $t<3$'}]},
+      {t:'eq', tex:'y(t)=\\int_{-\\infty}^{t-3}e^{2\\tau}\\,\\d\\tau=\\Bigl[\\tfrac12e^{2\\tau}\\Bigr]_{-\\infty}^{t-3}=\\tfrac12e^{2(t-3)}', label:'Case I · $t\\le3$'}]},
     {t:'reveal', at:3, items:[
       {t:'eq', tex:'y(t)=\\int_{-\\infty}^{0}e^{2\\tau}\\,\\d\\tau=\\Bigl[\\tfrac12e^{2\\tau}\\Bigr]_{-\\infty}^{0}=\\tfrac12', label:'Case II · $t>3$'}]}
   ]}
@@ -21873,7 +21874,7 @@ REAL_CONVSUM,
       return a.svg(); },
       caption:'The dashed trace is $x(t)$. Sketch $y(t)$ from the two cases, then show the answer.'}
   ], right:[
-    {t:'eq', tex:'y(t)=\\begin{cases}\\tfrac12\\,e^{2(t-3)},& t<3\\\\[2pt] \\tfrac12,& t>3\\end{cases}', label:'Solution'},
+    {t:'eq', tex:'y(t)=\\begin{cases}\\tfrac12\\,e^{2(t-3)},& t\\le3\\\\[2pt] \\tfrac12,& t>3\\end{cases}', label:'Solution'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Check', html:'Both branches give $\\tfrac12$ at $t=3$. The final value is the area of $x$: $\\int_{-\\infty}^{0}e^{2\\tau}\\,\\d\\tau=\\tfrac12$.'}]},
     {t:'reveal', at:2, items:[
@@ -21916,7 +21917,7 @@ REAL_CONVSUM,
   {t:'title', text:'A Window Across a Ramp (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
-      frames:{labels:['$t<0$','$0<t<1$','$1<t<2$','$2<t<3$','$t>3$']},
+      frames:{labels:['$t\\le0$','$0<t\\le1$','$1<t\\le2$','$2<t\\le3$','$t>3$']},
       svg:v=>{
       const k=v?v.frame:0, T=[-0.3,0.6,1.55,2.5,3.6], j=Math.min(3,Math.floor(k)), t=T[j]+(T[j+1]-T[j])*(k-j), lo=Math.max(0,t-1), hi=Math.min(2,t);
       const a=P.Axes({w:560,h:470,xr:[-1.5,4],yr:[-0.75,2.4],xlabel:'\\tau',ylabel:'\\text{amplitude}',pad:{l:50,r:24,t:96,b:34},xtarget:7,ytarget:3,yticksOverride:[1,2]});
@@ -21928,20 +21929,20 @@ REAL_CONVSUM,
       [[t-1,'t-1'],[t,'t']].forEach(([z,s])=>{
         a.raw(`<line x1="${a.sx(z).toFixed(2)}" y1="${a.sy(0).toFixed(2)}" x2="${a.sx(z).toFixed(2)}" y2="${a.sy(P.labelScale()>1?-0.34:-0.42).toFixed(2)}" stroke="${C.in}" stroke-width="1" stroke-dasharray="3 3"/>`);
         a.note(z,-0.62,s,{anchor:'middle',color:C.in,fs:15,tex:true}); });
-      const conds=['t<0\\;\\Rightarrow\\;\\text{no overlap}','t>0\\;\\text{and}\\;t-1<0\\;\\Rightarrow\\;0<t<1','t-1>0\\;\\text{and}\\;t<2\\;\\Rightarrow\\;1<t<2','t-1<2\\;\\text{and}\\;t>2\\;\\Rightarrow\\;2<t<3','t-1>2\\;\\Rightarrow\\;t>3\\;\\;(\\text{no overlap})'];
+      const conds=['t\\le0\\;\\Rightarrow\\;\\text{no overlap}','t>0\\;\\text{and}\\;t-1\\le0\\;\\Rightarrow\\;0<t\\le1','t-1>0\\;\\text{and}\\;t\\le2\\;\\Rightarrow\\;1<t\\le2','t-1\\le2\\;\\text{and}\\;t>2\\;\\Rightarrow\\;2<t\\le3','t-1>2\\;\\Rightarrow\\;t>3\\;\\;(\\text{no overlap})'];
       const i=Math.min(4,Math.floor(k)), fr=k-i, cond=(s,o)=>fade(a,o,()=>a.note(-1.4,2.4,s,{anchor:'start',dy:-62,color:C.ink,fs:16,tex:true}));
       cond(conds[i],1-fr); if(i<4) cond(conds[i+1],fr);
       return a.svg(); },
       caption:'Step through the five cases. Compare the window edges $t-1$ and $t$ with the ramp edges $0$ and $2$. The shaded region is the interval of integration.'},
     {t:'legend', items:[['h','$h(\\tau)$'],['in','$x(t-\\tau)$']]}
   ], right:[
-    {t:'note', kind:'def', head:'No overlap', html:'For $t<0$ and for $t>3$ the window misses the ramp, so $y(t)=0$.'},
+    {t:'note', kind:'def', head:'No overlap', html:'For $t\\le0$ and for $t>3$ the window misses the ramp, so $y(t)=0$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', tex:'y(t)=\\int_{0}^{t}\\tau\\,\\d\\tau=\\Bigl[\\tfrac12\\tau^{2}\\Bigr]_{0}^{t}=\\tfrac12t^{2}', label:'Case II · $0<t<1$'}]},
+      {t:'eq', tex:'y(t)=\\int_{0}^{t}\\tau\\,\\d\\tau=\\Bigl[\\tfrac12\\tau^{2}\\Bigr]_{0}^{t}=\\tfrac12t^{2}', label:'Case II · $0<t\\le1$'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', tex:'\\begin{aligned}y(t)&=\\int_{t-1}^{t}\\tau\\,\\d\\tau=\\Bigl[\\tfrac12\\tau^{2}\\Bigr]_{t-1}^{t}=\\tfrac12t^{2}-\\tfrac12(t-1)^{2}\\\\&=\\tfrac12t^{2}-\\tfrac12\\bigl(t^{2}-2t+1\\bigr)=t-\\tfrac12\\end{aligned}', label:'Case III · $1<t<2$'}]},
+      {t:'eq', tex:'\\begin{aligned}y(t)&=\\int_{t-1}^{t}\\tau\\,\\d\\tau=\\Bigl[\\tfrac12\\tau^{2}\\Bigr]_{t-1}^{t}=\\tfrac12t^{2}-\\tfrac12(t-1)^{2}\\\\&=\\tfrac12t^{2}-\\tfrac12\\bigl(t^{2}-2t+1\\bigr)=t-\\tfrac12\\end{aligned}', label:'Case III · $1<t\\le2$'}]},
     {t:'reveal', at:3, items:[
-      {t:'eq', tex:'\\begin{aligned}y(t)&=\\int_{t-1}^{2}\\tau\\,\\d\\tau=\\Bigl[\\tfrac12\\tau^{2}\\Bigr]_{t-1}^{2}=\\tfrac12\\cdot2^{2}-\\tfrac12(t-1)^{2}\\\\&=2-\\tfrac12\\bigl(t^{2}-2t+1\\bigr)=-\\tfrac12t^{2}+t+\\tfrac32\\end{aligned}', label:'Case IV · $2<t<3$'}]}
+      {t:'eq', tex:'\\begin{aligned}y(t)&=\\int_{t-1}^{2}\\tau\\,\\d\\tau=\\Bigl[\\tfrac12\\tau^{2}\\Bigr]_{t-1}^{2}=\\tfrac12\\cdot2^{2}-\\tfrac12(t-1)^{2}\\\\&=2-\\tfrac12\\bigl(t^{2}-2t+1\\bigr)=-\\tfrac12t^{2}+t+\\tfrac32\\end{aligned}', label:'Case IV · $2<t\\le3$'}]}
   ]}
 ]},
 
@@ -21965,7 +21966,7 @@ REAL_CONVSUM,
       return a.svg(); },
       caption:'Drag $t$. The cursor reads the value of $y(t)$ on each of the five pieces.'}
   ], right:[
-    {t:'eq', tex:'y(t)=\\begin{cases}0,&t<0\\\\ \\tfrac12t^{2},&0<t<1\\\\ t-\\tfrac12,&1<t<2\\\\ -\\tfrac12t^{2}+t+\\tfrac32,&2<t<3\\\\ 0,&t>3\\end{cases}', label:'Solution'},
+    {t:'eq', tex:'y(t)=\\begin{cases}0,&t\\le0\\\\ \\tfrac12t^{2},&0<t\\le1\\\\ t-\\tfrac12,&1<t\\le2\\\\ -\\tfrac12t^{2}+t+\\tfrac32,&2<t\\le3\\\\ 0,&t>3\\end{cases}', label:'Solution'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Check', html:'The branches agree at $t=1,2,3$, where they give $\\tfrac12$, $\\tfrac32$ and $0$. The areas add to $\\tfrac16+1+\\tfrac56=2=\\bigl(\\int x\\bigr)\\bigl(\\int h\\bigr)$.'}]},
     {t:'reveal', at:2, items:[
@@ -22020,7 +22021,7 @@ REAL_CONVINT,
       note:'The input and the impulse response play the same role in the algebra.'},
     {t:'reveal', at:1, items:[
       {t:'eq', key:true, tex:'\\begin{aligned}x*(h_1+h_2)&=\\sum_k x[k]\\bigl(h_1[n-k]+h_2[n-k]\\bigr)\\\\&=x*h_1+x*h_2\\end{aligned}', label:'Distributive',
-        note:'Split the sum term by term. The same step works for the integral.'}]},
+        note:'Split the sum term by term, when both sums converge. The same step works for the integral.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'$h_1[n]=\\delta[n]$ and $h_2[n]=\\delta[n-1]$ are connected in parallel.<div class="nsep"></div>What is the combined impulse response?',
         ask:{key:'m3-props', choices:['$\\delta[n]+\\delta[n-1]$','$\\delta[n-1]$','$\\delta[n]\\,\\delta[n-1]$'], answer:0,
@@ -22052,7 +22053,7 @@ REAL_CONVINT,
       {t:'note', kind:'err', head:'LTI systems only', html:'A saturating amplifier followed by a filter is not the filter followed by the amplifier. Reordering needs both systems to be LTI.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', side:true, tex:'h*g=\\delta', label:'Inverse system',
-        note:'$g$ undoes $h$: the cascade returns the input unchanged.'}]},
+        note:'$g$ undoes $h$: the cascade returns the input unchanged, on a class of signals where these convolutions are defined and can be regrouped.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'$h_1[n]=\\delta[n]-\\delta[n-1]$ and $h_2[n]=u[n]$ are in cascade.<div class="nsep"></div>What is $h_1*h_2$?',
         ask:{key:'m3-props-b', choices:['$\\delta[n]$','$u[n]$','$\\delta[n-1]$'], answer:0,
@@ -22386,7 +22387,7 @@ REAL_DIFFEQ,
     {q:'Memoryless and causal', glyph:G.caus,
      a:'An LTI system is <b>memoryless</b> if and only if $h=a\\,\\delta$, and <b>causal</b> if and only if $h=0$ for negative time.'},
     {q:'BIBO stable', glyph:G.stab,
-     a:'<b>BIBO stable</b> if and only if $\\sum_k|h[k]|<\\infty$, or $\\int|h(t)|\\,\\d t<\\infty$.'},
+     a:'An LTI system is <b>BIBO stable</b> if and only if $\\sum_k|h[k]|<\\infty$, or $\\int|h(t)|\\,\\d t<\\infty$.'},
     {q:'When does a difference equation give an LTI system?', glyph:G.recur,
      a:'<b>At initial rest.</b> Then it is causal and LTI, and $y[n]=a\\,y[n-1]+x[n]$ has $h[n]=a^{n}u[n]$.'}
   ], {cols:2})},
@@ -22526,7 +22527,7 @@ Object.assign(CONTENT.GLOSS, {
   Hz:{ s:'H(z)', d:'Eigenvalue of a discrete-time linear time-invariant system for the eigenfunction $z^{n}$.', go:'m4-eigen-dt' },
   Hjw:{ s:'H(j\\omega)', d:'Frequency response of a continuous-time system, $H(s)$ evaluated at $s=j\\omega$. It reports what the system does to the complex exponential of angular frequency $\\omega$ rad/s.', go:'m4-lti' },
   Hejw:{ s:'H(e^{j\\omega})', d:'Frequency response of a discrete-time system, $H(z)$ evaluated at $z=e^{j\\omega}$. It is periodic in $\\omega$ with period $2\\pi$.', go:'m4-dt-filt' },
-  eigen:{ s:'\\text{eigenfunction}', d:'A signal that a system returns unchanged in shape, scaled by a constant. For every linear time-invariant system the complex exponentials are the eigenfunctions.', go:'m4-eigen-ct' },
+  eigen:{ s:'\\text{eigenfunction}', d:'A nonzero signal that a system returns unchanged in shape, scaled by a constant. For every linear time-invariant system the complex exponentials are the eigenfunctions.', go:'m4-eigen-ct' },
   mse:{ s:'\\text{MSE}', d:'Mean-square error between a signal and a truncated Fourier series, averaged over one period.', go:'m4-howmany' }
 });
 
@@ -22687,7 +22688,7 @@ const SC = [
     ]}),
       caption:'The LTI system with impulse response $h(t)$ returns $e^{st}$ scaled by one complex constant. The form of the signal does not change.'}
   ], right:[
-    {t:'note', kind:'def', head:'Eigenfunction', html:'A signal is an <b>{{sym:eigen|eigenfunction}}</b> of a system when the output is the same signal times a constant. The constant is the <b>eigenvalue</b>.'},
+    {t:'note', kind:'def', head:'Eigenfunction', html:'A nonzero signal is an <b>{{sym:eigen|eigenfunction}}</b> of a system when the output is the same signal times a constant. The constant is the <b>eigenvalue</b>.'},
     {t:'reveal', at:1, items:[
       {t:'eq', tex:'\\begin{aligned}y(t)&=h(t)*x(t)=\\int_{-\\infty}^{\\infty}h(\\tau)\\,x(t-\\tau)\\,\\d\\tau\\\\&=\\int_{-\\infty}^{\\infty}h(\\tau)\\,e^{s(t-\\tau)}\\,\\d\\tau=\\underbrace{\\left[\\int_{-\\infty}^{\\infty}h(\\tau)\\,e^{-s\\tau}\\,\\d\\tau\\right]}_{H(s)}e^{st}\\\\&=H(s)\\,e^{st}=H(s)\\,x(t)\\end{aligned}', label:'Put $x(t)=e^{st}$, $s$ complex, into the convolution integral',
         note:'$e^{st}$ does not depend on $\\tau$, so it leaves the integral. What is left depends on $s$ only.'}]},
@@ -22778,7 +22779,7 @@ const SC = [
       caption:'Each exponential passes through the system on its own. Superposition then adds the three outputs.'}
   ], right:[
     {t:'eq', key:true, tex:'\\begin{aligned}x(t)&=\\sum_{k}a_k\\,e^{s_kt}&&\\longrightarrow\\quad y(t)=\\sum_{k}a_k\\,H(s_k)\\,e^{s_kt}\\\\[6pt] x[n]&=\\sum_{k}a_k\\,z_k^{\\,n}&&\\longrightarrow\\quad y[n]=\\sum_{k}a_k\\,H(z_k)\\,z_k^{\\,n}\\end{aligned}', label:'Superposition of eigenfunctions',
-      note:'Linearity sends each term through on its own. The eigenfunction property multiplies it by $H(s_k)$ in continuous time and by $H(z_k)$ in discrete time.'},
+      note:'Linearity sends each term through on its own. The eigenfunction property multiplies it by $H(s_k)$ in continuous time and by $H(z_k)$ in discrete time. For an infinite sum, the sum and the system must be interchangeable.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'ok', head:'No convolution needed', html:'Once $x$ is a sum of exponentials, the output needs one multiplication for each term.'}]},
     {t:'reveal', at:2, items:[
@@ -22949,7 +22950,7 @@ codeScene({ id:'m4-code-eigen', nav:'Eigenfunctions', title:'Eigenfunctions in C
   ], right:[
     {t:'reveal', at:2, items:[
       {t:'eq', tex:'\\begin{aligned}1&:\\quad \\text{every }T>0\\text{ is a period}\\quad(\\text{left out})\\\\[6pt] \\cos(2\\pi t)&:\\quad T_1=\\frac{2\\pi}{2\\pi}=1\\ \\text{s}\\\\[6pt] \\sin(3\\pi t)&:\\quad T_2=\\frac{2\\pi}{3\\pi}=\\frac23\\ \\text{s}\\end{aligned}', label:'Solution · period of each term',
-        note:'A term $\\cos(\\omega t)$ or $\\sin(\\omega t)$ has period $2\\pi/\\omega$. The constant has $\\omega=0$: every $T>0$ is a period of it, so it has no fundamental period and does not limit $T_0$.'}]},
+        note:'A term $\\cos(\\omega t)$ or $\\sin(\\omega t)$ with $\\omega\\neq0$ has period $2\\pi/|\\omega|$. The constant has $\\omega=0$: every $T>0$ is a period of it, so it has no fundamental period and does not limit $T_0$.'}]},
     {t:'reveal', at:3, items:[
       {t:'eq', tex:'\\begin{aligned}T_0&=\\operatorname{LCM}\\!\\left(1,\\tfrac23\\right)=\\operatorname{LCM}\\!\\left(\\tfrac33,\\tfrac23\\right)\\\\[6pt]&=\\frac{\\operatorname{LCM}(3,2)}{3}=\\frac{6}{3}=2\\ \\text{s}\\\\[6pt] \\omega_0&=\\frac{2\\pi}{T_0}=\\frac{2\\pi}{2}=\\pi\\ \\text{rad/s}\\end{aligned}', label:'Solution · least common multiple',
         note:'Over the common denominator $3$, take the LCM of the numerators. Check: $2\\div1=2$ and $2\\div\\tfrac23=3$ are whole numbers.'}]}
@@ -23727,7 +23728,7 @@ codeScene({ id:'m4-code-series', nav:'Series worked out', title:'Fourier Series 
       return a.svg(); },
       caption:'Five ones and five zeros in every period. Step to the ten values of the ratio: all have $|r|=1$, and only $k=0$ gives $r=1$.'}
   ], right:[
-    {t:'note', kind:'def', head:'Given', html:'$x[n]=1$ for $|n|\\le N_1$ and $x[n]=0$ for $N_1<|n|\\le N/2$, with period $N$.<div class="nsep"></div>What is $a_0$?',
+    {t:'note', kind:'def', head:'Given', html:'$x[n]=1$ for $|n|\\le N_1$ and $x[n]=0$ for $N_1<|n|\\le N/2$, with period $N$, an integer $N_1\\ge0$ and $2N_1+1\\le N$.<div class="nsep"></div>What is $a_0$?',
       ask:{key:'m4-dt-square', choices:['$(2N_1+1)/N$','$2N_1/N$','$N_1/N$'], answer:0}},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Method', html:'Sum over one period. $x=1$ only for $-N_1\\le n\\le N_1$, so $a_k=\\frac1N\\sum_{n=-N_1}^{N_1}r^{\\,n}$, a finite geometric sum with $r=e^{-jk2\\pi/N}$.'}]},
@@ -24118,7 +24119,7 @@ codeScene({ id:'m4-code-dtfs', nav:'Discrete-time series', title:'Discrete-Time 
       caption:'$\\cos(\\omega_0t)$ has $a_{\\pm1}=\\tfrac12$. Step to the product: the pair convolved with itself.'}
   ], right:[
     {t:'eq', key:true, tex:'x(t)\\,y(t)\\;\\longleftrightarrow\\;\\sum_{\\ell=-\\infty}^{\\infty}a_\\ell\\,b_{k-\\ell}', label:'Continuous time',
-      note:'The indices $\\ell$ and $k-\\ell$ add to $k$: a convolution of the two coefficient sequences.'},
+      note:'The indices $\\ell$ and $k-\\ell$ add to $k$: a convolution of the two coefficient sequences. Regrouping is valid when both coefficient sequences are absolutely summable.'},
     {t:'reveal', at:1, items:[
       {t:'eq', tex:'x[n]\\,y[n]\\;\\longleftrightarrow\\;\\sum_{\\ell=\\langle N\\rangle}a_\\ell\\,b_{k-\\ell}', label:'Discrete time'}]},
     {t:'reveal', at:2, items:[
@@ -24150,7 +24151,7 @@ codeScene({ id:'m4-code-dtfs', nav:'Discrete-time series', title:'Discrete-Time 
       caption:'The rectangular wave with $T_0=2$ has mean $0.5$. Its integral drifts upward. With the mean removed, the integral is a periodic triangle.'}
   ], right:[
     {t:'eq', key:true, tex:'\\frac{\\d x(t)}{\\d t}\\;\\longleftrightarrow\\;jk\\omega_0\\,a_k', label:'Differentiation',
-      note:'Differentiate the synthesis equation term by term. The factor grows with $k$, so the high harmonics grow.'},
+      note:'Differentiate the synthesis equation term by term, which is allowed for a smooth enough $x$. The factor grows with $k$, so the high harmonics grow.'},
     {t:'reveal', at:1, items:[
       {t:'eq', tex:'\\int_{0}^{t}x(\\tau)\\,\\d\\tau\\;\\longleftrightarrow\\;\\frac{a_k}{jk\\omega_0}\\ \\ (k\\neq0),\\qquad\\text{only if }a_0=0', label:'Integration'}]},
     {t:'reveal', at:2, items:[
@@ -24771,10 +24772,10 @@ codeScene({ id:'m4-code-lti', nav:'Periodic input, LTI system', title:'Filtering
     {t:'wex', rows:[
       ['Linearity','$Ax(t)+By(t)\\;\\leftrightarrow\\;Aa_k+Bb_k$'],
       ['Time shift','$x(t-t_0)\\;\\leftrightarrow\\;a_ke^{-jk\\omega_0t_0}$'],
-      ['Frequency shift','$e^{jM\\omega_0t}x(t)\\;\\leftrightarrow\\;a_{k-M}$'],
+      ['Frequency shift','$e^{jM\\omega_0t}x(t)\\;\\leftrightarrow\\;a_{k-M}$, $M$ an integer'],
       ['Conjugation','$x^{*}(t)\\;\\leftrightarrow\\;a_{-k}^{*}$'],
       ['Time reversal','$x(-t)\\;\\leftrightarrow\\;a_{-k}$'],
-      ['Time scaling','$x(\\alpha t)\\;\\leftrightarrow\\;a_k$, period $T_0/\\alpha$'],
+      ['Time scaling','$x(\\alpha t)\\;\\leftrightarrow\\;a_k$, $\\alpha>0$, period $T_0/\\alpha$'],
       ['Periodic convolution','$\\int_{T_0}x(\\tau)y(t-\\tau)\\,\\d\\tau\\;\\leftrightarrow\\;T_0a_kb_k$'],
       ['Multiplication','$x(t)y(t)\\;\\leftrightarrow\\;\\sum_{\\ell}a_\\ell b_{k-\\ell}$']
     ]}
@@ -24783,7 +24784,7 @@ codeScene({ id:'m4-code-lti', nav:'Periodic input, LTI system', title:'Filtering
     {t:'wex', rows:[
       ['Differentiation','$\\d x/\\d t\\;\\leftrightarrow\\;jk\\omega_0a_k$'],
       ['Integration','$\\int_{0}^{t}x(\\tau)\\,\\d\\tau\\;\\leftrightarrow\\;a_k/(jk\\omega_0)$ for $k\\neq0$, only if $a_0=0$'],
-      ['Real signal','$a_{-k}=a_k^{*}$: $|a_k|$ even, $\\angle a_k$ odd'],
+      ['Real signal','$a_{-k}=a_k^{*}$: $|a_k|$ even, $\\angle a_k$ odd modulo $2\\pi$ where defined'],
       ['Real and even','$a_k$ real and even'],
       ['Real and odd','$a_k$ purely imaginary and odd'],
       ['Even and odd parts','$\\Ev\\{x\\}\\leftrightarrow\\operatorname{Re}\\{a_k\\}$, $\\Od\\{x\\}\\leftrightarrow j\\operatorname{Im}\\{a_k\\}$'],
@@ -24806,7 +24807,7 @@ codeScene({ id:'m4-code-lti', nav:'Periodic input, LTI system', title:'Filtering
     {t:'wex', rows:[
       ['Linearity','$Ax[n]+By[n]\\;\\leftrightarrow\\;Aa_k+Bb_k$'],
       ['Time shift','$x[n-n_0]\\;\\leftrightarrow\\;a_ke^{-jk(2\\pi/N)n_0}$'],
-      ['Frequency shift','$e^{jM(2\\pi/N)n}x[n]\\;\\leftrightarrow\\;a_{k-M}$'],
+      ['Frequency shift','$e^{jM(2\\pi/N)n}x[n]\\;\\leftrightarrow\\;a_{k-M}$, $M$ an integer'],
       ['Conjugation','$x^{*}[n]\\;\\leftrightarrow\\;a_{-k}^{*}$'],
       ['Time reversal','$x[-n]\\;\\leftrightarrow\\;a_{-k}$'],
       ['Time scaling','$x_{(m)}[n]\\;\\leftrightarrow\\;a_k/m$, period $mN$'],
@@ -24818,7 +24819,7 @@ codeScene({ id:'m4-code-lti', nav:'Periodic input, LTI system', title:'Filtering
     {t:'wex', rows:[
       ['First difference','$x[n]-x[n-1]\\;\\leftrightarrow\\;\\bigl(1-e^{-jk(2\\pi/N)}\\bigr)a_k$'],
       ['Running sum','$s[n]-s[n-1]=x[n]$: $s[n]\\;\\leftrightarrow\\;a_k/\\bigl(1-e^{-jk(2\\pi/N)}\\bigr)$ for $k\\neq0,\\pm N,\\dots$, only if $a_0=0$'],
-      ['Real signal','$a_{-k}=a_k^{*}$: $|a_k|$ even, $\\angle a_k$ odd'],
+      ['Real signal','$a_{-k}=a_k^{*}$: $|a_k|$ even, $\\angle a_k$ odd modulo $2\\pi$ where defined'],
       ['Real and even','$a_k$ real and even'],
       ['Real and odd','$a_k$ purely imaginary and odd'],
       ['Even and odd parts','$\\Ev\\{x\\}\\leftrightarrow\\operatorname{Re}\\{a_k\\}$, $\\Od\\{x\\}\\leftrightarrow j\\operatorname{Im}\\{a_k\\}$'],
@@ -24896,7 +24897,7 @@ codeScene({ id:'m4-code-lti', nav:'Periodic input, LTI system', title:'Filtering
     {q:'Which signals have a series?', glyph:G.exist,
      a:'Absolutely integrable over a period, with finitely many extrema and jumps. At a jump the series gives the midpoint.'},
     {q:'Rectangular-wave coefficients', glyph:G.rect,
-     a:'$a_0=2T_1/T_0$ and $a_k=\\sin(k\\omega_0T_1)/(\\pi k)$: samples of one envelope.'},
+     a:'$a_0=2T_1/T_0$ and $a_k=\\sin(k\\omega_0T_1)/(\\pi k)$: $T_0a_k$ samples one envelope.'},
     {q:'The Gibbs phenomenon', glyph:G.gibbs,
      a:'Near a jump a partial sum overshoots by about $9\\%$ of the jump. More terms make it narrower, not smaller.'},
     {q:'The discrete-time series', glyph:G.dtfs,
@@ -25727,8 +25728,8 @@ codeScene({ id:'m5-code-transform', nav:'Series to transform', title:'The Transf
   ], right:[
     {t:'note', kind:'def', head:'Band-limited', html:'A signal is <b>band-limited</b> when $X(j\\omega)=0$ for every $|\\omega|>W$, for some finite $W$. Small is not enough; the spectrum must be exactly zero.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', key:true, tex:'\\text{finite duration}\\;\\Longrightarrow\\;\\text{not band-limited}', label:'The theorem',
-        note:'In the other direction: a band-limited signal cannot have finite duration.'}]},
+      {t:'eq', key:true, tex:'\\text{nonzero, finite duration}\\;\\Longrightarrow\\;\\text{not band-limited}', label:'The theorem',
+        note:'In the other direction: a nonzero band-limited signal cannot have finite duration.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'The converse is false', html:'Infinite duration does not give a finite band. $e^{-|t|}$ has $X(j\\omega)=2/(1+\\omega^{2})$, which is $2\\times10^{-12}$ at $\\omega=10^{6}$: small, not zero.'}]},
     {t:'reveal', at:3, items:[
@@ -26094,7 +26095,7 @@ codeScene({ id:'m5-code-periodic', nav:'Periodic signals', title:'Line Spectra i
       note:'Conjugating the analysis integral changes the sign of $j$ everywhere.'},
     {t:'reveal', at:1, items:[
       {t:'eq', key:true, tex:'x(t)\\ \\text{real}\\quad\\Longrightarrow\\quad X(-j\\omega)=X^{*}(j\\omega)', label:'Conjugate symmetry',
-        note:'So $\\operatorname{Re}\\{X\\}$ and $|X|$ are even; $\\operatorname{Im}\\{X\\}$ and $\\angle X$ are odd. A real, even $x$ has a real, even $X$.'}]},
+        note:'So $\\operatorname{Re}\\{X\\}$ and $|X|$ are even; $\\operatorname{Im}\\{X\\}$ and $\\angle X$ are odd (the phase modulo $2\\pi$, where defined). A real, even $x$ has a real, even $X$.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'warn', head:'Real is not zero phase', html:'Where a real transform is negative, its phase is $\\pi$. Only a real, non-negative transform has zero phase everywhere.'}]},
     {t:'reveal', at:3, items:[
@@ -26179,7 +26180,7 @@ codeScene({ id:'m5-code-periodic', nav:'Periodic signals', title:'Line Spectra i
       note:'Only $e^{j\\omega t}$ depends on $t$. The right side is the synthesis integral of $j\\omega X(j\\omega)$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', key:true, tex:'\\frac{\\d x}{\\d t}\\;\\longleftrightarrow\\;j\\omega\\,X(j\\omega),\\qquad \\frac{\\d^{n}x}{\\d t^{n}}\\;\\longleftrightarrow\\;(j\\omega)^{n}X(j\\omega)', label:'Differentiation',
-        note:'A differential equation becomes an algebraic equation in $j\\omega$.'}]},
+        note:'A differential equation becomes an algebraic equation in $j\\omega$. A sufficient condition is that $X$ and $\\omega^{n}X$ are absolutely integrable; in general the property holds in the sense of distributions.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'Do not mix the domains', html:'$\\d x/\\d t=j\\omega\\,x(t)$ is false: $\\omega$ is the integration variable, not a constant of the signal. For $e^{-t^{2}}$ at $t=1$, $\\d x/\\d t=-0.7358$, while $j3\\,x(1)=1.1036j$.'}]},
     {t:'reveal', at:3, items:[
@@ -26242,7 +26243,7 @@ codeScene({ id:'m5-code-periodic', nav:'Periodic signals', title:'Line Spectra i
     {t:'eq', key:true, tex:'\\int_{-\\infty}^{t}x(\\tau)\\,\\d\\tau\\;\\longleftrightarrow\\;\\frac{X(j\\omega)}{j\\omega}+\\pi X(0)\\,\\delta(\\omega)', label:'Integration'},
     {t:'reveal', at:1, items:[
       {t:'eq', tex:'x(t)*u(t)\\;\\longleftrightarrow\\;X(j\\omega)\\left[\\frac{1}{j\\omega}+\\pi\\delta(\\omega)\\right]=\\frac{X(j\\omega)}{j\\omega}+\\pi X(0)\\,\\delta(\\omega)', label:'Proof',
-        note:'The running integral is $x*u$, and $u(t)\\leftrightarrow\\tfrac{1}{j\\omega}+\\pi\\delta(\\omega)$. Transforms multiply (Section 5.5), and $\\delta(\\omega)$ keeps only $X(0)$.'}]},
+        note:'The running integral is $x*u$, and $u(t)\\leftrightarrow\\tfrac{1}{j\\omega}+\\pi\\delta(\\omega)$. Transforms multiply (Section 5.5), and $\\delta(\\omega)$ keeps only $X(0)$. Read $X(j\\omega)/(j\\omega)$ as a principal value at $\\omega=0$.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'Keep the impulse term', html:'$X(0)=\\int x(t)\\,\\d t$, the area. When it is not zero, the running integral settles at a constant, and a constant has an impulse at $\\omega=0$.'}]},
     {t:'reveal', at:3, items:[
@@ -26467,7 +26468,7 @@ codeScene({ id:'m5-code-periodic', nav:'Periodic signals', title:'Line Spectra i
     {t:'note', kind:'def', head:'Normalised energy', html:'Every signal is a voltage across $R=1\\,\\Omega$. Power is $|x(t)|^{2}$ and energy is its integral, in joules.'},
     {t:'reveal', at:1, items:[
       {t:'eq', key:true, tex:'E_{\\infty}=\\int_{-\\infty}^{\\infty}|x(t)|^{2}\\,\\d t=\\frac{1}{2\\pi}\\int_{-\\infty}^{\\infty}|X(j\\omega)|^{2}\\,\\d\\omega', label:'Parseval’s relation',
-        note:'The $1/2\\pi$ sits on the frequency side, as in the synthesis equation.'}]},
+        note:'For a signal of finite energy. The $1/2\\pi$ sits on the frequency side, as in the synthesis equation.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', tex:'\\int|x|^{2}\\d t=\\int x(t)\\left[\\frac{1}{2\\pi}\\int X^{*}(j\\omega)e^{-j\\omega t}\\d\\omega\\right]\\d t=\\frac{1}{2\\pi}\\int X^{*}(j\\omega)\\,X(j\\omega)\\,\\d\\omega', label:'Proof',
         note:'Write $|x|^{2}=x\\,x^{*}$, put in the conjugate of synthesis, and exchange the two integrals.'}]},
@@ -26595,7 +26596,7 @@ codeScene({ id:'m5-code-props', nav:'Properties', title:'Properties in Code', sr
       note:'$x$ is the input, $h$ the impulse response, $y$ the output. {{sym:Hjw|$H(j\\omega)$}} is the frequency response of the system.'},
     {t:'reveal', at:1, items:[
       {t:'eq', tex:'Y(j\\omega)=\\int x(\\tau)\\left[\\int h(t-\\tau)e^{-j\\omega t}\\d t\\right]\\d\\tau=\\int x(\\tau)\\,e^{-j\\omega\\tau}H(j\\omega)\\,\\d\\tau=X(j\\omega)H(j\\omega)', label:'Proof',
-        note:'Put the convolution inside the analysis integral and exchange the order. The inner bracket is the time shift applied to $h$.'}]},
+        note:'Put the convolution inside the analysis integral and exchange the order. The inner bracket is the time shift applied to $h$. Absolutely integrable $x$ and $h$ are sufficient for the exchange.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'warn', head:'Keep the letters apart', html:'Three signals are in play: input $x$, impulse response $h$, output $y$. Using $y$ for a free second signal and for the output makes the statement refer to itself.'}]},
     {t:'reveal', at:3, items:[
@@ -27155,7 +27156,7 @@ codeScene({ id:'m5-code-conv', nav:'Convolution and multiplication', title:'Conv
       {t:'note', kind:'def', head:'Method', html:'<ol class="steps"><li>Read $H(j\\omega)$ off the coefficients and factor it.</li><li>Split it by the cover-up rule.</li><li>Invert each fraction.</li></ol>'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 1 · Read and factor', tex:'\\begin{aligned}H(j\\omega)&=\\frac{j\\omega+2}{(j\\omega)^{2}+4(j\\omega)+3}\\\\&=\\frac{j\\omega+2}{(j\\omega+1)(j\\omega+3)}\\end{aligned}',
-        note:'Each derivative becomes a factor $j\\omega$. The roots of $s^{2}+4s+3$ are $-1$ and $-3$.'}]},
+        note:'Each derivative becomes a factor $j\\omega$. The roots of $s^{2}+4s+3$ are $-1$ and $-3$. Here $M<N$, so the fractions split directly; if $M\\ge N$, divide first.'}]},
     {t:'reveal', at:3, items:[
       {t:'eq', label:'Step 2 · Cover-up, with $s=j\\omega$', tex:'\\begin{aligned}\\frac{s+2}{(s+1)(s+3)}&=\\frac{A}{s+1}+\\frac{B}{s+3}\\\\A=\\frac{s+2}{s+3}\\Big|_{s=-1}&=\\frac{1}{2},\\qquad B=\\frac{s+2}{s+1}\\Big|_{s=-3}=\\frac{-1}{-2}=\\frac{1}{2}\\end{aligned}',
         note:'Cover the factor of each pole, then set $s$ where that factor is zero.'}]}
@@ -27361,7 +27362,7 @@ codeScene({ id:'m5-code-diffeq', nav:'Differential equations', title:'Differenti
       ['Differentiation','$\\d^{n}x/\\d t^{n}\\;\\leftrightarrow\\;(j\\omega)^{n}X(j\\omega)$'],
       ['Integration','$\\int_{-\\infty}^{t}x(\\tau)\\,\\d\\tau\\;\\leftrightarrow\\;\\frac{X(j\\omega)}{j\\omega}+\\pi X(0)\\delta(\\omega)$'],
       ['Frequency derivative','$t\\,x(t)\\;\\leftrightarrow\\;j\\,\\d X(j\\omega)/\\d\\omega$'],
-      ['Real signal','$X(-j\\omega)=X^{*}(j\\omega)$: $|X|$ even, $\\angle X$ odd'],
+      ['Real signal','$X(-j\\omega)=X^{*}(j\\omega)$: $|X|$ even, $\\angle X$ odd modulo $2\\pi$ where defined'],
       ['Real and even','$X(j\\omega)$ real and even'],
       ['Real and odd','$X(j\\omega)$ purely imaginary and odd'],
       ['Even and odd parts','$\\Ev\\{x\\}\\leftrightarrow\\operatorname{Re}\\{X\\}$, $\\Od\\{x\\}\\leftrightarrow j\\operatorname{Im}\\{X\\}$'],
@@ -28905,7 +28906,7 @@ codeScene({ id:'m6-code-pairs', nav:'Standard pairs', title:'Standard Pairs in C
       caption:'The square wave is $1$ on $|n|\\le2$ in each period of $10$. In its spectrum the weights at $\\pm2\\pi/5$ and $\\pm4\\pi/5$ are zero, and the arrows at $\\pm3\\pi/5$ point down.'}
   ], right:[
     {t:'eq', tex:'a_k=\\frac{1}{N}\\,\\frac{\\sin\\bigl(2\\pi k(N_1+\\frac12)/N\\bigr)}{\\sin(\\pi k/N)},\\qquad a_0=\\frac{2N_1+1}{N}', label:'Series coefficients',
-      note:'Found in Module 4. The $a_0$ form holds whenever $N$ divides $k$.'},
+      note:'Found in Module 4. The $a_0$ form holds whenever $N$ divides $k$. Take $N_1\\ge0$ and $2N_1+1\\le N$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', tex:'\\begin{aligned}2\\pi a_0&=2\\pi\\cdot\\tfrac{5}{10}=\\pi=3.1416\\\\2\\pi a_{\\pm1}&=2.0333,\\qquad 2\\pi a_{\\pm3}=-0.7766\\end{aligned}', label:'Impulse weights · $N=10$, $N_1=2$',
         note:'The weights at $k=\\pm2,\\pm4$ are zero, and $2\\pi a_5=0.6283$.'}]},
@@ -29228,7 +29229,7 @@ codeScene({ id:'m6-code-periodic', nav:'Periodic sequences', title:'Periodic Seq
       note:'Conjugating the analysis sum changes the sign of $j$ in every term.'},
     {t:'reveal', at:1, items:[
       {t:'eq', key:true, tex:'x[n]\\ \\text{real}\\quad\\Longrightarrow\\quad X(e^{-j\\omega})=X^{*}(e^{j\\omega})', label:'Conjugate symmetry',
-        note:'Put $x^{*}=x$. So $\\operatorname{Re}\\{X\\}$ and $|X|$ are even; $\\operatorname{Im}\\{X\\}$ and $\\angle X$ are odd.'}]},
+        note:'Put $x^{*}=x$. So $\\operatorname{Re}\\{X\\}$ and $|X|$ are even; $\\operatorname{Im}\\{X\\}$ and $\\angle X$ are odd, the phase modulo $2\\pi$, where defined.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'ok', head:'Half a period is enough', html:'For a real sequence, the values on $0\\le\\omega\\le\\pi$ fix those on $-\\pi\\le\\omega<0$. A complex sequence needs the whole period.'}]},
     {t:'reveal', at:3, items:[
@@ -29487,7 +29488,7 @@ codeScene({ id:'m6-code-periodic', nav:'Periodic sequences', title:'Periodic Seq
     {t:'eq', key:true, tex:'\\sum_{m=-\\infty}^{n}x[m]\\;\\longleftrightarrow\\;\\frac{X(e^{j\\omega})}{1-e^{-j\\omega}}+\\pi X(e^{j0})\\sum_{k=-\\infty}^{\\infty}\\delta(\\omega-2\\pi k)', label:'Accumulation'},
     {t:'reveal', at:1, items:[
       {t:'eq', tex:'\\sum_{m=-\\infty}^{n}x[m]=x[n]*u[n],\\qquad u[n]\\;\\longleftrightarrow\\;\\frac{1}{1-e^{-j\\omega}}+\\pi\\sum_{k}\\delta(\\omega-2\\pi k)', label:'Proof',
-        note:'Transforms of a convolution multiply (Section 6.5). Each impulse keeps only $X(e^{j2\\pi k})=X(e^{j0})$.'}]},
+        note:'Transforms of a convolution multiply (Section 6.5). Each impulse keeps only $X(e^{j2\\pi k})=X(e^{j0})$. The fraction is a principal value at $\\omega=2\\pi k$.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'warn', head:'Keep the impulse train', html:'The running sum settles at $X(e^{j0})=\\sum_n x[n]$. A constant has an impulse at every multiple of $2\\pi$.'}]},
     {t:'reveal', at:3, items:[
@@ -29514,7 +29515,7 @@ codeScene({ id:'m6-code-periodic', nav:'Periodic sequences', title:'Periodic Seq
       caption:'Multiplying by $n$ zeroes the sample at $n=0$ and lifts the later ones.'}
   ], right:[
     {t:'eq', tex:'\\frac{\\d X(e^{j\\omega})}{\\d\\omega}=\\sum_{n}(-jn)\\,x[n]\\,e^{-j\\omega n}', label:'Differentiate the analysis sum',
-      note:'Only $e^{-j\\omega n}$ depends on $\\omega$, and $\\omega$ is continuous: a true derivative.'},
+      note:'Only $e^{-j\\omega n}$ depends on $\\omega$, and $\\omega$ is continuous: a true derivative, valid when $\\sum_n|n\\,x[n]|<\\infty$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', key:true, tex:'n\\,x[n]\\;\\longleftrightarrow\\;j\\,\\frac{\\d X(e^{j\\omega})}{\\d\\omega}', label:'Differentiation in frequency'}]},
     {t:'reveal', at:2, items:[
@@ -29542,7 +29543,7 @@ codeScene({ id:'m6-code-periodic', nav:'Periodic sequences', title:'Periodic Seq
       return a.svg(); },
       caption:'The energy-density spectrum of $(0.5)^{n}u[n]$. The shaded area over one period, divided by $2\\pi$, is the energy $4/3$.'}
   ], right:[
-    {t:'eq', key:true, tex:'\\sum_{n=-\\infty}^{\\infty}|x[n]|^{2}=\\frac{1}{2\\pi}\\int_{2\\pi}|X(e^{j\\omega})|^{2}\\,\\d\\omega', label:'Parseval’s relation'},
+    {t:'eq', key:true, tex:'\\sum_{n=-\\infty}^{\\infty}|x[n]|^{2}=\\frac{1}{2\\pi}\\int_{2\\pi}|X(e^{j\\omega})|^{2}\\,\\d\\omega', label:'Parseval’s relation', note:'Valid for a sequence of finite energy.'},
     {t:'reveal', at:1, items:[
       {t:'eq', tex:'\\begin{aligned}\\sum_{n}x[n]\\,x^{*}[n]&=\\sum_{n}x[n]\\,\\frac{1}{2\\pi}\\int_{2\\pi}X^{*}(e^{j\\omega})\\,e^{-j\\omega n}\\,\\d\\omega\\\\&=\\frac{1}{2\\pi}\\int_{2\\pi}X^{*}(e^{j\\omega})\\,X(e^{j\\omega})\\,\\d\\omega\\end{aligned}', label:'Proof',
         note:'Write $|x|^{2}=x\\,x^{*}$, use synthesis for $x^{*}$, swap sum and integral.'}]},
@@ -29783,7 +29784,7 @@ codeScene({ id:'m6-code-props', nav:'Properties', title:'Properties in Code', sr
       caption:'The two sequences for $a=\\tfrac12$ and $b=\\tfrac14$, then their convolution.'},
     {t:'legend', items:[['in','$x[n]$'],['h','$h[n]$'],['out','$y[n]$']]}
   ], right:[
-    {t:'note', kind:'def', head:'Given', html:'$x[n]=a^{n}u[n]$ and $h[n]=b^{n}u[n]$, with $|a|<1$, $|b|<1$ and $a\\neq b$.<div class="nsep"></div>What is $y[0]$?',
+    {t:'note', kind:'def', head:'Given', html:'$x[n]=a^{n}u[n]$ and $h[n]=b^{n}u[n]$, with $|a|<1$, $|b|<1$, $a\\neq b$ and $ab\\neq0$.<div class="nsep"></div>What is $y[0]$?',
       ask:{key:'m6-conv-ex', choices:['$1$','$0$','$a+b$'], answer:0}},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Method', html:'<ol class="steps"><li>Multiply the transforms and name {{sym:zsub|$z=e^{-j\\omega}$}}. Setting $z=1/a$ later is algebra in $z$ only.</li><li>Split into partial fractions and invert each term.</li></ol>'}]},
@@ -30284,7 +30285,7 @@ codeScene({ id:'m6-code-conv', nav:'Convolution and multiplication', title:'Conv
       {t:'eq', key:true, tex:'\\begin{aligned}Y(e^{j\\omega})\\sum\\nolimits_{k=0}^{N}a_ke^{-j\\omega k}&=X(e^{j\\omega})\\sum\\nolimits_{k=0}^{M}b_ke^{-j\\omega k}\\\\ H(e^{j\\omega})=\\frac{Y(e^{j\\omega})}{X(e^{j\\omega})}&=\\frac{\\sum_{k=0}^{M}b_ke^{-j\\omega k}}{\\sum_{k=0}^{N}a_ke^{-j\\omega k}}\\end{aligned}', label:'Frequency response',
         note:'Take the DTFT of both sides. A shift by $k$ samples becomes the factor $e^{-j\\omega k}$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'def', head:'When $H(e^{j\\omega})$ exists', html:'Only for a stable system, $\\sum_n|h[n]|<\\infty$. Here every factor has $|a|<1$.'}]},
+      {t:'note', kind:'def', head:'When $H(e^{j\\omega})$ exists', html:'Only for a stable system, $\\sum_n|h[n]|<\\infty$. The division also needs $X\\neq0$ and $\\sum_k a_ke^{-j\\omega k}\\neq0$. Here every factor has $|a|<1$.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'$y[n]-\\tfrac12y[n-1]=x[n]+x[n-1]$.<div class="nsep"></div>What is $H(e^{j\\pi})$?',
         ask:{key:'m6-freqresp', choices:['$0$','$4$','$4/3$'], answer:0,
@@ -30582,7 +30583,7 @@ codeScene({ id:'m6-code-diffeq', nav:'Difference equations', title:'Difference E
       ['Differencing','$x[n]-x[n-1]\\;\\leftrightarrow\\;(1-e^{-j\\omega})X(e^{j\\omega})$'],
       ['Accumulation','$\\sum_{m=-\\infty}^{n}x[m]\\;\\leftrightarrow\\;\\frac{X(e^{j\\omega})}{1-e^{-j\\omega}}+\\pi X(e^{j0})\\sum_k\\delta(\\omega-2\\pi k)$'],
       ['Frequency derivative','$n\\,x[n]\\;\\leftrightarrow\\;j\\,\\d X(e^{j\\omega})/\\d\\omega$'],
-      ['Real sequence','$X(e^{-j\\omega})=X^{*}(e^{j\\omega})$: $|X|$ even, $\\angle X$ odd'],
+      ['Real sequence','$X(e^{-j\\omega})=X^{*}(e^{j\\omega})$: $|X|$ even, $\\angle X$ odd modulo $2\\pi$ where defined'],
       ['Real and even','$X(e^{j\\omega})$ real and even'],
       ['Real and odd','$X(e^{j\\omega})$ purely imaginary and odd'],
       ['Even and odd parts','$\\Ev\\{x\\}\\leftrightarrow\\operatorname{Re}\\{X\\}$, $\\Od\\{x\\}\\leftrightarrow j\\operatorname{Im}\\{X\\}$'],
@@ -30605,10 +30606,10 @@ codeScene({ id:'m6-code-diffeq', nav:'Difference equations', title:'Difference E
     {t:'wex', rows:[
       ['Unit sample','$\\delta[n]\\;\\leftrightarrow\\;1$'],
       ['Shifted sample','$\\delta[n-n_0]\\;\\leftrightarrow\\;e^{-j\\omega n_0}$'],
-      ['Unit step','$u[n]\\;\\leftrightarrow\\;\\frac{1}{1-e^{-j\\omega}}+\\pi\\sum_k\\delta(\\omega-2\\pi k)$'],
+      ['Unit step','$u[n]\\;\\leftrightarrow\\;\\frac{1}{1-e^{-j\\omega}}+\\pi\\sum_k\\delta(\\omega-2\\pi k)$, fraction for $\\omega\\neq2\\pi k$'],
       ['One-sided exponential','$a^{n}u[n]\\;\\leftrightarrow\\;\\frac{1}{1-ae^{-j\\omega}}$, $|a|<1$'],
       ['Repeated pole','$(n+1)a^{n}u[n]\\;\\leftrightarrow\\;\\frac{1}{(1-ae^{-j\\omega})^{2}}$, $|a|<1$'],
-      ['Pole of order $r$','$\\frac{(n+r-1)!}{n!\\,(r-1)!}a^{n}u[n]\\;\\leftrightarrow\\;\\frac{1}{(1-ae^{-j\\omega})^{r}}$, $|a|<1$'],
+      ['Pole of order $r$','$\\frac{(n+r-1)!}{n!\\,(r-1)!}a^{n}u[n]\\;\\leftrightarrow\\;\\frac{1}{(1-ae^{-j\\omega})^{r}}$, $|a|<1$, $r=1,2,\\dots$'],
       ['Two-sided exponential','$a^{|n|}\\;\\leftrightarrow\\;\\frac{1-a^{2}}{1-2a\\cos\\omega+a^{2}}$, $|a|<1$'],
       ['Rectangular pulse','$1$ on $|n|\\le N_1\\;\\leftrightarrow\\;\\frac{\\sin(\\omega(N_1+\\frac12))}{\\sin(\\omega/2)}$'],
       ['Ideal low-pass band','$\\frac{\\sin(Wn)}{\\pi n}\\;\\leftrightarrow\\;1$ on $|\\omega|\\le W$, $0$ on $W<|\\omega|\\le\\pi$, $0<W<\\pi$']
@@ -39412,7 +39413,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
   teach:'Draw the spectrum in part (b) before stating the rate. The impulses at $40\\pi$ and $100\\pi$, with none at $30\\pi$ or $70\\pi$, identify the frequencies created by the product.' },
 
 { id:'D7-23', module:'M7', type:'full', src:'Final Q4',
-  stem:'Plot the Fourier transforms of each of the signals given below, and determine the Nyquist sampling frequencies (in rad/s) for each of these signals while considering a guard band of $\\omega_g=80\\pi$ rad/s.',
+  stem:'Plot the Fourier transforms of each of the signals given below, and determine the smallest sampling frequencies (in rad/s) for each of these signals that leave a guard band of $\\omega_g=80\\pi$ rad/s.',
   parts:['$x(t)=\\dfrac{\\sin(120\\pi t)}{\\pi t}+\\dfrac{\\sin(240\\pi t)}{\\pi t}$.',
          '$h(t)=x(t)\\cos(160\\pi t)$.',
          '$y(t)=x(t)*h(t)$, where $*$ is the convolution operator.'],

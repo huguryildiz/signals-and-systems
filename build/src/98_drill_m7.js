@@ -459,7 +459,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
   teach:'Draw the spectrum in part (b) before stating the rate. The impulses at $40\\pi$ and $100\\pi$, with none at $30\\pi$ or $70\\pi$, identify the frequencies created by the product.' },
 
 { id:'D7-23', module:'M7', type:'full', src:'Final Q4',
-  stem:'Plot the Fourier transforms of each of the signals given below, and determine the Nyquist sampling frequencies (in rad/s) for each of these signals while considering a guard band of $\\omega_g=80\\pi$ rad/s.',
+  stem:'Plot the Fourier transforms of each of the signals given below, and determine the smallest sampling frequencies (in rad/s) for each of these signals that leave a guard band of $\\omega_g=80\\pi$ rad/s.',
   parts:['$x(t)=\\dfrac{\\sin(120\\pi t)}{\\pi t}+\\dfrac{\\sin(240\\pi t)}{\\pi t}$.',
          '$h(t)=x(t)\\cos(160\\pi t)$.',
          '$y(t)=x(t)*h(t)$, where $*$ is the convolution operator.'],

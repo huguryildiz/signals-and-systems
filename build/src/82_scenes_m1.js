@@ -1103,7 +1103,7 @@ REAL_ENERGY,
         a.poly([[t,0],[t,2.2]],{color:C.out,width:.8,dash:'3 4'});
         a.note(t,PJ?-0.95:-0.68,l,{anchor:'middle',color:C.out,fs:16,tex:true,dy:PJ?30:0}); });
       return a.svg(); },
-      caption:'Zero for $t<-2$, height 1 on $[-2,0]$, height 2 on $[0,2]$, then a straight fall to height 1 at $t=4$, where it drops to 0. Move $b$ to shift $x(t)$ right; move $a$ to scale the shifted signal about $t=0$: $a>1$ compresses, $0<a<1$ stretches, and the axis widens to follow it. The green numbers are the new corner times $(c+b)/a$.'}
+      caption:'Zero for $t<-2$, height 1 on $[-2,0)$, height 2 on $[0,2]$, then a straight fall to height 1 at $t=4$, where it drops to 0. Move $b$ to shift $x(t)$ right; move $a$ to scale the shifted signal about $t=0$: $a>1$ compresses, $0<a<1$ stretches, and the axis widens to follow it. The green numbers are the new corner times $(c+b)/a$.'}
   ], right:[
     {t:'eq', key:true, tex:'\\text{(1)}\\quad v(t)=x(t-b)\\qquad\\text{(2)}\\quad y(t)=v(at)=x(at-b)',
       label:'Shift, then scale', note:'Shift by $b$ first. Then scale the result by $a$.'},
@@ -1791,10 +1791,10 @@ REAL_PERIODIC,
     {t:'eq', tex:'\\begin{aligned}\\delta(t)&=\\dfrac{\\d}{\\d t}u(t)\\\\[6pt]u(t)&=\\int_{-\\infty}^{t}\\delta(\\tau)\\,\\d\\tau\\end{aligned}',
       label:'Step and impulse', note:'The pair $\\delta[n]=u[n]-u[n-1]$ is the discrete-time analogue.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', key:true, tex:'x(t)\\,\\delta(t-t_0)=x(t_0)\\,\\delta(t-t_0)', label:'Sampling'}]},
+      {t:'eq', key:true, tex:'x(t)\\,\\delta(t-t_0)=x(t_0)\\,\\delta(t-t_0)', label:'Sampling', note:'Valid where $x$ is continuous at $t_0$.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', key:true, result:true, tex:'x(t_0)=\\int_{-\\infty}^{\\infty}x(t)\\,\\delta(t-t_0)\\,\\d t', label:'Key result · Sifting',
-        note:'The discrete-time sum is an integral here.'}]},
+        note:'The discrete-time sum is an integral here. Valid where $x$ is continuous at $t_0$.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'$x(t)=\\cos t$ and $t_0=\\pi$.<div class="nsep"></div>What is $\\int_{-\\infty}^{\\infty}\\cos t\\,\\delta(t-\\pi)\\,\\d t$?',
         ask:{key:'m1-ct-impulse-c', choices:['$-1$','$0$','$1$'], answer:0,
@@ -2150,7 +2150,7 @@ REAL_IMPULSE,
     {t:'eq', key:true, tex:'\\begin{aligned}x[n+N]&=x[n]\\\\e^{j\\omega_0(n+N)}&=e^{j\\omega_0n}\\\\e^{j\\omega_0N}&=1\\\\\\omega_0N&=2\\pi k\\\\N&=\\dfrac{2\\pi k}{\\omega_0}\\end{aligned}', label:'Period condition'},
     {t:'reveal', at:1, items:[
       {t:'eq', tex:'\\dfrac{\\omega_0}{2\\pi}=\\dfrac{k}{N}\\in\\mathbb{Q}', label:'Integer requirement',
-        note:'Both $k$ and $N$ are integers. If the ratio is irrational, no integer period exists.'}]},
+        note:'For $\\omega_0\\neq0$, $k$ is an integer and $N$ a positive integer. If the ratio is irrational, no integer period exists.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'warn', head:'Continuous and discrete time', html:'<div class="cmp"><div><span class="cmp-h">Continuous time</span>$e^{j\\omega_0 t}$ is periodic for every $\\omega_0$, and each $\\omega_0$ gives a different signal.</div><div><span class="cmp-h">Discrete time</span>Periodic only if $\\omega_0/2\\pi$ is rational, and $e^{j(\\omega_0+2\\pi)n}=e^{j\\omega_0 n}$ for every integer $n$.</div></div>'}]},
     {t:'reveal', at:3, items:[

@@ -284,13 +284,13 @@ window.C1 = [
 {t:'p', text:'Step (2) replaces $t$ by $at$ in $v(t)=x(t-b)$, which gives $v(at)=x(at-b)$. For example, to get $x(2t-4)$, shift $x(t)$ right by 4 and then compress by 2. Shifting by 2 first would give $v(t)=x(t-2)$ and then $v(2t)=x(2t-2)$, which is a different signal.'},
 {t:'box', kind:'err', html:'<span class="t">Why the order matters</span>Scaling first gives $w(t)=x(at)$. Shifting that by $b$ gives $w(t-b)=x\\bigl(a(t-b)\\bigr)=x(at-ab)$. Unless $a=1$ this is a different signal: it is shifted by $b$ instead of by $b/a$.'},
 {t:'ex', hd:'Example 1.4', rows:[
- ['Given','$x(t)$ is zero for $t<-2$, equal to $1$ on $[-2,0]$, equal to $2$ on $[0,2]$, falls linearly from $2$ to $1$ on $[2,4]$, and then drops to $0$.'],
+ ['Given','$x(t)$ is zero for $t<-2$, equal to $1$ on $[-2,0)$, equal to $2$ on $[0,2]$, falls linearly from $2$ toward $1$ on $(2,4)$, and is $0$ for $t\\ge4$.'],
  ['Find','Plot $y(t)=x(3t-5)$.'],
  ['Method','Here $a=3$ and $b=5$. Shift right by 5, then compress by 3. Each corner $c$ of $x(t)$ moves to the time $t$ that satisfies $3t-5=c$, and keeps its height.'],
  ['Step 1','Shift the signal first. For the shift, each original corner $c$ moves to $c+5$, so $-2,0,2,4$ become $3,5,7,9$.'],
  ['Step 2','Then compress the time axis by 3. For the final signal, solve the argument equation for each original corner: $$\\begin{aligned}3t-5&=c\\\\3t&=c+5\\\\t&=\\frac{c+5}{3}.\\end{aligned}$$'],
  ['Step 3','Put in the four corners. $$c=-2,0,2,4\\quad\\Longrightarrow\\quad t=\\frac{3}{3},\\frac{5}{3},\\frac{7}{3},\\frac{9}{3}=1,\\frac53,\\frac73,3.$$'],
- ['Solution','So $y(t)$ is $1$ on $[1,\\tfrac53]$, $2$ on $[\\tfrac53,\\tfrac73]$, falls linearly from $2$ to $1$ on $[\\tfrac73,3]$, then drops to $0$, and is zero elsewhere.'],
+ ['Solution','So $y(t)$ is $1$ on $[1,\\tfrac53)$, $2$ on $[\\tfrac53,\\tfrac73]$, falls linearly from $2$ toward $1$ on $(\\tfrac73,3)$, and is zero elsewhere.'],
  ['Check','The original support $[-2,4]$ has width 6. Compression by $a=3$ must give width $6/3=2$, and the result has support $[1,3]$. Also set $3t-5=0$. This gives $t=5/3$, where $y(5/3)=x(0)=2$.']
 ]},
 {t:'figrow', n:3, items:[
@@ -677,7 +677,7 @@ window.C1 = [
 {t:'p', text:'A discrete-time period must be an integer. Apply $x[n]=x[n+N]$ to $x[n]=Ce^{j\\omega_0 n}$ and solve for that integer. As in continuous time, divide by $Ce^{j\\omega_0n}$ and use the condition for $e^{j\\phi}=1$:'},
 {t:'eq', tex:'\\begin{aligned}x[n+N]&=x[n]\\\\Ce^{j\\omega_0(n+N)}&=Ce^{j\\omega_0n}\\\\e^{j\\omega_0N}&=1\\\\\\omega_0N&=2\\pi k,\\qquad k\\in\\mathbb{Z}\\\\N&=\\frac{2\\pi k}{\\omega_0}.\\end{aligned}'},
 {t:'eqbox', cap:'Periodicity condition', big:true, tex:'\\frac{\\omega_0}{2\\pi}=\\frac{k}{N}\\in\\mathbb{Q}',
- after:'$N$ must be an integer, and so must $k$. This is possible only when $\\omega_0/2\\pi$ is rational. If the ratio is irrational, no integer $N$ satisfies the periodicity condition and the sequence is aperiodic.'},
+ after:'For $\\omega_0\\neq0$, $N$ must be a positive integer and $k$ must be an integer. This is possible only when $\\omega_0/2\\pi$ is rational. If the ratio is irrational, no integer $N$ satisfies the periodicity condition and the sequence is aperiodic.'},
 {t:'p', text:'For example, $x[n]=e^{j2n}$ has $\\omega_0/2\\pi=2/2\\pi=1/\\pi$, which is irrational. No integer period exists, so the sequence is aperiodic. The values $N=\\pi$ and $N=2\\pi$ are not periods, because a period must be an integer. In the same way, $\\cos(n/4)$ has $\\omega_0/2\\pi=1/(8\\pi)$ and is aperiodic.'},
 {t:'table', cap:'Continuous-time and discrete-time complex exponentials compared.', head:['','Continuous time, $e^{j\\omega_0t}$','Discrete time, $e^{j\\omega_0n}$'], rows:[
  ['Periodic?','For every $\\omega_0\\neq0$','Only if $\\omega_0/2\\pi$ is rational'],

@@ -85,7 +85,7 @@ const LABS = (() => {
         <div><dt>Support of y</dt><dd>${isFinite(lo)?`[${F(lo,3)}, ${F(hi,3)}]`:'—'}</dd></div>
         <div><dt>Mapped critical points</dt><dd>${critY.map(c=>F(c,3)).join(', ')}</dd></div>
         <div><dt>Effect</dt><dd class="${Math.abs(a)>1?'':'okv'}">${
-          Math.abs(a)>1?'decimation (compress)':Math.abs(a)<1?'expansion (stretch)':'no scaling'}${a<0?' + reversal':''}</dd></div>`;
+          Math.abs(a)>1?(st.dt?'decimation (compress)':'compression'):Math.abs(a)<1?'expansion (stretch)':'no scaling'}${a<0?' + reversal':''}</dd></div>`;
       root.querySelector('.lab-eq').innerHTML =
         T(`y(${st.dt?'n':'t'})=x\\!\\left(${F(a)}\\,${st.dt?'n':'t'}${b>=0?'-':'+'}${F(Math.abs(b))}\\right)`,true);
       root.querySelectorAll('[data-v]').forEach(s=>{ const k=s.dataset.v;

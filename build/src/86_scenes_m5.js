@@ -751,8 +751,8 @@ codeScene({ id:'m5-code-transform', nav:'Series to transform', title:'The Transf
   ], right:[
     {t:'note', kind:'def', head:'Band-limited', html:'A signal is <b>band-limited</b> when $X(j\\omega)=0$ for every $|\\omega|>W$, for some finite $W$. Small is not enough; the spectrum must be exactly zero.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', key:true, tex:'\\text{finite duration}\\;\\Longrightarrow\\;\\text{not band-limited}', label:'The theorem',
-        note:'In the other direction: a band-limited signal cannot have finite duration.'}]},
+      {t:'eq', key:true, tex:'\\text{nonzero, finite duration}\\;\\Longrightarrow\\;\\text{not band-limited}', label:'The theorem',
+        note:'In the other direction: a nonzero band-limited signal cannot have finite duration.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'The converse is false', html:'Infinite duration does not give a finite band. $e^{-|t|}$ has $X(j\\omega)=2/(1+\\omega^{2})$, which is $2\\times10^{-12}$ at $\\omega=10^{6}$: small, not zero.'}]},
     {t:'reveal', at:3, items:[
@@ -1118,7 +1118,7 @@ codeScene({ id:'m5-code-periodic', nav:'Periodic signals', title:'Line Spectra i
       note:'Conjugating the analysis integral changes the sign of $j$ everywhere.'},
     {t:'reveal', at:1, items:[
       {t:'eq', key:true, tex:'x(t)\\ \\text{real}\\quad\\Longrightarrow\\quad X(-j\\omega)=X^{*}(j\\omega)', label:'Conjugate symmetry',
-        note:'So $\\operatorname{Re}\\{X\\}$ and $|X|$ are even; $\\operatorname{Im}\\{X\\}$ and $\\angle X$ are odd. A real, even $x$ has a real, even $X$.'}]},
+        note:'So $\\operatorname{Re}\\{X\\}$ and $|X|$ are even; $\\operatorname{Im}\\{X\\}$ and $\\angle X$ are odd (the phase modulo $2\\pi$, where defined). A real, even $x$ has a real, even $X$.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'warn', head:'Real is not zero phase', html:'Where a real transform is negative, its phase is $\\pi$. Only a real, non-negative transform has zero phase everywhere.'}]},
     {t:'reveal', at:3, items:[
@@ -1203,7 +1203,7 @@ codeScene({ id:'m5-code-periodic', nav:'Periodic signals', title:'Line Spectra i
       note:'Only $e^{j\\omega t}$ depends on $t$. The right side is the synthesis integral of $j\\omega X(j\\omega)$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', key:true, tex:'\\frac{\\d x}{\\d t}\\;\\longleftrightarrow\\;j\\omega\\,X(j\\omega),\\qquad \\frac{\\d^{n}x}{\\d t^{n}}\\;\\longleftrightarrow\\;(j\\omega)^{n}X(j\\omega)', label:'Differentiation',
-        note:'A differential equation becomes an algebraic equation in $j\\omega$.'}]},
+        note:'A differential equation becomes an algebraic equation in $j\\omega$. A sufficient condition is that $X$ and $\\omega^{n}X$ are absolutely integrable; in general the property holds in the sense of distributions.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'Do not mix the domains', html:'$\\d x/\\d t=j\\omega\\,x(t)$ is false: $\\omega$ is the integration variable, not a constant of the signal. For $e^{-t^{2}}$ at $t=1$, $\\d x/\\d t=-0.7358$, while $j3\\,x(1)=1.1036j$.'}]},
     {t:'reveal', at:3, items:[
@@ -1266,7 +1266,7 @@ codeScene({ id:'m5-code-periodic', nav:'Periodic signals', title:'Line Spectra i
     {t:'eq', key:true, tex:'\\int_{-\\infty}^{t}x(\\tau)\\,\\d\\tau\\;\\longleftrightarrow\\;\\frac{X(j\\omega)}{j\\omega}+\\pi X(0)\\,\\delta(\\omega)', label:'Integration'},
     {t:'reveal', at:1, items:[
       {t:'eq', tex:'x(t)*u(t)\\;\\longleftrightarrow\\;X(j\\omega)\\left[\\frac{1}{j\\omega}+\\pi\\delta(\\omega)\\right]=\\frac{X(j\\omega)}{j\\omega}+\\pi X(0)\\,\\delta(\\omega)', label:'Proof',
-        note:'The running integral is $x*u$, and $u(t)\\leftrightarrow\\tfrac{1}{j\\omega}+\\pi\\delta(\\omega)$. Transforms multiply (Section 5.5), and $\\delta(\\omega)$ keeps only $X(0)$.'}]},
+        note:'The running integral is $x*u$, and $u(t)\\leftrightarrow\\tfrac{1}{j\\omega}+\\pi\\delta(\\omega)$. Transforms multiply (Section 5.5), and $\\delta(\\omega)$ keeps only $X(0)$. Read $X(j\\omega)/(j\\omega)$ as a principal value at $\\omega=0$.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'Keep the impulse term', html:'$X(0)=\\int x(t)\\,\\d t$, the area. When it is not zero, the running integral settles at a constant, and a constant has an impulse at $\\omega=0$.'}]},
     {t:'reveal', at:3, items:[
@@ -1491,7 +1491,7 @@ codeScene({ id:'m5-code-periodic', nav:'Periodic signals', title:'Line Spectra i
     {t:'note', kind:'def', head:'Normalised energy', html:'Every signal is a voltage across $R=1\\,\\Omega$. Power is $|x(t)|^{2}$ and energy is its integral, in joules.'},
     {t:'reveal', at:1, items:[
       {t:'eq', key:true, tex:'E_{\\infty}=\\int_{-\\infty}^{\\infty}|x(t)|^{2}\\,\\d t=\\frac{1}{2\\pi}\\int_{-\\infty}^{\\infty}|X(j\\omega)|^{2}\\,\\d\\omega', label:'Parseval’s relation',
-        note:'The $1/2\\pi$ sits on the frequency side, as in the synthesis equation.'}]},
+        note:'For a signal of finite energy. The $1/2\\pi$ sits on the frequency side, as in the synthesis equation.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', tex:'\\int|x|^{2}\\d t=\\int x(t)\\left[\\frac{1}{2\\pi}\\int X^{*}(j\\omega)e^{-j\\omega t}\\d\\omega\\right]\\d t=\\frac{1}{2\\pi}\\int X^{*}(j\\omega)\\,X(j\\omega)\\,\\d\\omega', label:'Proof',
         note:'Write $|x|^{2}=x\\,x^{*}$, put in the conjugate of synthesis, and exchange the two integrals.'}]},
@@ -1619,7 +1619,7 @@ codeScene({ id:'m5-code-props', nav:'Properties', title:'Properties in Code', sr
       note:'$x$ is the input, $h$ the impulse response, $y$ the output. {{sym:Hjw|$H(j\\omega)$}} is the frequency response of the system.'},
     {t:'reveal', at:1, items:[
       {t:'eq', tex:'Y(j\\omega)=\\int x(\\tau)\\left[\\int h(t-\\tau)e^{-j\\omega t}\\d t\\right]\\d\\tau=\\int x(\\tau)\\,e^{-j\\omega\\tau}H(j\\omega)\\,\\d\\tau=X(j\\omega)H(j\\omega)', label:'Proof',
-        note:'Put the convolution inside the analysis integral and exchange the order. The inner bracket is the time shift applied to $h$.'}]},
+        note:'Put the convolution inside the analysis integral and exchange the order. The inner bracket is the time shift applied to $h$. Absolutely integrable $x$ and $h$ are sufficient for the exchange.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'warn', head:'Keep the letters apart', html:'Three signals are in play: input $x$, impulse response $h$, output $y$. Using $y$ for a free second signal and for the output makes the statement refer to itself.'}]},
     {t:'reveal', at:3, items:[
@@ -2179,7 +2179,7 @@ codeScene({ id:'m5-code-conv', nav:'Convolution and multiplication', title:'Conv
       {t:'note', kind:'def', head:'Method', html:'<ol class="steps"><li>Read $H(j\\omega)$ off the coefficients and factor it.</li><li>Split it by the cover-up rule.</li><li>Invert each fraction.</li></ol>'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 1 · Read and factor', tex:'\\begin{aligned}H(j\\omega)&=\\frac{j\\omega+2}{(j\\omega)^{2}+4(j\\omega)+3}\\\\&=\\frac{j\\omega+2}{(j\\omega+1)(j\\omega+3)}\\end{aligned}',
-        note:'Each derivative becomes a factor $j\\omega$. The roots of $s^{2}+4s+3$ are $-1$ and $-3$.'}]},
+        note:'Each derivative becomes a factor $j\\omega$. The roots of $s^{2}+4s+3$ are $-1$ and $-3$. Here $M<N$, so the fractions split directly; if $M\\ge N$, divide first.'}]},
     {t:'reveal', at:3, items:[
       {t:'eq', label:'Step 2 · Cover-up, with $s=j\\omega$', tex:'\\begin{aligned}\\frac{s+2}{(s+1)(s+3)}&=\\frac{A}{s+1}+\\frac{B}{s+3}\\\\A=\\frac{s+2}{s+3}\\Big|_{s=-1}&=\\frac{1}{2},\\qquad B=\\frac{s+2}{s+1}\\Big|_{s=-3}=\\frac{-1}{-2}=\\frac{1}{2}\\end{aligned}',
         note:'Cover the factor of each pole, then set $s$ where that factor is zero.'}]}
@@ -2385,7 +2385,7 @@ codeScene({ id:'m5-code-diffeq', nav:'Differential equations', title:'Differenti
       ['Differentiation','$\\d^{n}x/\\d t^{n}\\;\\leftrightarrow\\;(j\\omega)^{n}X(j\\omega)$'],
       ['Integration','$\\int_{-\\infty}^{t}x(\\tau)\\,\\d\\tau\\;\\leftrightarrow\\;\\frac{X(j\\omega)}{j\\omega}+\\pi X(0)\\delta(\\omega)$'],
       ['Frequency derivative','$t\\,x(t)\\;\\leftrightarrow\\;j\\,\\d X(j\\omega)/\\d\\omega$'],
-      ['Real signal','$X(-j\\omega)=X^{*}(j\\omega)$: $|X|$ even, $\\angle X$ odd'],
+      ['Real signal','$X(-j\\omega)=X^{*}(j\\omega)$: $|X|$ even, $\\angle X$ odd modulo $2\\pi$ where defined'],
       ['Real and even','$X(j\\omega)$ real and even'],
       ['Real and odd','$X(j\\omega)$ purely imaginary and odd'],
       ['Even and odd parts','$\\Ev\\{x\\}\\leftrightarrow\\operatorname{Re}\\{X\\}$, $\\Od\\{x\\}\\leftrightarrow j\\operatorname{Im}\\{X\\}$'],

@@ -70,7 +70,7 @@ Object.assign(CONTENT.GLOSS, {
   Hz:{ s:'H(z)', d:'Eigenvalue of a discrete-time linear time-invariant system for the eigenfunction $z^{n}$.', go:'m4-eigen-dt' },
   Hjw:{ s:'H(j\\omega)', d:'Frequency response of a continuous-time system, $H(s)$ evaluated at $s=j\\omega$. It reports what the system does to the complex exponential of angular frequency $\\omega$ rad/s.', go:'m4-lti' },
   Hejw:{ s:'H(e^{j\\omega})', d:'Frequency response of a discrete-time system, $H(z)$ evaluated at $z=e^{j\\omega}$. It is periodic in $\\omega$ with period $2\\pi$.', go:'m4-dt-filt' },
-  eigen:{ s:'\\text{eigenfunction}', d:'A signal that a system returns unchanged in shape, scaled by a constant. For every linear time-invariant system the complex exponentials are the eigenfunctions.', go:'m4-eigen-ct' },
+  eigen:{ s:'\\text{eigenfunction}', d:'A nonzero signal that a system returns unchanged in shape, scaled by a constant. For every linear time-invariant system the complex exponentials are the eigenfunctions.', go:'m4-eigen-ct' },
   mse:{ s:'\\text{MSE}', d:'Mean-square error between a signal and a truncated Fourier series, averaged over one period.', go:'m4-howmany' }
 });
 
@@ -231,7 +231,7 @@ const SC = [
     ]}),
       caption:'The LTI system with impulse response $h(t)$ returns $e^{st}$ scaled by one complex constant. The form of the signal does not change.'}
   ], right:[
-    {t:'note', kind:'def', head:'Eigenfunction', html:'A signal is an <b>{{sym:eigen|eigenfunction}}</b> of a system when the output is the same signal times a constant. The constant is the <b>eigenvalue</b>.'},
+    {t:'note', kind:'def', head:'Eigenfunction', html:'A nonzero signal is an <b>{{sym:eigen|eigenfunction}}</b> of a system when the output is the same signal times a constant. The constant is the <b>eigenvalue</b>.'},
     {t:'reveal', at:1, items:[
       {t:'eq', tex:'\\begin{aligned}y(t)&=h(t)*x(t)=\\int_{-\\infty}^{\\infty}h(\\tau)\\,x(t-\\tau)\\,\\d\\tau\\\\&=\\int_{-\\infty}^{\\infty}h(\\tau)\\,e^{s(t-\\tau)}\\,\\d\\tau=\\underbrace{\\left[\\int_{-\\infty}^{\\infty}h(\\tau)\\,e^{-s\\tau}\\,\\d\\tau\\right]}_{H(s)}e^{st}\\\\&=H(s)\\,e^{st}=H(s)\\,x(t)\\end{aligned}', label:'Put $x(t)=e^{st}$, $s$ complex, into the convolution integral',
         note:'$e^{st}$ does not depend on $\\tau$, so it leaves the integral. What is left depends on $s$ only.'}]},
@@ -322,7 +322,7 @@ const SC = [
       caption:'Each exponential passes through the system on its own. Superposition then adds the three outputs.'}
   ], right:[
     {t:'eq', key:true, tex:'\\begin{aligned}x(t)&=\\sum_{k}a_k\\,e^{s_kt}&&\\longrightarrow\\quad y(t)=\\sum_{k}a_k\\,H(s_k)\\,e^{s_kt}\\\\[6pt] x[n]&=\\sum_{k}a_k\\,z_k^{\\,n}&&\\longrightarrow\\quad y[n]=\\sum_{k}a_k\\,H(z_k)\\,z_k^{\\,n}\\end{aligned}', label:'Superposition of eigenfunctions',
-      note:'Linearity sends each term through on its own. The eigenfunction property multiplies it by $H(s_k)$ in continuous time and by $H(z_k)$ in discrete time.'},
+      note:'Linearity sends each term through on its own. The eigenfunction property multiplies it by $H(s_k)$ in continuous time and by $H(z_k)$ in discrete time. For an infinite sum, the sum and the system must be interchangeable.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'ok', head:'No convolution needed', html:'Once $x$ is a sum of exponentials, the output needs one multiplication for each term.'}]},
     {t:'reveal', at:2, items:[
@@ -493,7 +493,7 @@ codeScene({ id:'m4-code-eigen', nav:'Eigenfunctions', title:'Eigenfunctions in C
   ], right:[
     {t:'reveal', at:2, items:[
       {t:'eq', tex:'\\begin{aligned}1&:\\quad \\text{every }T>0\\text{ is a period}\\quad(\\text{left out})\\\\[6pt] \\cos(2\\pi t)&:\\quad T_1=\\frac{2\\pi}{2\\pi}=1\\ \\text{s}\\\\[6pt] \\sin(3\\pi t)&:\\quad T_2=\\frac{2\\pi}{3\\pi}=\\frac23\\ \\text{s}\\end{aligned}', label:'Solution · period of each term',
-        note:'A term $\\cos(\\omega t)$ or $\\sin(\\omega t)$ has period $2\\pi/\\omega$. The constant has $\\omega=0$: every $T>0$ is a period of it, so it has no fundamental period and does not limit $T_0$.'}]},
+        note:'A term $\\cos(\\omega t)$ or $\\sin(\\omega t)$ with $\\omega\\neq0$ has period $2\\pi/|\\omega|$. The constant has $\\omega=0$: every $T>0$ is a period of it, so it has no fundamental period and does not limit $T_0$.'}]},
     {t:'reveal', at:3, items:[
       {t:'eq', tex:'\\begin{aligned}T_0&=\\operatorname{LCM}\\!\\left(1,\\tfrac23\\right)=\\operatorname{LCM}\\!\\left(\\tfrac33,\\tfrac23\\right)\\\\[6pt]&=\\frac{\\operatorname{LCM}(3,2)}{3}=\\frac{6}{3}=2\\ \\text{s}\\\\[6pt] \\omega_0&=\\frac{2\\pi}{T_0}=\\frac{2\\pi}{2}=\\pi\\ \\text{rad/s}\\end{aligned}', label:'Solution · least common multiple',
         note:'Over the common denominator $3$, take the LCM of the numerators. Check: $2\\div1=2$ and $2\\div\\tfrac23=3$ are whole numbers.'}]}
@@ -1271,7 +1271,7 @@ codeScene({ id:'m4-code-series', nav:'Series worked out', title:'Fourier Series 
       return a.svg(); },
       caption:'Five ones and five zeros in every period. Step to the ten values of the ratio: all have $|r|=1$, and only $k=0$ gives $r=1$.'}
   ], right:[
-    {t:'note', kind:'def', head:'Given', html:'$x[n]=1$ for $|n|\\le N_1$ and $x[n]=0$ for $N_1<|n|\\le N/2$, with period $N$.<div class="nsep"></div>What is $a_0$?',
+    {t:'note', kind:'def', head:'Given', html:'$x[n]=1$ for $|n|\\le N_1$ and $x[n]=0$ for $N_1<|n|\\le N/2$, with period $N$, an integer $N_1\\ge0$ and $2N_1+1\\le N$.<div class="nsep"></div>What is $a_0$?',
       ask:{key:'m4-dt-square', choices:['$(2N_1+1)/N$','$2N_1/N$','$N_1/N$'], answer:0}},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Method', html:'Sum over one period. $x=1$ only for $-N_1\\le n\\le N_1$, so $a_k=\\frac1N\\sum_{n=-N_1}^{N_1}r^{\\,n}$, a finite geometric sum with $r=e^{-jk2\\pi/N}$.'}]},
@@ -1662,7 +1662,7 @@ codeScene({ id:'m4-code-dtfs', nav:'Discrete-time series', title:'Discrete-Time 
       caption:'$\\cos(\\omega_0t)$ has $a_{\\pm1}=\\tfrac12$. Step to the product: the pair convolved with itself.'}
   ], right:[
     {t:'eq', key:true, tex:'x(t)\\,y(t)\\;\\longleftrightarrow\\;\\sum_{\\ell=-\\infty}^{\\infty}a_\\ell\\,b_{k-\\ell}', label:'Continuous time',
-      note:'The indices $\\ell$ and $k-\\ell$ add to $k$: a convolution of the two coefficient sequences.'},
+      note:'The indices $\\ell$ and $k-\\ell$ add to $k$: a convolution of the two coefficient sequences. Regrouping is valid when both coefficient sequences are absolutely summable.'},
     {t:'reveal', at:1, items:[
       {t:'eq', tex:'x[n]\\,y[n]\\;\\longleftrightarrow\\;\\sum_{\\ell=\\langle N\\rangle}a_\\ell\\,b_{k-\\ell}', label:'Discrete time'}]},
     {t:'reveal', at:2, items:[
@@ -1694,7 +1694,7 @@ codeScene({ id:'m4-code-dtfs', nav:'Discrete-time series', title:'Discrete-Time 
       caption:'The rectangular wave with $T_0=2$ has mean $0.5$. Its integral drifts upward. With the mean removed, the integral is a periodic triangle.'}
   ], right:[
     {t:'eq', key:true, tex:'\\frac{\\d x(t)}{\\d t}\\;\\longleftrightarrow\\;jk\\omega_0\\,a_k', label:'Differentiation',
-      note:'Differentiate the synthesis equation term by term. The factor grows with $k$, so the high harmonics grow.'},
+      note:'Differentiate the synthesis equation term by term, which is allowed for a smooth enough $x$. The factor grows with $k$, so the high harmonics grow.'},
     {t:'reveal', at:1, items:[
       {t:'eq', tex:'\\int_{0}^{t}x(\\tau)\\,\\d\\tau\\;\\longleftrightarrow\\;\\frac{a_k}{jk\\omega_0}\\ \\ (k\\neq0),\\qquad\\text{only if }a_0=0', label:'Integration'}]},
     {t:'reveal', at:2, items:[
@@ -2315,10 +2315,10 @@ codeScene({ id:'m4-code-lti', nav:'Periodic input, LTI system', title:'Filtering
     {t:'wex', rows:[
       ['Linearity','$Ax(t)+By(t)\\;\\leftrightarrow\\;Aa_k+Bb_k$'],
       ['Time shift','$x(t-t_0)\\;\\leftrightarrow\\;a_ke^{-jk\\omega_0t_0}$'],
-      ['Frequency shift','$e^{jM\\omega_0t}x(t)\\;\\leftrightarrow\\;a_{k-M}$'],
+      ['Frequency shift','$e^{jM\\omega_0t}x(t)\\;\\leftrightarrow\\;a_{k-M}$, $M$ an integer'],
       ['Conjugation','$x^{*}(t)\\;\\leftrightarrow\\;a_{-k}^{*}$'],
       ['Time reversal','$x(-t)\\;\\leftrightarrow\\;a_{-k}$'],
-      ['Time scaling','$x(\\alpha t)\\;\\leftrightarrow\\;a_k$, period $T_0/\\alpha$'],
+      ['Time scaling','$x(\\alpha t)\\;\\leftrightarrow\\;a_k$, $\\alpha>0$, period $T_0/\\alpha$'],
       ['Periodic convolution','$\\int_{T_0}x(\\tau)y(t-\\tau)\\,\\d\\tau\\;\\leftrightarrow\\;T_0a_kb_k$'],
       ['Multiplication','$x(t)y(t)\\;\\leftrightarrow\\;\\sum_{\\ell}a_\\ell b_{k-\\ell}$']
     ]}
@@ -2327,7 +2327,7 @@ codeScene({ id:'m4-code-lti', nav:'Periodic input, LTI system', title:'Filtering
     {t:'wex', rows:[
       ['Differentiation','$\\d x/\\d t\\;\\leftrightarrow\\;jk\\omega_0a_k$'],
       ['Integration','$\\int_{0}^{t}x(\\tau)\\,\\d\\tau\\;\\leftrightarrow\\;a_k/(jk\\omega_0)$ for $k\\neq0$, only if $a_0=0$'],
-      ['Real signal','$a_{-k}=a_k^{*}$: $|a_k|$ even, $\\angle a_k$ odd'],
+      ['Real signal','$a_{-k}=a_k^{*}$: $|a_k|$ even, $\\angle a_k$ odd modulo $2\\pi$ where defined'],
       ['Real and even','$a_k$ real and even'],
       ['Real and odd','$a_k$ purely imaginary and odd'],
       ['Even and odd parts','$\\Ev\\{x\\}\\leftrightarrow\\operatorname{Re}\\{a_k\\}$, $\\Od\\{x\\}\\leftrightarrow j\\operatorname{Im}\\{a_k\\}$'],
@@ -2350,7 +2350,7 @@ codeScene({ id:'m4-code-lti', nav:'Periodic input, LTI system', title:'Filtering
     {t:'wex', rows:[
       ['Linearity','$Ax[n]+By[n]\\;\\leftrightarrow\\;Aa_k+Bb_k$'],
       ['Time shift','$x[n-n_0]\\;\\leftrightarrow\\;a_ke^{-jk(2\\pi/N)n_0}$'],
-      ['Frequency shift','$e^{jM(2\\pi/N)n}x[n]\\;\\leftrightarrow\\;a_{k-M}$'],
+      ['Frequency shift','$e^{jM(2\\pi/N)n}x[n]\\;\\leftrightarrow\\;a_{k-M}$, $M$ an integer'],
       ['Conjugation','$x^{*}[n]\\;\\leftrightarrow\\;a_{-k}^{*}$'],
       ['Time reversal','$x[-n]\\;\\leftrightarrow\\;a_{-k}$'],
       ['Time scaling','$x_{(m)}[n]\\;\\leftrightarrow\\;a_k/m$, period $mN$'],
@@ -2362,7 +2362,7 @@ codeScene({ id:'m4-code-lti', nav:'Periodic input, LTI system', title:'Filtering
     {t:'wex', rows:[
       ['First difference','$x[n]-x[n-1]\\;\\leftrightarrow\\;\\bigl(1-e^{-jk(2\\pi/N)}\\bigr)a_k$'],
       ['Running sum','$s[n]-s[n-1]=x[n]$: $s[n]\\;\\leftrightarrow\\;a_k/\\bigl(1-e^{-jk(2\\pi/N)}\\bigr)$ for $k\\neq0,\\pm N,\\dots$, only if $a_0=0$'],
-      ['Real signal','$a_{-k}=a_k^{*}$: $|a_k|$ even, $\\angle a_k$ odd'],
+      ['Real signal','$a_{-k}=a_k^{*}$: $|a_k|$ even, $\\angle a_k$ odd modulo $2\\pi$ where defined'],
       ['Real and even','$a_k$ real and even'],
       ['Real and odd','$a_k$ purely imaginary and odd'],
       ['Even and odd parts','$\\Ev\\{x\\}\\leftrightarrow\\operatorname{Re}\\{a_k\\}$, $\\Od\\{x\\}\\leftrightarrow j\\operatorname{Im}\\{a_k\\}$'],
@@ -2440,7 +2440,7 @@ codeScene({ id:'m4-code-lti', nav:'Periodic input, LTI system', title:'Filtering
     {q:'Which signals have a series?', glyph:G.exist,
      a:'Absolutely integrable over a period, with finitely many extrema and jumps. At a jump the series gives the midpoint.'},
     {q:'Rectangular-wave coefficients', glyph:G.rect,
-     a:'$a_0=2T_1/T_0$ and $a_k=\\sin(k\\omega_0T_1)/(\\pi k)$: samples of one envelope.'},
+     a:'$a_0=2T_1/T_0$ and $a_k=\\sin(k\\omega_0T_1)/(\\pi k)$: $T_0a_k$ samples one envelope.'},
     {q:'The Gibbs phenomenon', glyph:G.gibbs,
      a:'Near a jump a partial sum overshoots by about $9\\%$ of the jump. More terms make it narrower, not smaller.'},
     {q:'The discrete-time series', glyph:G.dtfs,

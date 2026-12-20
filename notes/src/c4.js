@@ -53,7 +53,7 @@ window.C4 = [
 /* ================================================================ 4.1 */
 {t:'h2', num:'4.1', text:'The eigenfunction property'},
 {t:'p', text:'This section shows why complex exponentials are the building blocks of LTI analysis. The result is short, and the rest of the chapter depends on it.'},
-{t:'box', hd:'Definition', html:'A signal is an <b>eigenfunction</b> of a system when the output is that same signal multiplied by a constant. The constant is the <b>eigenvalue</b>.'},
+{t:'box', hd:'Definition', html:'A nonzero signal is an <b>eigenfunction</b> of a system when the output is that same signal multiplied by a constant. The constant is the <b>eigenvalue</b>.'},
 {t:'h3', text:'Continuous time'},
 {t:'p', text:'Put $x(t)=e^{st}$, with $s$ a complex number for which the integral below converges, into the convolution integral, whose limits are $-\\infty$ and $\\infty$. Then split the exponential with $e^{s(t-\\tau)}=e^{st}e^{-s\\tau}$. The factor $e^{st}$ does not depend on $\\tau$, so it moves outside the integral.'},
 {t:'eq', tex:'\\begin{aligned}y(t)&=\\int_{-\\infty}^{\\infty}h(\\tau)\\,x(t-\\tau)\\,\\d\\tau\\\\&=\\int_{-\\infty}^{\\infty}h(\\tau)\\,e^{s(t-\\tau)}\\,\\d\\tau\\\\&=\\int_{-\\infty}^{\\infty}h(\\tau)\\,e^{st}e^{-s\\tau}\\,\\d\\tau\\\\&=e^{st}\\underbrace{\\int_{-\\infty}^{\\infty}h(\\tau)\\,e^{-s\\tau}\\,\\d\\tau}_{H(s)}.\\end{aligned}'},
@@ -115,7 +115,7 @@ window.C4 = [
 ]},
 
 {t:'h3', text:'A sum of eigenfunctions'},
-{t:'p', text:'Now let the input be a sum of complex exponentials, $x(t)=\\sum_k a_k e^{s_kt}$. The system is linear, so each term passes through on its own and the outputs add. The eigenfunction property multiplies term $k$ by $H(s_k)$:'},
+{t:'p', text:'Now let the input be a sum of complex exponentials, $x(t)=\\sum_k a_k e^{s_kt}$. The system is linear, so each term passes through on its own and the outputs add. The eigenfunction property multiplies term $k$ by $H(s_k)$. For an infinite sum, the sum and the system must be interchangeable:'},
 {t:'eqbox', cap:'Superposition of eigenfunctions',
  tex:['x(t)=\\sum_{k}a_k\\,e^{s_kt}\\;\\longrightarrow\\;y(t)=\\sum_{k}a_k\\,H(s_k)\\,e^{s_kt}',
       'x[n]=\\sum_{k}a_k\\,z_k^{\\,n}\\;\\longrightarrow\\;y[n]=\\sum_{k}a_k\\,H(z_k)\\,z_k^{\\,n}'],
@@ -468,7 +468,7 @@ window.C4 = [
 ]},
 
 {t:'ex', hd:'Example 4.11 — the discrete-time square wave', rows:[
- ['Given','$x[n]=1$ for $|n|\\le N_1$ and $x[n]=0$ for $N_1<|n|\\le N/2$, repeated with period $N$.'],
+ ['Given','$x[n]=1$ for $|n|\\le N_1$ and $x[n]=0$ for $N_1<|n|\\le N/2$, repeated with period $N$, where $N_1\\ge0$ is an integer and $2N_1+1\\le N$.'],
  ['Find','Every coefficient.'],
  ['Method','Sum over one period. The signal is 1 only for $-N_1\\le n\\le N_1$, so the sum reduces to a finite geometric sum with ratio $r=e^{-jk(2\\pi/N)}$. For $r\\neq1$ it has a closed form. Write $S=\\sum_{n=m}^{p}r^{n}$. Then $S-rS=r^{m}-r^{p+1}$, because every other term cancels, so $S=(r^{m}-r^{p+1})/(1-r)$. Treat $r=1$ separately.'],
  ['Step 1','Write the sum as a finite geometric sum and use its closed form. With $m=-N_1$ and $p=N_1$, $$a_k=\\frac{1}{N}\\sum_{n=-N_1}^{N_1}1\\cdot e^{-jk(2\\pi/N)n}=\\frac{1}{N}\\sum_{n=-N_1}^{N_1}r^{n}=\\frac{1}{N}\\cdot\\frac{r^{-N_1}-r^{N_1+1}}{1-r}.$$ The lower limit is $n=-N_1$, so the first numerator term is $r^{-N_1}=e^{+jk(2\\pi/N)N_1}$, with a positive exponent. Written out, $$a_k=\\frac{1}{N}\\cdot\\frac{e^{jk(2\\pi/N)N_1}-e^{-jk(2\\pi/N)(N_1+1)}}{1-e^{-jk(2\\pi/N)}}.$$'],
@@ -548,7 +548,7 @@ window.C4 = [
  after:'The same two rules hold for $x[-n]$ and $x^{*}[n]$.'},
 {t:'p', text:'These two rules give the symmetry of the coefficients. The coefficients of a signal are unique, because the analysis equation gives one value for each $k$. So a signal equal to its own conjugate, or to its own reversal, must have matching coefficients.'},
 {t:'ul', items:[
- '<b>Real:</b> $x=x^{*}$, so $a_k=a_{-k}^{*}$, that is, $a_{-k}=a_k^{*}$. Then $|a_k|$ is even in $k$ and $\\angle a_k$ is odd.',
+ '<b>Real:</b> $x=x^{*}$, so $a_k=a_{-k}^{*}$, that is, $a_{-k}=a_k^{*}$. Then $|a_k|$ is even in $k$ and $\\angle a_k$ is odd modulo $2\\pi$ where defined.',
  '<b>Real and even:</b> even gives $a_{-k}=a_k$. With $a_{-k}=a_k^{*}$ this is $a_k=a_k^{*}$, so every $a_k$ is real, and even in $k$.',
  '<b>Real and odd:</b> odd, $x(-t)=-x(t)$, gives $a_{-k}=-a_k$. With $a_{-k}=a_k^{*}$ this is $a_k^{*}=-a_k$, so $\\operatorname{Re}\\{a_k\\}=0$: every $a_k$ is purely imaginary, and odd in $k$.'
 ]},
@@ -619,7 +619,7 @@ window.C4 = [
 ]},
 
 {t:'h3', text:'Multiplication'},
-{t:'p', text:'Multiply the two synthesis sums. Use a second index $m$ for the second sum, so that the two stay separate. Then collect the terms with the same total index $k=\\ell+m$, that is, $m=k-\\ell$:'},
+{t:'p', text:'Multiply the two synthesis sums. Use a second index $m$ for the second sum, so that the two stay separate. Then collect the terms with the same total index $k=\\ell+m$, that is, $m=k-\\ell$. Regrouping the double sum is valid when the coefficients are absolutely summable:'},
 {t:'eq', tex:'\\begin{aligned}x(t)\\,y(t)&=\\sum_{\\ell=-\\infty}^{\\infty}a_\\ell\\,e^{j\\ell\\omega_0t}\\sum_{m=-\\infty}^{\\infty}b_m\\,e^{jm\\omega_0t}=\\sum_{\\ell}\\sum_{m}a_\\ell\\,b_m\\,e^{j(\\ell+m)\\omega_0t}\\\\&=\\sum_{k=-\\infty}^{\\infty}\\Bigl(\\sum_{\\ell=-\\infty}^{\\infty}a_\\ell\\,b_{k-\\ell}\\Bigr)e^{jk\\omega_0t}.\\end{aligned}'},
 {t:'p', text:'The indices $\\ell$ and $k-\\ell$ add to $k$, so the new coefficients are a convolution of the two coefficient sequences. In discrete time both synthesis sums run over one period. For fixed $\\ell$, as $m$ runs over one period so does $k=\\ell+m$, and $b$ repeats every $N$, so'},
 {t:'eq', tex:'x[n]\\,y[n]=\\sum_{\\ell=\\langle N\\rangle}\\sum_{m=\\langle N\\rangle}a_\\ell\\,b_m\\,e^{j(\\ell+m)(2\\pi/N)n}=\\sum_{k=\\langle N\\rangle}\\Bigl(\\sum_{\\ell=\\langle N\\rangle}a_\\ell\\,b_{k-\\ell}\\Bigr)e^{jk(2\\pi/N)n}.'},
@@ -637,7 +637,7 @@ window.C4 = [
 ]},
 
 {t:'h3', text:'Differentiation and integration'},
-{t:'p', text:'Differentiate the synthesis equation term by term. The derivative of $e^{jk\\omega_0t}$ is $jk\\omega_0\\,e^{jk\\omega_0t}$:'},
+{t:'p', text:'Differentiate the synthesis equation term by term, which is allowed for a smooth enough $x$. The derivative of $e^{jk\\omega_0t}$ is $jk\\omega_0\\,e^{jk\\omega_0t}$:'},
 {t:'eq', tex:'\\frac{\\d x(t)}{\\d t}=\\sum_{k=-\\infty}^{\\infty}a_k\\,\\frac{\\d}{\\d t}e^{jk\\omega_0t}=\\sum_{k=-\\infty}^{\\infty}jk\\omega_0\\,a_k\\,e^{jk\\omega_0t}.'},
 {t:'p', text:'So $\\d x/\\d t\\leftrightarrow jk\\omega_0a_k$. The factor grows with $k$, so differentiation raises the high harmonics. For example, $x(t)=\\sin(\\pi t)$ has $\\omega_0=\\pi$ and $a_1=\\tfrac{1}{2j}$. The derivative has $jk\\omega_0a_1=j\\pi\\cdot\\tfrac{1}{2j}=\\tfrac{\\pi}{2}$ at $k=1$. Directly, $\\d x/\\d t=\\pi\\cos(\\pi t)$, whose coefficient at $k=1$ is $\\tfrac{\\pi}{2}$.'},
 {t:'p', text:'Integration runs the same rule backwards. Suppose $y(t)$ is a periodic antiderivative of $x$, so that $\\d y/\\d t=x$, with coefficients $c_k$. Then the differentiation rule gives $jk\\omega_0c_k=a_k$ for every $k$. At $k=0$ this reads $0=a_0$. So a periodic integral needs $a_0=0$. For $k\\neq0$, $c_k=a_k/(jk\\omega_0)$. The rule does not fix $c_0$, the mean of $y$; it depends on the constant of integration.'},
@@ -899,7 +899,7 @@ window.C4 = [
  ['Multiplication','$x(t)y(t)\\;\\leftrightarrow\\;\\sum_{\\ell=-\\infty}^{\\infty}a_\\ell b_{k-\\ell}$'],
  ['Differentiation','$\\d x/\\d t\\;\\leftrightarrow\\;jk\\omega_0a_k$'],
  ['Integration','$\\int_{0}^{t}x(\\tau)\\,\\d\\tau\\;\\leftrightarrow\\;a_k/(jk\\omega_0)$ for $k\\neq0$, only if $a_0=0$'],
- ['Real signal','$a_{-k}=a_k^{*}$: $|a_k|$ even, $\\angle a_k$ odd'],
+ ['Real signal','$a_{-k}=a_k^{*}$: $|a_k|$ even, $\\angle a_k$ odd modulo $2\\pi$ where defined'],
  ['Real and even','$a_k$ real and even'],
  ['Real and odd','$a_k$ purely imaginary and odd'],
  ['Even and odd parts','$\\Ev\\{x\\}\\leftrightarrow\\operatorname{Re}\\{a_k\\}$, $\\Od\\{x\\}\\leftrightarrow j\\operatorname{Im}\\{a_k\\}$, for real $x$'],
@@ -916,7 +916,7 @@ window.C4 = [
  ['Multiplication','$x[n]y[n]\\;\\leftrightarrow\\;\\sum_{\\ell=\\langle N\\rangle}a_\\ell b_{k-\\ell}$'],
  ['First difference','$x[n]-x[n-1]\\;\\leftrightarrow\\;\\bigl(1-e^{-jk(2\\pi/N)}\\bigr)a_k$'],
  ['Running sum','$s[n]-s[n-1]=x[n]$: $s[n]\\;\\leftrightarrow\\;a_k/\\bigl(1-e^{-jk(2\\pi/N)}\\bigr)$ for $k\\neq0,\\pm N,\\dots$, only if $a_0=0$'],
- ['Real signal','$a_{-k}=a_k^{*}$: $|a_k|$ even, $\\angle a_k$ odd'],
+ ['Real signal','$a_{-k}=a_k^{*}$: $|a_k|$ even, $\\angle a_k$ odd modulo $2\\pi$ where defined'],
  ['Real and even','$a_k$ real and even'],
  ['Real and odd','$a_k$ purely imaginary and odd'],
  ['Even and odd parts','$\\Ev\\{x\\}\\leftrightarrow\\operatorname{Re}\\{a_k\\}$, $\\Od\\{x\\}\\leftrightarrow j\\operatorname{Im}\\{a_k\\}$, for real $x$'],

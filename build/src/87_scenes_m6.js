@@ -1354,7 +1354,7 @@ codeScene({ id:'m6-code-pairs', nav:'Standard pairs', title:'Standard Pairs in C
       caption:'The square wave is $1$ on $|n|\\le2$ in each period of $10$. In its spectrum the weights at $\\pm2\\pi/5$ and $\\pm4\\pi/5$ are zero, and the arrows at $\\pm3\\pi/5$ point down.'}
   ], right:[
     {t:'eq', tex:'a_k=\\frac{1}{N}\\,\\frac{\\sin\\bigl(2\\pi k(N_1+\\frac12)/N\\bigr)}{\\sin(\\pi k/N)},\\qquad a_0=\\frac{2N_1+1}{N}', label:'Series coefficients',
-      note:'Found in Module 4. The $a_0$ form holds whenever $N$ divides $k$.'},
+      note:'Found in Module 4. The $a_0$ form holds whenever $N$ divides $k$. Take $N_1\\ge0$ and $2N_1+1\\le N$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', tex:'\\begin{aligned}2\\pi a_0&=2\\pi\\cdot\\tfrac{5}{10}=\\pi=3.1416\\\\2\\pi a_{\\pm1}&=2.0333,\\qquad 2\\pi a_{\\pm3}=-0.7766\\end{aligned}', label:'Impulse weights · $N=10$, $N_1=2$',
         note:'The weights at $k=\\pm2,\\pm4$ are zero, and $2\\pi a_5=0.6283$.'}]},
@@ -1677,7 +1677,7 @@ codeScene({ id:'m6-code-periodic', nav:'Periodic sequences', title:'Periodic Seq
       note:'Conjugating the analysis sum changes the sign of $j$ in every term.'},
     {t:'reveal', at:1, items:[
       {t:'eq', key:true, tex:'x[n]\\ \\text{real}\\quad\\Longrightarrow\\quad X(e^{-j\\omega})=X^{*}(e^{j\\omega})', label:'Conjugate symmetry',
-        note:'Put $x^{*}=x$. So $\\operatorname{Re}\\{X\\}$ and $|X|$ are even; $\\operatorname{Im}\\{X\\}$ and $\\angle X$ are odd.'}]},
+        note:'Put $x^{*}=x$. So $\\operatorname{Re}\\{X\\}$ and $|X|$ are even; $\\operatorname{Im}\\{X\\}$ and $\\angle X$ are odd, the phase modulo $2\\pi$, where defined.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'ok', head:'Half a period is enough', html:'For a real sequence, the values on $0\\le\\omega\\le\\pi$ fix those on $-\\pi\\le\\omega<0$. A complex sequence needs the whole period.'}]},
     {t:'reveal', at:3, items:[
@@ -1936,7 +1936,7 @@ codeScene({ id:'m6-code-periodic', nav:'Periodic sequences', title:'Periodic Seq
     {t:'eq', key:true, tex:'\\sum_{m=-\\infty}^{n}x[m]\\;\\longleftrightarrow\\;\\frac{X(e^{j\\omega})}{1-e^{-j\\omega}}+\\pi X(e^{j0})\\sum_{k=-\\infty}^{\\infty}\\delta(\\omega-2\\pi k)', label:'Accumulation'},
     {t:'reveal', at:1, items:[
       {t:'eq', tex:'\\sum_{m=-\\infty}^{n}x[m]=x[n]*u[n],\\qquad u[n]\\;\\longleftrightarrow\\;\\frac{1}{1-e^{-j\\omega}}+\\pi\\sum_{k}\\delta(\\omega-2\\pi k)', label:'Proof',
-        note:'Transforms of a convolution multiply (Section 6.5). Each impulse keeps only $X(e^{j2\\pi k})=X(e^{j0})$.'}]},
+        note:'Transforms of a convolution multiply (Section 6.5). Each impulse keeps only $X(e^{j2\\pi k})=X(e^{j0})$. The fraction is a principal value at $\\omega=2\\pi k$.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'warn', head:'Keep the impulse train', html:'The running sum settles at $X(e^{j0})=\\sum_n x[n]$. A constant has an impulse at every multiple of $2\\pi$.'}]},
     {t:'reveal', at:3, items:[
@@ -1963,7 +1963,7 @@ codeScene({ id:'m6-code-periodic', nav:'Periodic sequences', title:'Periodic Seq
       caption:'Multiplying by $n$ zeroes the sample at $n=0$ and lifts the later ones.'}
   ], right:[
     {t:'eq', tex:'\\frac{\\d X(e^{j\\omega})}{\\d\\omega}=\\sum_{n}(-jn)\\,x[n]\\,e^{-j\\omega n}', label:'Differentiate the analysis sum',
-      note:'Only $e^{-j\\omega n}$ depends on $\\omega$, and $\\omega$ is continuous: a true derivative.'},
+      note:'Only $e^{-j\\omega n}$ depends on $\\omega$, and $\\omega$ is continuous: a true derivative, valid when $\\sum_n|n\\,x[n]|<\\infty$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', key:true, tex:'n\\,x[n]\\;\\longleftrightarrow\\;j\\,\\frac{\\d X(e^{j\\omega})}{\\d\\omega}', label:'Differentiation in frequency'}]},
     {t:'reveal', at:2, items:[
@@ -1991,7 +1991,7 @@ codeScene({ id:'m6-code-periodic', nav:'Periodic sequences', title:'Periodic Seq
       return a.svg(); },
       caption:'The energy-density spectrum of $(0.5)^{n}u[n]$. The shaded area over one period, divided by $2\\pi$, is the energy $4/3$.'}
   ], right:[
-    {t:'eq', key:true, tex:'\\sum_{n=-\\infty}^{\\infty}|x[n]|^{2}=\\frac{1}{2\\pi}\\int_{2\\pi}|X(e^{j\\omega})|^{2}\\,\\d\\omega', label:'Parseval’s relation'},
+    {t:'eq', key:true, tex:'\\sum_{n=-\\infty}^{\\infty}|x[n]|^{2}=\\frac{1}{2\\pi}\\int_{2\\pi}|X(e^{j\\omega})|^{2}\\,\\d\\omega', label:'Parseval’s relation', note:'Valid for a sequence of finite energy.'},
     {t:'reveal', at:1, items:[
       {t:'eq', tex:'\\begin{aligned}\\sum_{n}x[n]\\,x^{*}[n]&=\\sum_{n}x[n]\\,\\frac{1}{2\\pi}\\int_{2\\pi}X^{*}(e^{j\\omega})\\,e^{-j\\omega n}\\,\\d\\omega\\\\&=\\frac{1}{2\\pi}\\int_{2\\pi}X^{*}(e^{j\\omega})\\,X(e^{j\\omega})\\,\\d\\omega\\end{aligned}', label:'Proof',
         note:'Write $|x|^{2}=x\\,x^{*}$, use synthesis for $x^{*}$, swap sum and integral.'}]},
@@ -2232,7 +2232,7 @@ codeScene({ id:'m6-code-props', nav:'Properties', title:'Properties in Code', sr
       caption:'The two sequences for $a=\\tfrac12$ and $b=\\tfrac14$, then their convolution.'},
     {t:'legend', items:[['in','$x[n]$'],['h','$h[n]$'],['out','$y[n]$']]}
   ], right:[
-    {t:'note', kind:'def', head:'Given', html:'$x[n]=a^{n}u[n]$ and $h[n]=b^{n}u[n]$, with $|a|<1$, $|b|<1$ and $a\\neq b$.<div class="nsep"></div>What is $y[0]$?',
+    {t:'note', kind:'def', head:'Given', html:'$x[n]=a^{n}u[n]$ and $h[n]=b^{n}u[n]$, with $|a|<1$, $|b|<1$, $a\\neq b$ and $ab\\neq0$.<div class="nsep"></div>What is $y[0]$?',
       ask:{key:'m6-conv-ex', choices:['$1$','$0$','$a+b$'], answer:0}},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Method', html:'<ol class="steps"><li>Multiply the transforms and name {{sym:zsub|$z=e^{-j\\omega}$}}. Setting $z=1/a$ later is algebra in $z$ only.</li><li>Split into partial fractions and invert each term.</li></ol>'}]},
@@ -2733,7 +2733,7 @@ codeScene({ id:'m6-code-conv', nav:'Convolution and multiplication', title:'Conv
       {t:'eq', key:true, tex:'\\begin{aligned}Y(e^{j\\omega})\\sum\\nolimits_{k=0}^{N}a_ke^{-j\\omega k}&=X(e^{j\\omega})\\sum\\nolimits_{k=0}^{M}b_ke^{-j\\omega k}\\\\ H(e^{j\\omega})=\\frac{Y(e^{j\\omega})}{X(e^{j\\omega})}&=\\frac{\\sum_{k=0}^{M}b_ke^{-j\\omega k}}{\\sum_{k=0}^{N}a_ke^{-j\\omega k}}\\end{aligned}', label:'Frequency response',
         note:'Take the DTFT of both sides. A shift by $k$ samples becomes the factor $e^{-j\\omega k}$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'def', head:'When $H(e^{j\\omega})$ exists', html:'Only for a stable system, $\\sum_n|h[n]|<\\infty$. Here every factor has $|a|<1$.'}]},
+      {t:'note', kind:'def', head:'When $H(e^{j\\omega})$ exists', html:'Only for a stable system, $\\sum_n|h[n]|<\\infty$. The division also needs $X\\neq0$ and $\\sum_k a_ke^{-j\\omega k}\\neq0$. Here every factor has $|a|<1$.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'$y[n]-\\tfrac12y[n-1]=x[n]+x[n-1]$.<div class="nsep"></div>What is $H(e^{j\\pi})$?',
         ask:{key:'m6-freqresp', choices:['$0$','$4$','$4/3$'], answer:0,
@@ -3031,7 +3031,7 @@ codeScene({ id:'m6-code-diffeq', nav:'Difference equations', title:'Difference E
       ['Differencing','$x[n]-x[n-1]\\;\\leftrightarrow\\;(1-e^{-j\\omega})X(e^{j\\omega})$'],
       ['Accumulation','$\\sum_{m=-\\infty}^{n}x[m]\\;\\leftrightarrow\\;\\frac{X(e^{j\\omega})}{1-e^{-j\\omega}}+\\pi X(e^{j0})\\sum_k\\delta(\\omega-2\\pi k)$'],
       ['Frequency derivative','$n\\,x[n]\\;\\leftrightarrow\\;j\\,\\d X(e^{j\\omega})/\\d\\omega$'],
-      ['Real sequence','$X(e^{-j\\omega})=X^{*}(e^{j\\omega})$: $|X|$ even, $\\angle X$ odd'],
+      ['Real sequence','$X(e^{-j\\omega})=X^{*}(e^{j\\omega})$: $|X|$ even, $\\angle X$ odd modulo $2\\pi$ where defined'],
       ['Real and even','$X(e^{j\\omega})$ real and even'],
       ['Real and odd','$X(e^{j\\omega})$ purely imaginary and odd'],
       ['Even and odd parts','$\\Ev\\{x\\}\\leftrightarrow\\operatorname{Re}\\{X\\}$, $\\Od\\{x\\}\\leftrightarrow j\\operatorname{Im}\\{X\\}$'],
@@ -3054,10 +3054,10 @@ codeScene({ id:'m6-code-diffeq', nav:'Difference equations', title:'Difference E
     {t:'wex', rows:[
       ['Unit sample','$\\delta[n]\\;\\leftrightarrow\\;1$'],
       ['Shifted sample','$\\delta[n-n_0]\\;\\leftrightarrow\\;e^{-j\\omega n_0}$'],
-      ['Unit step','$u[n]\\;\\leftrightarrow\\;\\frac{1}{1-e^{-j\\omega}}+\\pi\\sum_k\\delta(\\omega-2\\pi k)$'],
+      ['Unit step','$u[n]\\;\\leftrightarrow\\;\\frac{1}{1-e^{-j\\omega}}+\\pi\\sum_k\\delta(\\omega-2\\pi k)$, fraction for $\\omega\\neq2\\pi k$'],
       ['One-sided exponential','$a^{n}u[n]\\;\\leftrightarrow\\;\\frac{1}{1-ae^{-j\\omega}}$, $|a|<1$'],
       ['Repeated pole','$(n+1)a^{n}u[n]\\;\\leftrightarrow\\;\\frac{1}{(1-ae^{-j\\omega})^{2}}$, $|a|<1$'],
-      ['Pole of order $r$','$\\frac{(n+r-1)!}{n!\\,(r-1)!}a^{n}u[n]\\;\\leftrightarrow\\;\\frac{1}{(1-ae^{-j\\omega})^{r}}$, $|a|<1$'],
+      ['Pole of order $r$','$\\frac{(n+r-1)!}{n!\\,(r-1)!}a^{n}u[n]\\;\\leftrightarrow\\;\\frac{1}{(1-ae^{-j\\omega})^{r}}$, $|a|<1$, $r=1,2,\\dots$'],
       ['Two-sided exponential','$a^{|n|}\\;\\leftrightarrow\\;\\frac{1-a^{2}}{1-2a\\cos\\omega+a^{2}}$, $|a|<1$'],
       ['Rectangular pulse','$1$ on $|n|\\le N_1\\;\\leftrightarrow\\;\\frac{\\sin(\\omega(N_1+\\frac12))}{\\sin(\\omega/2)}$'],
       ['Ideal low-pass band','$\\frac{\\sin(Wn)}{\\pi n}\\;\\leftrightarrow\\;1$ on $|\\omega|\\le W$, $0$ on $W<|\\omega|\\le\\pi$, $0<W<\\pi$']
