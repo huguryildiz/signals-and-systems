@@ -57,14 +57,17 @@ const LABS = (() => {
       const ax = o => PLOT.Axes(Object.assign({w:760,h:190,xr,yr:P.yr,xlabel:st.dt?'n':'t',ylabel:'\\text{amplitude}',
         pad:{l:44,r:26,t:16,b:34}, xtarget:9, ytarget:3},o));
       const disc = f => { const out=[]; for(let n=Math.ceil(xr[0]);n<=xr[1];n++) out.push([n,f(n)]); return out; };
+      /* a discrete-time index must be an integer: keep only n where the argument is one */
+      const isInt = u => Math.abs(u-Math.round(u))<1e-9;
+      const discAt = (f,arg) => disc(f).filter(([n])=>isInt(arg(n)));
       const A1 = ax({}); const A2 = ax({}); const A3 = ax({});
       if(st.dt){ A1.stem(disc(P.f),{color:PLOT.COL.in}); } else { A1.curve(P.f,{color:PLOT.COL.in}); }
       A1.note(xr[1]-0.2,P.yr[1]*0.78, st.dt?'x[n]':'x(t)',{anchor:'end',color:PLOT.COL.in,fs:15,italic:true});
       const v = t => P.f(t-b);
-      if(st.dt){ A2.stem(disc(v),{color:PLOT.COL.mid}); } else { A2.curve(v,{color:PLOT.COL.mid}); }
+      if(st.dt){ A2.stem(discAt(v,n=>n-b),{color:PLOT.COL.mid}); } else { A2.curve(v,{color:PLOT.COL.mid}); }
       A2.note(xr[1]-0.2,P.yr[1]*0.78, st.dt?'v[n] = x[n − b]':'v(t) = x(t − b)',{anchor:'end',color:PLOT.COL.mid,fs:15,italic:true});
       const y = t => P.f(a*t-b);
-      if(st.dt){ A3.stem(disc(y),{color:PLOT.COL.out}); } else { A3.curve(y,{color:PLOT.COL.out}); }
+      if(st.dt){ A3.stem(discAt(y,n=>a*n-b),{color:PLOT.COL.out}); } else { A3.curve(y,{color:PLOT.COL.out}); }
       A3.note(xr[1]-0.2,P.yr[1]*0.78, st.dt?'y[n] = x[an − b]':'y(t) = x(at − b)',{anchor:'end',color:PLOT.COL.out,fs:15,italic:true});
       if(isFinite(lo)&&isFinite(hi)&&hi-lo<40){
         if(st.dt){ A3.vline(lo,{color:PLOT.COL.out}); A3.vline(hi,{color:PLOT.COL.out}); }
@@ -79,13 +82,19 @@ const LABS = (() => {
         }
       }
       const stages = [A1,A2,A3].slice(0, st.stage+1);
+      /* effect readout: in discrete time a and b must be integers; |a| > 1 keeps every |a|-th sample */
+      const effect = () => {
+        if(st.dt && !(isInt(a)&&isInt(b)))
+          return `<dd>undefined at some n (a·n − b must be an integer)</dd>`;
+        const name = Math.abs(a)>1 ? (st.dt?`decimation (keeps one sample in ${F(Math.abs(a))})`:'compression')
+                   : Math.abs(a)<1 ? 'expansion (stretch)' : 'no scaling';
+        return `<dd class="${Math.abs(a)>1?'':'okv'}">${name}${a<0?' + reversal':''}</dd>`; };
       root.querySelector('.plots').innerHTML = stages.map(z=>z.svg()).join('');
       root.querySelector('.ro').innerHTML = `
         <div><dt>Operation order</dt><dd>shift by ${F(b)} → scale by ${F(a)}</dd></div>
         <div><dt>Support of y</dt><dd>${isFinite(lo)?`[${F(lo,3)}, ${F(hi,3)}]`:'—'}</dd></div>
         <div><dt>Mapped critical points</dt><dd>${critY.map(c=>F(c,3)).join(', ')}</dd></div>
-        <div><dt>Effect</dt><dd class="${Math.abs(a)>1?'':'okv'}">${
-          Math.abs(a)>1?(st.dt?'decimation (compress)':'compression'):Math.abs(a)<1?'expansion (stretch)':'no scaling'}${a<0?' + reversal':''}</dd></div>`;
+        <div><dt>Effect</dt>${effect()}</div>`;
       root.querySelector('.lab-eq').innerHTML =
         T(`y(${st.dt?'n':'t'})=x\\!\\left(${F(a)}\\,${st.dt?'n':'t'}${b>=0?'-':'+'}${F(Math.abs(b))}\\right)`,true);
       root.querySelectorAll('[data-v]').forEach(s=>{ const k=s.dataset.v;
